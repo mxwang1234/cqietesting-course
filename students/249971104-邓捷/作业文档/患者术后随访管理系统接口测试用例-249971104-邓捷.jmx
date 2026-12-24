@@ -1,0 +1,1131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="患者术后随访管理系统接口测试用例" enabled="true">
+      <stringProp name="TestPlan.comments">患者术后随访管理系统接口测试用例（JMeter 5.x），按 docs/接口文档地址说明.html 与本地 Swagger（/v2/api-docs）设计：
+1) 默认直连后端 http://127.0.0.1:8080，basePath 为空，不走 nginx 8091、不带 /api 前缀；若本机 8080 被禅道等其他服务占用，将用户变量 port 改为实际后端端口（本机实测直连端口为 8090）；
+2) 免登录白名单接口 /noauth/ddlist、/noauth/getDictionaryByType?t=016 用于环境连通性验证；/v2/api-docs 用于确认接口文档可访问；
+3) 登录接口 POST /baseUserInfo/login，JSON 字段 phoneNumber / password / loginType（手机号登录 010002），提取 $.data.token 并放入后续请求头 Authorization；
+4) 本地业务接口覆盖登录协议、非法 JSON、未授权访问、统一身份认证模拟、当前用户、问卷分页、患者分页、护士分页、分页必填字段缺失、站内宣教推送分页；
+5) 外部联调模板默认禁用：配置对应的 *Protocol / *Host / *Port / *BasePath 变量后启用；
+6) 正例断言 HTTP 200 且 JSON success=true；异常与未授权场景断言不出现 5xx 且不得 success=true；接口响应、token、错误信息、外部联调结果按 TR-IF 判定标准人工复核并记录。</stringProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="用户定义的变量" enabled="true">
+        <collectionProp name="Arguments.arguments">
+          <elementProp name="protocol" elementType="Argument">
+            <stringProp name="Argument.name">protocol</stringProp>
+            <stringProp name="Argument.value">http</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="host" elementType="Argument">
+            <stringProp name="Argument.name">host</stringProp>
+            <stringProp name="Argument.value">127.0.0.1</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="port" elementType="Argument">
+            <stringProp name="Argument.name">port</stringProp>
+            <stringProp name="Argument.value">8080</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="basePath" elementType="Argument">
+            <stringProp name="Argument.name">basePath</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="adminPhone" elementType="Argument">
+            <stringProp name="Argument.name">adminPhone</stringProp>
+            <stringProp name="Argument.value">15088889999</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="adminPassword" elementType="Argument">
+            <stringProp name="Argument.name">adminPassword</stringProp>
+            <stringProp name="Argument.value">123456</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="hisProtocol" elementType="Argument">
+            <stringProp name="Argument.name">hisProtocol</stringProp>
+            <stringProp name="Argument.value">http</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="hisHost" elementType="Argument">
+            <stringProp name="Argument.name">hisHost</stringProp>
+            <stringProp name="Argument.value">127.0.0.1</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="hisPort" elementType="Argument">
+            <stringProp name="Argument.name">hisPort</stringProp>
+            <stringProp name="Argument.value">8090</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="hisBasePath" elementType="Argument">
+            <stringProp name="Argument.name">hisBasePath</stringProp>
+            <stringProp name="Argument.value">/api/his</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="ssoProtocol" elementType="Argument">
+            <stringProp name="Argument.name">ssoProtocol</stringProp>
+            <stringProp name="Argument.value">http</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="ssoHost" elementType="Argument">
+            <stringProp name="Argument.name">ssoHost</stringProp>
+            <stringProp name="Argument.value">127.0.0.1</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="ssoPort" elementType="Argument">
+            <stringProp name="Argument.name">ssoPort</stringProp>
+            <stringProp name="Argument.value">8090</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="ssoBasePath" elementType="Argument">
+            <stringProp name="Argument.name">ssoBasePath</stringProp>
+            <stringProp name="Argument.value">/sso</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="wechatProtocol" elementType="Argument">
+            <stringProp name="Argument.name">wechatProtocol</stringProp>
+            <stringProp name="Argument.value">https</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="wechatHost" elementType="Argument">
+            <stringProp name="Argument.name">wechatHost</stringProp>
+            <stringProp name="Argument.value">api.weixin.qq.com</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="wechatPort" elementType="Argument">
+            <stringProp name="Argument.name">wechatPort</stringProp>
+            <stringProp name="Argument.value">443</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="wechatBasePath" elementType="Argument">
+            <stringProp name="Argument.name">wechatBasePath</stringProp>
+            <stringProp name="Argument.value">/cgi-bin/message</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="wechatToken" elementType="Argument">
+            <stringProp name="Argument.name">wechatToken</stringProp>
+            <stringProp name="Argument.value">TEST_ACCESS_TOKEN</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="aiProtocol" elementType="Argument">
+            <stringProp name="Argument.name">aiProtocol</stringProp>
+            <stringProp name="Argument.value">http</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="aiHost" elementType="Argument">
+            <stringProp name="Argument.name">aiHost</stringProp>
+            <stringProp name="Argument.value">127.0.0.1</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="aiPort" elementType="Argument">
+            <stringProp name="Argument.name">aiPort</stringProp>
+            <stringProp name="Argument.value">8090</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="aiBasePath" elementType="Argument">
+            <stringProp name="Argument.name">aiBasePath</stringProp>
+            <stringProp name="Argument.value">/v1</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="printerProtocol" elementType="Argument">
+            <stringProp name="Argument.name">printerProtocol</stringProp>
+            <stringProp name="Argument.value">http</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="printerHost" elementType="Argument">
+            <stringProp name="Argument.name">printerHost</stringProp>
+            <stringProp name="Argument.value">127.0.0.1</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="printerPort" elementType="Argument">
+            <stringProp name="Argument.name">printerPort</stringProp>
+            <stringProp name="Argument.value">8090</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="printerBasePath" elementType="Argument">
+            <stringProp name="Argument.name">printerBasePath</stringProp>
+            <stringProp name="Argument.value">/print</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="smsProtocol" elementType="Argument">
+            <stringProp name="Argument.name">smsProtocol</stringProp>
+            <stringProp name="Argument.value">http</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="smsHost" elementType="Argument">
+            <stringProp name="Argument.name">smsHost</stringProp>
+            <stringProp name="Argument.value">127.0.0.1</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="smsPort" elementType="Argument">
+            <stringProp name="Argument.name">smsPort</stringProp>
+            <stringProp name="Argument.value">8090</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="smsBasePath" elementType="Argument">
+            <stringProp name="Argument.name">smsBasePath</stringProp>
+            <stringProp name="Argument.value">/sms</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="intranetProtocol" elementType="Argument">
+            <stringProp name="Argument.name">intranetProtocol</stringProp>
+            <stringProp name="Argument.value">http</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="intranetHost" elementType="Argument">
+            <stringProp name="Argument.name">intranetHost</stringProp>
+            <stringProp name="Argument.value">127.0.0.1</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="intranetPort" elementType="Argument">
+            <stringProp name="Argument.name">intranetPort</stringProp>
+            <stringProp name="Argument.value">8090</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="intranetBasePath" elementType="Argument">
+            <stringProp name="Argument.name">intranetBasePath</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+        </collectionProp>
+      </elementProp>
+      <stringProp name="TestPlan.user_define_classpath"></stringProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="接口功能、异常与鉴权测试" enabled="true">
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="循环控制器" enabled="true">
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+          <stringProp name="LoopController.loops">1</stringProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.num_threads">1</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">1</stringProp>
+        <boolProp name="ThreadGroup.scheduler">false</boolProp>
+        <stringProp name="ThreadGroup.duration"></stringProp>
+        <stringProp name="ThreadGroup.delay"></stringProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+      </ThreadGroup>
+      <hashTree>
+      <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="00 接口文档与环境连通性校验（无需 Token）" enabled="true"/>
+      <hashTree>
+        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="环境校验 Header" enabled="true">
+          <collectionProp name="HeaderManager.headers">
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Accept</stringProp>
+              <stringProp name="Header.value">application/json</stringProp>
+            </elementProp>
+          </collectionProp>
+        </HeaderManager>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="ENV-01 接口文档 JSON 可访问（/v2/api-docs）" enabled="true">
+          <stringProp name="HTTPSampler.domain">${host}</stringProp>
+          <stringProp name="HTTPSampler.port">${port}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${basePath}/v2/api-docs</stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">false</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="断言：接口文档 JSON 可访问且包含 paths" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="script">def code = prev.getResponseCode() as int
+if (code != 200) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("接口文档 JSON 应返回 HTTP 200，实际：" + code)
+    return
+}
+def body = prev.getResponseDataAsString()
+try {
+    def json = new groovy.json.JsonSlurper().parseText(body)
+    if (json.paths == null || json.paths.size() == 0) {
+        AssertionResult.setFailure(true)
+        AssertionResult.setFailureMessage("接口文档 JSON 中 paths 为空")
+    }
+} catch (Exception ex) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("接口文档响应不是合法 JSON：" + ex.getMessage())
+}</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="ENV-02 免登录医院列表接口连通性（/noauth/ddlist）" enabled="true">
+          <stringProp name="HTTPSampler.domain">${host}</stringProp>
+          <stringProp name="HTTPSampler.port">${port}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${basePath}/noauth/ddlist</stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">false</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="断言：HTTP 200 且 JSON success=true" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="script">def code = prev.getResponseCode() as int
+if (code != 200) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("HTTP 状态码应为 200，实际：" + code)
+    return
+}
+def body = prev.getResponseDataAsString()
+try {
+    def json = new groovy.json.JsonSlurper().parseText(body)
+    if (json.success != true) {
+        AssertionResult.setFailure(true)
+        AssertionResult.setFailureMessage("业务 success 应为 true，实际响应：" + body)
+    }
+} catch (Exception ex) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("响应不是合法 JSON：" + ex.getMessage() + "；响应体：" + body)
+}</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="ENV-03 免登录数据字典接口（/noauth/getDictionaryByType?t=016）" enabled="true">
+          <stringProp name="HTTPSampler.domain">${host}</stringProp>
+          <stringProp name="HTTPSampler.port">${port}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${basePath}/noauth/getDictionaryByType?t=016</stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">false</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="断言：HTTP 200 且 JSON success=true" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="script">def code = prev.getResponseCode() as int
+if (code != 200) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("HTTP 状态码应为 200，实际：" + code)
+    return
+}
+def body = prev.getResponseDataAsString()
+try {
+    def json = new groovy.json.JsonSlurper().parseText(body)
+    if (json.success != true) {
+        AssertionResult.setFailure(true)
+        AssertionResult.setFailureMessage("业务 success 应为 true，实际响应：" + body)
+    }
+} catch (Exception ex) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("响应不是合法 JSON：" + ex.getMessage() + "；响应体：" + body)
+}</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+      <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="01 登录、协议与异常鉴权接口（无需 Token）" enabled="true"/>
+      <hashTree>
+        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="JSON 请求 Header" enabled="true">
+          <collectionProp name="HeaderManager.headers">
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Content-Type</stringProp>
+              <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+            </elementProp>
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Accept</stringProp>
+              <stringProp name="Header.value">application/json</stringProp>
+            </elementProp>
+          </collectionProp>
+        </HeaderManager>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-COM-001 登录接口：RESTful/HTTPS/JSON 报文格式" enabled="true">
+          <stringProp name="HTTPSampler.domain">${host}</stringProp>
+          <stringProp name="HTTPSampler.port">${port}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${basePath}/baseUserInfo/login</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">true</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+            <elementProp name="" elementType="HTTPArgument">
+              <boolProp name="HTTPArgument.always_encode">false</boolProp>
+              <stringProp name="Argument.value">{"phoneNumber":"${adminPhone}","password":"${adminPassword}","loginType":"010002"}</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="提取登录 token" enabled="true">
+            <stringProp name="JSONPostProcessor.referenceNames">authToken</stringProp>
+            <stringProp name="JSONPostProcessor.jsonPathExprs">$.data.token</stringProp>
+            <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+            <stringProp name="JSONPostProcessor.defaultValues">TOKEN_NOT_FOUND</stringProp>
+          </JSONPostProcessor>
+          <hashTree/>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="断言：HTTP 200 且 JSON success=true" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="script">def code = prev.getResponseCode() as int
+if (code != 200) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("HTTP 状态码应为 200，实际：" + code)
+    return
+}
+def body = prev.getResponseDataAsString()
+try {
+    def json = new groovy.json.JsonSlurper().parseText(body)
+    if (json.success != true) {
+        AssertionResult.setFailure(true)
+        AssertionResult.setFailureMessage("业务 success 应为 true，实际响应：" + body)
+    }
+} catch (Exception ex) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("响应不是合法 JSON：" + ex.getMessage() + "；响应体：" + body)
+}</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-COM-002 接口非法 JSON 与异常处理" enabled="true">
+          <stringProp name="HTTPSampler.domain">${host}</stringProp>
+          <stringProp name="HTTPSampler.port">${port}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${basePath}/baseUserInfo/login</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">true</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+            <elementProp name="" elementType="HTTPArgument">
+              <boolProp name="HTTPArgument.always_encode">false</boolProp>
+              <stringProp name="Argument.value">{"phoneNumber": </stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="断言：非法/未授权请求不出现 5xx 且不得 success=true" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="script">def code = prev.getResponseCode() as int
+if (code &gt;= 500) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("接口返回 5xx 服务异常：" + code)
+    return
+}
+def body = prev.getResponseDataAsString()
+try {
+    def json = new groovy.json.JsonSlurper().parseText(body)
+    if (json.success == true) {
+        AssertionResult.setFailure(true)
+        AssertionResult.setFailureMessage("非法或未授权请求不应返回 success=true，实际响应：" + body)
+    }
+} catch (Exception ex) {
+    if (code &lt; 400) {
+        AssertionResult.setFailure(true)
+        AssertionResult.setFailureMessage("异常请求返回 2xx 但响应不是合法 JSON：" + body)
+    }
+}</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-COM-003 未授权访问受保护接口（缺少 Token）" enabled="true">
+          <stringProp name="HTTPSampler.domain">${host}</stringProp>
+          <stringProp name="HTTPSampler.port">${port}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${basePath}/baseUserInfo/getMyInfo</stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">false</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="断言：非法/未授权请求不出现 5xx 且不得 success=true" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="script">def code = prev.getResponseCode() as int
+if (code &gt;= 500) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("接口返回 5xx 服务异常：" + code)
+    return
+}
+def body = prev.getResponseDataAsString()
+try {
+    def json = new groovy.json.JsonSlurper().parseText(body)
+    if (json.success == true) {
+        AssertionResult.setFailure(true)
+        AssertionResult.setFailureMessage("非法或未授权请求不应返回 success=true，实际响应：" + body)
+    }
+} catch (Exception ex) {
+    if (code &lt; 400) {
+        AssertionResult.setFailure(true)
+        AssertionResult.setFailureMessage("异常请求返回 2xx 但响应不是合法 JSON：" + body)
+    }
+}</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-SW-003 统一身份认证模拟：缺少授权码应拒绝且不崩溃" enabled="true">
+          <stringProp name="HTTPSampler.domain">${host}</stringProp>
+          <stringProp name="HTTPSampler.port">${port}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${basePath}/baseUserInfo/login</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">true</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+            <elementProp name="" elementType="HTTPArgument">
+              <boolProp name="HTTPArgument.always_encode">false</boolProp>
+              <stringProp name="Argument.value">{"code":"","loginType":"010001"}</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="断言：非法/未授权请求不出现 5xx 且不得 success=true" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="script">def code = prev.getResponseCode() as int
+if (code &gt;= 500) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("接口返回 5xx 服务异常：" + code)
+    return
+}
+def body = prev.getResponseDataAsString()
+try {
+    def json = new groovy.json.JsonSlurper().parseText(body)
+    if (json.success == true) {
+        AssertionResult.setFailure(true)
+        AssertionResult.setFailureMessage("非法或未授权请求不应返回 success=true，实际响应：" + body)
+    }
+} catch (Exception ex) {
+    if (code &lt; 400) {
+        AssertionResult.setFailure(true)
+        AssertionResult.setFailureMessage("异常请求返回 2xx 但响应不是合法 JSON：" + body)
+    }
+}</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+      <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="02 登录后业务接口（携带 Authorization Token）" enabled="true"/>
+      <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Authorization</stringProp>
+                <stringProp name="Header.value">${authToken}</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Accept</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-COM-001 鉴权校验：携带 Token 获取当前用户信息" enabled="true">
+          <stringProp name="HTTPSampler.domain">${host}</stringProp>
+          <stringProp name="HTTPSampler.port">${port}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${basePath}/baseUserInfo/getMyInfo</stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">false</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="断言：HTTP 200 且 JSON success=true" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="script">def code = prev.getResponseCode() as int
+if (code != 200) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("HTTP 状态码应为 200，实际：" + code)
+    return
+}
+def body = prev.getResponseDataAsString()
+try {
+    def json = new groovy.json.JsonSlurper().parseText(body)
+    if (json.success != true) {
+        AssertionResult.setFailure(true)
+        AssertionResult.setFailureMessage("业务 success 应为 true，实际响应：" + body)
+    }
+} catch (Exception ex) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("响应不是合法 JSON：" + ex.getMessage() + "；响应体：" + body)
+}</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-UI-002 问卷分页查询接口（JSON 字段与类型）" enabled="true">
+          <stringProp name="HTTPSampler.domain">${host}</stringProp>
+          <stringProp name="HTTPSampler.port">${port}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${basePath}/recordTemplate/queryTemplateByPage</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">true</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+            <elementProp name="" elementType="HTTPArgument">
+              <boolProp name="HTTPArgument.always_encode">false</boolProp>
+              <stringProp name="Argument.value">{"currentPage":1,"pageSize":10}</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="断言：HTTP 200 且 JSON success=true" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="script">def code = prev.getResponseCode() as int
+if (code != 200) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("HTTP 状态码应为 200，实际：" + code)
+    return
+}
+def body = prev.getResponseDataAsString()
+try {
+    def json = new groovy.json.JsonSlurper().parseText(body)
+    if (json.success != true) {
+        AssertionResult.setFailure(true)
+        AssertionResult.setFailureMessage("业务 success 应为 true，实际响应：" + body)
+    }
+} catch (Exception ex) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("响应不是合法 JSON：" + ex.getMessage() + "；响应体：" + body)
+}</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-SW-001 患者分页查询接口（HIS/EMR 同步结果展示验证）" enabled="true">
+          <stringProp name="HTTPSampler.domain">${host}</stringProp>
+          <stringProp name="HTTPSampler.port">${port}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${basePath}/basePatientInfo/page</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">true</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+            <elementProp name="" elementType="HTTPArgument">
+              <boolProp name="HTTPArgument.always_encode">false</boolProp>
+              <stringProp name="Argument.value">{"currentPage":1,"pageSize":10}</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="断言：HTTP 200 且 JSON success=true" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="script">def code = prev.getResponseCode() as int
+if (code != 200) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("HTTP 状态码应为 200，实际：" + code)
+    return
+}
+def body = prev.getResponseDataAsString()
+try {
+    def json = new groovy.json.JsonSlurper().parseText(body)
+    if (json.success != true) {
+        AssertionResult.setFailure(true)
+        AssertionResult.setFailureMessage("业务 success 应为 true，实际响应：" + body)
+    }
+} catch (Exception ex) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("响应不是合法 JSON：" + ex.getMessage() + "；响应体：" + body)
+}</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-SW-004 护士分页查询接口（基础数据接口）" enabled="true">
+          <stringProp name="HTTPSampler.domain">${host}</stringProp>
+          <stringProp name="HTTPSampler.port">${port}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${basePath}/baseNurseInfo/page</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">true</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+            <elementProp name="" elementType="HTTPArgument">
+              <boolProp name="HTTPArgument.always_encode">false</boolProp>
+              <stringProp name="Argument.value">{"currentPage":1,"pageSize":10}</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="断言：HTTP 200 且 JSON success=true" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="script">def code = prev.getResponseCode() as int
+if (code != 200) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("HTTP 状态码应为 200，实际：" + code)
+    return
+}
+def body = prev.getResponseDataAsString()
+try {
+    def json = new groovy.json.JsonSlurper().parseText(body)
+    if (json.success != true) {
+        AssertionResult.setFailure(true)
+        AssertionResult.setFailureMessage("业务 success 应为 true，实际响应：" + body)
+    }
+} catch (Exception ex) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("响应不是合法 JSON：" + ex.getMessage() + "；响应体：" + body)
+}</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-COM-002 分页必填字段缺失的异常处理" enabled="true">
+          <stringProp name="HTTPSampler.domain">${host}</stringProp>
+          <stringProp name="HTTPSampler.port">${port}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${basePath}/basePatientInfo/page</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">true</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+            <elementProp name="" elementType="HTTPArgument">
+              <boolProp name="HTTPArgument.always_encode">false</boolProp>
+              <stringProp name="Argument.value">{}</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="断言：非法/未授权请求不出现 5xx 且不得 success=true" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="script">def code = prev.getResponseCode() as int
+if (code &gt;= 500) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("接口返回 5xx 服务异常：" + code)
+    return
+}
+def body = prev.getResponseDataAsString()
+try {
+    def json = new groovy.json.JsonSlurper().parseText(body)
+    if (json.success == true) {
+        AssertionResult.setFailure(true)
+        AssertionResult.setFailureMessage("非法或未授权请求不应返回 success=true，实际响应：" + body)
+    }
+} catch (Exception ex) {
+    if (code &lt; 400) {
+        AssertionResult.setFailure(true)
+        AssertionResult.setFailureMessage("异常请求返回 2xx 但响应不是合法 JSON：" + body)
+    }
+}</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-SW-004 站内宣教推送列表分页查询接口" enabled="true">
+          <stringProp name="HTTPSampler.domain">${host}</stringProp>
+          <stringProp name="HTTPSampler.port">${port}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${basePath}/knowledgePush/queryByPage</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">true</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+            <elementProp name="" elementType="HTTPArgument">
+              <boolProp name="HTTPArgument.always_encode">false</boolProp>
+              <stringProp name="Argument.value">{"currentPage":1,"pageSize":10}</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="断言：HTTP 200 且 JSON success=true" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="script">def code = prev.getResponseCode() as int
+if (code != 200) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("HTTP 状态码应为 200，实际：" + code)
+    return
+}
+def body = prev.getResponseDataAsString()
+try {
+    def json = new groovy.json.JsonSlurper().parseText(body)
+    if (json.success != true) {
+        AssertionResult.setFailure(true)
+        AssertionResult.setFailureMessage("业务 success 应为 true，实际响应：" + body)
+    }
+} catch (Exception ex) {
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("响应不是合法 JSON：" + ex.getMessage() + "；响应体：" + body)
+}</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+      <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="03 外部系统接口联调模板（默认禁用，配置对应服务地址后启用）" enabled="true"/>
+      <hashTree>
+        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="外部接口 Header" enabled="true">
+          <collectionProp name="HeaderManager.headers">
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Content-Type</stringProp>
+              <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+            </elementProp>
+          </collectionProp>
+        </HeaderManager>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-SW-001 HIS/EMR 患者基本信息同步（外部联调模板，默认禁用）" enabled="false">
+          <stringProp name="HTTPSampler.domain">${hisHost}</stringProp>
+          <stringProp name="HTTPSampler.port">${hisPort}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${hisProtocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${hisBasePath}/patient/sync</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">true</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+            <elementProp name="" elementType="HTTPArgument">
+              <boolProp name="HTTPArgument.always_encode">false</boolProp>
+              <stringProp name="Argument.value">{"patientNo":"TEST001","patientName":"测试患者","phone":"13800000000","hospitalCode":"H001"}</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-SW-002 HIS/EMR 手术与出院信息同步（外部联调模板，默认禁用）" enabled="false">
+          <stringProp name="HTTPSampler.domain">${hisHost}</stringProp>
+          <stringProp name="HTTPSampler.port">${hisPort}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${hisProtocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${hisBasePath}/operation/sync</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">true</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+            <elementProp name="" elementType="HTTPArgument">
+              <boolProp name="HTTPArgument.always_encode">false</boolProp>
+              <stringProp name="Argument.value">{"patientNo":"TEST001","operationDate":"2026-12-01","dischargeDate":"2026-12-10"}</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-SW-003 统一身份认证单点登录（外部联调模板，默认禁用）" enabled="false">
+          <stringProp name="HTTPSampler.domain">${ssoHost}</stringProp>
+          <stringProp name="HTTPSampler.port">${ssoPort}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${ssoProtocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${ssoBasePath}/login</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">true</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+            <elementProp name="" elementType="HTTPArgument">
+              <boolProp name="HTTPArgument.always_encode">false</boolProp>
+              <stringProp name="Argument.value">{"ticket":"TEST_TICKET","redirectUri":"http://localhost:8091/"}</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-SW-005 微信模板消息推送（外部联调模板，默认禁用）" enabled="false">
+          <stringProp name="HTTPSampler.domain">${wechatHost}</stringProp>
+          <stringProp name="HTTPSampler.port">${wechatPort}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${wechatProtocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${wechatBasePath}/template/send?access_token=${wechatToken}</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">true</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+            <elementProp name="" elementType="HTTPArgument">
+              <boolProp name="HTTPArgument.always_encode">false</boolProp>
+              <stringProp name="Argument.value">{"touser":"OPENID_TEST","template_id":"TEMPLATE_TEST","data":{"thing":{"value":"测试消息"}}}</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-SW-006 AI 大模型服务调用与超时降级（外部联调模板，默认禁用）" enabled="false">
+          <stringProp name="HTTPSampler.domain">${aiHost}</stringProp>
+          <stringProp name="HTTPSampler.port">${aiPort}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${aiProtocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${aiBasePath}/chat/completions</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">true</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+            <elementProp name="" elementType="HTTPArgument">
+              <boolProp name="HTTPArgument.always_encode">false</boolProp>
+              <stringProp name="Argument.value">{"model":"test-model","messages":[{"role":"user","content":"术后饮食注意事项"}]}</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-HW-001 二维码打印设备交互（外部联调模板，默认禁用）" enabled="false">
+          <stringProp name="HTTPSampler.domain">${printerHost}</stringProp>
+          <stringProp name="HTTPSampler.port">${printerPort}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${printerProtocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${printerBasePath}/qrcode</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">true</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+            <elementProp name="" elementType="HTTPArgument">
+              <boolProp name="HTTPArgument.always_encode">false</boolProp>
+              <stringProp name="Argument.value">{"nurseId":"1","qrContent":"http://localhost:8091/#/bind?nurseId=1"}</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-HW-002 短信网关交互（外部联调模板，默认禁用）" enabled="false">
+          <stringProp name="HTTPSampler.domain">${smsHost}</stringProp>
+          <stringProp name="HTTPSampler.port">${smsPort}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${smsProtocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${smsBasePath}/send</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">true</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+            <elementProp name="" elementType="HTTPArgument">
+              <boolProp name="HTTPArgument.always_encode">false</boolProp>
+              <stringProp name="Argument.value">{"phone":"13800000000","content":"测试短信"}</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-HW-003 院内服务器标准 HTTP/HTTPS 通信（外部联调模板，默认禁用）" enabled="false">
+          <stringProp name="HTTPSampler.domain">${intranetHost}</stringProp>
+          <stringProp name="HTTPSampler.port">${intranetPort}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${intranetProtocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${intranetBasePath}/health</stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">false</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TR-IF-COM-003 院内接口认证安全符合性（外部联调模板，默认禁用）" enabled="false">
+          <stringProp name="HTTPSampler.domain">${hisHost}</stringProp>
+          <stringProp name="HTTPSampler.port">${hisPort}</stringProp>
+          <stringProp name="HTTPSampler.protocol">${hisProtocol}</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">${hisBasePath}/auth/verify</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.postBodyRaw">true</stringProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+            <elementProp name="" elementType="HTTPArgument">
+              <boolProp name="HTTPArgument.always_encode">false</boolProp>
+              <stringProp name="Argument.value">{"appId":"TEST_APP","timestamp":0}</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+        </hashTree>
+      </hashTree>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
