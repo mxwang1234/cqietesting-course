@@ -46,12 +46,12 @@ cqietesting-course/
 
 ## 快速开始（学生）
 
-本仓库课程期间为 **Public**，采用 **Fork + Pull Request** 协作；`main` 受保护，必须走 PR 才能合入。完整步骤见 [学生操作手册](docs/学生操作手册.md) 与 [Fork 提交流程图文说明](docs/05-学生Fork提交流程图文说明.html)。
+本仓库课程期间为 **Public**，采用 **Fork + Pull Request** 协作；`main` 受保护，必须走 PR 才能合入。完整步骤见 [学生操作手册](docs/github指导文件/学生操作手册.md) 与 [Fork 提交流程图文说明](docs/github指导文件/05-学生Fork提交流程图文说明.html)。
 
 1. 注册 GitHub 账号，并把**用户名**报给老师登记（不需要加协作者、不需要邀请）。
 2. 在仓库页面点 **Fork**，复制一份到自己账号。
 3. 克隆**你自己的 fork**：`https://github.com/你的用户名/cqietesting-course.git`（PyCharm 用 `Get from VCS`），并添加 `upstream` 指向老师原仓库。
-4. 阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 了解命名与提交规范，按 [PyCharm 版指南](docs/学生操作指南-PyCharm.md) 建自己的 `学号-姓名` 分支。
+4. 阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 了解命名与提交规范，按 [PyCharm 版指南](docs/github指导文件/学生操作指南-PyCharm.md) 建自己的 `学号-姓名` 分支。
 5. 打开 `students/` 下**已为你预建的** `学号-姓名` 文件夹（不要新建）；当次课内容写入对应日期目录（如 `20261222/`），作业文档放入 `作业文档/`，模板参考 `模板/` 下同名日期目录。
 6. 每次开始写之前先 `git fetch upstream` 同步最新 `main`；写完 push 到自己的 fork，再从网页发起 PR 等老师合入。
 
