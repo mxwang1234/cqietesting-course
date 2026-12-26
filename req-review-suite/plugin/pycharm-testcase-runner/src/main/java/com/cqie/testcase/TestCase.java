@@ -27,7 +27,10 @@ public class TestCase {
     public String status = STATUS_TODO;
     public String actual = "";
     public String executor = "";
+    public String studentId = "";
     public String executedAt = "";
+    public String deviceId = "";
+    public String signature = "";
     public String bugId = "";
 
     /** 原始 JSON 中的未知字段，保存时原样写回，避免破坏用户自定义内容。 */
@@ -35,7 +38,7 @@ public class TestCase {
 
     private static final String[] KNOWN = {
             "id", "title", "module", "priority", "type", "precondition", "steps", "expected",
-            "trace", "status", "actual", "executor", "executedAt", "bugId"
+            "trace", "status", "actual", "executor", "studentId", "executedAt", "deviceId", "signature", "bugId"
     };
 
     @SuppressWarnings("unchecked")
@@ -53,7 +56,10 @@ public class TestCase {
         c.status = map.get("status") == null ? STATUS_TODO : str(map.get("status"));
         c.actual = str(map.get("actual"));
         c.executor = str(map.get("executor"));
+        c.studentId = str(map.get("studentId"));
         c.executedAt = str(map.get("executedAt"));
+        c.deviceId = str(map.get("deviceId"));
+        c.signature = str(map.get("signature"));
         c.bugId = str(map.get("bugId"));
         for (Map.Entry<String, Object> e : map.entrySet()) {
             if (!isKnown(e.getKey())) {
@@ -86,7 +92,10 @@ public class TestCase {
         m.put("status", status);
         m.put("actual", actual);
         m.put("executor", executor);
+        m.put("studentId", studentId);
         m.put("executedAt", executedAt);
+        m.put("deviceId", deviceId);
+        m.put("signature", signature);
         m.put("bugId", bugId);
         for (Map.Entry<String, Object> e : extras.entrySet()) {
             if (!m.containsKey(e.getKey())) {
