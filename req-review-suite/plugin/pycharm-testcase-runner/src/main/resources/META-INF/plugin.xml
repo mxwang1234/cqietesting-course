@@ -1,0 +1,44 @@
+<idea-plugin>
+    <id>com.cqie.testcase.runner</id>
+    <name>测试用例执行器（含禅道提单）</name>
+    <version>1.0.0</version>
+    <vendor>CQIE 软件测试课程</vendor>
+
+    <description><![CDATA[
+        读取 testcase-generation 技能生成的 .testcases.json 用例文件，在工具窗口中按
+        前置条件、测试步骤、预期结果、执行情况、执行结果展示；支持标记通过（绿）、未通过（红）、
+        跳过（灰），并把未通过用例一键提交到禅道（标题、严重程度、优先级、步骤、预期、实际）。
+    ]]></description>
+
+    <idea-version since-build="212" until-build="212.*"/>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="TestCaseRunner"
+                    anchor="right"
+                    secondary="false"
+                    icon="AllIcons.Toolwindows.ToolWindowFavorites"
+                    factoryClass="com.cqie.testcase.TestCaseToolWindowFactory"/>
+
+        <projectService serviceImplementation="com.cqie.testcase.TestCaseService"/>
+        <applicationService serviceImplementation="com.cqie.testcase.ZenTaoSettings"/>
+
+        <applicationConfigurable id="cqie.testcase.zentao"
+                                 displayName="测试用例执行与禅道"
+                                 instance="com.cqie.testcase.ZenTaoConfigurable"/>
+
+        <fileEditorManagerListener implementation="com.cqie.testcase.TestCaseFileListener"/>
+
+        <notificationGroup id="CQIE TestCase" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <action id="CQIE.OpenTestCases"
+                class="com.cqie.testcase.OpenTestCasesAction"
+                text="打开测试用例文件"
+                description="加载 .testcases.json 用例文件到测试用例工具窗口">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

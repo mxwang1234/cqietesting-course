@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从需求评审到用例执行：企业级测试工程套件（原理与规则）</title>
+<style>
+  :root{
+    --fg:#1f2328; --muted:#59636e; --line:#d8dee4; --bg:#ffffff;
+    --blue:#0969da; --green:#1a7f37; --amber:#9a6700; --red:#cf222e; --card:#f6f8fa;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+       font-size:17px;line-height:1.85;}
+  .wrap{max-width:1080px;margin:0 auto;padding:40px 32px 100px;}
+  header.hero{border-bottom:4px solid var(--blue);padding-bottom:22px;margin-bottom:34px;}
+  h1{font-size:36px;margin:0 0 10px;line-height:1.3;}
+  .lead{font-size:19px;color:var(--muted);}
+  h2{font-size:26px;margin:52px 0 16px;padding-left:12px;border-left:6px solid var(--blue);}
+  h3{font-size:20px;margin:26px 0 8px;}
+  p{margin:10px 0;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:18px 0;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;}
+  .card b{display:block;font-size:19px;margin-bottom:6px;}
+  .num{font-size:34px;font-weight:700;color:var(--blue);line-height:1.1;}
+  table{width:100%;border-collapse:collapse;margin:16px 0 22px;font-size:16px;table-layout:fixed;word-break:break-word;}
+  th,td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left;}
+  th{background:var(--card);}
+  code{background:#eef1f4;padding:2px 7px;border-radius:4px;font-size:15px;
+       font-family:Consolas,"Courier New",monospace;}
+  pre{background:#0d1117;color:#e6edf3;padding:18px 20px;border-radius:10px;overflow:auto;
+      font-size:15px;line-height:1.7;}
+  pre code{background:none;color:inherit;padding:0;}
+  .tag{display:inline-block;padding:2px 10px;border-radius:12px;color:#fff;font-size:14px;}
+  .t-red{background:var(--red);} .t-amber{background:var(--amber);}
+  .t-green{background:var(--green);} .t-blue{background:var(--blue);} .t-gray{background:#6e7781;}
+  .note{background:var(--card);border-left:5px solid var(--blue);padding:12px 18px;border-radius:8px;margin:16px 0;}
+  .warn{background:#fff8e6;border-left:5px solid var(--amber);padding:12px 18px;border-radius:8px;margin:16px 0;}
+  ul,ol{margin:10px 0 10px 6px;padding-left:22px;}
+  li{margin:6px 0;}
+  .kv{color:var(--muted);}
+  a{color:var(--blue);}
+  footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:15px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>从需求评审到用例执行：企业级测试工程套件</h1>
+  <p class="lead">需求评审 Skill → 用例生成 Skill → PyCharm 插件 → 禅道缺陷。全流程本地可执行、可取证、可复核。</p>
+</header>
+
+<h2>一、这套东西解决什么问题</h2>
+<p>学生交上来的“需求文档”常见三种病：整篇套用用例模板、全是“友好、及时、尽量”、没有字段与异常。结果是用例只能测正向流程，缺陷报告写不出复现步骤。这套套件把三件事变成流水线：</p>
+
+<div class="cards">
+  <div class="card">
+    <b>1. 需求评审（Skill）</b>
+    <span class="kv">六维规则引擎扫描，生成 HTML 报告与修订版需求说明书，自校验 12 项门禁。</span>
+  </div>
+  <div class="card">
+    <b>2. 用例生成（Skill）</b>
+    <span class="kv">只吃评审通过的修订版，按等价类／边界值／状态迁移产出用例，过 11 项门禁。</span>
+  </div>
+  <div class="card">
+    <b>3. 执行与提单（插件）</b>
+    <span class="kv">PyCharm 内标记通过／未通过／跳过，颜色区分，未通过一键提禅道缺陷。</span>
+  </div>
+</div>
+
+<p>关键差别：<b>不是靠模型“感觉”判断需求好坏，而是规则编号 + 行号证据 + 可复跑脚本</b>。同一份文档，谁跑都得到同一份问题清单。</p>
+
+<h2>二、一条命令跑通全流程</h2>
+
+<pre><code># 第 1 步：评审需求（输出 HTML 报告、数据 JSON、修订版需求说明）
+python skills/requirement-review/scripts/requirement_review.py 医护基本信息需求细化文档.md
+
+# 第 2 步：用修订版生成用例（输出 testcases.json 与 testcases.md）
+python skills/testcase-generation/scripts/generate_testcases.py \
+       评审结果/医护基本信息需求细化文档-评审修订版.md
+
+# 第 3 步：PyCharm 打开 *.testcases.json，右侧工具窗口标记执行结果
+# 第 4 步：未通过的用例点「提交禅道缺陷」，标题/步骤/预期自动带过去</code></pre>
+
+<div class="note">
+参数速记：<code>--out-dir</code> 换输出目录、<code>--manual manual.json</code> 并入人工复核结论、<code>--no-revise</code> 只出报告、<code>--quiet</code> 只打结论行。
+退出码：<code>0</code> 通过／有条件通过，<code>1</code> 退回修改，<code>3</code> 自校验失败。
+</div>
+
+<h2>三、需求评审：六维规则与门禁</h2>
+<p>规则编号形如 <code>RQ-AMB-01</code>，每条都有判据、默认级别和脚本检测方式，写在 <code>skills/requirement-review/references/评审规则库.md</code>。</p>
+
+<table>
+  <tr><th style="width:22%">维度</th><th style="width:10%">权重</th><th>关注什么</th></tr>
+  <tr><td>结构与完整性</td><td>25%</td><td>模块边界、功能点、字段表、异常边界、权限、非功能、验收标准</td></tr>
+  <tr><td>无歧义与一致性</td><td>20%</td><td>模糊词、逃生条款（尽量／必要时）、开放枚举（等）、术语混用、实现绑定</td></tr>
+  <tr><td>可验证与可测试</td><td>20%</td><td>性能量化四要素、主观描述、需求单一性、待确认项可关闭</td></tr>
+  <tr><td>数据与约束</td><td>15%</td><td>必填、类型长度、唯一判重范围、敏感数据脱敏加密</td></tr>
+  <tr><td>非功能与安全</td><td>10%</td><td>性能指标、越权防护、日志审计、状态流转与删除策略</td></tr>
+  <tr><td>可追溯与变更受控</td><td>10%</td><td>需求编号、来源引用、版本与变更记录</td></tr>
+</table>
+
+<p>结论只有三类，由门禁决定，分数只用于趋势对比：</p>
+<table>
+  <tr><th style="width:46%">条件</th><th>结论</th></tr>
+  <tr><td>存在阻断项（例如整篇套用测试用例模板）</td><td><span class="tag t-red">退回修改</span></td></tr>
+  <tr><td>严重项 ≥ 5，或总分 &lt; 60</td><td><span class="tag t-red">退回修改</span></td></tr>
+  <tr><td>严重项 ≥ 1，或总分 &lt; 80</td><td><span class="tag t-amber">有条件通过</span></td></tr>
+  <tr><td>其余</td><td><span class="tag t-green">通过</span></td></tr>
+</table>
+
+<h2>四、报告长什么样（真实数据）</h2>
+<p>报告是单文件 HTML，离线可开、可打印、可投屏，八个章节固定：评审结论、六维评分、问题分布、问题清单、需求质量亮点、修订结果、自校验结果、评审依据。</p>
+
+<table>
+  <tr><th style="width:34%">样例文档</th><th style="width:14%">结论</th><th style="width:10%">总分</th><th>问题构成</th></tr>
+  <tr>
+    <td>医护基本信息需求细化文档-示例</td>
+    <td><span class="tag t-green">通过</span></td>
+    <td>97.8</td>
+    <td>一般 2（术语「随访／回访」混用、模糊词）、建议 1</td>
+  </tr>
+  <tr>
+    <td>随访任务管理-测试用例式-反面示例</td>
+    <td><span class="tag t-red">退回修改</span></td>
+    <td>52.3</td>
+    <td>阻断 1（套用用例模板）、严重 15、一般 9、建议 1，共 26 条</td>
+  </tr>
+</table>
+
+<p>每条问题的格式固定，保证可核验：</p>
+<table>
+  <tr><th style="width:9%">编号</th><th style="width:20%">规则</th><th style="width:9%">级别</th><th style="width:8%">行号</th><th>原文证据 → 问题与影响 → 整改建议</th></tr>
+  <tr><td>F01</td><td><code>RQ-STRUCT-02</code></td><td><span class="tag t-red">阻断</span></td><td><code>L7</code></td>
+      <td>“前置条件｜测试步骤｜预期结果｜实际结果”整篇套用用例模板 → 用例再细也证明不了需求完整 → 重建为需求说明结构</td></tr>
+</table>
+
+<h2>五、自校验：跑完不等于合格</h2>
+<p>脚本结束前强制自查 12 项，任何一项失败退出码 <code>3</code>，报告不得当结论。</p>
+<table>
+  <tr><th style="width:16%">编号</th><th style="width:30%">检查项</th><th>通过判据</th></tr>
+  <tr><td>SC-01～03</td><td>问题要素、级别、统计一致</td><td>每条有规则／级别／行号证据／影响／建议；HTML 清单行数等于问题数</td></tr>
+  <tr><td>SC-04～07</td><td>章节、标签、占位、文件</td><td>8 个章节齐全；section/table 开闭一致；无 None／{{ 残留；报告 &gt;3KB</td></tr>
+  <tr><td>SC-08～09</td><td>修订版与变更记录</td><td>修订版 ≥ 原文 70%，含「评审变更记录」</td></tr>
+  <tr><td>SC-10～11</td><td>阻断清零与收敛</td><td>重扫修订版阻断项为 0，严重项不增加</td></tr>
+  <tr><td>SC-12</td><td>待确认标注</td><td>自动补的未知业务规则全部带 <code>[待确认]</code></td></tr>
+</table>
+
+<h2>六、修订版需求说明：只补不编</h2>
+<p>修订版保留原文全文，再追加十一个章节：修订信息、模块范围、功能点、业务规则、字段校验、异常边界、权限矩阵、非功能指标、验收标准、待确认清单、变更记录。</p>
+<div class="warn">
+规则：脚本无法确定的业务口径，一律写 <code>[待确认]</code> 并给出建议口径与确认方（产品／开发／测试），<b>绝不替产品编造规则</b>。确认前不得作为开发实现依据。
+</div>
+
+<h2>七、用例生成：46 条用例、11 项门禁</h2>
+<p>输入必须是修订版需求，否则脚本直接拒绝（退出码 2），可用 <code>--force</code> 强行跳过但不推荐。</p>
+<table>
+  <tr><th style="width:24%">覆盖策略</th><th>生成内容</th></tr>
+  <tr><td>正向主干</td><td>每个功能点一条正常流程，断言数据变化 + 日志记录</td></tr>
+  <tr><td>异常</td><td>必填为空、格式非法、重复提交、导入部分失败、异常表逐行映射</td></tr>
+  <tr><td>边界</td><td>超长／超上限、分页边界、导入上限</td></tr>
+  <tr><td>权限</td><td>未登录访问被拦、越权访问他人数据被拒</td></tr>
+  <tr><td>性能</td><td>非功能指标逐行转压测用例，带测量条件</td></tr>
+  <tr><td>追溯</td><td>每条用例 trace 回指 F-xx／R-xx／AC-xx，未覆盖的功能点与规则直接判门禁失败</td></tr>
+</table>
+
+<p>门禁 TC-SC-01～11：用例数 ≥8、编号唯一且规范、优先级与类型合法、前置 ≥1／步骤 ≥2／预期 ≥1、功能点全覆盖、规则全覆盖、异常／边界／权限三类齐全、初始状态全为「未执行」。</p>
+
+<h2>八、用例格式与插件显示</h2>
+<p>主文件是 <code>*.testcases.json</code>，字段固定（改名插件就读不到）：</p>
+<table>
+  <tr><th style="width:22%">字段</th><th style="width:14%">类型</th><th>说明</th></tr>
+  <tr><td><code>id</code></td><td>string</td><td><code>TC-RV-001</code>，唯一</td></tr>
+  <tr><td><code>title</code></td><td>string</td><td>对象-场景-结果，一句话</td></tr>
+  <tr><td><code>precondition</code></td><td>string[]</td><td>前置条件，≥1 条，必须可构造</td></tr>
+  <tr><td><code>steps</code></td><td>string[]</td><td>测试步骤，≥2 条，可执行</td></tr>
+  <tr><td><code>expected</code></td><td>string[]</td><td>预期结果，≥1 条，可观察</td></tr>
+  <tr><td><code>trace</code></td><td>string</td><td>追溯需求编号</td></tr>
+  <tr><td><code>status</code></td><td>string</td><td>未执行／通过／未通过／跳过</td></tr>
+  <tr><td><code>actual</code> / <code>executor</code> / <code>executedAt</code> / <code>bugId</code></td><td>string</td><td>插件回写：实际结果、执行人、时间、禅道缺陷号</td></tr>
+</table>
+
+<p>插件中的颜色语义（一眼看出执行进度）：</p>
+<table>
+  <tr><th style="width:20%">状态</th><th style="width:20%">颜色</th><th>含义</th></tr>
+  <tr><td><span class="tag t-gray">未执行</span></td><td>白底</td><td>初始状态，尚未执行</td></tr>
+  <tr><td><span class="tag t-green">通过</span></td><td>绿色整行</td><td>按预期通过，可留实际结果</td></tr>
+  <tr><td><span class="tag t-red">未通过</span></td><td>红色整行</td><td>失败，应提缺陷</td></tr>
+  <tr><td><span class="tag t-amber">跳过</span></td><td>灰色整行</td><td>本轮不执行（环境不具备等），需说明原因</td></tr>
+</table>
+
+<h2>九、插件安装与禅道配置</h2>
+<ol>
+  <li>构建：<code>powershell -ExecutionPolicy Bypass -File build.ps1</code>（或 <code>bash build.sh</code>），产物在 <code>dist/pycharm-testcase-runner.jar</code></li>
+  <li>PyCharm → Settings → Plugins → 齿轮 → Install Plugin from Disk… → 选 jar → 重启</li>
+  <li>右侧工具窗口 <b>TestCaseRunner</b>；打开 <code>*.testcases.json</code> 自动加载，也可 <code>Tools → 打开测试用例文件</code></li>
+  <li>Settings → <b>测试用例执行与禅道</b>：填禅道地址、账号、密码、产品ID、模块ID</li>
+  <li>点「测试连接」验证能取到 token；未通过用例点「提交禅道缺陷」自动带上步骤与预期</li>
+</ol>
+
+<div class="warn">
+实测范围：Java 编译通过、jar 内含 <code>META-INF/plugin.xml</code> 与全部 class、用例 JSON 读写回环正确（46 条、状态回写、meta 与门禁信息保留）。<b>未在 IDE 内做人工点击验证</b>，第一次装请按上面五步逐条试。<br>
+安全提示：密码明文存在 IDE 配置目录，仅适合教学与内网环境。
+</div>
+
+<h2>十、怎么写一个“企业级” Skill</h2>
+<p>Skill 不是提示词美化，它是一份<b>可执行的作业规程</b>。这五条是从这套套件里提炼的硬经验：</p>
+<ol>
+  <li><b>判据编号化</b>：每条规则有唯一编号与默认级别，人工复核用同一套编号，报告才能被引用与统计。</li>
+  <li><b>能被机械判定的，坚决交给脚本</b>：模糊词、字段表、章节缺失都能正则判，别让模型“读一遍感觉不对”。</li>
+  <li><b>输出格式写进 references，模板里禁止业务判断</b>：报告章节 id、字段名、颜色语义先定死，脚本只负责填数据。</li>
+  <li><b>强制自校验与退出码</b>：跑完不等于合格，门禁失败必须非零退出，否则学生会把半成品当交付。</li>
+  <li><b>只补不编</b>：不确定的业务口径写 <code>[待确认]</code> 并给确认方，宁可留白也不造规则。</li>
+</ol>
+<p>文件结构就四类：<code>SKILL.md</code>（工作流与禁止项）、<code>references/</code>（长文档按需加载）、<code>scripts/</code>（确定性代码）、<code>assets/</code>（模板）。SKILL.md 保持在 500 行以内，长内容下沉到 references。</p>
+
+<h2>十一、权威知识来源（GitHub 上没有“官方规则库”）</h2>
+<p>需求质量没有官方 GitHub 规则仓库，权威来源是标准与行业指南原文。可直接检索的关键词与入口：</p>
+<table>
+  <tr><th style="width:34%">来源</th><th>用途</th></tr>
+  <tr><td>ISO/IEC/IEEE 29148:2018</td><td>需求质量特征：无歧义、完整、一致、可验证、可追溯</td></tr>
+  <tr><td>INCOSE <i>Guide to Writing Requirements</i>（INCOSE-TP-2010-006-04）</td><td>42 条写作规则，本规则库 RQ-AMB／UNV 的来源</td></tr>
+  <tr><td>GB/T 9385-2008 计算机软件需求规格说明规范</td><td>需求规格说明章节完整性</td></tr>
+  <tr><td>ISO/IEC 25010 质量模型</td><td>非功能维度分类：性能、安全、可靠、兼容、可维护</td></tr>
+  <tr><td>ISO/IEC/IEEE 29119 测试文档规范</td><td>验收标准与用例的映射</td></tr>
+  <tr><td>NASA Systems Engineering Handbook (NASA/SP-2016-6105)</td><td>需求质量检查单的工程化范例</td></tr>
+  <tr><td>IREB CPRE 术语表（ireb.org）</td><td>术语一致性与需求工程术语</td></tr>
+  <tr><td>GitHub: <code>anthropics/skills</code></td><td>Skill 目录结构、frontmatter、渐进式加载的官方式样例</td></tr>
+</table>
+<div class="note">
+检索建议：<code>requirements quality checklist ISO 29148</code>、<code>INCOSE writing requirements rules</code>、<code>ambiguous requirements detection</code>。看到博客文章先看它引用了哪条标准编号，没编号的“十条最佳实践”不要写进规则库。
+</div>
+
+<h2>十二、学生交付检查表</h2>
+<table>
+  <tr><th style="width:8%">✓</th><th>检查项</th></tr>
+  <tr><td>□</td><td>需求文档跑出了评审报告，结论不是「退回修改」</td></tr>
+  <tr><td>□</td><td>报告每条问题都能在原文对应行找到证据</td></tr>
+  <tr><td>□</td><td>修订版的 <code>[待确认]</code> 项都写了建议口径与确认方</td></tr>
+  <tr><td>□</td><td>用例覆盖了异常、边界、权限三类，且 trace 能回指需求编号</td></tr>
+  <tr><td>□</td><td>插件里每条用例都有执行状态，未通过项附了实际结果并提了缺陷</td></tr>
+  <tr><td>□</td><td>禅道缺陷标题能看出「哪个用例、什么现象」，描述含前置／步骤／预期／实际</td></tr>
+</table>
+
+<footer>
+本页由 req-review-suite 套件提供，可直接投屏使用；报告与用例均为本地生成，不依赖网络。
+</footer>
+
+</div>
+</body>
+</html>
