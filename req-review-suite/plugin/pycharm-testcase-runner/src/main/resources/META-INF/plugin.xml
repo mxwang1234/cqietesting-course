@@ -28,16 +28,26 @@
                                  displayName="测试用例执行与禅道"
                                  instance="com.cqie.testcase.ZenTaoConfigurable"/>
 
-        <fileEditorManagerListener implementation="com.cqie.testcase.TestCaseFileListener"/>
-
         <notificationGroup id="CQIE TestCase" displayType="BALLOON"/>
     </extensions>
+
+    <!-- 2021.2 中 FileEditorManagerListener 是消息总线主题，不是扩展点，必须用 projectListeners 注册 -->
+    <projectListeners>
+        <listener class="com.cqie.testcase.TestCaseFileListener"
+                  topic="com.intellij.openapi.fileEditor.FileEditorManagerListener"/>
+    </projectListeners>
 
     <actions>
         <action id="CQIE.OpenTestCases"
                 class="com.cqie.testcase.OpenTestCasesAction"
                 text="打开测试用例文件"
                 description="加载 .testcases.json 用例文件到测试用例工具窗口">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+        <action id="CQIE.ShowTestCasePanel"
+                class="com.cqie.testcase.ShowTestCasePanelAction"
+                text="显示测试用例执行面板"
+                description="显示右侧 TestCaseRunner 工具窗口">
             <add-to-group group-id="ToolsMenu" anchor="last"/>
         </action>
     </actions>

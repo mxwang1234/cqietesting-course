@@ -105,6 +105,18 @@ powershell -ExecutionPolicy Bypass -File build.ps1   # 或：bash build.sh
 - 插件在 PyCharm 界面内的点击级验证（工具窗口渲染、按钮交互、禅道真实提单）——首次使用请按 README 五步逐条试
 - 禅道真实服务端联调（接口按禅道 v1 REST 规范实现，需用实际环境确认字段与权限）
 
+## 执行成果防抄袭校验
+
+- 插件工具栏需填写「学号」「执行人」后才能标记执行结果；每条已标记用例会写入 `studentId`、`executedAt`（秒级）、`deviceId`（设备指纹）、`signature`（HMAC-SHA256 签名，覆盖编号/状态/实际结果/执行人/学号/执行时间/设备/缺陷编号）。
+- 直接拷贝他人 `.testcases.json`：学号、执行人与提交文件夹「学号-姓名」不一致；手工改 JSON 冒充：签名校验失败；拷贝后改名字重签：执行时间戳与原作者完全重合。
+- 教师端校验（Python 3.8+，仅标准库）：
+
+```bash
+python scripts/verify_execution.py --root ../students --out 执行成果校验报告.html
+```
+
+默认扫描仓库根目录下的 `students`，报告输出到 `students` 同级目录 `执行成果校验报告.html`；存在可疑学生时退出码为 1。
+
 ## 规则与门禁速查
 
 - 评审结论：有阻断 → 退回修改；严重 ≥5 或总分 <60 → 退回修改；严重 ≥1 或总分 <80 → 有条件通过；否则通过
