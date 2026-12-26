@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>req-review-suite 使用指南（手把手操作手册）</title>
+<style>
+  :root{
+    --fg:#1f2328; --muted:#59636e; --line:#d8dee4; --bg:#ffffff; --card:#f6f8fa;
+    --blue:#0969da; --green:#1a7f37; --amber:#9a6700; --red:#cf222e;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+       font-size:17px;line-height:1.85;}
+  .wrap{max-width:1060px;margin:0 auto;padding:36px 30px 100px;}
+  header.hero{border-bottom:4px solid var(--blue);padding-bottom:20px;margin-bottom:26px;}
+  h1{font-size:34px;margin:0 0 8px;line-height:1.3;}
+  .lead{font-size:18px;color:var(--muted);}
+  h2{font-size:25px;margin:46px 0 14px;padding-left:12px;border-left:6px solid var(--blue);}
+  h3{font-size:20px;margin:24px 0 6px;}
+  p{margin:10px 0;}
+  table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:16px;
+        table-layout:fixed;word-break:break-word;}
+  th,td{border:1px solid var(--line);padding:9px 12px;vertical-align:top;text-align:left;}
+  th{background:var(--card);}
+  code{background:#eef1f4;padding:2px 7px;border-radius:4px;font-size:15px;
+       font-family:Consolas,"Courier New",monospace;word-break:break-all;}
+  pre{background:#0d1117;color:#e6edf3;padding:16px 18px;border-radius:10px;overflow:auto;
+      font-size:15px;line-height:1.75;}
+  pre code{background:none;color:inherit;padding:0;word-break:normal;}
+  .tag{display:inline-block;padding:1px 10px;border-radius:12px;color:#fff;font-size:14px;}
+  .t-red{background:var(--red);} .t-amber{background:var(--amber);}
+  .t-green{background:var(--green);} .t-blue{background:var(--blue);} .t-gray{background:#6e7781;}
+  .note{background:var(--card);border-left:5px solid var(--blue);padding:12px 18px;
+        border-radius:8px;margin:14px 0;}
+  .warn{background:#fff8e6;border-left:5px solid var(--amber);padding:12px 18px;
+        border-radius:8px;margin:14px 0;}
+  .step{display:inline-block;background:var(--blue);color:#fff;border-radius:50%;
+        width:28px;height:28px;line-height:28px;text-align:center;font-size:16px;margin-right:8px;}
+  .tree{background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:16px 20px;
+        font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.75;white-space:pre;overflow:auto;}
+  ol,ul{margin:8px 0 8px 6px;padding-left:24px;}
+  li{margin:5px 0;}
+  .muted{color:var(--muted);}
+  .check td:first-child{width:46px;text-align:center;}
+  figure{margin:18px 0 22px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);}
+  figure img{max-width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line);}
+  figcaption{margin-top:10px;color:var(--muted);font-size:15px;}
+  footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);
+         color:var(--muted);font-size:15px;}
+  @media print{ body{font-size:14px;} h2{page-break-after:avoid;} pre{background:#f6f8fa;color:#1f2328;border:1px solid #d8dee4;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>req-review-suite 使用指南</h1>
+  <p class="lead">从需求评审到用例执行，手把手操作手册。命令都可以直接复制，按顺序做即可。</p>
+  <p class="muted">位置：<code>cqietesting-course\req-review-suite</code>（相对仓库根目录 <code>test-case-pj</code>）</p>
+</header>
+
+<h2>一、先看清文件夹里有什么</h2>
+<p>所有操作都在 <code>req-review-suite</code> 这个文件夹里完成，不需要联网，也不需要装任何 Python 第三方库。</p>
+
+<div class="tree">req-review-suite/
+├─ README.md                          总说明
+├─ docs/
+│   ├─ 需求评审到用例执行.html          投屏用（原理与规则）
+│   ├─ 使用指南.html                   本文件（手把手操作）
+│   └─ images/                         指南截图（安装插件 3 张：齿轮菜单、选择 jar、设置页入口）
+├─ skills/
+│   ├─ requirement-review/            需求评审 Skill
+│   │   ├─ SKILL.md                   工作流、门禁、禁止项
+│   │   ├─ references/                规则库、HTML报告规范、自校验清单、修订版规范
+│   │   └─ scripts/requirement_review.py      评审脚本
+│   └─ testcase-generation/           用例生成 Skill
+│       ├─ SKILL.md
+│       ├─ references/                用例设计方法、用例文档格式、质量门禁
+│       └─ scripts/generate_testcases.py      用例生成脚本
+├─ plugin/pycharm-testcase-runner/    PyCharm 插件
+│   ├─ dist/pycharm-testcase-runner.jar       可直接安装的插件包
+│   ├─ build.ps1 / build.sh           重新构建脚本
+│   ├─ src/main/java/com/cqie/testcase/       Java 源码
+│   └─ README.md                      插件说明与禅道配置
+└─ samples/
+    ├─ 医护基本信息需求细化文档-示例.md          好样例（能通过评审）
+    ├─ 随访任务管理-测试用例式-反面示例.md        坏样例（套用用例模板，会被退回）
+    └─ 评审结果/                       已经跑出来的报告、修订版、用例
+        └─ 用例结果/                    *.testcases.json / *.testcases.md</div>
+
+<table>
+  <tr><th style="width:32%">你想干什么</th><th>用哪个文件</th></tr>
+  <tr><td>看原理、给学生讲规则</td><td><code>docs\需求评审到用例执行.html</code>（双击打开）</td></tr>
+  <tr><td>评一份需求文档</td><td><code>skills\requirement-review\scripts\requirement_review.py</code></td></tr>
+  <tr><td>把修订版需求变成用例</td><td><code>skills\testcase-generation\scripts\generate_testcases.py</code></td></tr>
+  <tr><td>在 PyCharm 里执行用例、提禅道</td><td><code>plugin\pycharm-testcase-runner\dist\pycharm-testcase-runner.jar</code></td></tr>
+  <tr><td>看跑好的结果长什么样</td><td><code>samples\评审结果\</code></td></tr>
+</table>
+
+<h2>二、准备环境（约 2 分钟）</h2>
+<table>
+  <tr><th style="width:22%">需要</th><th style="width:34%">版本</th><th>检查命令（在 PowerShell 里执行）</th></tr>
+  <tr><td>Python</td><td>3.8 及以上，只用标准库</td><td><code>python --version</code></td></tr>
+  <tr><td>JDK</td><td>11 及以上（只用于重新构建插件；直接用现成 jar 可不装）</td><td><code>javac -version</code></td></tr>
+  <tr><td>PyCharm</td><td>2021.2.x（插件按 since-build 212 编译）</td><td>直接打开 IDE</td></tr>
+</table>
+<div class="note">
+打开终端后，先进入套件目录（路径都相对仓库根目录 <code>test-case-pj</code>），后面命令都从<strong>这个目录</strong>执行：
+<pre><code>cd cqietesting-course\req-review-suite</code></pre>
+</div>
+
+<h2>三、<span class="step">1</span>需求评审：一条命令出报告</h2>
+<p>输入一份需求文档（<code>.md</code>），脚本自动找规则/定义不合理的地方，生成 HTML 报告、数据 JSON 和修订版需求说明。</p>
+
+<h3>命令</h3>
+<pre><code># 先用现成的好样例试一次
+python skills\requirement-review\scripts\requirement_review.py "samples\医护基本信息需求细化文档-示例.md"
+
+# 再用坏样例看看会被怎么退回
+python skills\requirement-review\scripts\requirement_review.py "samples\随访任务管理-测试用例式-反面示例.md"</code></pre>
+
+<h3>你会看到</h3>
+<pre><code>结论：通过   总分：97.8   阻断 0 / 严重 0 / 一般 2 / 建议 1
+报告：...\samples\评审结果\医护基本信息需求细化文档-示例-评审报告.html
+修订版：...\samples\评审结果\医护基本信息需求细化文档-示例-评审修订版.md
+数据：...\samples\评审结果\医护基本信息需求细化文档-示例-评审数据.json
+SC-01 通过 ... SC-12 通过
+自校验：通过</code></pre>
+
+<h3>产物在哪</h3>
+<p>默认输出到<strong>被评审文档所在目录下的 <code>评审结果\</code></strong>。也可以加 <code>--out-dir</code> 指定。</p>
+<table>
+  <tr><th style="width:34%">产物</th><th>用途</th></tr>
+  <tr><td><code>&lt;文档名&gt;-评审报告.html</code></td><td>双击打开：结论、六维评分、问题清单（带行号证据）、自校验结果</td></tr>
+  <tr><td><code>&lt;文档名&gt;-评审数据.json</code></td><td>机器可读的问题清单与统计</td></tr>
+  <tr><td><code>&lt;文档名&gt;-评审修订版.md</code></td><td>修订后的需求说明，下一步生成用例的输入</td></tr>
+</table>
+
+<h3>参数速查</h3>
+<table>
+  <tr><th style="width:30%">参数</th><th>作用</th></tr>
+  <tr><td><code>--out-dir &lt;目录&gt;</code></td><td>指定输出目录</td></tr>
+  <tr><td><code>--manual manual.json</code></td><td>并入人工复核发现的问题</td></tr>
+  <tr><td><code>--no-revise</code></td><td>只出报告，不生成修订版</td></tr>
+  <tr><td><code>--quiet</code></td><td>只打印一行结论</td></tr>
+</table>
+
+<h3>退出码怎么看</h3>
+<table>
+  <tr><th style="width:18%">退出码</th><th>含义</th><th style="width:28%">下一步</th></tr>
+  <tr><td><code>0</code></td><td>通过 / 有条件通过，自校验通过</td><td>可以进入用例生成</td></tr>
+  <tr><td><code>1</code></td><td>存在阻断项或结论为「退回修改」</td><td>先按报告改需求</td></tr>
+  <tr><td><code>3</code></td><td>自校验失败</td><td>报告不算数，修输入或脚本后重跑</td></tr>
+</table>
+
+<h3>结论与颜色</h3>
+<table>
+  <tr><th style="width:30%">条件</th><th>结论</th></tr>
+  <tr><td>有阻断项（如整篇套用测试用例模板）</td><td><span class="tag t-red">退回修改</span></td></tr>
+  <tr><td>严重项 ≥ 5，或总分 &lt; 60</td><td><span class="tag t-red">退回修改</span></td></tr>
+  <tr><td>严重项 ≥ 1，或总分 &lt; 80</td><td><span class="tag t-amber">有条件通过</span></td></tr>
+  <tr><td>其余</td><td><span class="tag t-green">通过</span></td></tr>
+</table>
+
+<h3>人工复核（可选但推荐）</h3>
+<p>脚本能判「模糊词、字段表、章节缺失」这类机械问题；语义矛盾、业务规则对不对要人来判。把人工发现写进 <code>manual.json</code>，再带上 <code>--manual</code> 重跑：</p>
+<pre><code>[
+  {
+    "rule": "RQ-FUNC-02",
+    "severity": "严重",
+    "line": 34,
+    "evidence": "停用后不可登录；已登录会话是否失效列为待确认",
+    "message": "停用生效时点未定义，停用类用例无法判断已登录会话是否立即失效",
+    "suggestion": "明确停用即时生效：下一次请求拒绝、已登录会话立即失效"
+  }
+]</code></pre>
+
+<h2>四、<span class="step">2</span>生成测试用例</h2>
+<p><strong>输入必须是上一步生成的修订版需求</strong>（文件名或内容含「评审修订版」），否则脚本直接拒绝并返回退出码 2。</p>
+
+<pre><code>python skills\testcase-generation\scripts\generate_testcases.py "samples\评审结果\医护基本信息需求细化文档-示例-评审修订版.md"</code></pre>
+
+<p>你会看到：<code>用例 46 条</code>、优先级分布、<code>TC-SC-01 ~ TC-SC-11 全部通过</code>、<code>质量门禁：通过</code>。</p>
+
+<h3>产物在哪</h3>
+<p>默认在<strong>修订版所在目录下的 <code>用例结果\</code></strong>：</p>
+<table>
+  <tr><th style="width:44%">文件</th><th>给谁用</th></tr>
+  <tr><td><code>&lt;文档名&gt;.testcases.json</code></td><td>给 PyCharm 插件读，也记录执行状态</td></tr>
+  <tr><td><code>&lt;文档名&gt;.testcases.md</code></td><td>给人看：清单表 + 每条明细（前置/步骤/预期）</td></tr>
+</table>
+
+<h3>参数速查</h3>
+<table>
+  <tr><th style="width:30%">参数</th><th>作用</th></tr>
+  <tr><td><code>--out-dir &lt;目录&gt;</code></td><td>指定输出目录</td></tr>
+  <tr><td><code>--prefix &lt;前缀&gt;</code></td><td>用例编号前缀，默认取功能点编号中段（F-RV-01 → RV）</td></tr>
+  <tr><td><code>--max &lt;数量&gt;</code></td><td>用例上限，默认 60</td></tr>
+  <tr><td><code>--force</code></td><td>跳过「必须评审修订版」检查（不推荐）</td></tr>
+</table>
+
+<div class="warn">
+门禁失败（退出码 3）时不得交付。常见原因：修订版缺功能点表、缺规则、缺异常章节——回到第 1 步补齐后重跑。
+</div>
+
+<h2>五、<span class="step">3</span>安装 PyCharm 插件</h2>
+<p>现成的 jar 已经构建好，直接用即可；只有改了 Java 源码才需要重新构建。</p>
+<div class="warn">
+<strong>jar 不需要解压！</strong><code>pycharm-testcase-runner.jar</code> 本身就是插件安装包（本质是 zip 容器，安装窗口里也写明 <em>JAR and ZIP archives are accepted</em>）。直接选中这个 jar 文件安装即可；解压后反而装不上（安装时只认 jar / zip 文件）。
+</div>
+
+<h3>方式 A：直接安装（推荐，照下面 4 步点）</h3>
+<table>
+  <tr><th style="width:8%">步骤</th><th style="width:40%">操作</th><th>说明</th></tr>
+  <tr><td>1</td><td>打开 PyCharm → <code>File → Settings</code>（快捷键 <code>Ctrl+Alt+S</code>）→ 左侧选 <strong>Plugins</strong></td><td>进入插件管理页，顶部有 Marketplace / Installed 标签</td></tr>
+  <tr><td>2</td><td>点插件页右上角的<strong>齿轮</strong>图标 → 在菜单里选 <code>Install Plugin from Disk…</code></td><td>菜单里还有 Manage Plugin Repositories、HTTP Proxy Settings 等，认准 Install Plugin from Disk…（见图 1）</td></tr>
+  <tr><td>3</td><td>在「Choose Plugin File」窗口选中 <code>req-review-suite\plugin\pycharm-testcase-runner\dist\pycharm-testcase-runner.jar</code>，点 <code>OK</code></td><td>窗口里提示 <em>JAR and ZIP archives are accepted</em>；直接选 jar，不要解压（见图 2）</td></tr>
+  <tr><td>4</td><td>点 Settings 窗口底部的 <code>OK</code>，按提示重启 PyCharm</td><td>重启后右侧边栏出现 <strong>TestCaseRunner</strong> 工具窗口</td></tr>
+</table>
+
+<figure>
+  <img src="images/安装-1-齿轮菜单.png" alt="PyCharm：Settings → Plugins → 右上角齿轮 → 菜单中选 Install Plugin from Disk…">
+  <figcaption>图 1　<code>File → Settings → Plugins</code> → 点右上角<strong>齿轮</strong> → 菜单中选 <code>Install Plugin from Disk…</code></figcaption>
+</figure>
+
+<figure>
+  <img src="images/安装-2-选择jar.png" alt="Choose Plugin File 窗口，选中 req-review-suite\plugin\pycharm-testcase-runner\dist\pycharm-testcase-runner.jar">
+  <figcaption>图 2　Choose Plugin File：选中 <code>req-review-suite\plugin\pycharm-testcase-runner\dist\pycharm-testcase-runner.jar</code> → 点 <code>OK</code>（jar 不用解压）</figcaption>
+</figure>
+
+<h3>怎么确认装好了</h3>
+<p>重启 PyCharm 后打开 <code>File → Settings</code>：左侧列表里能看到 <strong>测试用例执行与禅道</strong>（见图 3），说明插件已经装好；这一页就是第七节配置禅道的地方。同时右侧边栏会出现 <strong>TestCaseRunner</strong> 工具窗口。</p>
+
+<figure>
+  <img src="images/安装-3-设置页入口.png" alt="Settings 左侧列表中出现「测试用例执行与禅道」">
+  <figcaption>图 3　安装成功后：Settings 左侧列表出现「测试用例执行与禅道」，说明插件已生效</figcaption>
+</figure>
+
+<h3>方式 B：重新构建（改了源码才用）</h3>
+<pre><code>cd plugin\pycharm-testcase-runner
+powershell -ExecutionPolicy Bypass -File build.ps1
+
+# 或 Git Bash：
+bash build.sh</code></pre>
+<p class="muted">构建脚本会自动查找本机 JDK 与 PyCharm 的 <code>lib</code> 目录；找不到时用环境变量 <code>JDK_HOME</code>、<code>PYCHARM_LIB</code> 指定你自己的安装路径。</p>
+
+<h2>六、<span class="step">4</span>在 PyCharm 里执行用例</h2>
+<ol>
+  <li>在项目里打开 <code>*.testcases.json</code>（<code>File → Open</code> 或拖进 IDE）</li>
+  <li>用例自动加载到右侧 <strong>TestCaseRunner</strong> 工具窗口；也可以点窗口里的「打开用例文件」，或菜单 <code>Tools → 打开测试用例文件</code></li>
+</ol>
+
+<h3>窗口长什么样</h3>
+<table>
+  <tr><th style="width:26%">区域</th><th>内容</th></tr>
+  <tr><td>顶部工具栏</td><td>打开用例文件、刷新、标记通过、标记未通过、标记跳过、重置状态、提交禅道缺陷、测试连接</td></tr>
+  <tr><td>用例表格</td><td>编号 / 标题 / 优先级 / 类型 / <strong>执行情况</strong> / <strong>实际结果</strong> / 缺陷编号</td></tr>
+  <tr><td>下方详情区</td><td>选中一条后显示：<strong>前置条件、测试步骤、预期结果、执行情况、执行结果（实际）</strong></td></tr>
+  <tr><td>顶部统计</td><td>共 N 条 ｜ 通过 x ｜ 未通过 y ｜ 跳过 z ｜ 未执行 w</td></tr>
+</table>
+
+<h3>标记与颜色</h3>
+<table>
+  <tr><th style="width:16%">状态</th><th style="width:20%">整行颜色</th><th>怎么操作</th></tr>
+  <tr><td><span class="tag t-gray">未执行</span></td><td>白底</td><td>初始状态</td></tr>
+  <tr><td><span class="tag t-green">通过</span></td><td>绿色</td><td>选中用例 → 点「标记通过」</td></tr>
+  <tr><td><span class="tag t-red">未通过</span></td><td>红色</td><td>选中用例 → 双击「实际结果」列写现象 → 点「标记未通过」</td></tr>
+  <tr><td><span class="tag t-amber">跳过</span></td><td>灰色</td><td>选中用例 → 点「标记跳过」</td></tr>
+</table>
+<div class="note">
+每次标记都会立刻写回 <code>.testcases.json</code>：<code>status</code>、<code>executor</code>（当前系统用户名）、<code>executedAt</code>（时间）、<code>actual</code>（实际结果）。不需要再点保存。
+</div>
+<div class="warn">
+如果打开的是 <code>.testcases.md</code>，插件只能只读查看（看不到前置/步骤明细，也不能标记）。要执行请打开同名的 <code>.testcases.json</code>。
+</div>
+
+<h2>七、<span class="step">5</span>连接禅道，一键提交缺陷</h2>
+
+<h3>先配置</h3>
+<p>PyCharm → <code>File → Settings → 测试用例执行与禅道</code>（入口见图 3）：</p>
+<table>
+  <tr><th style="width:24%">字段</th><th style="width:30%">示例</th><th>说明</th></tr>
+  <tr><td>禅道地址</td><td><code>http://127.0.0.1:8080</code></td><td>不带 <code>/api.php</code>，结尾斜杠可省略</td></tr>
+  <tr><td>登录账号</td><td>你的禅道账号</td><td>用于取 API token</td></tr>
+  <tr><td>登录密码</td><td>—</td><td>明文保存在 IDE 配置目录，仅适合教学/内网</td></tr>
+  <tr><td>产品ID</td><td><code>1</code></td><td>缺陷提到哪个产品</td></tr>
+  <tr><td>模块ID</td><td>可留空</td><td>留空用产品默认模块</td></tr>
+  <tr><td>默认严重程度</td><td><code>3</code></td><td>1 致命 / 2 严重 / 3 一般 / 4 建议</td></tr>
+  <tr><td>默认优先级</td><td><code>3</code></td><td>1 最高 / 2 高 / 3 中 / 4 低</td></tr>
+</table>
+
+<h3>验证连接</h3>
+<p>在工具窗口点「测试连接」。提示 <code>连接成功，已获取 token</code> 即可；失败会弹出具体原因。</p>
+
+<h3>提交缺陷</h3>
+<ol>
+  <li>选中状态为「未通过」的用例，点「提交禅道缺陷」</li>
+  <li>弹窗里确认标题（默认 <code>【用例编号】用例标题 执行未通过</code>）、严重程度、优先级</li>
+  <li>确定后自动提交，缺陷编号写回用例的「缺陷编号」列</li>
+</ol>
+<p>缺陷内容会自动带上：用例编号、标题、优先级、类型、追溯需求、<strong>前置条件、复现步骤、预期结果、实际结果</strong>。</p>
+
+<h3>接口调用链（了解即可）</h3>
+<pre><code>POST {地址}/api.php/v1/tokens                       body: {"account":"...","password":"..."}  → 取 token
+POST {地址}/api.php/v1/products/{产品ID}/bugs        Header: Token: &lt;token&gt;
+                                                     body: title / severity / pri / type / steps / product / module
+                                                     → 响应里的 id 写回用例 bugId</code></pre>
+
+<h2>八、命令速查（一页搞定）</h2>
+<pre><code># 进入套件目录（相对仓库根目录 test-case-pj）
+cd cqietesting-course\req-review-suite
+
+# 1) 评审需求（报告 + 数据 + 修订版）
+python skills\requirement-review\scripts\requirement_review.py "你的需求文档.md"
+
+# 2) 用修订版生成用例（*.testcases.json + *.testcases.md）
+python skills\testcase-generation\scripts\generate_testcases.py "评审结果\你的需求文档-评审修订版.md"
+
+# 3) 重新构建插件（只有改了 Java 源码才需要）
+powershell -ExecutionPolicy Bypass -File plugin\pycharm-testcase-runner\build.ps1
+
+# 4) 看示例产物
+start "" "samples\评审结果\医护基本信息需求细化文档-示例-评审报告.html"
+start "" "docs\需求评审到用例执行.html"</code></pre>
+
+<h2>九、常见问题</h2>
+<table>
+  <tr><th style="width:34%">现象</th><th>原因与处理</th></tr>
+  <tr><td>终端中文乱码</td><td>执行 <code>chcp 65001</code> 切到 UTF-8；脚本本身已设置 UTF-8 输出</td></tr>
+  <tr><td>提示「找不到文档」</td><td>路径含空格或中文时用双引号包住；确认当前目录是套件根目录</td></tr>
+  <tr><td>退出码 1</td><td>评审结论是「退回修改」，正常；打开报告看阻断/严重项，改完再评</td></tr>
+  <tr><td>退出码 2</td><td>用例生成的输入不是评审修订版，回到第 1 步生成修订版</td></tr>
+  <tr><td>退出码 3</td><td>自校验或质量门禁失败，看控制台失败项（SC-xx / TC-SC-xx）</td></tr>
+  <tr><td>构建插件报「找不到 javac」</td><td>设置环境变量 <code>JDK_HOME</code> 指向 JDK 安装目录</td></tr>
+  <tr><td>构建插件报「找不到 PyCharm lib」</td><td>设置 <code>PYCHARM_LIB</code> 指向 PyCharm 安装目录的 <code>lib</code></td></tr>
+  <tr><td>插件 jar 要不要解压</td><td>不要解压。直接 <code>Install Plugin from Disk…</code> 选 <code>pycharm-testcase-runner.jar</code>；解压后反而装不上</td></tr>
+  <tr><td>插件装不上 / 提示不兼容</td><td>插件按 PyCharm 2021.2.x（since-build 212）编译；其他版本改 <code>plugin.xml</code> 的 <code>until-build</code> 后重编</td></tr>
+  <tr><td>工具窗口里不能标记</td><td>打开的是 <code>.testcases.md</code>（只读兜底）；改开 <code>.testcases.json</code></td></tr>
+  <tr><td>提交禅道失败</td><td>先点「测试连接」：401 查账号密码，404 查地址与产品ID，超时查网络/防火墙</td></tr>
+</table>
+
+<h2>十、交给学生的最小清单</h2>
+<ul>
+  <li>只装插件：拷贝 <code>plugin\pycharm-testcase-runner\dist\pycharm-testcase-runner.jar</code> 这一个文件</li>
+  <li>要用脚本：拷贝整个 <code>req-review-suite</code> 文件夹（约 1 MB），学生机装 Python 3.8+ 即可</li>
+  <li>讲课投屏：打开 <code>docs\需求评审到用例执行.html</code></li>
+</ul>
+
+<table class="check">
+  <tr><th>✓</th><th>学生交付检查项</th></tr>
+  <tr><td>□</td><td>需求文档跑出了评审报告，结论不是「退回修改」</td></tr>
+  <tr><td>□</td><td>报告每条问题都能在原文对应行找到证据</td></tr>
+  <tr><td>□</td><td>修订版的 <code>[待确认]</code> 项都写了建议口径与确认方</td></tr>
+  <tr><td>□</td><td>用例覆盖异常、边界、权限三类，trace 能回指需求编号</td></tr>
+  <tr><td>□</td><td>插件里每条用例都有执行状态，未通过项附了实际结果并提了缺陷</td></tr>
+  <tr><td>□</td><td>禅道缺陷标题能看出「哪个用例、什么现象」，描述含前置/步骤/预期/实际</td></tr>
+</table>
+
+<footer>
+本指南随 req-review-suite 一起分发，离线可用，可直接打印。所有命令均以套件根目录为当前目录。
+</footer>
+
+</div>
+</body>
+</html>
