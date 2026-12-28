@@ -1,0 +1,1645 @@
+<!doctype html>
+<html lang="zh" data-wbp data-wbp-version="1.1" data-aspect="16:9" data-design-w="1280" data-design-h="720">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>软件测试计划·8步照着写（真实项目联动版）</title>
+<meta name="wbp:audience" content="boss">
+<meta name="wbp:scene" content="report">
+<script type="application/json" id="wbp-meta">{"title": "软件测试计划·8步照着写（真实项目联动版）", "audience": "boss", "scene": "report", "slideCount": 10, "slides": [{"id": "s1", "layout": "cover", "zone": "overview", "title": "软件测试计划 · 8 步照着写（真实项目联动版）"}, {"id": "s2", "layout": "bullets", "zone": "data", "title": "路线图：8 步 × 真实系统联动"}, {"id": "s3", "layout": "bullets", "zone": "data", "title": "先：填封面与第 1 章「概述」"}, {"id": "s4", "layout": "bullets", "zone": "data", "title": "然后：写第 2 章「目标与范围」（Q1 测什么）"}, {"id": "s5", "layout": "bullets", "zone": "data", "title": "再然后：写第 3 章「依据与质量要求」（达标线）"}, {"id": "s6", "layout": "bullets", "zone": "logic", "title": "接着：写第 4 章「测试策略」（Q2 怎么测）"}, {"id": "s7", "layout": "bullets", "zone": "logic", "title": "再接着：写第 5 章「环境与资源」（Q3 谁来测）"}, {"id": "s8", "layout": "bullets", "zone": "logic", "title": "然后：写第 6 章「进度与里程碑」（Q4 何时完成）"}, {"id": "s9", "layout": "bullets", "zone": "logic", "title": "再然后：写第 7–8 章「管理与风险」"}, {"id": "s10", "layout": "cta", "zone": "next", "title": "最后：写第 9 章「评审与批准」+ 交卷自查"}]}</script>
+<style>
+/* :root 只是**变量插槽**：值为无彩占位灰，配色由 beautify 覆写决定（见 beautify/beautify-guide.md）。
+   此处不定义任何复合视觉（渐变构成、材质半透明度等）——那是设计决策，属 beautify 职责。 */
+:root {
+  --accent: #00D4FF; --accent2: #FF3B7F; --accent3: #FFD23F;
+  --accent-rgb: 0,212,255; --accent2-rgb: 255,59,127; --accent3-rgb: 255,210,63;
+  --bg: #0B132B; --panel: #F4F7FF;
+  --text: #0B132B; --muted: #4A5568;
+  --ink: #0B132B; --paper: #F4F7FF; --cyan: #00D4FF; --pink: #FF3B7F; --yellow: #FFD23F;
+  /* 入场动画缓动（属 .is-active 时序契约，非配色） */
+  --ease: cubic-bezier(.4,0,.2,1);
+  --ease-bounce: cubic-bezier(.22,1.3,.36,1);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", Segoe UI, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+[data-wbp-deck] { display: block; }
+
+/* ── 框架级样式（仅此而已）─────────────────────────────────────────────────
+   本文件只提供结构必需项：slide 的 1280x720 定格盒 + 隐藏槽位 + 动画关键帧。
+   排版 / 间距 / 内边距 / 圆角 / 材质 / 配色一律不提供——那是 beautify 的职责，
+   页内 DOM 与全部样式由 agent 逐张建版时编写（见 wbp-presentation-contract.md §12）。 */
+[data-wbp-slide] {
+  /* 结构必需：定格尺寸（播放器按 data-design-w/h 等比缩放投屏），不可改 */
+  position: relative; width: 1280px; min-height: 720px; overflow: hidden;
+  /* 以下两项仅为浏览态可读的最低限度，可自由覆写（含 padding:0 做满幅出血） */
+  margin: 28px auto; padding: 64px;
+  background: var(--panel);
+}
+[data-wbp-notes] { display: none; }
+[data-wbp-source] { display: none; }
+
+/* ── 页内动画钩子 ─────────────────────────────────────────────────────────
+   入场动画一律挂 .is-active（容器翻到该页时加，离开移除，重访重播）。
+   关键安全约束：绝不预隐藏元素（不写静态 opacity:0）——浏览态 iframe 无容器、
+   不加 .is-active，预隐藏会整页白屏。元素默认可见，.is-active 只「重播」入场。
+   性能约束：批量入场只用 transform + opacity（合成器可加速），不写 filter/blur，
+   否则每帧重新栅格化，一页十几个元素同时动会明显掉帧。
+   下面只提供关键帧；具体挂到哪些选择器由 agent 建版时按自建 DOM 决定。 */
+@keyframes wbpRise { from { opacity: 0; transform: translateY(40px) scale(.985); }
+                      to { opacity: 1; transform: none; } }
+@keyframes wbpBlurIn { from { opacity: 0; filter: blur(16px); } to { opacity: 1; filter: none; } }
+@keyframes wbpZoom { 0% { opacity: 0; transform: scale(.86); }
+                      60% { transform: scale(1.03); }
+                      100% { opacity: 1; transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-wbp-slide] * { animation: none !important; }
+}
+
+/* ============ 科技漫画风格皮肤 ============ */
+html, body { background: var(--bg); }
+[data-wbp-slide] {
+  margin: 28px auto; padding: 0; width: 1280px; min-height: 720px;
+  background: var(--paper);
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  color: var(--text);
+}
+[data-wbp-notes] { display: none; }
+
+.page {
+  position: relative; width: 1280px; height: 720px; overflow: hidden;
+  padding: 36px 52px 34px; display: flex; flex-direction: column; gap: 18px;
+  background:
+    radial-gradient(circle at 84% 18%, rgba(0,212,255,.16), transparent 34%),
+    var(--paper);
+}
+.page::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(11,19,43,.14) 1px, transparent 1px);
+  background-size: 12px 12px; opacity: .55; z-index: 0;
+}
+.page::after {
+  content: ""; position: absolute; right: -80px; bottom: -110px; width: 360px; height: 360px;
+  pointer-events: none; z-index: 0;
+  background: repeating-linear-gradient(135deg, rgba(0,212,255,.10) 0 2px, transparent 2px 12px);
+  transform: rotate(-8deg);
+}
+.page > * { position: relative; z-index: 1; }
+.page.ink {
+  background:
+    radial-gradient(circle at 72% 42%, rgba(0,212,255,.30), transparent 42%),
+    radial-gradient(circle at 18% 82%, rgba(255,59,127,.24), transparent 46%),
+    #0B132B;
+  color: #F4F7FF;
+}
+.page.ink::before {
+  background-image: radial-gradient(rgba(0,212,255,.22) 1px, transparent 1px);
+  opacity: .45;
+}
+.page.ink::after {
+  background: repeating-linear-gradient(135deg, rgba(255,59,127,.12) 0 2px, transparent 2px 14px);
+}
+
+/* 页眉 */
+.comic-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: "Bangers", "ZCOOL KuaiLe", cursive; font-size: 20px; letter-spacing: .06em;
+  background: var(--yellow); color: var(--ink); border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink); padding: 4px 14px; transform: skew(-7deg);
+}
+.eyebrow > span { transform: skew(7deg); }
+.eyebrow .cn { font-family: "ZCOOL KuaiLe", "Microsoft YaHei", sans-serif; font-size: 17px; }
+.issue {
+  font-family: "Bangers", cursive; font-size: 22px; letter-spacing: .08em;
+  color: var(--ink); background: #fff; border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink); padding: 2px 12px;
+}
+.page.ink .issue { color: var(--ink); }
+
+/* 标题 */
+.comic-title {
+  margin: 0; font-family: "ZCOOL KuaiLe", "Microsoft YaHei", sans-serif;
+  font-weight: 400; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.12;
+  letter-spacing: .01em; color: var(--ink);
+}
+.page.ink .comic-title { color: #F4F7FF; text-shadow: 4px 4px 0 var(--pink); }
+.title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.title-row .sub { font-size: 15px; color: var(--muted); max-width: 420px; text-align: right; line-height: 1.4; }
+.page.ink .title-row .sub { color: #B8D0F2; }
+.rule { height: 3px; background: var(--ink); margin: -4px 0 2px; }
+.page.ink .rule { background: var(--cyan); }
+
+/* 漫画分格 */
+.panel {
+  position: relative; background: #FFFFFF; border: 3px solid var(--ink);
+  border-radius: 10px; box-shadow: 7px 7px 0 var(--ink);
+  padding: 18px 22px; overflow: hidden;
+}
+.panel.cyan-top { border-top: 9px solid var(--cyan); }
+.panel.pink-top { border-top: 9px solid var(--pink); }
+.panel.yellow-top { border-top: 9px solid var(--yellow); }
+.panel.ink-bg { background: #0B132B; color: #F4F7FF; }
+.panel h3 {
+  margin: 0 0 10px; font-family: "ZCOOL KuaiLe", "Microsoft YaHei", sans-serif;
+  font-weight: 400; font-size: 22px; line-height: 1.2; color: var(--ink);
+  display: flex; align-items: center; gap: 10px;
+}
+.panel.ink-bg h3 { color: var(--cyan); }
+.panel p, .panel li { font-size: 15px; line-height: 1.55; color: var(--text); margin: 0; }
+.panel.ink-bg p, .panel.ink-bg li { color: #E6EFF8; }
+.panel ul { margin: 8px 0 0; padding-left: 20px; }
+.panel li { margin-bottom: 6px; }
+.panel li:last-child { margin-bottom: 0; }
+.strong { font-weight: 700; }
+.hl { background: linear-gradient(transparent 58%, rgba(255,210,63,.75) 58%); padding: 0 2px; }
+
+/* 网格与布局 */
+.grid2 { display: grid; grid-template-columns: 1.18fr .82fr; gap: 20px; flex: 1; min-height: 0; }
+.grid2-rev { display: grid; grid-template-columns: .82fr 1.18fr; gap: 20px; flex: 1; min-height: 0; }
+.grid2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; min-height: 0; }
+.row { display: flex; gap: 16px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 12px; }
+.fill { flex: 1; min-height: 0; }
+
+/* 聚光灯光斑 */
+.spot {
+  position: absolute; pointer-events: none; z-index: 0;
+  width: 340px; height: 340px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,255,.36) 0%, rgba(0,212,255,0) 70%);
+}
+.spot.pink { background: radial-gradient(circle, rgba(255,59,127,.30) 0%, rgba(255,59,127,0) 70%); }
+.spot.yellow { background: radial-gradient(circle, rgba(255,210,63,.40) 0%, rgba(255,210,63,0) 70%); }
+
+/* 气泡与便签 */
+.bubble {
+  position: relative; background: #fff; border: 3px solid var(--ink);
+  border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); padding: 12px 18px;
+}
+.bubble::after {
+  content: ""; position: absolute; left: 26px; bottom: -16px;
+  border-width: 16px 14px 0 0; border-style: solid;
+  border-color: var(--ink) transparent transparent transparent;
+}
+.bubble::before {
+  content: ""; position: absolute; left: 28px; bottom: -10px; z-index: 1;
+  border-width: 11px 10px 0 0; border-style: solid;
+  border-color: #fff transparent transparent transparent;
+}
+.bubble .t { font-family: "ZCOOL KuaiLe", sans-serif; font-size: 20px; color: var(--ink); }
+.bubble .d { font-size: 14px; color: var(--muted); line-height: 1.4; margin-top: 4px; }
+.note {
+  position: relative; background: #FFF3B0; border: 2px solid var(--ink);
+  border-radius: 10px; box-shadow: 4px 4px 0 var(--ink);
+  padding: 10px 16px; font-size: 14px; line-height: 1.45; color: var(--ink);
+  transform: rotate(-1.1deg);
+}
+.note::before {
+  content: ""; position: absolute; top: -8px; left: 50%; transform: translateX(-50%) rotate(2deg);
+  width: 54px; height: 14px; background: rgba(0,212,255,.45); border: 1px solid rgba(11,19,43,.35);
+}
+.note.cyan-note { background: #DDF7FF; }
+.note.pink-note { background: #FFE0EC; }
+
+/* 印章与标签 */
+.stamp {
+  display: inline-block; font-family: "Bangers", "ZCOOL KuaiLe", cursive;
+  font-size: 28px; letter-spacing: .04em; color: var(--ink);
+  background: var(--yellow); border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink); padding: 2px 14px; transform: rotate(-8deg);
+}
+.stamp.pink { background: var(--pink); color: #fff; }
+.stamp.cyan { background: var(--cyan); color: var(--ink); }
+.badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 30px; height: 30px; padding: 0 8px; font-family: "Bangers", cursive;
+  font-size: 18px; color: var(--ink); background: var(--cyan);
+  border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); border-radius: 6px;
+}
+.badge.yellow { background: var(--yellow); }
+.badge.pink { background: var(--pink); color: #fff; }
+.capsule {
+  display: inline-block; font-size: 13px; font-weight: 700; color: var(--ink);
+  background: #E6EFF8; border: 2px solid var(--ink); border-radius: 999px;
+  padding: 4px 12px; box-shadow: 2px 2px 0 var(--ink);
+}
+.capsule.cyan { background: var(--cyan); }
+.capsule.yellow { background: var(--yellow); }
+.capsule.pink { background: var(--pink); color: #fff; }
+
+/* 大数字 / 步骤 / 表格 */
+.kpi-num { font-family: "Bangers", cursive; font-size: 46px; line-height: 1; color: var(--ink); }
+.kpi-num.pink { color: var(--pink); }
+.kpi-label { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.step {
+  position: relative; background: #fff; border: 3px solid var(--ink);
+  border-radius: 8px; box-shadow: 5px 5px 0 var(--ink); padding: 12px 12px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.step .no { font-family: "Bangers", cursive; font-size: 16px; color: var(--pink); letter-spacing: .05em; }
+.step h4 { margin: 0; font-family: "ZCOOL KuaiLe", sans-serif; font-weight: 400; font-size: 18px; color: var(--ink); }
+.step p { margin: 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.arrow { display: flex; align-items: center; justify-content: center; font-family: "Bangers", cursive; font-size: 28px; color: var(--pink); }
+.table-comic { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.35; }
+.table-comic th, .table-comic td { border: 2px solid var(--ink); padding: 7px 9px; text-align: left; vertical-align: top; }
+.table-comic th { background: var(--cyan); color: var(--ink); font-family: "ZCOOL KuaiLe", sans-serif; font-weight: 400; font-size: 15px; }
+.table-comic tr:nth-child(even) td { background: #F0F5FC; }
+.table-comic td:first-child { font-weight: 700; white-space: nowrap; }
+.ink-bar {
+  background: var(--ink); color: #F4F7FF; border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--cyan); border-radius: 8px; padding: 12px 20px;
+  font-size: 15px; line-height: 1.45;
+}
+.ink-bar strong { color: var(--yellow); }
+.check-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 9px; font-size: 14px; line-height: 1.45; }
+.check-row:last-child { margin-bottom: 0; }
+.check-box {
+  flex: none; width: 20px; height: 20px; margin-top: 1px; border: 2px solid var(--ink);
+  background: var(--yellow); box-shadow: 2px 2px 0 var(--ink); border-radius: 3px;
+  display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+}
+
+/* 章节扉页 */
+.chapter-no {
+  font-family: "Bangers", cursive; font-size: 170px; line-height: .85; color: var(--cyan);
+  text-shadow: 10px 10px 0 var(--pink); letter-spacing: .02em;
+}
+.chapter-title {
+  font-family: "ZCOOL KuaiLe", "Microsoft YaHei", sans-serif; font-size: clamp(40px, 4.4vw, 60px);
+  color: #F4F7FF; margin: 0; line-height: 1.1;
+}
+
+/* 动画：仅在 .is-active 时重播，默认完全可见 */
+@keyframes wbpComicPop { from { opacity: 0; transform: scale(.93) translateY(10px); } to { opacity: 1; transform: none; } }
+.is-active .comic-pop { animation: wbpComicPop .48s var(--ease-bounce) both; }
+.is-active .comic-rise { animation: wbpRise .52s var(--ease) both; }
+@media (prefers-reduced-motion: reduce) {
+  .is-active .comic-pop, .is-active .comic-rise { animation: none; }
+}
+img { max-width: 100%; height: auto; }
+@media (max-width: 640px) {
+  .grid2, .grid2-rev, .grid2-eq, .row { grid-template-columns: 1fr; flex-direction: column; }
+  .comic-title { font-size: 28px; }
+}
+
+
+/* ============ 四问动态模块演示 ============ */
+.dyn { position: relative; }
+.dyn-item {
+  position: relative; cursor: pointer; transition: transform .32s var(--ease-bounce),
+    background .28s, box-shadow .28s, border-color .28s;
+}
+.dyn-item.on {
+  background: #DDF7FF !important; border-color: var(--pink) !important;
+  box-shadow: 0 0 0 3px rgba(255,59,127,.28), 5px 5px 0 var(--ink) !important;
+  transform: translateY(-3px) scale(1.02); z-index: 3;
+}
+.dyn-item.on::after {
+  content: ""; position: absolute; top: -6px; right: -6px; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--pink); border: 2px solid var(--ink);
+  box-shadow: 0 0 0 5px rgba(255,59,127,.22);
+  animation: dynPulse 1.1s ease-in-out infinite;
+}
+.is-active .dyn-item.on::after { animation: dynPulse 1.1s ease-in-out infinite; }
+@keyframes dynPulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(255,59,127,.28); }
+  50% { box-shadow: 0 0 0 10px rgba(255,59,127,0); }
+}
+.dyn-detail { display: none; }
+.dyn-detail.on { display: block; animation: wbpComicPop .42s var(--ease-bounce) both; }
+.dyn-progress { display: flex; gap: 6px; align-items: center; }
+.dyn-progress i {
+  width: 22px; height: 6px; display: block; border-radius: 3px;
+  background: #CFD8E3; border: 1px solid var(--ink); transition: background .25s, width .25s;
+}
+.dyn-progress i.on { background: var(--pink); width: 34px; }
+
+/* 系统窗口（迷你浏览器） */
+.win { background: #fff; border: 3px solid var(--ink); border-radius: 10px; box-shadow: 7px 7px 0 var(--ink); overflow: hidden; }
+.win-bar { height: 30px; background: var(--ink); display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+.win-bar b { width: 9px; height: 9px; border-radius: 50%; background: var(--pink); display: block; }
+.win-bar b:nth-child(2) { background: var(--yellow); }
+.win-bar b:nth-child(3) { background: var(--cyan); }
+.win-bar span { margin-left: 10px; color: #B8D0F2; font-size: 11px; font-family: Consolas, monospace; }
+.win-body { display: flex; min-height: 0; }
+.win-side { width: 148px; background: #0B132B; color: #DCE8F7; padding: 10px 8px; font-size: 11px; }
+.win-side .g { color: #6EE7FF; font-weight: 700; margin: 7px 4px 4px; letter-spacing: .03em; }
+.win-side .m { padding: 3px 8px; border-radius: 4px; margin-bottom: 2px; display: flex; align-items: center; gap: 6px; }
+.win-side .m::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--cyan); }
+.win-side .m.on { background: rgba(0,212,255,.24); color: #fff; }
+.win-side .m.on::before { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
+.win-main { flex: 1; padding: 12px; background: #F7FAFF; }
+.win-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+.win-kpi { background: #fff; border: 2px solid var(--ink); border-radius: 6px; padding: 6px 7px; box-shadow: 2px 2px 0 var(--ink); }
+.win-kpi strong { display: block; font-family: "Bangers", cursive; font-size: 22px; color: var(--pink); line-height: 1; }
+.win-kpi span { font-size: 10px; color: var(--muted); }
+.win-scan {
+  height: 3px; background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  position: absolute; left: 0; right: 0; top: 0; opacity: .85;
+}
+.is-active .win-scan { animation: dynScan 3.2s linear infinite; }
+@keyframes dynScan { from { transform: translateY(0); } to { transform: translateY(410px); } }
+
+/* 模块树 */
+.mod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.mod-chip {
+  background: #fff; border: 2px solid var(--ink); border-radius: 7px;
+  padding: 7px 9px; box-shadow: 3px 3px 0 var(--ink);
+  font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px;
+}
+.mod-chip small { font-size: 10px; color: var(--muted); font-weight: 400; margin-left: auto; }
+.mod-chip.on small { color: var(--ink); }
+.mod-group {
+  grid-column: 1 / -1; font-family: "Bangers","ZCOOL KuaiLe",sans-serif;
+  font-size: 14px; color: var(--pink); letter-spacing: .06em; margin-top: 2px;
+}
+
+/* 测试轨道 */
+.track { display: flex; align-items: center; gap: 12px; padding: 9px 12px; background: #fff;
+  border: 2px solid var(--ink); border-radius: 8px; box-shadow: 4px 4px 0 var(--ink); }
+.track .tk-tag { flex: none; min-width: 92px; text-align: center; font-family: "ZCOOL KuaiLe",sans-serif;
+  font-size: 16px; padding: 4px 8px; background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px; }
+.track .tk-line { flex: 1; height: 4px; background: #D6E2F0; border-radius: 3px; position: relative; overflow: visible; }
+.track .tk-line::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 16px); opacity: .25; }
+.track .flow-dot { position: absolute; top: -5px; left: 0; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--cyan); border: 2px solid var(--ink); box-shadow: 0 0 0 3px rgba(0,212,255,.3); opacity: 0; }
+.is-active .track.on .flow-dot { opacity: 1; animation: dynFlow 1.75s linear infinite; }
+@keyframes dynFlow { from { left: 0; } to { left: calc(100% - 14px); } }
+.track .tk-txt { flex: none; width: 300px; font-size: 12px; color: var(--muted); line-height: 1.35; }
+.track.on .tk-txt { color: var(--ink); font-weight: 700; }
+
+/* 角色卡 */
+.role-card { background: #fff; border: 2px solid var(--ink); border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--ink); padding: 9px 11px; font-size: 12px; line-height: 1.4; }
+.role-card b { display: block; font-family: "ZCOOL KuaiLe",sans-serif; font-size: 16px; color: var(--ink); margin-bottom: 2px; }
+.role-card span { color: var(--muted); }
+.role-card.on span { color: var(--ink); }
+
+/* 时间轴 */
+.tl { display: flex; gap: 8px; align-items: stretch; }
+.tl-step { flex: 1; background: #fff; border: 2px solid var(--ink); border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--ink); padding: 10px 9px; display: flex; flex-direction: column; gap: 5px; }
+.tl-step .tl-no { font-family: "Bangers",cursive; font-size: 22px; color: var(--pink); line-height: 1; }
+.tl-step b { font-family: "ZCOOL KuaiLe",sans-serif; font-size: 15px; font-weight: 400; color: var(--ink); line-height: 1.2; }
+.tl-step p { font-size: 11px; color: var(--muted); line-height: 1.35; margin: 0; }
+.tl-step.on p { color: var(--ink); }
+.tl-bar { height: 12px; background: #E3EAF4; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; margin-top: 6px; }
+.tl-fill { height: 100%; width: 16.6%; background: repeating-linear-gradient(90deg, var(--cyan) 0 14px, var(--pink) 14px 28px);
+  transition: width .55s var(--ease); }
+.is-active .tl-step.on .tl-no { animation: wbpComicPop .4s var(--ease-bounce) both; }
+
+/* 四问驾驶舱卡片 */
+.q-card { background: #fff; border: 3px solid var(--ink); border-radius: 9px; box-shadow: 5px 5px 0 var(--ink);
+  padding: 10px 14px; display: flex; gap: 12px; align-items: center; }
+.q-card .qm { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--yellow);
+  border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center;
+  font-family: "Bangers",cursive; font-size: 28px; box-shadow: 3px 3px 0 var(--ink); }
+.q-card.on .qm { background: var(--pink); color: #fff; }
+.q-card b { font-family: "ZCOOL KuaiLe",sans-serif; font-size: 20px; font-weight: 400; display: block; }
+.q-card span { font-size: 11px; color: var(--muted); }
+.q-card.on span { color: var(--ink); }
+
+/* 通用小标签 */
+.tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border: 1.5px solid var(--ink);
+  border-radius: 999px; background: #E6EFF8; margin: 2px 3px 2px 0; }
+.tag.c { background: var(--cyan); } .tag.y { background: var(--yellow); } .tag.p { background: var(--pink); color: #fff; }
+.fit { display: flex; align-items: center; gap: 10px; }
+
+
+/* ============ 字号放大 + 满版填充修正 ============ */
+.page { padding: 26px 44px 20px; gap: 11px; }
+.comic-head { margin-bottom: 6px; }
+.eyebrow { font-size: 22px; padding: 5px 16px; }
+.eyebrow .cn { font-size: 19px; }
+.issue { font-size: 24px; padding: 4px 14px; }
+.title-row { align-items: center; gap: 18px; }
+.comic-title { font-size: 42px; line-height: 1.16; }
+.title-row .sub { font-size: 17px; max-width: 390px; line-height: 1.45; }
+.rule { margin: 0; }
+.panel { padding: 15px 20px; color: var(--text); }
+.panel h3 { font-size: 24px; margin-bottom: 10px; }
+.panel p, .panel li { font-size: 17px; line-height: 1.45; }
+.panel ul { margin-top: 8px; }
+.panel li { margin-bottom: 6px; }
+.step { padding: 9px 14px; gap: 3px; }
+.step .no { font-size: 16px; }
+.step h4 { font-size: 19px; }
+.step p { font-size: 14px; line-height: 1.35; }
+.table-comic { font-size: 15px; line-height: 1.35; }
+.table-comic th { font-size: 17px; }
+.table-comic th, .table-comic td { padding: 8px 10px; }
+.note { font-size: 15px; padding: 9px 14px; line-height: 1.4; }
+.check-row { font-size: 16px; margin-bottom: 8px; color: var(--text); }
+.check-box { width: 22px; height: 22px; font-size: 14px; }
+.ink-bar { font-size: 15px; padding: 10px 18px; line-height: 1.35; }
+.capsule { font-size: 15px; padding: 6px 14px; }
+.badge { font-size: 20px; min-width: 34px; height: 34px; }
+.tag { font-size: 13px; padding: 3px 9px; }
+.kpi-label { font-size: 16px; }
+.arrow { font-size: 32px; }
+.chapter-title { font-size: 56px; }
+
+/* 动态组件字号放大 */
+.q-card { padding: 14px 16px; gap: 14px; }
+.q-card .qm { width: 50px; height: 50px; font-size: 32px; }
+.q-card b { font-size: 24px; }
+.q-card span { font-size: 15px; line-height: 1.35; }
+.mod-chip { font-size: 16px; padding: 9px 10px; }
+.mod-chip small { font-size: 12px; }
+.mod-group { font-size: 16px; }
+.track { padding: 11px 14px; }
+.track .tk-tag { min-width: 106px; font-size: 19px; }
+.track .tk-txt { width: 330px; font-size: 15px; }
+.role-card { font-size: 15px; padding: 11px 13px; }
+.role-card b { font-size: 19px; }
+.tl-step { padding: 12px 10px; }
+.tl-step .tl-no { font-size: 26px; }
+.tl-step b { font-size: 18px; }
+.tl-step p { font-size: 14px; }
+.win-side { width: 162px; font-size: 13px; padding: 12px 10px; }
+.win-side .g { font-size: 14px; margin: 9px 4px 5px; }
+.win-side .m { padding: 4px 8px; }
+.win-kpi { padding: 9px; }
+.win-kpi strong { font-size: 26px; }
+.win-kpi span { font-size: 12px; }
+.win-main { padding: 14px; }
+.win-main .dyn-detail p, .win-main .dyn-detail b { font-size: 15px; line-height: 1.55; }
+.win-body { height: auto !important; flex: 1; }
+.win-bar span { font-size: 12px; }
+.panel .dyn-detail p { font-size: 17px; line-height: 1.5; }
+.panel .dyn-detail b { font-size: 19px; }
+
+/* 满版铺开：消除页面下半部分空白 */
+[data-wbp-slide] { margin: 0 !important; }
+[data-wbp-slide] .page { display: flex; flex-direction: column; height: 720px; min-height: 720px; }
+[data-wbp-slide] .page > .comic-head { flex: 0 0 40px; }
+[data-wbp-slide] .page > .title-row { flex: 0 0 50px; }
+[data-wbp-slide] .page > .rule { flex: 0 0 3px; }
+[data-wbp-slide] .page > .grid2,
+[data-wbp-slide] .page > .grid2-eq,
+[data-wbp-slide] .page > .grid2-rev,
+[data-wbp-slide] .page > .col,
+[data-wbp-slide] .page > .panel { flex: 1 1 0%; min-height: 0; }
+[data-wbp-slide] .page > .grid2 > *,
+[data-wbp-slide] .page > .grid2-eq > *,
+[data-wbp-slide] .page > .grid2-rev > * { height: 100%; min-height: 0; }
+.panel { display: flex; flex-direction: column; justify-content: flex-start; color: var(--text); }
+.panel > .col, .panel > .grid2-eq, .panel > .fill { flex: 1 1 auto; justify-content: space-between; }
+.table-comic { align-self: stretch; }
+.q-card { flex: 1 1 auto; }
+.track { padding: 12px 14px; }
+.mod-chip { padding: 9px 11px; }
+.step { padding: 9px 14px; gap: 3px; }
+.tl-step { padding: 14px 10px; justify-content: space-between; }
+.note { align-self: stretch; }
+[data-wbp-slide] .page.ink .panel { color: var(--text); }
+[data-wbp-slide] .page.ink .panel .check-row { color: var(--text); font-size: 18px; margin-bottom: 16px; }
+
+
+/* ============ 简洁步骤版专用样式 ============ */
+[data-wbp-slide] .page { padding: 22px 44px 18px; gap: 10px; }
+.comic-title { font-size: 44px !important; }
+.title-row .sub { font-size: 18px !important; max-width: 460px !important; }
+.eyebrow { font-size: 20px !important; }
+.eyebrow .cn { font-size: 18px !important; }
+.issue { font-size: 22px !important; }
+.panel { padding: 16px 20px; background: #F4F8FF !important; color: var(--text); }
+.panel.cyan-top { background: #EEF8FF !important; }
+.panel.yellow-top { background: #FFFBEA !important; }
+.panel.pink-top { background: #FFF0F6 !important; }
+.panel h3 { font-size: 25px; margin-bottom: 12px; }
+
+.fill-list { display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-evenly; }
+.fill-item { background: #fff; border: 2px solid var(--ink); border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--ink); padding: 10px 14px; }
+.fill-item b { font-family: "ZCOOL KuaiLe", sans-serif; font-size: 20px; display: block; color: var(--ink); }
+.fill-item span { font-size: 16px; line-height: 1.38; color: var(--muted); }
+
+.demo-box { background: #0B132B; color: #D6E7FB; border: 3px solid var(--ink);
+  border-radius: 8px; box-shadow: 4px 4px 0 var(--pink); padding: 14px 18px;
+  flex: 1; display: flex; flex-direction: column; }
+.demo-box h3 { font-family: "ZCOOL KuaiLe", sans-serif; font-size: 22px; color: #FFD23F;
+  margin-bottom: 10px; }
+.demo-lines { display: flex; flex-direction: column; justify-content: space-evenly; flex: 1; gap: 6px; }
+.demo-line { font-size: 16px; line-height: 1.4; }
+.demo-line b { color: #6EE7FF; }
+
+.mini-steps { display: flex; flex-direction: column; gap: 6px; flex: 1; justify-content: space-evenly; }
+.mini-steps div { display: flex; align-items: center; gap: 12px; background: #F4F8FF;
+  border: 2px solid var(--ink); border-radius: 6px; padding: 6px 12px; }
+.mini-steps b { flex: none; min-width: 74px; text-align: center; background: var(--yellow);
+  border: 2px solid var(--ink); border-radius: 5px; padding: 2px 6px; font-family: "ZCOOL KuaiLe", sans-serif; font-size: 17px; }
+.mini-steps span { font-size: 17px; font-weight: 700; }
+
+.road-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  flex: 1 1 auto; align-content: space-evenly; }
+.road-card { display: flex; align-items: center; gap: 10px; background: #fff;
+  border: 2px solid var(--ink); border-radius: 8px; box-shadow: 4px 4px 0 var(--ink); padding: 13px 14px; }
+.road-no { width: 38px; height: 38px; flex: none; border-radius: 50%; background: var(--yellow);
+  border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center;
+  font-family: "Bangers", cursive; font-size: 25px; }
+.road-txt b { font-family: "ZCOOL KuaiLe", sans-serif; font-size: 22px; display: block; line-height: 1.15; }
+.road-txt span { font-size: 15px; font-weight: 700; display: block; }
+.road-txt small { font-size: 13px; color: var(--muted); }
+.road-detail { flex: 0 0 140px; display: flex; flex-direction: column; justify-content: center;
+  background: #fff; border: 3px solid var(--ink); border-radius: 8px;
+  box-shadow: 5px 5px 0 var(--ink); padding: 14px 22px; font-size: 21px; line-height: 1.6; color: var(--ink); }
+.road-detail .dyn-detail { color: var(--ink) !important; font-size: 21px; }
+.road-detail .dyn-detail.on { animation: none !important; }
+.road-detail b { font-family: "ZCOOL KuaiLe", sans-serif; font-size: 23px; color: var(--ink) !important; }
+.road-sep { color: var(--pink); font-weight: 900; margin: 0 6px; }
+.road-detail .tag { font-size: 15px; padding: 4px 10px; }
+
+.check-list { display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: space-evenly; }
+.check-list .check-row { font-size: 18px; margin-bottom: 0; }
+.note { font-size: 16px; }
+.ink-bar { font-size: 17px; padding: 12px 20px; flex: none; }
+
+
+/* ============ 8 步 × 真实系统联动 ============ */
+[data-wbp-slide] .page { padding: 20px 42px 16px; gap: 9px; }
+.comic-title { font-size: 42px !important; }
+.title-row .sub { font-size: 18px !important; max-width: 450px !important; }
+.link-grid { grid-template-columns: 0.88fr 1.22fr; gap: 16px; }
+.link-grid > .panel { padding: 14px 18px; }
+.link-grid > .panel.yellow-top { padding: 12px 14px; }
+.panel h3 { font-size: 23px; margin-bottom: 10px; }
+.fill-list { display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: space-evenly; }
+.fill-item { cursor: pointer; background: #fff; border: 2px solid var(--ink);
+  border-radius: 8px; box-shadow: 3px 3px 0 var(--ink); padding: 9px 13px; }
+.fill-item b { font-family: "ZCOOL KuaiLe", sans-serif; font-size: 19px; display: block; color: var(--ink); }
+.fill-item span { font-size: 15px; line-height: 1.35; color: var(--muted); }
+.fill-item.on span { color: var(--ink); }
+
+.win { flex: 1; display: flex; flex-direction: column; min-height: 0;
+  border: 3px solid var(--ink); border-radius: 10px; box-shadow: 6px 6px 0 var(--ink); overflow: hidden; }
+.win-bar { flex: none; height: 28px; background: var(--ink); display: flex; align-items: center;
+  gap: 6px; padding: 0 10px; }
+.win-bar b { width: 9px; height: 9px; border-radius: 50%; background: var(--pink); display: block; }
+.win-bar b:nth-child(2) { background: var(--yellow); }
+.win-bar b:nth-child(3) { background: var(--cyan); }
+.win-bar span { margin-left: 8px; color: #B8D0F2; font-size: 11px; font-family: Consolas, monospace; }
+.win-body { flex: 1; display: flex; min-height: 0; }
+.win-side { width: 128px; flex: none; background: #0B132B; color: #DCE8F7;
+  padding: 6px 5px; font-size: 12px; overflow: hidden; }
+.win-side .g { color: #6EE7FF; font-weight: 700; margin: 5px 3px 2px; font-size: 12px; }
+.win-side .m { padding: 2px 6px; border-radius: 4px; margin-bottom: 1px; display: flex; align-items: center; gap: 5px; }
+.win-side .m::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--cyan); }
+.win-side .m.on { background: rgba(0,212,255,.25); color: #fff; font-weight: 700; }
+.win-side .m.on::before { background: var(--yellow); box-shadow: 0 0 7px var(--yellow); }
+.win-main { flex: 1; padding: 10px 12px; background: #F7FAFF; display: flex; flex-direction: column; min-width: 0; }
+.sys-detail { display: none; flex: 1; flex-direction: column; }
+.sys-detail.on { display: flex; animation: none !important; }
+.sys-h { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.sys-badge { flex: none; background: var(--pink); color: #fff; border: 2px solid var(--ink);
+  border-radius: 5px; padding: 2px 8px; font-size: 12px; font-weight: 700; }
+.sys-h b { font-family: "ZCOOL KuaiLe", sans-serif; font-size: 19px; color: var(--ink); font-weight: 400; }
+.sys-lines { display: flex; flex-direction: column; justify-content: space-evenly; gap: 7px; flex: 1; }
+.sys-line { background: #fff; border: 2px solid var(--ink); border-radius: 6px;
+  box-shadow: 2px 2px 0 var(--ink); padding: 7px 10px; font-size: 15px;
+  line-height: 1.35; color: var(--ink); }
+.sys-line b { color: #0E3F8C; }
+.cover-chain { background: #0B132B; color: #D6E7FB; border: 2px solid var(--ink);
+  border-radius: 8px; padding: 16px 18px; }
+.chain-t { font-size: 13px; color: #6EE7FF; letter-spacing: .06em; }
+.chain-line { font-family: "ZCOOL KuaiLe", sans-serif; font-size: 24px; color: #FFD23F; margin: 8px 0; }
+.chain-s { font-size: 15px; color: #B8D0F2; }
+.road-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  flex: 1 1 auto; align-content: space-evenly; }
+.road-card { display: flex; align-items: center; gap: 9px; background: #fff;
+  border: 2px solid var(--ink); border-radius: 8px; box-shadow: 4px 4px 0 var(--ink); padding: 10px 12px; }
+.road-no { width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--yellow);
+  border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center;
+  font-family: "Bangers", cursive; font-size: 24px; }
+.road-txt b { font-family: "ZCOOL KuaiLe", sans-serif; font-size: 21px; display: block; line-height: 1.15; }
+.road-txt span { font-size: 14px; font-weight: 700; display: block; }
+.road-txt small { font-size: 12px; color: var(--muted); }
+.road-detail { flex: 0 0 128px; display: flex; flex-direction: column; justify-content: center;
+  background: #fff; border: 3px solid var(--ink); border-radius: 8px;
+  box-shadow: 5px 5px 0 var(--ink); padding: 12px 20px; font-size: 18px; line-height: 1.5; color: var(--ink); }
+.road-detail .dyn-detail { color: var(--ink) !important; font-size: 18px; }
+.road-detail .dyn-detail.on { animation: none !important; }
+.road-detail b { font-family: "ZCOOL KuaiLe", sans-serif; font-size: 20px; color: var(--ink) !important; }
+.road-detail strong { color: #0E3F8C; }
+.road-sep { color: var(--pink); font-weight: 900; margin: 0 4px; }
+.road-detail .tag { font-size: 14px; padding: 3px 9px; }
+.ink-bar { font-size: 16px; padding: 10px 18px; flex: none; }
+
+
+/* ============ 全页点击 · 对应信息卡 ============ */
+[data-tip-kind] { cursor: pointer; }
+[data-tip-kind]:hover { outline: 2px dashed #FF3B7F; outline-offset: 2px; }
+.tip-active { outline: 3px solid #FF3B7F !important; outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(255,59,127,.22) !important; }
+#wbp-tip-card {
+  position: fixed; right: 18px; bottom: 18px; z-index: 99999;
+  width: 430px; max-width: calc(100vw - 36px); max-height: 62vh;
+  background: #FFFDF3; border: 3px solid #0B132B; border-radius: 10px;
+  box-shadow: 7px 7px 0 #0B132B; color: #0B132B;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  display: none; overflow: hidden;
+}
+#wbp-tip-card.on { display: block; animation: tip-pop .18s cubic-bezier(.22,1.3,.36,1); }
+@keyframes tip-pop { from { transform: translateY(10px) scale(.98); } to { transform: none; } }
+#wbp-tip-card .tip-hd { display: flex; align-items: center; gap: 8px;
+  background: #FFD23F; border-bottom: 3px solid #0B132B; padding: 9px 12px; }
+#wbp-tip-card .tip-hd .tip-tag { flex: none; background: #0B132B; color: #FFD23F;
+  font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+#wbp-tip-card .tip-hd b { flex: 1; font-size: 17px; font-weight: 800; }
+#wbp-tip-card .tip-hd .tip-x { flex: none; width: 24px; height: 24px; border: 2px solid #0B132B;
+  border-radius: 4px; background: #fff; font-size: 16px; line-height: 20px; text-align: center;
+  cursor: pointer; font-weight: 800; }
+#wbp-tip-card .tip-body { padding: 10px 14px 12px; overflow-y: auto; max-height: calc(62vh - 50px); }
+#wbp-tip-card .tip-row { display: flex; gap: 8px; margin-bottom: 8px; font-size: 14px; line-height: 1.5; }
+#wbp-tip-card .tip-row:last-child { margin-bottom: 0; }
+#wbp-tip-card .tip-k { flex: none; width: 74px; font-size: 12px; font-weight: 800; color: #fff;
+  background: #0E3F8C; border-radius: 4px; padding: 2px 6px; height: 22px; text-align: center; }
+#wbp-tip-card .tip-k.pink { background: #FF3B7F; }
+#wbp-tip-card .tip-k.yellow { background: #B07A00; }
+#wbp-tip-card .tip-k.ink { background: #0B132B; }
+#wbp-tip-card .tip-v { flex: 1; }
+#wbp-tip-card .tip-gate { margin-top: 9px; padding: 7px 10px; background: #0B132B; color: #D6E7FB;
+  border-radius: 5px; font-size: 12px; line-height: 1.45; }
+#wbp-tip-card .tip-gate b { color: #FFD23F; }
+#wbp-hint { position: fixed; right: 18px; bottom: 18px; z-index: 99998; display: none;
+  background: #0B132B; color: #FFD23F; border: 2px solid #00D4FF;
+  box-shadow: 4px 4px 0 #FF3B7F; border-radius: 6px; padding: 6px 12px;
+  font-size: 13px; font-weight: 700; font-family: "Microsoft YaHei", sans-serif; }
+#wbp-hint.on { display: block; }
+
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bangers@5.2.5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zcool-kuaile@5.2.5/chinese-simplified-400.css">
+</head>
+<body>
+  <main data-wbp-deck>
+    <section data-wbp-slide data-slide-id="s1" data-layout="cover" data-zone="overview" data-transition="slide-left">
+      <div class="page ink">
+  <div class="spot" style="top:10px;left:720px;width:560px;height:560px;"></div>
+  <div class="spot pink" style="bottom:-120px;left:40px;width:460px;height:460px;"></div>
+  <div class="comic-head">
+    <div class="eyebrow"><span class="cn">SOFTWARE TEST PLAN · 真实项目联动版</span></div>
+    <div class="issue">CASE 01 / 造口手术后台管理系统</div>
+  </div>
+  <div class="grid2" style="align-items:center;gap:28px;flex:1;">
+    <div class="col" style="gap:14px;">
+      <div class="stamp cyan" style="align-self:flex-start;">8 STEPS + LIVE CASE!</div>
+      <h1 class="chapter-title" style="font-size:60px;line-height:1.1;">软件测试计划<br><span style="color:#FFD23F;">8 步照着写</span></h1>
+      <p style="font-size:20px;line-height:1.55;color:#D6E7FB;margin:0;">
+        先 → 然后 → 再然后 → 接着 → …… → 最后<br>
+        每一步 <strong style="color:#FFD23F;">左边填模板 · 右边联动真实系统</strong>
+      </p>
+      <div class="row" style="gap:10px;flex-wrap:wrap;">
+        <span class="capsule cyan">① 符合文档</span>
+        <span class="capsule pink">② 符合企业</span>
+        <span class="capsule yellow">③ 回答四个问题</span>
+      </div>
+      <div class="ink-bar" style="border-color:#00D4FF;box-shadow:5px 5px 0 #FF3B7F;">
+        依据《XXXXX系统测试计划》模板 · 9 章 / 13 表 / 3 附录
+      </div>
+    </div>
+    <div class="panel" style="background:#fff;padding:0;transform:rotate(1deg);">
+      <div class="win" style="border:none;box-shadow:none;height:100%;display:flex;flex-direction:column;">
+        <div class="win-bar"><b></b><b></b><b></b><span>http://localhost:8080/#/dashboard</span></div>
+        <div class="win-body" style="flex:1;">
+<div class="win-side">
+<div class="g">首页</div>
+<div class="m">Dashboard</div>
+<div class="g">系统管理</div>
+<div class="m">用户管理</div>
+<div class="m">医院管理</div>
+<div class="m">科室管理</div>
+<div class="m">护士管理</div>
+<div class="m">患者管理</div>
+<div class="m">家属管理</div>
+<div class="g">业务管理</div>
+<div class="m">随访记录</div>
+<div class="m">问卷管理</div>
+<div class="m">问题管理</div>
+<div class="g">消息管理</div>
+<div class="m">文章管理</div>
+<div class="m">活动管理</div>
+</div>
+          <div class="win-main" style="display:flex;flex-direction:column;justify-content:space-evenly;">
+            <div class="win-cards">
+              <div class="win-kpi"><strong>13</strong><span>真实模块</span></div>
+              <div class="win-kpi"><strong>9</strong><span>模板章节</span></div>
+              <div class="win-kpi"><strong>13</strong><span>规范表格</span></div>
+              <div class="win-kpi"><strong>5</strong><span>测试类型</span></div>
+            </div>
+            <div class="cover-chain">
+              <div class="chain-t">主业务链路（贯穿 8 步）</div>
+              <div class="chain-line">患者建档 → 随访记录 → 问卷提交</div>
+              <div class="chain-s">功能 · 性能 · 自动化 · 安全 · 兼容回归</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      <aside data-wbp-notes>这版把「先 → 然后 → 再然后」的 8 步写作顺序，与真实运行的造口手术后台管理系统（localhost:8080，13 个模块）逐项联动。左侧告诉学生翻到模板哪一章、填哪张表；右侧同步展示这个真实系统里对应的模块、字段、用例和指标，点击左侧任意一条即可联动查看。</aside>
+    </section>
+    <section data-wbp-slide data-slide-id="s2" data-dyn="roadmap" data-layout="bullets" data-zone="data" data-transition="slide-up">
+      <div class="page">
+<div class="comic-head">
+  <div class="eyebrow"><span class="cn">ROADMAP · 8 步写作路线</span></div>
+  <div class="issue">模板 9 章 / 13 表 / 3 附录</div>
+</div>
+<div class="title-row">
+  <h2 class="comic-title">路线图：8 步 × 真实系统联动</h2>
+  <div class="sub">每步只翻一章、填一张表，并联动真实系统</div>
+</div>
+<div class="rule"></div><div class="road-grid"><div class="road-card dyn-item on" data-step="0"><div class="road-no">1</div><div class="road-txt"><b>先</b><span>封面 + 第 1 章</span><small>填项目与背景</small></div></div><div class="road-card dyn-item" data-step="1"><div class="road-no">2</div><div class="road-txt"><b>然后</b><span>第 2 章 · 表 3</span><small>定目标与范围</small></div></div><div class="road-card dyn-item" data-step="2"><div class="road-no">3</div><div class="road-txt"><b>再然后</b><span>第 3 章 · 表 4</span><small>定质量达标线</small></div></div><div class="road-card dyn-item" data-step="3"><div class="road-no">4</div><div class="road-txt"><b>接着</b><span>第 4 章 · 表 5/6</span><small>定测试策略</small></div></div><div class="road-card dyn-item" data-step="4"><div class="road-no">5</div><div class="road-txt"><b>再接着</b><span>第 5 章 · 表 7–9</span><small>定环境与人员</small></div></div><div class="road-card dyn-item" data-step="5"><div class="road-no">6</div><div class="road-txt"><b>然后</b><span>第 6 章 · 表 10/11</span><small>定进度里程碑</small></div></div><div class="road-card dyn-item" data-step="6"><div class="road-no">7</div><div class="road-txt"><b>再然后</b><span>第 7–8 章 · 表 12/13</span><small>定管理与风险</small></div></div><div class="road-card dyn-item" data-step="7"><div class="road-no">8</div><div class="road-txt"><b>最后</b><span>第 9 章 · 附录 C</span><small>评审签认与自查</small></div></div></div><div class="road-detail"><div class="dyn-detail on" data-step="0"><span class="tag p">起点</span> <b>第 1 步 · 先：填项目与背景</b><span class="road-sep">→</span> 模板 <strong>封面 + 第 1 章</strong><span class="road-sep">｜</span> 系统联动 <strong>Dashboard / 登录页</strong>：确定系统名「造口手术后台管理系统」与提交人</div><div class="dyn-detail" data-step="1"><span class="tag p">Q1 测什么</span> <b>第 2 步 · 然后：定目标与范围</b><span class="road-sep">→</span> 模板 <strong>第 2 章 · 表 3</strong><span class="road-sep">｜</span> 系统联动 <strong>系统管理 6 模块</strong>：逐模块列纳入/不纳入，主链路为患者建档→随访→问卷</div><div class="dyn-detail" data-step="2"><span class="tag p">Q2 标准</span> <b>第 3 步 · 再然后：定质量达标线</b><span class="road-sep">→</span> 模板 <strong>第 3 章 · 表 4</strong><span class="road-sep">｜</span> 系统联动 <strong>登录 / 患者管理</strong>：登录≤2s、并发100错误率<1%、患者手机号脱敏</div><div class="dyn-detail" data-step="3"><span class="tag p">Q2 怎么测</span> <b>第 4 步 · 接着：定测试策略</b><span class="road-sep">→</span> 模板 <strong>第 4 章 · 表 5/6</strong><span class="road-sep">｜</span> 系统联动 <strong>随访记录 / 问卷管理</strong>：等价类边界值、JMeter并发、Selenium+接口回归、越权</div><div class="dyn-detail" data-step="4"><span class="tag p">Q3 谁来测</span> <b>第 5 步 · 再接着：定环境与人员</b><span class="road-sep">→</span> 模板 <strong>第 5 章 · 表 7–9</strong><span class="road-sep">｜</span> 系统联动 <strong>7 类角色 → 13 模块</strong>：测试环境 localhost:8080，5 类工具落到具体模块</div><div class="dyn-detail" data-step="5"><span class="tag p">Q4 何时完成</span> <b>第 6 步 · 然后：定进度里程碑</b><span class="road-sep">→</span> 模板 <strong>第 6 章 · 表 10/11</strong><span class="road-sep">｜</span> 系统联动 <strong>六阶段 → 五里程碑</strong>：需求评审→用例→功能→性能自动化→回归→报告签认</div><div class="dyn-detail" data-step="6"><span class="tag p">企业要求</span> <b>第 7 步 · 再然后：定管理与风险</b><span class="road-sep">→</span> 模板 <strong>第 7–8 章 · 表 12/13</strong><span class="road-sep">｜</span> 系统联动 <strong>缺陷 / 变更 / 风险</strong>：6 项交付物、缺陷六步流转、变更单、四类风险</div><div class="dyn-detail" data-step="7"><span class="tag p">交卷</span> <b>第 8 步 · 最后：评审签认与自查</b><span class="road-sep">→</span> 模板 <strong>第 9 章 · 附录 C</strong><span class="road-sep">｜</span> 系统联动 <strong>四方签字 + 4 项自查</strong>：占位符清零、指标可量化、准入准出可判定、依赖确认</div></div>
+</div>
+      <aside data-wbp-notes>整份计划的写作顺序一览。每前进一步，右侧同步点亮造口手术后台管理系统里对应的模块，说明这一步要落到哪些真实功能、指标或交付物。自动轮播，也可点击任意步骤停下来讲解。</aside>
+    </section>
+    <section data-wbp-slide data-slide-id="s3" data-dyn="linked" data-layout="bullets" data-zone="data" data-transition="zoom">
+      <div class="page">
+<div class="comic-head">
+  <div class="eyebrow"><span class="cn">STEP 01 · 先</span></div>
+  <div class="issue">模板 封面 + 第 1 章 · 表 1 / 表 2</div>
+</div>
+<div class="title-row">
+  <h2 class="comic-title">先：填封面与「概述」</h2>
+  <div class="sub">把项目名称、身份、目的、依据立住</div>
+</div>
+<div class="rule"></div><div class="grid2 link-grid"><div class="panel cyan-top"><h3>① 翻到模板，按顺序填</h3><div class="fill-list">
+<div class="fill-item dyn-item on" data-step="0"><b>封面 + 修订记录</b><span>系统名称、学号、姓名、班级、版本 V1.0、日期</span></div>
+<div class="fill-item dyn-item" data-step="1"><b>1.1 编写目的</b><span>一句话：为本次系统测试提供范围、方法、资源与进度基线</span></div>
+<div class="fill-item dyn-item" data-step="2"><b>1.2 / 1.3 背景与适用范围</b><span>项目来源、面向谁、适用系统测试与验收测试</span></div>
+<div class="fill-item dyn-item" data-step="3"><b>表 1 术语 · 表 2 参考资料</b><span>术语表 + 需求规格说明书、接口文档、GB/T 25000.51</span></div>
+</div></div>
+<div class="panel yellow-top"><h3>② 联动真实系统：造口手术后台管理系统</h3><div class="win"><div class="win-bar"><b></b><b></b><b></b><span>http://localhost:8080/#/dashboard</span></div><div class="win-body">
+<div class="win-side">
+<div class="g">首页</div>
+<div class="m data-step="0"">Dashboard</div>
+<div class="g">系统管理</div>
+<div class="m data-step="2"">用户管理</div>
+<div class="m">医院管理</div>
+<div class="m">科室管理</div>
+<div class="m">护士管理</div>
+<div class="m">患者管理</div>
+<div class="m">家属管理</div>
+<div class="g">业务管理</div>
+<div class="m data-step="2"">随访记录</div>
+<div class="m">问卷管理</div>
+<div class="m">问题管理</div>
+<div class="g">消息管理</div>
+<div class="m">文章管理</div>
+<div class="m">活动管理</div>
+</div>
+<div class="win-main"><div class="sys-detail dyn-detail on" data-step="0">
+<div class="sys-h"><span class="sys-badge">STEP 01</span><b>登录页 → 项目身份</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>系统名称</b>：造口手术后台管理系统</div>
+<div class="sys-line"><b>访问地址</b>：http://localhost:8080/#/login</div>
+<div class="sys-line"><b>提交人</b>：学号 - 姓名　|　<b>版本</b>：V1.0</div>
+<div class="sys-line"><b>文件名</b>：XXXXX系统测试计划 -学号-姓名.docx</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="1">
+<div class="sys-h"><span class="sys-badge">STEP 01</span><b>首页 Dashboard → 编写目的</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>页面</b>：Dashboard 首页（数据概览）</div>
+<div class="sys-line"><b>目的</b>：指导 13 个模块的功能 / 性能 / 自动化 / 安全测试</div>
+<div class="sys-line"><b>定位</b>：作为测试执行与评审的管理基线</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="2">
+<div class="sys-h"><span class="sys-badge">STEP 01</span><b>左侧菜单树 → 适用范围</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>首页</b>：Dashboard</div>
+<div class="sys-line"><b>系统管理</b>：用户 / 医院 / 科室 / 护士 / 患者 / 家属</div>
+<div class="sys-line"><b>业务管理</b>：随访记录 / 问卷 / 问题</div>
+<div class="sys-line"><b>消息管理</b>：文章 / 活动　共 13 个模块</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="3">
+<div class="sys-h"><span class="sys-badge">STEP 01</span><b>术语与参考资料 → 依据</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>业务术语</b>：患者、随访记录、问卷、医护角色</div>
+<div class="sys-line"><b>技术术语</b>：Vue + Element UI、hash 路由</div>
+<div class="sys-line"><b>参考资料</b>：《需求规格说明书》《接口文档》</div>
+<div class="sys-line"><b>标准</b>：GB/T 25000.51-2016</div>
+</div></div></div>
+</div></div></div></div><div class="ink-bar"><strong>企业卡点与评分点</strong>：封面信息、版本、日期与文件名保持一致；参考资料必须写真实文档名，不能留「【待补充】」。</div>
+</div>
+      <aside data-wbp-notes>第一步把项目身份立住：点击左侧任意一条，右侧系统窗口会同步显示对应的真实信息——登录页的项目名称、首页的编写目的、13 个模块的适用范围、以及术语与参考资料。</aside>
+    </section>
+    <section data-wbp-slide data-slide-id="s4" data-dyn="linked" data-layout="bullets" data-zone="data" data-transition="slide-left">
+      <div class="page">
+<div class="comic-head">
+  <div class="eyebrow"><span class="cn">STEP 02 · 然后</span></div>
+  <div class="issue">模板 第 2 章 · 表 3</div>
+</div>
+<div class="title-row">
+  <h2 class="comic-title">然后：写「目标与范围」</h2>
+  <div class="sub">回答问题 ①：到底测什么、不测什么</div>
+</div>
+<div class="rule"></div><div class="grid2 link-grid"><div class="panel cyan-top"><h3>① 翻到模板，按顺序填</h3><div class="fill-list">
+<div class="fill-item dyn-item on" data-step="0"><b>2.1 测试目标</b><span>3–4 条可量化指标，如「高优先级用例执行率 100%」</span></div>
+<div class="fill-item dyn-item" data-step="1"><b>2.2 测试对象</b><span>按模块逐一列出功能点，不写「全部功能」</span></div>
+<div class="fill-item dyn-item" data-step="2"><b>表 3 测试范围界定</b><span>每行写：纳入 / 不纳入 + 对应模块 + 原因</span></div>
+<div class="fill-item dyn-item" data-step="3"><b>2.4 假设与约束</b><span>环境到位时间、数据准备、人员投入等前提</span></div>
+</div></div>
+<div class="panel yellow-top"><h3>② 联动真实系统：造口手术后台管理系统</h3><div class="win"><div class="win-bar"><b></b><b></b><b></b><span>http://localhost:8080/#/dashboard</span></div><div class="win-body">
+<div class="win-side">
+<div class="g">首页</div>
+<div class="m">Dashboard</div>
+<div class="g">系统管理</div>
+<div class="m data-step="0"">用户管理</div>
+<div class="m data-step="1"">医院管理</div>
+<div class="m">科室管理</div>
+<div class="m">护士管理</div>
+<div class="m data-step="1"">患者管理</div>
+<div class="m data-step="1"">家属管理</div>
+<div class="g">业务管理</div>
+<div class="m data-step="2"">随访记录</div>
+<div class="m data-step="2"">问卷管理</div>
+<div class="m data-step="2"">问题管理</div>
+<div class="g">消息管理</div>
+<div class="m data-step="2"">文章管理</div>
+<div class="m data-step="2"">活动管理</div>
+</div>
+<div class="win-main"><div class="sys-detail dyn-detail on" data-step="0">
+<div class="sys-h"><span class="sys-badge">Q1 · 测什么</span><b>系统 KPI → 量化目标</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>核心流程</b>：建档→随访→问卷通过率 100%</div>
+<div class="sys-line"><b>覆盖</b>：13 个模块功能点 100% 覆盖</div>
+<div class="sys-line"><b>缺陷</b>：致命 / 严重级缺陷清零</div>
+<div class="sys-line"><b>高优先级用例</b>：执行率 100%</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="1">
+<div class="sys-h"><span class="sys-badge">Q1 · 测什么</span><b>系统管理 → 测试对象（6 模块）</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>用户管理</b>：账号增删改查、角色权限</div>
+<div class="sys-line"><b>医院 / 科室 / 护士</b>：基础数据维护与关联</div>
+<div class="sys-line"><b>患者管理</b>：建档、编辑、查询、状态</div>
+<div class="sys-line"><b>家属管理</b>：与患者绑定关系</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="2">
+<div class="sys-h"><span class="sys-badge">Q1 · 测什么</span><b>表 3 落点 → 纳入与不纳入</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>纳入</b>：随访记录 / 问卷管理 / 问题管理</div>
+<div class="sys-line"><b>纳入</b>：文章管理 / 活动管理</div>
+<div class="sys-line"><b>不纳入</b>：第三方短信通道（外部供应商负责）</div>
+<div class="sys-line"><b>写法</b>：逐行写「模块 + 纳入/不纳入 + 原因」</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="3">
+<div class="sys-h"><span class="sys-badge">Q1 · 测什么</span><b>主链路 → 假设与约束</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>主链路</b>：患者建档 → 随访记录 → 问卷提交</div>
+<div class="sys-line"><b>前提</b>：localhost:8080 测试环境可用</div>
+<div class="sys-line"><b>数据</b>：预置医院 / 科室 / 护士基础数据</div>
+<div class="sys-line"><b>约束</b>：独立测试库，不操作生产数据</div>
+</div></div></div>
+</div></div></div></div><div class="ink-bar"><strong>企业卡点与评分点</strong>：边界不写清，后期需求变更必扯皮；「不纳入」项必须写明原因与责任方。</div>
+</div>
+      <aside data-wbp-notes>第二步回答「测什么」。左侧 4 条对应右侧 4 组真实模块联动：量化目标、系统管理 6 模块、业务与消息管理 5 模块及不纳入项、主链路与前提假设。</aside>
+    </section>
+    <section data-wbp-slide data-slide-id="s5" data-dyn="linked" data-layout="bullets" data-zone="data" data-transition="slide-up">
+      <div class="page">
+<div class="comic-head">
+  <div class="eyebrow"><span class="cn">STEP 03 · 再然后</span></div>
+  <div class="issue">模板 第 3 章 · 表 4</div>
+</div>
+<div class="title-row">
+  <h2 class="comic-title">再然后：写「质量要求」</h2>
+  <div class="sub">先把达标线钉死，后面才有判定依据</div>
+</div>
+<div class="rule"></div><div class="grid2 link-grid"><div class="panel cyan-top"><h3>① 翻到模板，按顺序填</h3><div class="fill-list">
+<div class="fill-item dyn-item on" data-step="0"><b>3.1 测试依据</b><span>需求规格说明书、设计文档、国标与行业规范</span></div>
+<div class="fill-item dyn-item" data-step="1"><b>表 4 功能与性能验收指标</b><span>功能 / 性能 / 安全 / 易用 / 兼容 / 可靠 / 可维护</span></div>
+<div class="fill-item dyn-item" data-step="2"><b>每项指标写法</b><span>指标名 + 数值阈值 + 测试方法 + 判定口径</span></div>
+<div class="fill-item dyn-item" data-step="3"><b>3.3 缺陷等级与准出判定</b><span>致命 / 严重 / 一般 / 轻微四级 + 各级处理要求</span></div>
+</div></div>
+<div class="panel yellow-top"><h3>② 联动真实系统：造口手术后台管理系统</h3><div class="win"><div class="win-bar"><b></b><b></b><b></b><span>http://localhost:8080/#/dashboard</span></div><div class="win-body">
+<div class="win-side">
+<div class="g">首页</div>
+<div class="m">Dashboard</div>
+<div class="g">系统管理</div>
+<div class="m data-step="2"">用户管理</div>
+<div class="m">医院管理</div>
+<div class="m">科室管理</div>
+<div class="m">护士管理</div>
+<div class="m data-step="1"">患者管理</div>
+<div class="m">家属管理</div>
+<div class="g">业务管理</div>
+<div class="m data-step="0"">随访记录</div>
+<div class="m">问卷管理</div>
+<div class="m">问题管理</div>
+<div class="g">消息管理</div>
+<div class="m">文章管理</div>
+<div class="m">活动管理</div>
+</div>
+<div class="win-main"><div class="sys-detail dyn-detail on" data-step="0">
+<div class="sys-h"><span class="sys-badge">达标线</span><b>依据 → 对应真实模块</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>需求规格</b>：患者建档、随访记录、问卷字段</div>
+<div class="sys-line"><b>接口文档</b>：登录、列表查询、表单提交</div>
+<div class="sys-line"><b>国标</b>：GB/T 25000.51-2016 质量特性</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="1">
+<div class="sys-h"><span class="sys-badge">达标线</span><b>表 4 指标 → 真实数值</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>功能</b>：13 模块核心流程通过率 100%</div>
+<div class="sys-line"><b>性能</b>：登录响应 ≤ 2s</div>
+<div class="sys-line"><b>并发</b>：100 用户并发错误率 &lt; 1%</div>
+<div class="sys-line"><b>兼容</b>：Chrome / Edge 主流版本正常</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="2">
+<div class="sys-h"><span class="sys-badge">达标线</span><b>患者管理 → 安全指标</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>脱敏</b>：患者手机号、身份证号脱敏展示</div>
+<div class="sys-line"><b>权限</b>：非授权角色不可查看患者详情</div>
+<div class="sys-line"><b>写法</b>：指标名 + 阈值 + 方法 + 判定口径</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="3">
+<div class="sys-h"><span class="sys-badge">达标线</span><b>缺陷四级 → 准出判定</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>致命</b>：系统不可用 / 数据丢失 → 立即停测</div>
+<div class="sys-line"><b>严重</b>：主链路中断 → 必须关闭</div>
+<div class="sys-line"><b>一般 / 轻微</b>：遗留需有修复计划</div>
+<div class="sys-line"><b>准出</b>：致命与严重级全部关闭</div>
+</div></div></div>
+</div></div></div></div><div class="ink-bar"><strong>企业卡点与评分点</strong>：所有指标必须可量化、可验证；写「速度快、界面友好」一律判不合格。</div>
+</div>
+      <aside data-wbp-notes>第三步定义「做到什么程度算过」。右侧把表 4 的每一项质量指标都绑定到真实模块的真实数值，学生可直接对照替换。</aside>
+    </section>
+    <section data-wbp-slide data-slide-id="s6" data-dyn="linked" data-layout="bullets" data-zone="logic" data-transition="zoom">
+      <div class="page">
+<div class="comic-head">
+  <div class="eyebrow"><span class="cn">STEP 04 · 接着</span></div>
+  <div class="issue">模板 第 4 章 · 表 5 / 表 6</div>
+</div>
+<div class="title-row">
+  <h2 class="comic-title">接着：写「测试策略」</h2>
+  <div class="sub">回答问题 ②：用什么方法测、何时开始与结束</div>
+</div>
+<div class="rule"></div><div class="grid2 link-grid"><div class="panel cyan-top"><h3>① 翻到模板，按顺序填</h3><div class="fill-list">
+<div class="fill-item dyn-item on" data-step="0"><b>4.1 总体策略</b><span>风险驱动、分层验证：先功能后性能与自动化</span></div>
+<div class="fill-item dyn-item" data-step="1"><b>表 5 功能与性能方法</b><span>功能、性能逐行写测试方法、工具与责任分工</span></div>
+<div class="fill-item dyn-item" data-step="2"><b>表 5 自动化 / 4.3 回归</b><span>写清哪些高频模块做自动化、何时回归</span></div>
+<div class="fill-item dyn-item" data-step="3"><b>表 5 安全兼容 + 表 6 准入准出</b><span>安全、兼容回归 + 准入 3 项、准出 5 项</span></div>
+</div></div>
+<div class="panel yellow-top"><h3>② 联动真实系统：造口手术后台管理系统</h3><div class="win"><div class="win-bar"><b></b><b></b><b></b><span>http://localhost:8080/#/dashboard</span></div><div class="win-body">
+<div class="win-side">
+<div class="g">首页</div>
+<div class="m">Dashboard</div>
+<div class="g">系统管理</div>
+<div class="m data-step="3"">用户管理</div>
+<div class="m">医院管理</div>
+<div class="m">科室管理</div>
+<div class="m">护士管理</div>
+<div class="m data-step="1"">患者管理</div>
+<div class="m">家属管理</div>
+<div class="g">业务管理</div>
+<div class="m data-step="1"">随访记录</div>
+<div class="m data-step="0"">问卷管理</div>
+<div class="m">问题管理</div>
+<div class="g">消息管理</div>
+<div class="m">文章管理</div>
+<div class="m">活动管理</div>
+</div>
+<div class="win-main"><div class="sys-detail dyn-detail on" data-step="0">
+<div class="sys-h"><span class="sys-badge">Q2 · 怎么测</span><b>主链路 → 分层验证</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>第 1 层</b>：13 模块功能测试先跑通</div>
+<div class="sys-line"><b>第 2 层</b>：登录 / 随访并发性能验证</div>
+<div class="sys-line"><b>第 3 层</b>：自动化回归 + 安全兼容</div>
+<div class="sys-line"><b>链路</b>：患者建档 → 随访记录 → 问卷提交</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="1">
+<div class="sys-h"><span class="sys-badge">Q2 · 怎么测</span><b>患者 / 随访 → 功能与性能</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>功能</b>：患者管理 — 等价类 / 边界值</div>
+<div class="sys-line"><b>性能</b>：登录与随访提交 — JMeter 并发</div>
+<div class="sys-line"><b>用例</b>：手机号格式、必填项、超长输入</div>
+<div class="sys-line"><b>指标</b>：≤2s、100 并发错误率 &lt;1%</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="2">
+<div class="sys-h"><span class="sys-badge">Q2 · 怎么测</span><b>高频模块 → 自动化回归</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>接口</b>：Postman 校验建档 / 随访 / 问卷</div>
+<div class="sys-line"><b>UI</b>：Selenium 跑主链路回归</div>
+<div class="sys-line"><b>触发</b>：每日构建后 + 缺陷修复后回归</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="3">
+<div class="sys-h"><span class="sys-badge">Q2 · 怎么测</span><b>患者数据 → 安全与准入准出</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>安全</b>：患者脱敏展示、越权访问检查</div>
+<div class="sys-line"><b>兼容</b>：Chrome / Edge 多浏览器</div>
+<div class="sys-line"><b>表 6</b>：准入 3 项、准出 5 项组合条件</div>
+<div class="sys-line"><b>卡点</b>：致命严重未关闭不得准出</div>
+</div></div></div>
+</div></div></div></div><div class="ink-bar"><strong>企业卡点与评分点</strong>：准入 3 项、准出 5 项缺一不可；致命/严重缺陷未关闭，不得进入准出评审。</div>
+</div>
+      <aside data-wbp-notes>第四步回答「怎么测」。右侧逐条联动五类测试：功能对患者管理，性能对登录与随访提交，自动化对主链路，安全对患者脱敏与越权，最后落到准入准出。</aside>
+    </section>
+    <section data-wbp-slide data-slide-id="s7" data-dyn="linked" data-layout="bullets" data-zone="logic" data-transition="slide-left">
+      <div class="page">
+<div class="comic-head">
+  <div class="eyebrow"><span class="cn">STEP 05 · 再接着</span></div>
+  <div class="issue">模板 第 5 章 · 表 7 / 表 8 / 表 9</div>
+</div>
+<div class="title-row">
+  <h2 class="comic-title">再接着：写「环境与资源」</h2>
+  <div class="sub">回答问题 ③：在哪测、用什么、谁来做</div>
+</div>
+<div class="rule"></div><div class="grid2 link-grid"><div class="panel cyan-top"><h3>① 翻到模板，按顺序填</h3><div class="fill-list">
+<div class="fill-item dyn-item on" data-step="0"><b>表 7 测试环境规划</b><span>开发 / 测试 / 预发 / 生产镜像：软硬件、数据库、版本</span></div>
+<div class="fill-item dyn-item" data-step="1"><b>表 8 测试工具与平台</b><span>接口、性能、自动化、缺陷管理、用例管理工具</span></div>
+<div class="fill-item dyn-item" data-step="2"><b>表 9 组织与职责分工</b><span>角色、人数、负责模块、投入方式</span></div>
+<div class="fill-item dyn-item" data-step="3"><b>5.4 培训与准备</b><span>业务培训、环境搭建与账号权限准备</span></div>
+</div></div>
+<div class="panel yellow-top"><h3>② 联动真实系统：造口手术后台管理系统</h3><div class="win"><div class="win-bar"><b></b><b></b><b></b><span>http://localhost:8080/#/dashboard</span></div><div class="win-body">
+<div class="win-side">
+<div class="g">首页</div>
+<div class="m">Dashboard</div>
+<div class="g">系统管理</div>
+<div class="m data-step="3"">用户管理</div>
+<div class="m data-step="0"">医院管理</div>
+<div class="m data-step="0"">科室管理</div>
+<div class="m data-step="0"">护士管理</div>
+<div class="m data-step="2"">患者管理</div>
+<div class="m">家属管理</div>
+<div class="g">业务管理</div>
+<div class="m data-step="1"">随访记录</div>
+<div class="m">问卷管理</div>
+<div class="m">问题管理</div>
+<div class="g">消息管理</div>
+<div class="m">文章管理</div>
+<div class="m">活动管理</div>
+</div>
+<div class="win-main"><div class="sys-detail dyn-detail on" data-step="0">
+<div class="sys-h"><span class="sys-badge">Q3 · 谁来测</span><b>表 7 → 测试环境实况</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>访问地址</b>：http://localhost:8080</div>
+<div class="sys-line"><b>技术栈</b>：Vue + Element UI（hash 路由）</div>
+<div class="sys-line"><b>数据库</b>：独立测试库，预置医院/科室/护士数据</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="1">
+<div class="sys-h"><span class="sys-badge">Q3 · 谁来测</span><b>表 8 → 五类工具落点</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>Postman</b>：接口与字段校验</div>
+<div class="sys-line"><b>JMeter</b>：登录 / 随访并发</div>
+<div class="sys-line"><b>Selenium</b>：主链路 UI 回归</div>
+<div class="sys-line"><b>缺陷 / 用例平台</b>：过程留痕</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="2">
+<div class="sys-h"><span class="sys-badge">Q3 · 谁来测</span><b>表 9 → 7 类角色 → 13 模块</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>功能测试</b>：13 个模块全覆盖</div>
+<div class="sys-line"><b>性能 / 自动化</b>：登录、随访、主链路</div>
+<div class="sys-line"><b>安全 / DBA</b>：患者数据与权限</div>
+<div class="sys-line"><b>业务专家</b>：随访与问卷业务规则</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="3">
+<div class="sys-h"><span class="sys-badge">Q3 · 谁来测</span><b>5.4 → 账号与权限准备</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>角色账号</b>：管理员 / 护士 / 患者 / 家属</div>
+<div class="sys-line"><b>权限验证</b>：不同角色可见菜单不同</div>
+<div class="sys-line"><b>培训</b>：造口手术随访业务流程讲解</div>
+</div></div></div>
+</div></div></div></div><div class="ink-bar"><strong>企业卡点与评分点</strong>：角色要落到人数与姓名占位，工具写具体名称；环境版本号与数据库初始化方式必须写明。</div>
+</div>
+      <aside data-wbp-notes>第五步回答「谁来测」。右侧把环境、工具、7 类角色逐一映射到真实 13 个模块与账号权限，学生照着填表 7、8、9。</aside>
+    </section>
+    <section data-wbp-slide data-slide-id="s8" data-dyn="linked" data-layout="bullets" data-zone="logic" data-transition="slide-up">
+      <div class="page">
+<div class="comic-head">
+  <div class="eyebrow"><span class="cn">STEP 06 · 然后</span></div>
+  <div class="issue">模板 第 6 章 · 表 10 / 表 11 · 附录 A/B</div>
+</div>
+<div class="title-row">
+  <h2 class="comic-title">然后：写「进度与里程碑」</h2>
+  <div class="sub">回答问题 ④：分几段、何时交付、卡在哪</div>
+</div>
+<div class="rule"></div><div class="grid2 link-grid"><div class="panel cyan-top"><h3>① 翻到模板，按顺序填</h3><div class="fill-list">
+<div class="fill-item dyn-item on" data-step="0"><b>表 10 阶段 1–2</b><span>需求与计划、用例设计：起止日期、责任人、交付物</span></div>
+<div class="fill-item dyn-item" data-step="1"><b>表 10 阶段 3–4</b><span>功能执行、性能/自动化/安全：任务与执行记录</span></div>
+<div class="fill-item dyn-item" data-step="2"><b>表 10 阶段 5–6</b><span>缺陷回归、报告签认：关闭标准与归档</span></div>
+<div class="fill-item dyn-item" data-step="3"><b>表 11 / 6.3 / 附录 A/B</b><span>五里程碑、关键路径与依赖、工时与跟踪表</span></div>
+</div></div>
+<div class="panel yellow-top"><h3>② 联动真实系统：造口手术后台管理系统</h3><div class="win"><div class="win-bar"><b></b><b></b><b></b><span>http://localhost:8080/#/dashboard</span></div><div class="win-body">
+<div class="win-side">
+<div class="g">首页</div>
+<div class="m data-step="3"">Dashboard</div>
+<div class="g">系统管理</div>
+<div class="m">用户管理</div>
+<div class="m">医院管理</div>
+<div class="m">科室管理</div>
+<div class="m">护士管理</div>
+<div class="m">患者管理</div>
+<div class="m">家属管理</div>
+<div class="g">业务管理</div>
+<div class="m">随访记录</div>
+<div class="m">问卷管理</div>
+<div class="m data-step="0"">问题管理</div>
+<div class="g">消息管理</div>
+<div class="m data-step="1"">文章管理</div>
+<div class="m data-step="2"">活动管理</div>
+</div>
+<div class="win-main"><div class="sys-detail dyn-detail on" data-step="0">
+<div class="sys-h"><span class="sys-badge">Q4 · 何时完成</span><b>M1 / M2 → 计划与用例</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>M1</b>：测试计划评审通过（13 模块范围）</div>
+<div class="sys-line"><b>M2</b>：用例评审通过（患者 / 随访 / 问卷）</div>
+<div class="sys-line"><b>交付</b>：计划 V1.0、测试用例集</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="1">
+<div class="sys-h"><span class="sys-badge">Q4 · 何时完成</span><b>M3 / M4 → 执行与指标</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>M3</b>：13 模块核心流程全部通过</div>
+<div class="sys-line"><b>M4</b>：登录≤2s、100 并发达标、自动化跑通</div>
+<div class="sys-line"><b>交付</b>：执行记录、性能报告</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="2">
+<div class="sys-h"><span class="sys-badge">Q4 · 何时完成</span><b>M5 → 回归与签认</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>M5</b>：致命/严重缺陷清零，回归通过</div>
+<div class="sys-line"><b>交付</b>：缺陷清单、系统测试报告</div>
+<div class="sys-line"><b>归档</b>：四方评审签认</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="3">
+<div class="sys-h"><span class="sys-badge">Q4 · 何时完成</span><b>关键路径 → 外部依赖</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>路径</b>：环境 → 用例 → 功能 → 性能 → 回归 → 报告</div>
+<div class="sys-line"><b>依赖</b>：localhost:8080 环境、接口、账号</div>
+<div class="sys-line"><b>附录 A/B</b>：工时估算 + 进度跟踪表</div>
+</div></div></div>
+</div></div></div></div><div class="ink-bar"><strong>企业卡点与评分点</strong>：测试环境、接口、账号等外部依赖必须书面确认并写明责任人，否则进度不可控。</div>
+</div>
+      <aside data-wbp-notes>第六步回答「何时完成」。右侧把六阶段和五个里程碑绑定到真实系统工作项：13 模块用例、主链路功能、登录并发、回归与报告签认。</aside>
+    </section>
+    <section data-wbp-slide data-slide-id="s9" data-dyn="linked" data-layout="bullets" data-zone="logic" data-transition="zoom">
+      <div class="page">
+<div class="comic-head">
+  <div class="eyebrow"><span class="cn">STEP 07 · 再然后</span></div>
+  <div class="issue">模板 第 7–8 章 · 表 12 / 表 13</div>
+</div>
+<div class="title-row">
+  <h2 class="comic-title">再然后：写「管理与风险」</h2>
+  <div class="sub">交付物、缺陷、变更、沟通、风险全部闭环</div>
+</div>
+<div class="rule"></div><div class="grid2 link-grid"><div class="panel cyan-top"><h3>① 翻到模板，按顺序填</h3><div class="fill-list">
+<div class="fill-item dyn-item on" data-step="0"><b>表 12 交付物清单</b><span>计划 / 用例 / 执行记录 / 缺陷清单 / 性能报告 / 测试报告</span></div>
+<div class="fill-item dyn-item" data-step="1"><b>7.2 缺陷管理流程</b><span>新建 → 分派 → 修复 → 验证 → 关闭（六步流转）</span></div>
+<div class="fill-item dyn-item" data-step="2"><b>7.3 / 7.4 变更与沟通</b><span>变更单闭环；每日站会、周报、风险升级路径</span></div>
+<div class="fill-item dyn-item" data-step="3"><b>表 13 风险识别与应对</b><span>六类风险：触发条件、影响、应对措施、责任人</span></div>
+</div></div>
+<div class="panel yellow-top"><h3>② 联动真实系统：造口手术后台管理系统</h3><div class="win"><div class="win-bar"><b></b><b></b><b></b><span>http://localhost:8080/#/dashboard</span></div><div class="win-body">
+<div class="win-side">
+<div class="g">首页</div>
+<div class="m">Dashboard</div>
+<div class="g">系统管理</div>
+<div class="m">用户管理</div>
+<div class="m">医院管理</div>
+<div class="m">科室管理</div>
+<div class="m">护士管理</div>
+<div class="m data-step="1"">患者管理</div>
+<div class="m">家属管理</div>
+<div class="g">业务管理</div>
+<div class="m data-step="2"">随访记录</div>
+<div class="m data-step="0"">问卷管理</div>
+<div class="m">问题管理</div>
+<div class="g">消息管理</div>
+<div class="m">文章管理</div>
+<div class="m">活动管理</div>
+</div>
+<div class="win-main"><div class="sys-detail dyn-detail on" data-step="0">
+<div class="sys-h"><span class="sys-badge">企业闭环</span><b>表 12 → 6 项交付物</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>测试计划</b>：对应 13 模块范围与 8 步</div>
+<div class="sys-line"><b>测试用例</b>：覆盖患者 / 随访 / 问卷等</div>
+<div class="sys-line"><b>执行记录 / 缺陷清单 / 性能报告 / 测试报告</b></div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="1">
+<div class="sys-h"><span class="sys-badge">企业闭环</span><b>真实缺陷 → 六步流转</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>样例</b>：患者管理手机号未按脱敏展示</div>
+<div class="sys-line"><b>流转</b>：新建 → 分派 → 修复 → 复测 → 关闭</div>
+<div class="sys-line"><b>留痕</b>：截图、接口、复测结果</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="2">
+<div class="sys-h"><span class="sys-badge">企业闭环</span><b>真实变更 → 变更单闭环</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>样例</b>：随访记录新增「造口类型」字段</div>
+<div class="sys-line"><b>流程</b>：提变更单 → 评估 → 更新用例 → 执行</div>
+<div class="sys-line"><b>沟通</b>：每日站会 + 周报 + 风险升级</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="3">
+<div class="sys-h"><span class="sys-badge">企业闭环</span><b>表 13 → 风险三件套</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>环境延期</b>：预案 + 责任人</div>
+<div class="sys-line"><b>需求变更</b>：变更单控制</div>
+<div class="sys-line"><b>数据不足 / 人员请假</b>：预置数据 + 备份人</div>
+<div class="sys-line"><b>写法</b>：触发条件 + 应对措施 + 责任人</div>
+</div></div></div>
+</div></div></div></div><div class="ink-bar"><strong>企业卡点与评分点</strong>：风险不能只列名字，必须有「触发条件 + 应对措施 + 责任人」三件套。</div>
+</div>
+      <aside data-wbp-notes>第七步补齐企业过程管控。右侧用真实系统里的缺陷样例、变更样例和风险条目，说明表 12 与表 13 怎么填。</aside>
+    </section>
+    <section data-wbp-slide data-slide-id="s10" data-dyn="linked" data-layout="cta" data-zone="next" data-transition="slide-left">
+      <div class="page">
+<div class="comic-head">
+  <div class="eyebrow"><span class="cn">STEP 08 · 最后</span></div>
+  <div class="issue">模板 第 9 章 · 附录 C</div>
+</div>
+<div class="title-row">
+  <h2 class="comic-title">最后：评审签认 + 交卷自查</h2>
+  <div class="sub">签字齐全、四项核对通过，才算真正写完</div>
+</div>
+<div class="rule"></div><div class="grid2 link-grid"><div class="panel cyan-top"><h3>① 翻到模板，按顺序填</h3><div class="fill-list">
+<div class="fill-item dyn-item on" data-step="0"><b>第 9 章 计划评审与批准</b><span>评审日期、评审结论、遗留问题与处理意见</span></div>
+<div class="fill-item dyn-item" data-step="1"><b>附录 C 评审与签认记录</b><span>产品 / 开发 / 测试 / 项目经理四方签字</span></div>
+<div class="fill-item dyn-item" data-step="2"><b>自查 ①②</b><span>占位符清零；指标可量化</span></div>
+<div class="fill-item dyn-item" data-step="3"><b>自查 ③④</b><span>准入准出可判定；依赖书面确认</span></div>
+</div></div>
+<div class="panel yellow-top"><h3>② 联动真实系统：造口手术后台管理系统</h3><div class="win"><div class="win-bar"><b></b><b></b><b></b><span>http://localhost:8080/#/dashboard</span></div><div class="win-body">
+<div class="win-side">
+<div class="g">首页</div>
+<div class="m data-step="0"">Dashboard</div>
+<div class="g">系统管理</div>
+<div class="m data-step="2"">用户管理</div>
+<div class="m">医院管理</div>
+<div class="m">科室管理</div>
+<div class="m">护士管理</div>
+<div class="m">患者管理</div>
+<div class="m">家属管理</div>
+<div class="g">业务管理</div>
+<div class="m data-step="3"">随访记录</div>
+<div class="m">问卷管理</div>
+<div class="m">问题管理</div>
+<div class="g">消息管理</div>
+<div class="m">文章管理</div>
+<div class="m">活动管理</div>
+</div>
+<div class="win-main"><div class="sys-detail dyn-detail on" data-step="0">
+<div class="sys-h"><span class="sys-badge">交卷自查</span><b>评审范围 → 13 个模块</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>评审对象</b>：系统管理 / 业务管理 / 消息管理</div>
+<div class="sys-line"><b>评审内容</b>：范围、指标、策略、进度与依赖</div>
+<div class="sys-line"><b>结论</b>：通过 / 有条件通过 / 不通过</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="1">
+<div class="sys-h"><span class="sys-badge">交卷自查</span><b>附录 C → 四方签认</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>产品</b>：确认需求与范围</div>
+<div class="sys-line"><b>开发</b>：确认接口与环境支持</div>
+<div class="sys-line"><b>测试 / 项目经理</b>：确认资源与进度</div>
+<div class="sys-line"><b>签认后</b>：计划成为基线，变更走变更单</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="2">
+<div class="sys-h"><span class="sys-badge">交卷自查</span><b>自查 ①② → 现场核对</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>占位符</b>：【N】【待补充】全部替换</div>
+<div class="sys-line"><b>系统名</b>：造口手术后台管理系统（非 XXXXX）</div>
+<div class="sys-line"><b>指标</b>：≤2s、100 并发、脱敏，均有数值</div>
+</div></div>
+<div class="sys-detail dyn-detail" data-step="3">
+<div class="sys-h"><span class="sys-badge">交卷自查</span><b>自查 ③④ → 现场核对</b></div>
+<div class="sys-lines">
+<div class="sys-line"><b>准入准出</b>：致命严重清零可直接验真</div>
+<div class="sys-line"><b>依赖</b>：localhost:8080、接口、账号有责任人</div>
+<div class="sys-line"><b>文件名</b>：XXXXX系统测试计划 -学号-姓名.docx</div>
+</div></div></div>
+</div></div></div></div><div class="ink-bar"><strong>企业卡点与评分点</strong>：文件名按「XXXXX系统测试计划 -学号-姓名.docx」提交，封面信息与文件名保持一致。</div>
+</div>
+      <aside data-wbp-notes>最后一步：完成四方签认（附录 C），并按四项自查逐条核对真实系统里的占位符、指标、准入准出与依赖是否全部落实。</aside>
+    </section>
+  </main>
+  <script>
+(function () {
+  if (!document.querySelector('.mermaid') || window.__mermaidLoaded) return;
+  window.__mermaidLoaded = true;
+  function fallback() {
+    document.querySelectorAll('.mermaid').forEach(function (el) {
+      if (el.getAttribute('data-mermaid-done')) return;
+      var pre = document.createElement('pre'), code = document.createElement('code');
+      code.textContent = el.getAttribute('data-mermaid-src') || el.textContent;
+      pre.appendChild(code); el.replaceWith(pre);
+    });
+  }
+  window.__mermaidFallback = fallback;
+  var s = document.createElement('script');
+  s.type = 'module';
+  s.textContent =
+    'import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs").then(function(mod){'
+    +   'var mermaid = mod.default;'
+    +   'var cs = getComputedStyle(document.documentElement);'
+    +   'function v(n,d){return (cs.getPropertyValue(n).trim()||d);}'
+    +   'mermaid.initialize({startOnLoad:false,theme:"base",themeVariables:{'
+    +     'primaryColor:v("--panel","#1c1c1c"),primaryBorderColor:v("--accent","#8f8f8f"),'
+    +     'primaryTextColor:v("--text","#e9e9e9"),secondaryColor:v("--accent2","#8f8f8f"),'
+    +     'tertiaryColor:v("--bg","#121212"),lineColor:v("--accent2","#8f8f8f"),'
+    +     'textColor:v("--text","#e9e9e9"),mainBkg:v("--panel","#1c1c1c"),'
+    +     'nodeBorder:v("--accent","#8f8f8f"),clusterBkg:v("--bg","#121212"),'
+    +     'clusterBorder:v("--accent","#8f8f8f"),edgeLabelBackground:v("--panel","#1c1c1c"),'
+    +     'fontFamily:"-apple-system, PingFang SC, Microsoft YaHei, Segoe UI, sans-serif"}});'
+    +   'document.querySelectorAll(".mermaid").forEach(function(el){el.textContent=el.getAttribute("data-mermaid-src")||el.textContent;});'
+    +   'return mermaid.run({querySelector:".mermaid"});'
+    + '}).then(function(){'
+    +   'document.querySelectorAll(".mermaid").forEach(function(el){el.setAttribute("data-mermaid-done","1");});'
+    + '}).catch(function(){window.__mermaidFallback&&window.__mermaidFallback();});';
+  document.body.appendChild(s);
+  setTimeout(fallback, 8000);  // CDN 长时间无响应也退回代码块
+})();
+</script>
+<script type="application/json" id="wbp-click-data">{"module": {"Dashboard": ["首页数据概览与全局导航", "统计卡片、图表、左侧菜单树", "登录跳转首页、数据加载、不同角色菜单可见性", "1.1 编写目的 \/ 2.2 测试对象 \/ 表 3", "P1"], "用户管理": ["账号增删改查、角色分配、启停用", "用户名、密码、角色、状态", "必填校验、用户名重复、越权访问、停用后登录拦截", "2.2 \/ 表 3 \/ 表 5 \/ 表 9", "P0"], "医院管理": ["医院基础数据维护", "医院名称、编码、地址、状态", "新增\/编辑\/删除、编码唯一、与科室级联关联", "2.2 \/ 表 3 \/ 表 5", "P1"], "科室管理": ["科室维护并与医院关联", "科室名称、所属医院、状态", "级联选择、删除被引用科室的提示、名称长度边界", "2.2 \/ 表 3 \/ 表 5", "P1"], "护士管理": ["护士档案与所属科室维护", "姓名、工号、所属医院\/科室、手机号", "工号唯一、必填校验、按科室筛选、手机号脱敏", "2.2 \/ 表 3 \/ 表 4 \/ 表 5", "P1"], "患者管理": ["患者建档、编辑、查询、状态与隐私脱敏", "姓名、手机号、身份证号、造口类型、责任护士", "等价类\/边界值、手机号与身份证脱敏、越权查看详情", "2.2 \/ 表 4 \/ 表 5 \/ 表 13", "P0"], "家属管理": ["家属信息与患者绑定关系", "姓名、关系、手机号、关联患者", "绑定\/解绑、一名患者多家属、关联患者不存在校验", "2.2 \/ 表 3 \/ 表 5", "P1"], "随访记录": ["随访计划与随访记录登记", "随访日期、方式、造口情况、记录人、关联患者", "主链路串联、日期边界、100 并发提交、新增「造口类型」字段变更", "表 3 \/ 表 5 \/ 表 6 \/ 表 10 \/ 表 13", "P0"], "问卷管理": ["问卷配置、题目与提交回收", "题项、选项、分值、提交人", "必答校验、重复提交幂等、问卷提交通过率统计", "2.2 \/ 表 3 \/ 表 4 \/ 表 5", "P0"], "问题管理": ["问题登记、分类与处理跟踪", "问题描述、类型、状态、处理人", "状态流转、必填校验、按状态筛选", "2.2 \/ 表 3 \/ 表 5 \/ 表 10", "P1"], "文章管理": ["科普文章发布、编辑与上下架", "标题、分类、正文、状态、发布时间", "标题长度边界、富文本、上下架状态切换", "2.2 \/ 表 3 \/ 表 5", "P2"], "活动管理": ["活动发布与信息维护", "活动名称、时间、地点、状态", "开始\/结束时间先后校验、列表查询、状态变更", "2.2 \/ 表 3 \/ 表 5", "P2"]}, "fill": {"s3": [["封面 + 修订记录", "登录页系统名「造口手术后台管理系统」、http:\/\/localhost:8080\/#\/login", "封面、修订记录、文件名三处系统名与版本必须一致，否则评审直接退回。"], ["1.1 编写目的", "Dashboard 首页：指导 13 个模块的功能\/性能\/自动化\/安全测试", "写「本计划用于明确范围、方法、资源与进度基线」，不要写成需求说明书。"], ["1.2 \/ 1.3 背景与适用范围", "左侧 4 组 13 个真实菜单；适用系统测试与验收测试", "写清项目来源、使用对象与适用阶段，为第 2 章范围界定做铺垫。"], ["表 1 术语 · 表 2 参考资料", "患者、随访记录、问卷、医护角色；Vue + Element UI", "参考资料必须写真实文档名与国标编号，不允许「【待补充】」占位。"]], "s4": [["2.1 测试目标", "核心流程通过率 100%、13 模块覆盖 100%、高优先级用例执行率 100%", "目标必须可量化：有数字、有分母、有判定方式，不能写「尽量测全」。"], ["2.2 测试对象", "系统管理 6 模块：用户\/医院\/科室\/护士\/患者\/家属", "按模块逐个列功能点，交付评审时按模块点名核对，禁止笼统写「全部功能」。"], ["表 3 测试范围界定", "纳入随访\/问卷\/问题\/文章\/活动；不纳入第三方短信通道", "每行写「纳入或不纳入 + 对应模块 + 原因 + 责任方」，这是防扯皮的关键表。"], ["2.4 假设与约束", "主链路「患者建档→随访记录→问卷提交」；独立测试库", "写清环境到位时间、预置数据、人员投入与「不操作生产数据」约束。"]], "s5": [["3.1 测试依据", "需求规格（患者建档\/随访\/问卷字段）、接口文档、GB\/T 25000.51", "依据决定判定口径：每条指标都要能回溯到需求条目或国标特性。"], ["表 4 功能与性能验收指标", "13 模块流程 100%；登录 ≤2s；100 并发错误率 <1%；Chrome\/Edge", "七类质量特性逐类给阈值，功能、性能、安全、兼容都要有具体数字。"], ["每项指标写法", "患者管理手机号\/身份证脱敏；非授权角色不可查看患者详情", "固定四段式：指标名 + 数值阈值 + 测试方法 + 判定口径，缺一项扣分。"], ["3.3 缺陷等级与准出判定", "致命\/严重\/一般\/轻微四级；致命与严重级缺陷全部关闭", "等级判定要有例子（系统不可用=致命、主链路中断=严重），准出条件可验真。"]], "s6": [["4.1 总体策略", "分层验证：先 13 模块功能 → 登录\/随访并发 → 自动化与安全", "写清测试顺序与进入下一层的条件，体现「风险驱动、分层推进」。"], ["表 5 功能与性能方法", "患者管理用等价类\/边界值；登录与随访用 JMeter 并发", "一行一个测试项：模块 + 方法 + 工具 + 责任人 + 入口\/出口条件。"], ["表 5 自动化 \/ 4.3 回归", "Postman 接口校验建档\/随访\/问卷；Selenium 跑主链路回归", "写明哪些高频模块做自动化、触发时机（每日构建后、缺陷修复后）。"], ["表 5 安全兼容 + 表 6 准入准出", "患者脱敏与越权、Chrome\/Edge；准入 3 项、准出 5 项", "准入准出必须是可勾选的组合条件，不是一句话；致命严重未关闭不得准出。"]], "s7": [["表 7 测试环境规划", "http:\/\/localhost:8080，Vue + Element UI，独立测试库", "开发\/测试\/预发\/生产镜像分别写软硬件、数据库版本与初始化方式。"], ["表 8 测试工具与平台", "Postman、JMeter、Selenium、缺陷与用例管理平台", "工具写具体名称和用途，不写「相关工具」，并说明版本号与授权。"], ["表 9 组织与职责分工", "7 类角色映射到 13 个模块；管理员\/护士\/患者\/家属账号", "角色要落到人数与姓名占位，明确谁负责哪个模块、投入方式与时间。"], ["5.4 培训与准备", "造口手术随访业务流程讲解、四类角色权限配置", "写清业务培训、环境搭建、账号权限准备的完成标准与时间。"]], "s8": [["表 10 阶段 1–2", "M1 计划评审（13 模块范围）、M2 用例评审（患者\/随访\/问卷）", "每阶段写起止日期、责任人、输入、任务与交付物，日期要连贯无断档。"], ["表 10 阶段 3–4", "M3 13 模块核心流程通过；M4 登录≤2s、100 并发达标", "执行阶段记录用例数、通过率与性能指标，作为阶段验收证据。"], ["表 10 阶段 5–6", "M5 致命\/严重清零、回归通过、报告四方签认", "写清缺陷关闭标准、回归范围与归档要求，避免「测不完就交卷」。"], ["表 11 \/ 6.3 \/ 附录 A\/B", "五里程碑、关键路径「环境→用例→功能→性能→回归→报告」", "附录 A 工时估算、附录 B 进度跟踪表、6.3 外部依赖需与表 10 日期一致。"]], "s9": [["表 12 交付物清单", "计划、用例、执行记录、缺陷清单、性能报告、测试报告共 6 项", "每项写名称、格式、责任人、提交时间，企业评审按清单逐项点收。"], ["7.2 缺陷管理流程", "真实样例「患者管理手机号未脱敏」六步流转", "六步必须闭环并留痕：新建→分派→修复→复测→关闭（含拒绝\/延期评审）。"], ["7.3 \/ 7.4 变更与沟通", "真实变更「随访记录新增造口类型字段」走变更单", "变更影响范围要评估到用例、进度与风险；沟通写站会频率与升级路径。"], ["表 13 风险识别与应对", "环境延期、需求变更、数据不足、人员请假等六类风险", "每条风险必须有触发条件 + 影响 + 应对措施 + 责任人，缺一不合格。"]], "s10": [["第 9 章 计划评审与批准", "评审范围：系统管理\/业务管理\/消息管理 13 个模块", "写清评审日期、参会角色、结论（通过\/有条件通过\/不通过）与遗留问题。"], ["附录 C 评审与签认记录", "产品、开发、测试、项目经理四方签字", "四方签认后计划才成为基线，后续调整必须走变更单。"], ["自查 ①②", "系统名「造口手术后台管理系统」；≤2s、100 并发、脱敏均有数值", "全文搜索【N】【待补充】【XXXXX】确保占位符清零，指标全部可量化。"], ["自查 ③④", "致命严重清零可直接验真；localhost:8080、接口、账号有责任人", "准入准出逐条能判定、外部依赖有书面确认，最后核对文件名与封面一致。"]]}, "line": {"s3": {"系统名称": ["封面 \/ 1.1", "造口手术后台管理系统（登录页与导航实际显示）", "替换模板中的 XXXXX，全文与文件名保持一致。"], "访问地址": ["表 7 测试环境规划", "http:\/\/localhost:8080\/#\/login，hash 路由", "写清协议、主机、端口与入口路径，便于复现。"], "提交人": ["封面 \/ 附录 C", "学号 - 姓名，按模板文件名格式填写", "与文件名「XXXXX系统测试计划 -学号-姓名.docx」一致。"], "版本": ["封面 + 修订记录", "V1.0，后续变更记录在修订表中", "每次评审后更新版本号与修订说明。"], "文件名": ["提交要求", "XXXXX系统测试计划 -学号-姓名.docx", "X 替换为真实系统名称，连字符与空格照模板。"], "页面": ["1.1 编写目的", "Dashboard 首页（数据概览）", "首页是登录后的默认落地页，也是权限菜单验证入口。"], "目的": ["1.1 编写目的", "指导 13 个模块的功能、性能、自动化、安全测试", "一句话说明本计划用于确立范围、方法、资源、进度基线。"], "定位": ["1.2 适用范围", "测试执行与四方评审的管理基线", "签认后所有执行与验收都以此为据，变更走变更单。"], "首页": ["2.2 测试对象", "Dashboard：统计卡片与菜单导航", "验证登录跳转、数据加载与不同角色菜单差异。"], "系统管理": ["2.2 \/ 表 3", "用户、医院、科室、护士、患者、家属 6 个模块", "基础数据与权限的核心，优先做功能与权限测试。"], "业务管理": ["2.2 \/ 表 3", "随访记录、问卷管理、问题管理 3 个模块", "承载主业务链路，是性能与自动化重点。"], "消息管理": ["2.2 \/ 表 3", "文章管理、活动管理 2 个模块", "内容发布类，重点测表单边界与上下架状态。"], "业务术语": ["表 1 术语表", "患者、随访记录、问卷、医护角色", "把业务名词解释清楚，避免开发与测试理解偏差。"], "技术术语": ["表 1 术语表", "Vue + Element UI、hash 路由", "写清前后端技术栈与路由方式，便于定位问题。"], "参考资料": ["表 2 参考资料", "《需求规格说明书》《接口文档》", "写真实文档名、版本与日期，不可用占位符。"], "标准": ["3.1 测试依据", "GB\/T 25000.51-2016 软件质量特性", "对应功能性、性能效率、安全性、兼容性等评价框架。"]}, "s4": {"核心流程": ["2.1 测试目标", "建档→随访→问卷通过率 100%", "核心链路按真实业务顺序跑通，任何一环中断即不达标。"], "覆盖": ["2.1 \/ 2.2", "13 个模块功能点 100% 覆盖", "按模块清单逐项核对覆盖率，写清统计口径与分母。"], "缺陷": ["3.3 \/ 准出条件", "致命 \/ 严重级缺陷清零", "必须与缺陷四级定义配套，作为准出硬门槛。"], "高优先级用例": ["2.1 测试目标", "P0 用例执行率 100%", "用例要标优先级，评审时抽查 P0 用例是否完整。"], "用户管理": ["2.2 \/ 表 3", "账号增删改查、角色权限、启停用", "P0：账号重复、停用登录拦截、越权访问。"], "医院 \/ 科室 \/ 护士": ["2.2 \/ 表 3", "基础数据维护与关联关系", "测级联选择与删除被引用数据的保护提示。"], "患者管理": ["2.2 \/ 表 4", "建档、编辑、查询、状态、隐私脱敏", "P0：手机号\/身份证脱敏、越权查看详情。"], "家属管理": ["2.2 \/ 表 3", "与患者绑定关系", "测绑定\/解绑及一名患者对应多名家属。"], "纳入": ["表 3 测试范围界定", "随访记录 \/ 问卷管理 \/ 问题管理 \/ 文章 \/ 活动", "每行写「纳入 + 模块 + 对应功能点 + 理由」。"], "不纳入": ["表 3 测试范围界定", "第三方短信通道（外部供应商负责）", "必须写明原因与责任方，否则后期变更必扯皮。"], "写法": ["表 3 填表规范", "逐行写「模块 + 纳入\/不纳入 + 原因」", "不要只写「部分纳入」，评审无法核对。"], "主链路": ["2.4 假设与约束", "患者建档 → 随访记录 → 问卷提交", "后续用例设计、自动化脚本、性能场景都围绕这条链。"], "前提": ["2.4 假设与约束", "localhost:8080 测试环境可用", "写清环境到位时间与验收方式。"], "数据": ["2.4 假设与约束", "预置医院 \/ 科室 \/ 护士基础数据", "写明数据准备责任人与初始化脚本\/方式。"], "约束": ["2.4 假设与约束", "独立测试库，不操作生产数据", "列出安全与合规约束，避免误删真实患者信息。"]}, "s5": {"需求规格": ["3.1 测试依据", "患者建档、随访记录、问卷字段定义", "指标与用例都要能回溯到具体需求条目。"], "接口文档": ["3.1 测试依据", "登录、列表查询、表单提交接口", "接口字段、状态码、错误提示是接口测试依据。"], "国标": ["3.1 测试依据", "GB\/T 25000.51-2016", "功能性、性能效率、安全性、兼容性、可靠性等特性。"], "功能": ["表 4 功能验收指标", "13 模块核心流程通过率 100%", "写清用例总数、通过数判定口径与回归范围。"], "性能": ["表 4 性能验收指标", "登录响应 ≤ 2s", "说明并发数、数据量、测量位置与取百分位口径。"], "并发": ["表 4 性能验收指标", "100 用户并发错误率 < 1%", "写清压测时长、thinking time 与错误判定标准。"], "兼容": ["表 4 兼容性指标", "Chrome \/ Edge 主流版本正常", "列出具体浏览器版本与分辨率组合。"], "脱敏": ["表 4 安全性指标", "患者手机号、身份证号脱敏展示", "验证列表页、详情页、接口返回均脱敏，不留明文。"], "权限": ["表 4 安全性指标", "非授权角色不可查看患者详情", "用普通护士\/家属账号尝试越权 URL 与接口。"], "写法": ["表 4 填表规范", "指标名 + 阈值 + 方法 + 判定口径", "四段式缺一不可；「速度快、界面友好」判不合格。"], "致命": ["3.3 缺陷等级", "系统不可用 \/ 数据丢失 → 立即停测", "给出具体判定例子，避免争议。"], "严重": ["3.3 缺陷等级", "主链路中断 → 必须关闭", "主链路（建档→随访→问卷）任一环不可用即严重。"], "一般 \/ 轻微": ["3.3 缺陷等级", "遗留需有修复计划", "写明允许遗留的条件、数量上限与责任人。"], "准出": ["表 6 准出条件", "致命与严重级全部关闭", "与缺陷清单、执行记录联动核验，不能口头通过。"]}, "s6": {"第 1 层": ["4.1 总体策略", "13 模块功能测试先跑通", "功能未稳定前不做性能压测，避免把功能缺陷误判为性能问题。"], "第 2 层": ["4.1 总体策略", "登录 \/ 随访并发性能验证", "使用 JMeter 按表 4 指标设计并发场景。"], "第 3 层": ["4.1 总体策略", "自动化回归 + 安全兼容", "主链路稳定后固化脚本，覆盖回归与风险项。"], "链路": ["4.1 总体策略", "患者建档 → 随访记录 → 问卷提交", "分层验证与自动化脚本均以此主线串联。"], "功能": ["表 5 功能测试方法", "患者管理 — 等价类 \/ 边界值", "手机号格式、必填项、超长输入等逐条写成用例。"], "性能": ["表 5 性能测试方法", "登录与随访提交 — JMeter 并发", "结合表 4 的 ≤2s、100 并发错误率 <1% 判定。"], "用例": ["表 5 测试设计", "手机号格式、必填项、超长输入", "每条用例含前置条件、步骤、预期结果与优先级。"], "指标": ["表 5 \/ 表 4", "≤2s、100 并发错误率 <1%", "指标来源必须是表 4，不能临时改口径。"], "接口": ["表 5 自动化方法", "Postman 校验建档 \/ 随访 \/ 问卷接口", "校验状态码、字段值、异常入参与权限拦截。"], "UI": ["表 5 自动化方法", "Selenium 跑主链路回归", "覆盖登录→建档→随访→问卷的关键页面交互。"], "触发": ["4.3 回归策略", "每日构建后 + 缺陷修复后回归", "写清回归范围、执行人与通过标准。"], "安全": ["表 5 安全测试", "患者脱敏展示、越权访问检查", "按角色账号矩阵逐一验证可见数据与接口权限。"], "兼容": ["表 5 兼容测试", "Chrome \/ Edge 多浏览器", "结合表 4 列出的版本组合执行主链路。"], "表 6": ["表 6 准入准出条件", "准入 3 项、准出 5 项组合条件", "逐条可勾选、可验真，写清不满足时的处理。"], "卡点": ["企业评审卡点", "致命严重未关闭不得准出", "评审时以缺陷清单与复测记录为准。"]}, "s7": {"访问地址": ["表 7 测试环境规划", "http:\/\/localhost:8080", "写清环境用途、访问方式与网络要求。"], "技术栈": ["表 7 测试环境规划", "Vue + Element UI（hash 路由）", "写前后端版本、浏览器要求与部署方式。"], "数据库": ["表 7 \/ 2.4", "独立测试库，预置医院\/科室\/护士数据", "写明库版本、初始化方式与备份恢复策略。"], "Postman": ["表 8 测试工具与平台", "接口与字段校验", "写工具用途、版本与接口集合维护人。"], "JMeter": ["表 8 测试工具与平台", "登录 \/ 随访并发", "写压测脚本存放位置与并发场景说明。"], "Selenium": ["表 8 测试工具与平台", "主链路 UI 回归", "写脚本范围、执行频率与失败重试策略。"], "缺陷 \/ 用例平台": ["表 8 \/ 7.2", "过程留痕", "缺陷、用例、执行记录必须可追溯，不能只放在本地。"], "功能测试": ["表 9 组织与职责分工", "13 个模块全覆盖", "落到人数、姓名占位与负责模块清单。"], "性能 \/ 自动化": ["表 9 组织与职责分工", "登录、随访、主链路", "明确脚本编写人与执行人、投入时段。"], "安全 \/ DBA": ["表 9 组织与职责分工", "患者数据与权限", "负责脱敏、越权检查与测试库数据维护。"], "业务专家": ["表 9 组织与职责分工", "随访与问卷业务规则", "确认造口手术随访流程与问卷判定口径。"], "角色账号": ["5.4 培训与准备", "管理员 \/ 护士 \/ 患者 \/ 家属", "每类角色准备独立账号，写明获取方式与权限范围。"], "权限验证": ["5.4 \/ 表 5", "不同角色可见菜单不同", "形成角色-菜单-数据权限矩阵并逐项验证。"], "培训": ["5.4 培训与准备", "造口手术随访业务流程讲解", "写培训时间、主讲人与考核\/确认方式。"]}, "s8": {"M1": ["表 11 里程碑", "测试计划评审通过（13 模块范围）", "对应阶段 1：计划与范围基线确立。"], "M2": ["表 11 里程碑", "用例评审通过（患者 \/ 随访 \/ 问卷）", "对应阶段 2：用例覆盖主链路与 13 模块。"], "交付": ["表 10 \/ 表 12", "计划 V1.0、测试用例集、执行记录、性能报告、测试报告", "每个里程碑都要对应明确交付物与验收人。"], "M3": ["表 11 里程碑", "13 模块核心流程全部通过", "对应阶段 3：功能测试执行完成。"], "M4": ["表 11 里程碑", "登录≤2s、100 并发达标、自动化跑通", "对应阶段 4：性能、自动化、安全兼容完成。"], "M5": ["表 11 里程碑", "致命\/严重缺陷清零，回归通过", "对应阶段 5–6：回归与报告签认。"], "归档": ["7.4 \/ 表 12", "四方评审签认后归档", "归档清单与表 12 交付物一一对应。"], "路径": ["6.3 关键路径", "环境 → 用例 → 功能 → 性能 → 回归 → 报告", "关键路径任一环节延期都会顺延整体进度。"], "依赖": ["6.3 外部依赖", "localhost:8080 环境、接口、账号", "写清责任人、确认日期与延期应对预案。"], "附录 A\/B": ["附录 A 工时估算 \/ 附录 B 进度跟踪", "工时估算 + 进度跟踪表", "表内日期、人数与表 10、表 11 保持一致。"]}, "s9": {"测试计划": ["表 12 交付物清单", "对应 13 模块范围与 8 步", "写文件名、版本、提交日期与责任人。"], "测试用例": ["表 12 \/ 表 5", "覆盖患者 \/ 随访 \/ 问卷等 13 模块", "按模块统计用例数，注明 P0\/P1 优先级。"], "执行记录 \/ 缺陷清单 \/ 性能报告 \/ 测试报告": ["表 12 交付物清单", "执行与验收的全过程证据", "六项交付物齐备才算提交完整，评审逐项点收。"], "样例": ["7.2 缺陷 \/ 7.3 变更", "缺陷：患者管理手机号未脱敏；变更：随访新增造口类型字段", "用真实系统里的具体例子说明流程，比空谈规范更有说服力。"], "流转": ["7.2 缺陷管理流程", "新建 → 分派 → 修复 → 复测 → 关闭", "每步记录处理人、时间与截图\/接口证据。"], "留痕": ["7.2 缺陷管理流程", "截图、接口、复测结果", "缺陷单必须可复现、可验证、可追溯。"], "流程": ["7.3 变更管理", "提变更单 → 评估 → 更新用例 → 执行", "评估影响范围：功能、用例、进度、风险。"], "沟通": ["7.4 沟通机制", "每日站会 + 周报 + 风险升级", "写清频率、参与人、输出物与升级时限。"], "环境延期": ["表 13 风险", "环境与数据准备延迟", "写触发条件、影响、应对措施与责任人。"], "需求变更": ["表 13 风险", "随访字段或流程变更", "用变更单控制，评估后同步更新用例和进度。"], "数据不足 \/ 人员请假": ["表 13 风险", "测试数据量不足或关键人员缺席", "预置数据脚本 + 备份人机制。"], "写法": ["表 13 填表规范", "触发条件 + 应对措施 + 责任人", "只列风险名字不给三件套，企业评审一律打回。"]}, "s10": {"评审对象": ["第 9 章 计划评审", "系统管理 \/ 业务管理 \/ 消息管理 13 个模块", "评审范围是第 2 章范围界定的子集或全集，需明确。"], "评审内容": ["第 9 章 计划评审", "范围、指标、策略、进度与依赖", "逐章核对计划与真实系统是否一致。"], "结论": ["第 9 章 \/ 附录 C", "通过 \/ 有条件通过 \/ 不通过", "有条件通过须列遗留问题、责任人与关闭期限。"], "产品": ["附录 C 四方签认", "确认需求与范围", "产品对范围界定与业务规则负责。"], "开发": ["附录 C 四方签认", "确认接口与环境支持", "开发对接口、环境、缺陷修复承诺负责。"], "测试 \/ 项目经理": ["附录 C 四方签认", "确认资源与进度", "确认工具、人员、里程碑与外部依赖。"], "签认后": ["7.3 变更管理", "计划成为基线，变更走变更单", "签认不是走形式，是后续验收与变更的依据。"], "占位符": ["交卷自查 ①", "【N】【待补充】全部替换", "全文搜索【 字符逐一清零，系统名用真实名称。"], "系统名": ["封面 \/ 自查 ①", "造口手术后台管理系统（非 XXXXX）", "封面、正文、文件名三处一致。"], "指标": ["自查 ② \/ 表 4", "≤2s、100 并发、脱敏，均有数值", "指标可量化、可测、可判定。"], "准入准出": ["自查 ③ \/ 表 6", "致命严重清零可直接验真", "对照缺陷清单与执行记录逐条打勾。"], "依赖": ["自查 ④ \/ 6.3", "localhost:8080、接口、账号有责任人", "书面确认并写明确认日期，否则进度不可控。"], "文件名": ["提交要求", "XXXXX系统测试计划 -学号-姓名.docx", "按模板命名规则提交，与封面学号姓名一致。"]}}, "misc": {"fill-head": ["① 翻到模板，按顺序填", "左侧 4 条对应模板的 4 个填写位置", "点击任意一条，看它对应的模板章节、真实系统落点与评分点。"], "sys-head": ["② 联动真实系统", "造口手术后台管理系统（13 个真实模块）", "点击左侧任一条或右侧菜单\/详情行，可切换并查看具体对应信息。"], "win-bar": ["系统窗口地址栏", "http:\/\/localhost:8080\/#\/dashboard", "这是真实被测系统的入口；表 7 环境规划需写明此地址。"], "gate": ["企业卡点与评分点", "企业评审时重点核查的硬性要求", "这是评分老师\/企业评审最容易扣分或退回的地方。"], "cover-title": ["8 步写作顺序", "先 → 然后 → 再然后 → 接着 → 再接着 → 然后 → 再然后 → 最后", "每一步只翻一章、填一张表，并按同一顺序联动真实系统。"], "road-card": ["路线图步骤卡", "8 步 × 模板 9 章 \/ 13 表 \/ 3 附录", "点击任一步查看该步对应的模板章节与真实系统联动模块。"], "road-detail": ["当前步骤详情", "模板位置 + 系统联动模块 + 具体落点", "点击路线图上的步骤卡可切换，自动轮播中点击即停在该步。"], "kpi": ["封面关键数字", "13 真实模块 \/ 9 模板章节 \/ 13 规范表格 \/ 5 测试类型", "这些数字决定了计划需要覆盖的范围与交付物数量。"], "chain": ["主业务链路", "患者建档 → 随访记录 → 问卷提交", "贯穿 8 步的主线：范围、指标、用例、自动化、性能、进度都围绕它。"], "capsule": ["三条达标主线", "① 符合文档 ② 符合企业 ③ 回答四个问题", "评审从这三个维度打分：模板齐全、企业闭环、四问清晰。"], "stamp": ["真实项目联动版", "以造口手术后台管理系统为实例", "所有示例均取自真实运行系统的菜单、字段与业务链路。"]}}</script>
+
+<script>
+(function () {
+  var timers = {};
+  function stepAll(section, idx) {
+    var items = section.querySelectorAll('.dyn-item[data-step]');
+    var details = section.querySelectorAll('.dyn-detail[data-step]');
+    var dots = section.querySelectorAll('.dyn-progress i');
+    var i, cur;
+    for (i = 0; i < items.length; i++) {
+      cur = parseInt(items[i].getAttribute('data-step'), 10) === idx;
+      if (cur) items[i].classList.add('on'); else items[i].classList.remove('on');
+    }
+    for (i = 0; i < details.length; i++) {
+      cur = parseInt(details[i].getAttribute('data-step'), 10) === idx;
+      if (cur) details[i].classList.add('on'); else details[i].classList.remove('on');
+    }
+    for (i = 0; i < dots.length; i++) {
+      if (i === idx) dots[i].classList.add('on'); else dots[i].classList.remove('on');
+    }
+    var fill = section.querySelector('.tl-fill');
+    if (fill && section.getAttribute('data-dyn') === 'timeline') {
+      fill.style.width = Math.round((idx + 1) / Math.max(items.length, 1) * 100) + '%';
+    }
+    var side = section.querySelectorAll('.win-side .m[data-step]');
+    for (i = 0; i < side.length; i++) {
+      cur = parseInt(side[i].getAttribute('data-step'), 10) === idx;
+      if (cur) side[i].classList.add('on'); else side[i].classList.remove('on');
+    }
+    section.setAttribute('data-cur', String(idx));
+  }
+  function start(section) {
+    var id = section.getAttribute('data-slide-id');
+    if (!id || timers[id]) return;
+    var all = section.querySelectorAll('[data-step]');
+    var n = 0, k, v;
+    for (k = 0; k < all.length; k++) {
+      v = parseInt(all[k].getAttribute('data-step'), 10);
+      if (!isNaN(v) && v + 1 > n) n = v + 1;
+    }
+    if (!n) return;
+    var cur = parseInt(section.getAttribute('data-cur') || '0', 10);
+    stepAll(section, cur);
+    timers[id] = setInterval(function () {
+      var now = parseInt(section.getAttribute('data-cur') || '0', 10);
+      stepAll(section, (now + 1) % n);
+    }, 999999999);
+  }
+  function stop(section) {
+    var id = section.getAttribute('data-slide-id');
+    if (id && timers[id]) { clearInterval(timers[id]); delete timers[id]; }
+  }
+  function boot() {
+    var sections = document.querySelectorAll('section[data-wbp-slide][data-dyn]');
+    for (var i = 0; i < sections.length; i++) {
+      (function (sec) {
+        var items = sec.querySelectorAll('.dyn-item[data-step]');
+        for (var j = 0; j < items.length; j++) {
+          (function (el, root) {
+            el.addEventListener('click', function () {
+              var idx = parseInt(el.getAttribute('data-step'), 10);
+              stepAll(root, idx);
+              var id = root.getAttribute('data-slide-id');
+              if (timers[id]) { clearInterval(timers[id]); delete timers[id]; }
+              start(root);
+            });
+          })(items[j], sec);
+        }
+        if (sec.classList.contains('is-active')) start(sec);
+      })(sections[i]);
+    }
+    var mo = new MutationObserver(function () {
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].classList.contains('is-active')) start(sections[i]);
+        else stop(sections[i]);
+      }
+    });
+    mo.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+
+
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('wbp-click-data').textContent);
+  var card = document.createElement('div');
+  card.id = 'wbp-tip-card';
+  card.innerHTML = '<div class="tip-hd"><span class="tip-tag" id="tipTag">对应信息</span>' +
+    '<b id="tipTitle"></b><span class="tip-x" id="tipX">×</span></div>' +
+    '<div class="tip-body" id="tipBody"></div>';
+  document.body.appendChild(card);
+  var hint = document.createElement('div');
+  hint.id = 'wbp-hint';
+  hint.textContent = '☝ 点击任意框框，查看它对应的模板 / 真实系统信息';
+  document.body.appendChild(hint);
+
+  var elTag = document.getElementById('tipTag');
+  var elTitle = document.getElementById('tipTitle');
+  var elBody = document.getElementById('tipBody');
+  var active = null;
+  var hintOn = false;
+  function setHint(v) {
+    if (hintOn === v) return;
+    hintOn = v;
+    if (v) hint.classList.add('on'); else hint.classList.remove('on');
+  }
+
+  function hide() {
+    card.classList.remove('on');
+    setHint(false);
+    if (active) { active.classList.remove('tip-active'); active = null; }
+  }
+  document.getElementById('tipX').addEventListener('click', function (e) { e.stopPropagation(); hide(); });
+  card.addEventListener('click', function (e) { e.stopPropagation(); });
+
+  function row(k, v, cls) {
+    var d = document.createElement('div'); d.className = 'tip-row';
+    var a = document.createElement('span'); a.className = 'tip-k' + (cls ? ' ' + cls : ''); a.textContent = k;
+    var b = document.createElement('span'); b.className = 'tip-v'; b.textContent = v;
+    d.appendChild(a); d.appendChild(b); return d;
+  }
+  function show(el, tag, title, rows, gate) {
+    if (active) active.classList.remove('tip-active');
+    active = el; el.classList.add('tip-active');
+    elTag.textContent = tag; elTitle.textContent = title;
+    elBody.innerHTML = '';
+    for (var i = 0; i < rows.length; i++) elBody.appendChild(row(rows[i][0], rows[i][1], rows[i][2]));
+    if (gate) {
+      var g = document.createElement('div'); g.className = 'tip-gate';
+      var b = document.createElement('b'); b.textContent = '企业卡点：';
+      g.appendChild(b); g.appendChild(document.createTextNode(gate));
+      elBody.appendChild(g);
+    }
+    card.classList.add('on');
+    setHint(false);
+  }
+  function gateOf(sec) {
+    var bar = sec.querySelector('.ink-bar');
+    return bar ? bar.textContent.replace(/^企业卡点与评分点[：:]\s*/, '').trim() : '';
+  }
+  var stepping = false;
+  function triggerStep(sec, step) {
+    if (isNaN(step) || stepping) return;
+    if (sec.getAttribute('data-cur') === String(step)) return;
+    var target = null, items = sec.querySelectorAll('.dyn-item[data-step]');
+    for (var i = 0; i < items.length; i++) {
+      if (parseInt(items[i].getAttribute('data-step'), 10) === step) { target = items[i]; break; }
+    }
+    if (target) { stepping = true; try { target.click(); } finally { stepping = false; } }
+  }
+  function firstBold(el) {
+    var b = el.querySelector('b');
+    return b ? b.textContent.trim() : '';
+  }
+
+  var sections = document.querySelectorAll('section[data-wbp-slide]');
+  for (var s = 0; s < sections.length; s++) {
+    (function (sec) {
+      var sid = sec.getAttribute('data-slide-id');
+      var fill = DATA.fill[sid] || [];
+      var lines = DATA.line[sid] || {};
+      var fi, i, el;
+
+      fi = sec.querySelectorAll('.fill-item[data-step]');
+      for (i = 0; i < fi.length; i++) {
+        el = fi[i];
+        el.setAttribute('data-tip-kind', 'fill');
+        el.setAttribute('data-tip-sid', sid);
+        el.setAttribute('data-tip-idx', fi[i].getAttribute('data-step'));
+      }
+      fi = sec.querySelectorAll('.sys-line');
+      for (i = 0; i < fi.length; i++) {
+        el = fi[i];
+        el.setAttribute('data-tip-kind', 'line');
+        el.setAttribute('data-tip-sid', sid);
+        el.setAttribute('data-tip-word', firstBold(el));
+      }
+      fi = sec.querySelectorAll('.win-side .m');
+      for (i = 0; i < fi.length; i++) {
+        fi[i].setAttribute('data-tip-kind', 'module');
+        fi[i].setAttribute('data-tip-word', fi[i].textContent.trim());
+      }
+      fi = sec.querySelectorAll('.ink-bar');
+      for (i = 0; i < fi.length; i++) {
+        fi[i].setAttribute('data-tip-kind', 'gate');
+      }
+      fi = sec.querySelectorAll('.panel h3');
+      for (i = 0; i < fi.length; i++) {
+        fi[i].setAttribute('data-tip-kind', 'head');
+        fi[i].setAttribute('data-tip-idx', fi[i].textContent.indexOf('翻到模板') >= 0 ? '0' : '1');
+      }
+      fi = sec.querySelectorAll('.win-bar, .road-card, .road-detail, .win-kpi, .cover-chain, .capsule, .stamp, .comic-title, .sys-h b, .sys-badge');
+      for (i = 0; i < fi.length; i++) {
+        var c = fi[i].className;
+        var k = c.indexOf('win-bar') >= 0 ? 'win-bar' :
+                c.indexOf('road-card') >= 0 ? 'road-card' :
+                c.indexOf('road-detail') >= 0 ? 'road-detail' :
+                c.indexOf('win-kpi') >= 0 ? 'kpi' :
+                c.indexOf('cover-chain') >= 0 ? 'chain' :
+                c.indexOf('capsule') >= 0 ? 'capsule' :
+                c.indexOf('stamp') >= 0 ? 'stamp' :
+                (fi[i].tagName === 'H2' ? 'cover-title' : 'syshead');
+        fi[i].setAttribute('data-tip-kind', 'misc');
+        fi[i].setAttribute('data-tip-key', k);
+      }
+    })(sections[s]);
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    while (t && t !== document.body && !t.hasAttribute('data-tip-kind')) t = t.parentNode;
+    if (!t || !t.hasAttribute('data-tip-kind')) { hide(); return; }
+    var kind = t.getAttribute('data-tip-kind');
+    var sec = t.closest('section[data-wbp-slide]');
+    var sid = sec ? sec.getAttribute('data-slide-id') : '';
+    var gate = sec ? gateOf(sec) : '';
+    var rows = [], tag = '对应信息', title = '';
+
+    if (kind === 'fill') {
+      var idx = parseInt(t.getAttribute('data-tip-idx'), 10) || 0;
+      var info = (DATA.fill[sid] || [])[idx];
+      title = t.querySelector('b') ? t.querySelector('b').textContent.trim() : '填写项';
+      tag = '模板填写项';
+      if (info) {
+        rows = [['对应模板', info[0], 'ink'], ['真实系统', info[1], ''], ['怎么填', info[2], 'yellow']];
+      } else {
+        rows = [['填写要求', t.textContent.trim(), '']];
+      }
+      var step = parseInt(t.getAttribute('data-step'), 10);
+      if (!isNaN(step)) triggerStep(sec, step);
+    } else if (kind === 'line') {
+      var word = t.getAttribute('data-tip-word') || '';
+      var li = (DATA.line[sid] || {})[word];
+      title = word || t.textContent.trim().slice(0, 28);
+      tag = '详情行 · 具体含义';
+      if (li) {
+        rows = [['对应模板', li[0], 'ink'], ['真实系统', li[1], ''], ['判定 / 写法', li[2], 'yellow']];
+      } else {
+        rows = [['本行内容', t.textContent.trim(), '']];
+      }
+      var parent = t.closest('.sys-detail[data-step]');
+      if (parent) triggerStep(sec, parseInt(parent.getAttribute('data-step'), 10));
+    } else if (kind === 'module') {
+      var mod = t.getAttribute('data-tip-word') || '';
+      var mi = DATA.module[mod];
+      title = mod; tag = '真实系统模块';
+      if (mi) {
+        rows = [['功能点', mi[0], ''], ['关键字段', mi[1], ''], ['典型用例', mi[2], 'yellow'],
+                ['对应模板', mi[3], 'ink'], ['测试优先级', mi[4], 'pink']];
+      } else {
+        rows = [['模块', mod, '']];
+      }
+      if (t.hasAttribute('data-step')) triggerStep(sec, parseInt(t.getAttribute('data-step'), 10));
+    } else if (kind === 'gate') {
+      title = '企业卡点与评分点'; tag = '评审硬门槛';
+      rows = [['本步卡点', gate || t.textContent.trim(), 'pink'],
+              ['评审口径', '对照模板章节、真实系统实况与交付物逐项验真；不满足则不得进入下一阶段或准出。', '']];
+    } else if (kind === 'head') {
+      var h = t.textContent.trim();
+      title = h; tag = '栏目标题';
+      rows = [['栏目作用', t.getAttribute('data-tip-idx') === '0'
+               ? '按模板章节与表号填：先定位要填哪里，再对照右侧真实系统确认填什么。'
+               : '展示造口手术后台管理系统的真实菜单、字段与用例，与左侧填写项按序号联动。', '']];
+    } else if (kind === 'misc') {
+      var key = t.getAttribute('data-tip-key');
+      var mi2 = DATA.misc[key] || DATA.misc['road-card'];
+      title = mi2[0]; tag = '页面元素说明';
+      rows = [['对应信息', mi2[1], ''], ['怎么用', mi2[2], 'yellow']];
+      if (key === 'road-card') {
+        var st = t.querySelector('.road-no');
+        var n = st ? (parseInt(st.textContent.trim(), 10) - 1) : 0;
+        triggerStep(sec, n);
+      } else if (key === 'syshead' || key === 'sys-badge') {
+        var d = t.closest('.sys-detail[data-step]');
+        if (d) triggerStep(sec, parseInt(d.getAttribute('data-step'), 10));
+      }
+    }
+    show(t, tag, title, rows, kind === 'gate' ? '' : gate);
+  });
+
+  var mo = new MutationObserver(function () {
+    var act = document.querySelector('section[data-wbp-slide].is-active');
+    setHint(!!act);
+  });
+  mo.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
+  setHint(!!document.querySelector('section[data-wbp-slide].is-active'));
+})();
+</script>
+
+</body>
+</html>

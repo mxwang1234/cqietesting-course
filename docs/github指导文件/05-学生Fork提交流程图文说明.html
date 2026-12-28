@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学生提交 PR 流程详解 · Git 命令速查</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#fff; --line:#e2e8f0; --ink:#1e293b; --muted:#64748b;
+    --blue:#2563eb; --blue-bg:#eff6ff; --teal:#0f766e; --teal-bg:#f0fdfa;
+    --amber:#b45309; --amber-bg:#fffbeb; --rose:#be123c; --rose-bg:#fff1f2;
+    --green:#15803d; --green-bg:#f0fdf4; --term:#0f172a; --cyan:#67e8f9; --yellow:#fde047;
+    --shadow:0 2px 12px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC",-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+  header{background:linear-gradient(120deg,#1d4ed8,#2563eb 55%,#0f766e);color:#fff;padding:28px 32px}
+  header h1{margin:0;font-size:25px}
+  header p{margin:8px 0 0;opacity:.93;font-size:14px}
+  .badges{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);padding:4px 12px;border-radius:999px;font-size:13px}
+  main{max-width:1160px;margin:22px auto;padding:0 18px}
+  nav{position:sticky;top:0;z-index:9;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin-bottom:20px;box-shadow:var(--shadow);display:flex;gap:6px;flex-wrap:wrap}
+  nav a{color:var(--blue);text-decoration:none;font-size:13.5px;padding:6px 11px;border-radius:8px}
+  nav a:hover{background:var(--blue-bg)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 28px;margin-bottom:22px;box-shadow:var(--shadow)}
+  h2{font-size:20px;margin:0 0 4px;color:#1e40af;border-left:5px solid var(--blue);padding-left:12px}
+  h3{font-size:16px;margin:20px 0 6px;color:#1e40af}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--blue-bg);color:#1e40af}
+  code{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;font-family:Consolas,Monaco,monospace;font-size:12.5px}
+  pre{background:var(--term);color:#e2e8f0;border-radius:10px;padding:14px 18px;overflow-x:auto;font-size:13.5px;line-height:1.75;font-family:Consolas,Monaco,monospace}
+  pre .c{color:var(--cyan);font-weight:700}
+  pre .y{color:var(--yellow);font-weight:700}
+  pre .m{color:#94a3b8}
+  .note{border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px}
+  .note.blue{background:var(--blue-bg);border-left:4px solid var(--blue)}
+  .note.teal{background:var(--teal-bg);border-left:4px solid var(--teal)}
+  .note.amber{background:var(--amber-bg);border-left:4px solid var(--amber)}
+  .note.rose{background:var(--rose-bg);border-left:4px solid var(--rose)}
+  .step{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+  .step b.num{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;margin-right:8px}
+  .step h3{display:inline;margin:0}
+  .step p{margin:8px 0 0;font-size:14px}
+  .small{font-size:12.5px;color:var(--muted)}
+  .fsteps{margin:10px 0 0;padding-left:24px;font-size:14px}
+  .fsteps li{margin:10px 0;line-height:1.8}
+  .ok{color:var(--green);font-weight:700}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .card.blue{border-top:4px solid var(--blue)}
+  .card.teal{border-top:4px solid var(--teal)}
+  .card h3{margin-top:0}
+  .cmd{display:inline-block;background:#0f172a;color:#e2e8f0;border-radius:6px;padding:2px 8px;font-family:Consolas,Monaco,monospace;font-size:12.5px}
+  @media print{
+    header{background:#1d4ed8 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    nav{display:none}
+    section{box-shadow:none;break-inside:avoid}
+    pre{background:#f1f5f9;color:#0f172a}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>学生提交 PR 流程详解 · Git 命令速查</h1>
+  <p>课程仓库 mxwang1234/cqietesting-course · 8 步走完，到「提交 PR」即完成，无需了解合并过程</p>
+  <div class="badges"><span class="badge">Fork 云端复制</span><span class="badge">origin 自己的仓库</span><span class="badge">upstream 老师仓库</span><span class="badge">PR 交作业</span></div>
+</header>
+<main>
+<nav>
+  <a href="#flowmap">1 详细流程图</a>
+  <a href="#map">2 仓库关系</a>
+  <a href="#words">3 名词对照</a>
+  <a href="#steps">4 八步命令详解</a>
+  <a href="#fix">5 漏了 Fork 补救</a>
+  <a href="#cheat">6 命令速查卡</a>
+  <a href="#why">7 为什么不失败不冲突</a>
+  <a href="#qa">8 常见疑问</a>
+  <a href="#rule">9 三条红线</a>
+</nav>
+
+<section id="flowmap">
+  <h2>1. 详细流程图：8 步到提交 PR</h2>
+  <p class="sub">每步卡片内含该步要执行的 Git 命令（深色高亮）与结果；配合同目录《学生提交PR流程演示.gif》循环播放对照观看。</p>
+  <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto">
+  <svg viewBox="0 0 1100 500" width="100%" role="img" aria-label="学生提交PR八步详细流程图">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+      </marker>
+      <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+      </marker>
+    </defs>
+    <text x="22" y="26" font-size="15" font-weight="700" fill="#1e40af">第 1—4 步：一次性准备（只做一次）</text>
+    <text x="22" y="266" font-size="15" font-weight="700" fill="#0f766e">第 5—8 步：每次交作业重复执行</text>
+
+    <!-- 1 Fork -->
+    <g>
+      <rect x="22" y="40" width="240" height="190" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <circle cx="44" cy="62" r="13" fill="#2563eb"/><text x="44" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text>
+      <text x="64" y="67" font-size="14" font-weight="700" fill="#1e40af">Fork 老师仓库</text>
+      <text x="36" y="94" font-size="11.5" fill="#64748b">网页操作 · 只做一次</text>
+      <rect x="34" y="104" width="216" height="46" rx="7" fill="#0f172a"/>
+      <text x="44" y="123" font-size="11" fill="#67e8f9" font-family="Consolas">mxwang1234/cqietesting-course</text>
+      <text x="44" y="141" font-size="11" fill="#fde047" font-family="Consolas">→ 点右上角 Fork</text>
+      <text x="36" y="172" font-size="11.5" fill="#334155">结果：自己账号下多一份</text>
+      <text x="36" y="192" font-size="11.5" fill="#334155">自己的仓库（云端复制）</text>
+      <text x="36" y="214" font-size="11" fill="#64748b">老师主仓不受影响</text>
+    </g>
+    <path d="M264 135 L286 135" stroke="#2563eb" stroke-width="2" marker-end="url(#ar)"/>
+    <!-- 2 Clone -->
+    <g>
+      <rect x="290" y="40" width="240" height="190" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <circle cx="312" cy="62" r="13" fill="#2563eb"/><text x="312" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text>
+      <text x="332" y="67" font-size="14" font-weight="700" fill="#1e40af">Clone 到本地</text>
+      <text x="304" y="94" font-size="11.5" fill="#64748b">IDEA 打开项目</text>
+      <rect x="302" y="104" width="216" height="46" rx="7" fill="#0f172a"/>
+      <text x="312" y="123" font-size="10.5" fill="#67e8f9" font-family="Consolas">$ git clone https://github.com/</text>
+      <text x="312" y="141" font-size="10.5" fill="#67e8f9" font-family="Consolas">  你的账号/cqietesting-course.git</text>
+      <text x="304" y="172" font-size="11.5" fill="#334155">结果：下载到电脑</text>
+      <text x="304" y="192" font-size="11.5" fill="#334155">自动获得别名 origin</text>
+      <text x="304" y="214" font-size="11" fill="#64748b">origin = 自己 fork 的网址</text>
+    </g>
+    <path d="M532 135 L554 135" stroke="#2563eb" stroke-width="2" marker-end="url(#ar)"/>
+    <!-- 3 upstream -->
+    <g>
+      <rect x="558" y="40" width="240" height="190" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <circle cx="580" cy="62" r="13" fill="#2563eb"/><text x="580" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3</text>
+      <text x="600" y="67" font-size="14" font-weight="700" fill="#1e40af">配 upstream</text>
+      <text x="572" y="94" font-size="11.5" fill="#64748b">整学期一次 · 永久有效</text>
+      <rect x="570" y="104" width="216" height="46" rx="7" fill="#0f172a"/>
+      <text x="580" y="123" font-size="10.5" fill="#e2e8f0" font-family="Consolas">$ git remote add upstream</text>
+      <text x="580" y="141" font-size="10" fill="#67e8f9" font-family="Consolas">  https://github.com/mxwang1234/...</text>
+      <text x="572" y="172" font-size="11.5" fill="#334155">结果：两个别名各就各位</text>
+      <text x="572" y="192" font-size="11.5" fill="#334155">origin 上传 / upstream 同步</text>
+      <text x="572" y="214" font-size="11" fill="#64748b">不 push 给 upstream</text>
+    </g>
+    <path d="M800 135 L822 135" stroke="#2563eb" stroke-width="2" marker-end="url(#ar)"/>
+    <!-- 4 建分支 -->
+    <g>
+      <rect x="826" y="40" width="252" height="190" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <circle cx="848" cy="62" r="13" fill="#2563eb"/><text x="848" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4</text>
+      <text x="868" y="67" font-size="14" font-weight="700" fill="#1e40af">建自己分支</text>
+      <text x="840" y="94" font-size="11.5" fill="#64748b">只做一次</text>
+      <rect x="838" y="104" width="228" height="46" rx="7" fill="#0f172a"/>
+      <text x="848" y="123" font-size="11" fill="#e2e8f0" font-family="Consolas">$ git checkout -b</text>
+      <text x="848" y="141" font-size="11" fill="#fde047" font-family="Consolas">  249970001-张三</text>
+      <text x="840" y="172" font-size="11.5" fill="#334155">结果：切换至自己分支</text>
+      <text x="840" y="192" font-size="11.5" fill="#334155">命名：学号-姓名</text>
+      <text x="840" y="214" font-size="11" fill="#64748b">不直接在 main 上写作业</text>
+    </g>
+
+    <!-- 换行箭头 -->
+    <path d="M952 232 L952 248 L142 248 L142 278" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#ar2)"/>
+    <text x="550" y="243" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">准备完成 · 开始每次交作业的循环</text>
+
+    <!-- 5 写目录 -->
+    <g>
+      <rect x="22" y="282" width="240" height="190" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+      <circle cx="44" cy="304" r="13" fill="#0f766e"/><text x="44" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">5</text>
+      <text x="64" y="309" font-size="14" font-weight="700" fill="#0f766e">只写自己目录</text>
+      <text x="36" y="336" font-size="11.5" fill="#64748b">文件操作 · 每次</text>
+      <rect x="34" y="346" width="216" height="46" rx="7" fill="#0f172a"/>
+      <text x="44" y="365" font-size="11.5" fill="#67e8f9" font-family="Consolas">students/</text>
+      <text x="44" y="383" font-size="11" fill="#fde047" font-family="Consolas">  249970001-张三/ ← 只改这里</text>
+      <text x="36" y="414" font-size="11.5" fill="#334155">按 模板/ 模板填文档</text>
+      <text x="36" y="434" font-size="11.5" fill="#334155">不动 README / 模板</text>
+      <text x="36" y="456" font-size="11" fill="#64748b">路径隔离＝不冲突</text>
+    </g>
+    <path d="M264 377 L286 377" stroke="#0f766e" stroke-width="2" marker-end="url(#ar2)"/>
+    <!-- 6 add commit -->
+    <g>
+      <rect x="290" y="282" width="240" height="190" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+      <circle cx="312" cy="304" r="13" fill="#0f766e"/><text x="312" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">6</text>
+      <text x="332" y="309" font-size="14" font-weight="700" fill="#0f766e">add + commit</text>
+      <text x="304" y="336" font-size="11.5" fill="#64748b">本地打包成一次提交</text>
+      <rect x="302" y="346" width="216" height="46" rx="7" fill="#0f172a"/>
+      <text x="312" y="365" font-size="11" fill="#e2e8f0" font-family="Consolas">$ git add .</text>
+      <text x="312" y="383" font-size="10" fill="#fde047" font-family="Consolas">$ git commit -m "学号-姓名 ..."</text>
+      <text x="304" y="414" font-size="11.5" fill="#334155">结果：改动打包到本地</text>
+      <text x="304" y="434" font-size="11.5" fill="#334155">此时还没上传</text>
+      <text x="304" y="456" font-size="11" fill="#64748b">标题写清是谁交的什么</text>
+    </g>
+    <path d="M532 377 L554 377" stroke="#0f766e" stroke-width="2" marker-end="url(#ar2)"/>
+    <!-- 7 push -->
+    <g>
+      <rect x="558" y="282" width="240" height="190" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+      <circle cx="580" cy="304" r="13" fill="#0f766e"/><text x="580" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">7</text>
+      <text x="600" y="309" font-size="14" font-weight="700" fill="#0f766e">push origin</text>
+      <text x="572" y="336" font-size="11.5" fill="#64748b">上传到自己的 fork</text>
+      <rect x="570" y="346" width="216" height="46" rx="7" fill="#0f172a"/>
+      <text x="580" y="365" font-size="11" fill="#e2e8f0" font-family="Consolas">$ git push -u origin</text>
+      <text x="580" y="383" font-size="11" fill="#fde047" font-family="Consolas">  249970001-张三</text>
+      <text x="572" y="414" font-size="11.5" fill="#334155">结果：[new branch] 成功</text>
+      <text x="572" y="434" font-size="11.5" fill="#334155">GitHub 给出提 PR 链接</text>
+      <text x="572" y="456" font-size="11" fill="#64748b">只写 origin · 不强推</text>
+    </g>
+    <path d="M800 377 L822 377" stroke="#0f766e" stroke-width="2" marker-end="url(#ar2)"/>
+    <!-- 8 提 PR -->
+    <g>
+      <rect x="826" y="282" width="252" height="190" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+      <circle cx="848" cy="304" r="13" fill="#15803d"/><text x="848" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">8</text>
+      <text x="868" y="309" font-size="14" font-weight="700" fill="#15803d">提交 PR（终点）</text>
+      <text x="840" y="336" font-size="11.5" fill="#64748b">网页操作 · 交作业成功</text>
+      <rect x="838" y="346" width="228" height="46" rx="7" fill="#0f172a"/>
+      <text x="848" y="365" font-size="10.5" fill="#67e8f9" font-family="Consolas">base: mxwang1234/main</text>
+      <text x="848" y="383" font-size="10.5" fill="#fde047" font-family="Consolas">← compare: 你的账号/分支</text>
+      <text x="840" y="414" font-size="11.5" fill="#334155">点 Create pull request</text>
+      <text x="840" y="434" font-size="11.5" fill="#15803d" font-weight="700">看到 PR 编号＝提交完成</text>
+      <text x="840" y="456" font-size="11" fill="#64748b">后续合入由老师处理</text>
+    </g>
+  </svg>
+  </div>
+  <div class="note teal"><b>流程到此为止：</b>学生只需做到第 8 步「提交 PR」。PR 之后的检查与合入由老师完成，学生不需要学习合并（merge）相关命令。</div>
+</section>
+
+<section id="map">
+  <h2>2. 仓库关系：谁存哪、往哪推</h2>
+  <p class="sub">看懂这张图，就知道为什么学生 push 不会失败、为什么不会覆盖别人的作业。</p>
+  <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px">
+  <svg viewBox="0 0 880 330" width="100%" role="img" aria-label="老师仓库与学生fork的协作关系图">
+    <defs>
+      <marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#64748b" stroke-width="1.5"/>
+      </marker>
+    </defs>
+    <g>
+      <rect x="24" y="36" width="360" height="86" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="204" y="64" text-anchor="middle" font-size="16" font-weight="700" fill="#1e40af">老师主仓（上游 upstream）</text>
+      <text x="204" y="88" text-anchor="middle" font-size="12.5" fill="#475569">mxwang1234/cqietesting-course</text>
+      <text x="204" y="108" text-anchor="middle" font-size="12" fill="#2563eb">分支：main · 只有老师能合入</text>
+    </g>
+    <g>
+      <rect x="496" y="36" width="360" height="86" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+      <text x="676" y="64" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">学生自己的 fork（下游 origin）</text>
+      <text x="676" y="88" text-anchor="middle" font-size="12.5" fill="#475569">你的账号/cqietesting-course</text>
+      <text x="676" y="108" text-anchor="middle" font-size="12" fill="#0f766e">分支：学号-姓名 · 可自由 push</text>
+    </g>
+    <path d="M496 64 L390 64" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ar3)"/>
+    <text x="443" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">提 PR</text>
+    <path d="M390 100 L496 100" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#ar3)"/>
+    <text x="443" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Fork 复制</text>
+    <text x="24" y="164" font-size="15" font-weight="700" fill="#1e40af">学生电脑里的两个「远程别名」（配一次永久有效）</text>
+    <g>
+      <rect x="24" y="180" width="360" height="64" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="204" y="206" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e40af">upstream → 老师仓库网址</text>
+      <text x="204" y="229" text-anchor="middle" font-size="12.5" fill="#475569">用途：git fetch upstream（同步，只读取）</text>
+    </g>
+    <g>
+      <rect x="496" y="180" width="360" height="64" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+      <text x="676" y="206" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f766e">origin → 自己 fork 的网址</text>
+      <text x="676" y="229" text-anchor="middle" font-size="12.5" fill="#475569">用途：git push origin 学号-姓名（上传）</text>
+    </g>
+    <path d="M204 180 L204 126" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar3)"/>
+    <path d="M676 180 L676 126" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar3)"/>
+    <rect x="24" y="264" width="832" height="52" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="44" y="286" font-size="13.5" font-weight="700" fill="#1e293b">口诀：fork＝云端复制一份 · origin＝「我家」，push 往这发 · upstream＝「老师家」，fetch 从这取</text>
+    <text x="44" y="306" font-size="12" fill="#64748b">main / 学号-姓名 是仓库内部的分支名，不是别名；学生从不 push 给 upstream，交作业靠 PR。</text>
+  </svg>
+  </div>
+</section>
+
+<section id="words">
+  <h2>3. 名词大白话对照</h2>
+  <table>
+    <tr><th>名词</th><th>是什么</th><th>通俗理解</th><th>谁来做</th></tr>
+    <tr><td><b>fork</b></td><td>GitHub 上把老师仓库复制一份到自己账号</td><td>云端「复制一份」，不是下载到电脑</td><td>学生，网页点一次</td></tr>
+    <tr><td><b>clone</b></td><td>把仓库下载到本地电脑</td><td>「下载」到自己电脑</td><td>学生，IDEA 里拉取</td></tr>
+    <tr><td><b>origin</b></td><td>远程别名，默认指向自己 fork 的仓库</td><td>「我家」，可以随便 push</td><td>clone 时自动生成</td></tr>
+    <tr><td><b>upstream</b></td><td>远程别名，手动指向老师仓库</td><td>「老师家」，只用于同步、不能写</td><td>学生手动加一次</td></tr>
+    <tr><td><b>main / 学号-姓名</b></td><td>仓库内部的分支名</td><td>同一仓库里互不干扰的「版本线」</td><td>学生在自己 fork 里建</td></tr>
+    <tr><td><b>PR</b></td><td>Pull Request，请求老师接收自己的改动</td><td>「交作业」的申请单</td><td>学生提交，老师处理</td></tr>
+  </table>
+</section>
+
+<section id="steps">
+  <h2>4. 八步命令详解（照做即可）</h2>
+  <p class="sub">示例学号为 <code>249970001-张三</code>，操作时换成自己的学号姓名；目录名与本地 IDEA 项目一致。</p>
+
+  <h3>命令里的占位符怎么替换</h3>
+  <table>
+    <tr><th>命令里出现的写法</th><th>换成什么</th><th>示例</th><th>从哪里查</th></tr>
+    <tr><td><code>你的账号</code></td><td>你自己的 GitHub 用户名</td><td><code>wangmengxue</code></td><td>登录后右上角头像，或你自己 fork 页面地址栏的第一段</td></tr>
+    <tr><td><code>249970001-张三</code></td><td>你的学号-姓名</td><td><code>249970001-张三</code></td><td>老师发的班级名单，格式固定，不要带空格</td></tr>
+    <tr><td>提交信息里的日期</td><td>交作业当天的日期</td><td><code>12-22</code></td><td>看当天日期即可</td></tr>
+  </table>
+  <div class="note blue"><b>两个最常见的手误：</b>① 命令开头的 <code>$</code> 是终端提示符，<b>不要复制</b>；② 中文标点不能进命令，引号必须是英文 <code>"</code>，不能是中文引号。</div>
+
+  <div class="step"><b class="num">1</b><h3>Fork 老师仓库（网页，只做一次）</h3>
+    <p><b>前置条件：</b>浏览器里已经登录<b>你自己的 GitHub 账号</b>，右上角头像处能看到自己的用户名。</p>
+    <ol class="fsteps">
+      <li>地址栏<b>直接打开老师原仓库</b>：<code>https://github.com/mxwang1234/cqietesting-course</code>
+        <div class="note amber" style="margin:8px 0 0"><b>不要用 GitHub 搜索框搜仓库名。</b>会搜出几十个同名副本（老师主仓＋全班同学的 fork），名字完全一样，点错就会 fork 到同学的仓库上，PR 也就提不到老师这里。</div>
+      </li>
+      <li>点页面右上角的 <b>Fork</b> 按钮。位置在 <b>Watch</b> 和 <b>Star</b> 之间，按钮上会显示已有的 fork 数量，例如 <b>Fork 37</b>。</li>
+      <li>进入 <b>Create a new fork</b> 页面，检查两项：
+        <br><b>Owner</b>：必须是你自己的账号（不能是 mxwang1234，也不能是别的组织）
+        <br><b>Repository name</b>：保持 <code>cqietesting-course</code>，不用改</li>
+      <li>点绿色 <b>Create fork</b> 按钮，等待几秒。</li>
+    </ol>
+    <p><b class="ok">成功标志：</b>浏览器地址自动变成 <code>https://github.com/你的账号/cqietesting-course</code>，页面左上角显示的是<b>你自己的账号名</b>，而不是 mxwang1234。此时你账号下已经多出一份完整仓库。</p>
+    <p class="small">重复点 Fork 不会报错，GitHub 会直接跳到你已有的那份 fork，所以点两次也不会多建一个。</p>
+  </div>
+  <div class="step"><b class="num">2</b><h3>Clone 到本地（只做一次）</h3>
+    <p><b>先复制自己 fork 的地址：</b>确认当前页面是 <code>你的账号/cqietesting-course</code>（不是 mxwang1234），点绿色 <b>Code</b> 按钮 → 选 <b>HTTPS</b> → 点地址右侧的复制图标。拿到的地址形如 <code>https://github.com/你的账号/cqietesting-course.git</code>，其中<b>第一段必须是你的账号</b>。</p>
+    <pre>$ <span class="c">git clone</span> https://github.com/<span class="y">你的账号</span>/cqietesting-course.git
+$ <span class="c">git remote -v</span>     <span class="m"># 此时只有 origin</span></pre>
+    <p>用 IDEA 打开下载好的项目。clone 会自动建好 <code>origin</code> 别名，指向你自己的 fork。</p>
+    <div class="note teal" style="margin:8px 0 0"><b>检查点：</b><code>git remote -v</code> 输出的地址里如果是 <code>mxwang1234/...</code>，说明你 clone 的是老师仓库（漏了 Fork），请回到上一节「5. 漏了 Fork 怎么办」补救。</div>
+  </div>
+  <div class="step"><b class="num">3</b><h3>添加 upstream（整学期只做一次）</h3>
+    <pre>$ <span class="c">git remote add upstream</span> https://github.com/mxwang1234/cqietesting-course.git
+$ <span class="c">git remote -v</span>     <span class="m"># 检查是否有 origin 和 upstream 两行</span></pre>
+    <p>别名写入 <code>.git/config</code>，<b>配一次永久有效</b>，关掉 IDEA、重启电脑都还在，不用每天重加。</p>
+  </div>
+  <div class="step"><b class="num">4</b><h3>建立自己的分支（只做一次）</h3>
+    <pre>$ <span class="c">git checkout -b</span> <span class="y">249970001-张三</span>
+$ <span class="c">git branch</span>        <span class="m"># 星号应在自己分支上</span></pre>
+    <p>分支名统一「学号-姓名」，以后都在这条分支上写作业，不直接改 main。</p>
+  </div>
+  <div class="step"><b class="num">5</b><h3>只改自己的目录（每次作业）</h3>
+    <p>在 <code>students/学号-姓名/</code> 下按 <code>模板/</code> 模板填写需求细化、测试需求、角色扮演等文档。<b>不要改 README、CONTRIBUTING、模板 和别人的目录</b>。</p>
+    <p class="small">每次开工前先在自己 fork 的 GitHub 网页点 <b>Sync fork → Update branch</b> 同步老师最新进度，再开始写。</p>
+  </div>
+  <div class="step"><b class="num">6</b><h3>本地提交（每次作业）</h3>
+    <pre>$ <span class="c">git add .</span>
+$ <span class="c">git commit -m</span> <span class="y">"249970001-张三 12-22 需求细化文档"</span></pre>
+    <p>把改动打包成一次可追溯的提交，此时还在自己电脑上，尚未上传。</p>
+  </div>
+  <div class="step"><b class="num">7</b><h3>上传到自己的 fork（每次作业）</h3>
+    <pre>$ <span class="c">git push -u origin</span> <span class="y">249970001-张三</span></pre>
+    <p>看到 <code>[new branch]</code> 即成功，GitHub 会返回创建 PR 的链接。注意写的是 <code>origin</code>（自己的仓库），不是 <code>upstream</code>。</p>
+  </div>
+  <div class="step"><b class="num">8</b><h3>网页提交 PR（交作业完成）</h3>
+    <p>打开自己 fork 的 GitHub 页面 → <b>Pull requests → New pull request</b>，确认：<code>base: mxwang1234/main</code> ← <code>compare: 你的账号/学号-姓名</code>，填标题后点 <b>Create pull request</b>。看到 PR 编号即提交成功，后续由老师检查与处理。</p>
+  </div>
+</section>
+
+<section id="fix">
+  <h2>5. 漏了 Fork 怎么办（补救处理）</h2>
+  <p class="sub">已经直接 git clone 了老师仓库、没有点 Fork 的同学，不用重新 clone，按本节三步补救即可，已写的作业不会丢。</p>
+
+  <div class="note rose">
+    <b>先自检是不是漏了 Fork：</b>在项目目录执行 <code>git remote -v</code>。如果 <code>origin</code> 指向的是 <code>mxwang1234/cqietesting-course</code>（老师仓库），而不是 <code>你的账号/cqietesting-course</code>，就是漏了 Fork。
+  </div>
+
+  <div class="step"><b class="num">1</b><h3>网页补做 Fork（必须用自己的账号登录）</h3>
+    <p>浏览器登录<b>你自己的 GitHub 账号</b>，打开 <code>https://github.com/mxwang1234/cqietesting-course</code>，点右上角 <b>Fork</b>，进入 Create a new fork 页面，确认 Owner 是你的账号后点 <b>Create fork</b>。</p>
+    <p>完成后浏览器地址变成 <code>https://github.com/你的账号/cqietesting-course</code>，即 Fork 成功，你账号下多出一份仓库。</p>
+  </div>
+
+  <div class="step"><b class="num">2</b><h3>把 origin 改指向自己的仓库（本地执行）</h3>
+    <pre>$ <span class="c">git remote set-url origin</span> https://github.com/<span class="y">你的账号</span>/cqietesting-course.git
+$ <span class="c">git remote -v</span>     <span class="m"># 确认 origin 已指向自己的账号</span></pre>
+    <p>这一步只改远端地址，本地文件、分支、提交记录全部保留，<b>不需要重新 clone</b>，已写的作业不受影响。</p>
+  </div>
+
+  <div class="step"><b class="num">3</b><h3>补上 upstream 并推送到自己的 fork</h3>
+    <pre>$ <span class="c">git remote add upstream</span> https://github.com/mxwang1234/cqietesting-course.git
+$ <span class="c">git push -u origin</span> <span class="y">249970001-张三</span></pre>
+    <p>之后照第 8 步在网页提交 PR 即可。如果提示 <code>remote upstream already exists</code>，说明之前加过，跳过第一条命令。</p>
+  </div>
+
+  <div class="note amber">
+    <b>为什么老师账号里点 Fork 没有 Create fork 页面？</b>把鼠标停在 Fork 按钮上会提示
+    <code>You own mxwang1234/cqietesting-course and are not a member of any organizations</code>，
+    意思是「这个仓库归你所有，并且你不属于任何组织」。Fork 的本质是把仓库复制到<b>另一个账号</b>或<b>组织</b>名下，
+    GitHub 不允许 fork 自己的仓库，所以不会出现创建页面。换成<b>学生自己的账号</b>登录、再打开同一个地址，点 Fork 就能看到 Create a new fork。这是正常现象，不是页面出错。
+  </div>
+
+  <div class="note teal">
+    <b>补救完成自检：</b><code>git remote -v</code> 应该出现四条记录——origin 两条指向自己的账号，upstream 两条指向 mxwang1234；
+    执行 <code>git push -u origin 学号-姓名</code> 不再报 403，网页上能开出 PR，就说明补救到位。
+  </div>
+</section>
+
+<section id="cheat">
+  <h2>6. 命令速查卡（可直接复制）</h2>
+  <p class="sub">第 1—4 步整学期只做一次；第 6—8 步每次交作业重复。</p>
+  <table>
+    <tr><th>什么时候</th><th>命令 / 操作</th><th>作用</th></tr>
+    <tr><td>第一次 · 网页</td><td><span class="cmd">Fork mxwang1234/cqietesting-course</span></td><td>云端复制一份到自己账号</td></tr>
+    <tr><td>第一次 · 一次</td><td><span class="cmd">git clone https://github.com/你的账号/cqietesting-course.git</span></td><td>下载到本地，自动生成 origin</td></tr>
+    <tr><td>第一次 · 一次</td><td><span class="cmd">git remote add upstream https://github.com/mxwang1234/cqietesting-course.git</span></td><td>添加老师仓库别名，永久有效</td></tr>
+    <tr><td>第一次 · 一次</td><td><span class="cmd">git checkout -b 学号-姓名</span></td><td>建自己的分支并切换过去</td></tr>
+    <tr><td>每次开工前 · 网页</td><td><span class="cmd">Sync fork → Update branch</span></td><td>同步老师主仓最新进度</td></tr>
+    <tr><td>每次交作业</td><td><span class="cmd">git add .</span> 然后 <span class="cmd">git commit -m "学号-姓名 日期 内容"</span></td><td>本地打包提交</td></tr>
+    <tr><td>每次交作业</td><td><span class="cmd">git push -u origin 学号-姓名</span></td><td>上传到自己的 fork</td></tr>
+    <tr><td>每次交作业 · 网页</td><td><span class="cmd">New pull request → Create pull request</span></td><td>提交 PR，交作业成功</td></tr>
+  </table>
+</section>
+
+<section id="why">
+  <h2>7. 为什么这样不会 push 失败、不会冲突</h2>
+  <div class="two">
+    <div class="card blue">
+      <h3>为什么 push 不会失败</h3>
+      <p>学生 push 的目标是自己 fork 的 <code>origin</code>，那是属于自己的独立仓库；老师主仓更新多少次、合入多少人的作业，都不会改变学生自己仓库的状态，所以 <code>git push origin</code> 不会被拒绝。</p>
+      <p class="small">只有直接 push 老师主仓才会因「无权限 / 非快进」失败——而流程里根本不这么做。</p>
+    </div>
+    <div class="card teal">
+      <h3>为什么作业不会互相覆盖</h3>
+      <p>每位学生只在 <code>students/学号-姓名/</code> 自己的文件夹里新增文件，彼此文件路径不重叠，加上各用各的分支，全班作业可以顺利汇总。</p>
+      <p class="small">每次开工前点一次 Sync fork 同步最新进度，可避免基于旧版本写作业。</p>
+    </div>
+  </div>
+</section>
+
+<section id="qa">
+  <h2>8. 常见疑问</h2>
+  <table>
+    <tr><th>疑问</th><th>回答</th></tr>
+    <tr><td>upstream 每个学生能叫同一个名字吗？</td><td>能，而且应该都用 <code>upstream</code>。别名只存在各自电脑的本地配置里，互不影响，如同每人通讯录里都存「老师」。</td></tr>
+    <tr><td>upstream 是「上传流」吗？</td><td>不是，是「上游」（代码来源）。同步从 upstream 取，上传往 origin 推，交作业靠 PR。</td></tr>
+    <tr><td>换了名字还是同一个意思吗？</td><td>是，只要指向老师仓库网址就等价；但命令里的别名要跟着改，如 <code>git fetch teacher</code>。</td></tr>
+    <tr><td>upstream 要每次都 add 吗？</td><td>不用，配一次写入 <code>.git/config</code> 永久有效；重复 add 会报 already exists。</td></tr>
+    <tr><td>提交 PR 之后我还要做什么？</td><td>不用了。看到 PR 编号即代表作业已提交，后续检查与合入由老师处理。</td></tr>
+  </table>
+</section>
+
+<section id="rule">
+  <h2>9. 三条红线（守住就不出事）</h2>
+  <div class="note rose"><b>① 只改自己的目录：</b><code>students/学号-姓名/</code> 之外一律不动（README、CONTRIBUTING、模板、同学目录）。</div>
+  <div class="note amber"><b>② 上传只写 origin：</b>永远 <code>git push origin 学号-姓名</code>，不 push upstream，不强推（不要 <code>push -f</code>）。</div>
+  <div class="note teal"><b>③ 先同步再开工：</b>每次写作业前在自己 fork 网页点 Sync fork → Update branch，避免基于旧版本。</div>
+  <p class="small" style="margin-top:16px">配套资料：本目录《学生提交PR流程演示.gif》为本流程 8 帧循环动态演示（约 21 秒一轮），可发群或课堂投屏播放。</p>
+</section>
+
+</main>
+</body>
+</html>

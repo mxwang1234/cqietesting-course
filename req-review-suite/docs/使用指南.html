@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>req-review-suite 使用指南（手把手操作手册）</title>
+<style>
+  :root{
+    --fg:#1f2328; --muted:#59636e; --line:#d8dee4; --bg:#ffffff; --card:#f6f8fa;
+    --blue:#0969da; --green:#1a7f37; --amber:#9a6700; --red:#cf222e;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+       font-size:17px;line-height:1.85;}
+  .wrap{max-width:1060px;margin:0 auto;padding:36px 30px 100px;}
+  header.hero{border-bottom:4px solid var(--blue);padding-bottom:20px;margin-bottom:26px;}
+  h1{font-size:34px;margin:0 0 8px;line-height:1.3;}
+  .lead{font-size:18px;color:var(--muted);}
+  h2{font-size:25px;margin:46px 0 14px;padding-left:12px;border-left:6px solid var(--blue);}
+  h3{font-size:20px;margin:24px 0 6px;}
+  p{margin:10px 0;}
+  table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:16px;
+        table-layout:fixed;word-break:break-word;}
+  th,td{border:1px solid var(--line);padding:9px 12px;vertical-align:top;text-align:left;}
+  th{background:var(--card);}
+  code{background:#eef1f4;padding:2px 7px;border-radius:4px;font-size:15px;
+       font-family:Consolas,"Courier New",monospace;word-break:break-all;}
+  pre{background:#0d1117;color:#e6edf3;padding:16px 18px;border-radius:10px;overflow:auto;
+      font-size:15px;line-height:1.75;}
+  pre code{background:none;color:inherit;padding:0;word-break:normal;}
+  .tag{display:inline-block;padding:1px 10px;border-radius:12px;color:#fff;font-size:14px;}
+  .t-red{background:var(--red);} .t-amber{background:var(--amber);}
+  .t-green{background:var(--green);} .t-blue{background:var(--blue);} .t-gray{background:#6e7781;}
+  .note{background:var(--card);border-left:5px solid var(--blue);padding:12px 18px;
+        border-radius:8px;margin:14px 0;}
+  .warn{background:#fff8e6;border-left:5px solid var(--amber);padding:12px 18px;
+        border-radius:8px;margin:14px 0;}
+  .step{display:inline-block;background:var(--blue);color:#fff;border-radius:50%;
+        width:28px;height:28px;line-height:28px;text-align:center;font-size:16px;margin-right:8px;}
+  .tree{background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:16px 20px;
+        font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.75;white-space:pre;overflow:auto;}
+  ol,ul{margin:8px 0 8px 6px;padding-left:24px;}
+  li{margin:5px 0;}
+  .muted{color:var(--muted);}
+  .check td:first-child{width:46px;text-align:center;}
+  figure{margin:18px 0 22px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);}
+  figure img{max-width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line);}
+  figcaption{margin-top:10px;color:var(--muted);font-size:15px;}
+  footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);
+         color:var(--muted);font-size:15px;}
+  /* 漫画分镜 */
+  .comic-banner{margin:16px 0 6px;border:3px solid #2563EB;border-radius:16px;overflow:hidden;
+                box-shadow:0 4px 0 #BFD7FF;background:#EAF3FF;}
+  .comic-banner svg{display:block;width:100%;height:auto;}
+  .comic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 8px;}
+  .comic-panel{border:3px solid #2563EB;border-radius:16px;overflow:hidden;background:#FFFFFF;
+               box-shadow:0 4px 0 #BFD7FF;}
+  .comic-panel svg{display:block;width:100%;height:auto;}
+  .comic-tip{background:#F0F7FF;border:1px dashed #7EB0F2;border-radius:10px;padding:10px 16px;
+             font-size:15px;color:#1E3A8A;margin:10px 0 4px;}
+  @media (max-width:760px){ .comic-grid{grid-template-columns:1fr;} }
+  @media print{ body{font-size:14px;} h2{page-break-after:avoid;} pre{background:#f6f8fa;color:#1f2328;border:1px solid #d8dee4;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>req-review-suite 使用指南</h1>
+  <p class="lead">从需求评审到用例执行，手把手操作手册。命令都可以直接复制，按顺序做即可。</p>
+  <p class="muted">位置：<code>cqietesting-course\req-review-suite</code>（相对仓库根目录 <code>test-case-pj</code>）</p>
+</header>
+
+<h2>一、先看清文件夹里有什么</h2>
+<p>所有操作都在 <code>req-review-suite</code> 这个文件夹里完成，不需要联网，也不需要装任何 Python 第三方库。</p>
+
+<div class="tree">req-review-suite/
+├─ README.md                          总说明
+├─ docs/
+│   ├─ 需求评审到用例执行.html          投屏用（原理与规则）
+│   ├─ 使用指南.html                   本文件（手把手操作 + 插件使用漫画）
+│   └─ images/                         指南截图（安装插件 3 张：齿轮菜单、选择 jar、设置页入口）
+├─ skills/
+│   ├─ requirement-review/            需求评审 Skill
+│   │   ├─ SKILL.md                   工作流、门禁、禁止项
+│   │   ├─ references/                规则库、HTML报告规范、自校验清单、修订版规范
+│   │   └─ scripts/requirement_review.py      评审脚本
+│   └─ testcase-generation/           用例生成 Skill
+│       ├─ SKILL.md
+│       ├─ references/                用例设计方法、用例文档格式、质量门禁
+│       └─ scripts/generate_testcases.py      用例生成脚本
+├─ plugin/pycharm-testcase-runner/    PyCharm 插件
+│   ├─ dist/pycharm-testcase-runner.jar       可直接安装的插件包
+│   ├─ build.ps1 / build.sh           重新构建脚本
+│   ├─ src/main/java/com/cqie/testcase/       Java 源码（含执行凭证 ExecutionProof）
+│   └─ README.md                      插件说明与禅道配置
+└─ samples/
+    ├─ 医护基本信息需求细化文档-示例.md          好样例（能通过评审）
+    ├─ 随访任务管理-测试用例式-反面示例.md        坏样例（套用用例模板，会被退回）
+    └─ 评审结果/                       已经跑出来的报告、修订版、用例
+        └─ 用例结果/                    *.testcases.json / *.testcases.md</div>
+
+<table>
+  <tr><th style="width:32%">你想干什么</th><th>用哪个文件</th></tr>
+  <tr><td>看原理、给学生讲规则</td><td><code>docs\需求评审到用例执行.html</code>（双击打开）</td></tr>
+  <tr><td>评一份需求文档</td><td><code>skills\requirement-review\scripts\requirement_review.py</code></td></tr>
+  <tr><td>把修订版需求变成用例</td><td><code>skills\testcase-generation\scripts\generate_testcases.py</code></td></tr>
+  <tr><td>在 PyCharm 里执行用例、提禅道、出报告</td><td><code>plugin\pycharm-testcase-runner\dist\pycharm-testcase-runner.jar</code></td></tr>
+  <tr><td>看跑好的结果长什么样</td><td><code>samples\评审结果\</code></td></tr>
+</table>
+
+<h2>二、准备环境（约 2 分钟）</h2>
+<table>
+  <tr><th style="width:22%">需要</th><th style="width:34%">版本</th><th>检查命令（在 PowerShell 里执行）</th></tr>
+  <tr><td>Python</td><td>3.8 及以上，只用标准库</td><td><code>python --version</code></td></tr>
+  <tr><td>JDK</td><td>11 及以上（只用于重新构建插件；直接用现成 jar 可不装）</td><td><code>javac -version</code></td></tr>
+  <tr><td>PyCharm</td><td>2021.2.x（插件按 since-build 212 编译）</td><td>直接打开 IDE</td></tr>
+</table>
+<div class="note">
+打开终端后，先进入套件目录（路径都相对仓库根目录 <code>test-case-pj</code>），后面命令都从<strong>这个目录</strong>执行：
+<pre><code>cd cqietesting-course\req-review-suite</code></pre>
+</div>
+
+<h3>命令执行方式（分情况，先看终端在哪）</h3>
+<div class="warn">
+<strong>所有命令都要在套件根目录 <code>req-review-suite</code> 下执行。</strong>
+命令里的 <code>skills\...</code>、<code>scripts\...</code>、<code>samples\...</code> 都是相对<strong>当前终端目录</strong>的路径。
+如果终端停在 <code>D:\</code> 或用户目录，直接敲 <code>python skills\...</code> 会报
+<code>can't open file 'D:\skills\...': No such file or directory</code>——不是脚本坏了，是没进对目录。
+</div>
+<table>
+  <tr><th style="width:20%">终端在哪</th><th style="width:38%">怎么做</th><th>示例</th></tr>
+  <tr>
+    <td>已经在 <code>req-review-suite</code> 根目录（推荐）</td>
+    <td>先 <code>dir</code> 确认能看到 <code>skills</code>、<code>scripts</code>、<code>samples</code>，然后直接用相对路径执行</td>
+    <td><code>python skills\requirement-review\scripts\requirement_review.py "samples\医护基本信息需求细化文档-示例.md"</code></td>
+  </tr>
+  <tr>
+    <td>在别的目录（如 <code>D:\</code>、用户目录）</td>
+    <td>先 <code>cd</code> 进入套件根目录，再按上面执行</td>
+    <td><code>cd 你的路径\req-review-suite</code><br>再执行评审命令</td>
+  </tr>
+  <tr>
+    <td>不想切换目录</td>
+    <td>脚本路径和文档路径都写完整路径，含中文或空格时加双引号</td>
+    <td><code>python "完整路径\req-review-suite\skills\requirement-review\scripts\requirement_review.py" "完整路径\req-review-suite\samples\医护基本信息需求细化文档-示例.md"</code></td>
+  </tr>
+</table>
+<p>命令格式统一是：<code>python 脚本路径 "文档路径" 参数</code>。例如要指定输出目录就在最后加 <code>--out-dir "目录路径"</code>；要只出报告不生成修订版就加 <code>--no-revise</code>。</p>
+
+<h2>三、<span class="step">1</span>需求评审：一条命令出报告</h2>
+<p>输入一份需求文档（<code>.md</code>），脚本自动找规则/定义不合理的地方并生成 HTML 评审报告；评审结论为「通过」或「有条件通过」时会<strong>自动生成修订版需求说明</strong>，可直接用于下一步生成用例。</p>
+
+<h3>命令</h3>
+<pre><code># 先用现成的好样例试一次
+python skills\requirement-review\scripts\requirement_review.py "samples\医护基本信息需求细化文档-示例.md"
+
+# 再用坏样例看看会被怎么退回
+python skills\requirement-review\scripts\requirement_review.py "samples\随访任务管理-测试用例式-反面示例.md"</code></pre>
+
+<h3>你会看到</h3>
+<pre><code>结论：通过   总分：97.8   阻断 0 / 严重 0 / 一般 2 / 建议 1
+报告：...\samples\评审结果\医护基本信息需求细化文档-示例-评审报告.html
+SC-01 通过 ... SC-12 通过
+自校验：通过</code></pre>
+
+<h3>产物在哪</h3>
+<p>默认输出到<strong>被评审文档所在目录下的 <code>评审结果\</code></strong>。也可以加 <code>--out-dir</code> 指定。评审结论为「通过」或「有条件通过」时自动生成修订版 md，无需额外参数。</p>
+<div class="note">
+<strong>修改后再评审会自动对比：</strong>只有评审结论为「退回修改」时才会自动保存需求原文快照；整改后重新评审时，新报告会自动增加「与上次评审对比」章节，显示结论、总分、各级问题数量的前后变化，列出已解决/新增/仍存在的问题，并展示需求 md 的逐行修改差异。通过后不保留旧快照。
+</div>
+<table>
+  <tr><th style="width:40%">产物</th><th>用途</th></tr>
+  <tr><td><code>&lt;文档名&gt;-评审报告.html</code></td><td>双击打开：结论、六维评分、问题清单（带行号证据）、自校验结果</td></tr>
+  <tr><td><code>&lt;文档名&gt;-评审修订版.md</code></td><td>评审结论为「通过」或「有条件通过」时自动生成：修订后的需求说明，供下一步生成用例使用；结论为「退回修改」时不生成，须整改重评</td></tr>
+  <tr><td><code>&lt;文档名&gt;-评审数据.json</code></td><td>仅加 <code>--with-data</code> 时生成：机器可读的问题清单与统计</td></tr>
+</table>
+
+<h3>参数速查（附使用示例）</h3>
+<table>
+  <tr><th style="width:22%">参数</th><th style="width:30%">作用</th><th>什么时候用 / 示例</th></tr>
+  <tr><td>脚本后的第一个路径</td><td>要评审的需求文档 <code>.md</code>（必填）</td><td>普通评审：<code>python skills\requirement-review\scripts\requirement_review.py "samples\医护基本信息需求细化文档-示例.md"</code></td></tr>
+  <tr><td><code>--out-dir &lt;目录&gt;</code></td><td>指定输出目录（不写默认输出到需求文件同目录的 <code>评审结果\</code>）</td><td>想把结果放到指定目录：在命令最后加 <code>--out-dir "reports\评审结果"</code></td></tr>
+  <tr><td><code>--no-revise</code></td><td>只生成评审报告，不生成评审修订版 <code>.md</code></td><td>只检查不生成用例：在命令最后加 <code>--no-revise</code></td></tr>
+  <tr><td><code>--with-data</code></td><td>同时输出评审数据 <code>.json</code>（默认不生成）</td><td>需要机器可读问题清单：在命令最后加 <code>--with-data</code></td></tr>
+  <tr><td><code>--manual manual.json</code></td><td>并入人工复核发现的问题</td><td>人工复核后重跑：在命令最后加 <code>--manual manual.json</code></td></tr>
+  <tr><td><code>--quiet</code></td><td>只打印一行结论</td><td>批量跑多个文档时：在命令最后加 <code>--quiet</code></td></tr>
+</table>
+
+<h3>退出码怎么看</h3>
+<table>
+  <tr><th style="width:18%">退出码</th><th>含义</th><th style="width:28%">下一步</th></tr>
+  <tr><td><code>0</code></td><td>通过 / 有条件通过，自校验通过</td><td>可以进入用例生成</td></tr>
+  <tr><td><code>1</code></td><td>存在阻断项或结论为「退回修改」</td><td>先按报告改需求</td></tr>
+  <tr><td><code>3</code></td><td>自校验失败</td><td>报告不算数，修输入或脚本后重跑</td></tr>
+</table>
+
+<h3>结论与颜色</h3>
+<table>
+  <tr><th style="width:30%">条件</th><th>结论</th></tr>
+  <tr><td>有阻断项（如整篇套用测试用例模板）</td><td><span class="tag t-red">退回修改</span></td></tr>
+  <tr><td>严重项 ≥ 5，或总分 &lt; 60</td><td><span class="tag t-red">退回修改</span></td></tr>
+  <tr><td>严重项 ≥ 1，或总分 &lt; 80</td><td><span class="tag t-amber">有条件通过</span></td></tr>
+  <tr><td>其余</td><td><span class="tag t-green">通过</span></td></tr>
+</table>
+
+<h3>人工复核（可选但推荐）</h3>
+<p>脚本能判「模糊词、字段表、章节缺失」这类机械问题；语义矛盾、业务规则对不对要人来判。把人工发现写进 <code>manual.json</code>，再带上 <code>--manual</code> 重跑：</p>
+<pre><code>[
+  {
+    "rule": "RQ-FUNC-02",
+    "severity": "严重",
+    "line": 34,
+    "evidence": "停用后不可登录；已登录会话是否失效列为待确认",
+    "message": "停用生效时点未定义，停用类用例无法判断已登录会话是否立即失效",
+    "suggestion": "明确停用即时生效：下一次请求拒绝、已登录会话立即失效"
+  }
+]</code></pre>
+
+<h2>四、<span class="step">2</span>生成测试用例</h2>
+<p><strong>输入必须是评审修订版需求</strong>（文件名或内容含「评审修订版」），且修订版里的评审结论不能是「退回修改」，否则脚本直接拒绝并返回退出码 2。评审结论为「通过」或「有条件通过」时自动生成修订版；结论为「退回修改」的不生成，须先整改重评。</p>
+
+<pre><code># 不指定输出目录：默认生成到修订版文档同目录的 用例结果\
+python skills\testcase-generation\scripts\generate_testcases.py "samples\评审结果\医护基本信息需求细化文档-示例-评审修订版.md"
+
+# 指定输出目录（目录不存在会自动创建）
+python skills\testcase-generation\scripts\generate_testcases.py "samples\评审结果\医护基本信息需求细化文档-示例-评审修订版.md" --out-dir "D:\reports\用例结果"</code></pre>
+
+<p>你会看到：<code>用例 46 条</code>、优先级分布、<code>TC-SC-01 ~ TC-SC-11 全部通过</code>、<code>质量门禁：通过</code>。</p>
+
+<h3>产物在哪</h3>
+<p>默认在<strong>修订版所在目录下的 <code>用例结果\</code></strong>：</p>
+<table>
+  <tr><th style="width:44%">文件</th><th>给谁用</th></tr>
+  <tr><td><code>&lt;文档名&gt;.testcases.json</code></td><td>给 PyCharm 插件读，也记录执行状态与执行凭证</td></tr>
+  <tr><td><code>&lt;文档名&gt;.testcases.md</code></td><td>给人看：清单表 + 每条明细（前置/步骤/预期）</td></tr>
+</table>
+
+<h3>参数速查（附使用示例）</h3>
+<table>
+  <tr><th style="width:22%">参数</th><th style="width:30%">作用</th><th>什么时候用 / 示例</th></tr>
+  <tr><td>脚本后的第一个路径</td><td>评审修订版 <code>*-评审修订版.md</code>（必填）</td><td>普通生成：<code>python skills\testcase-generation\scripts\generate_testcases.py "samples\评审结果\医护基本信息需求细化文档-示例-评审修订版.md"</code></td></tr>
+  <tr><td><code>--out-dir &lt;目录&gt;</code></td><td>指定输出目录（不写默认输出到修订版文档同目录的 <code>用例结果\</code>）</td><td>在命令最后加 <code>--out-dir "reports\用例结果"</code></td></tr>
+  <tr><td><code>--prefix &lt;前缀&gt;</code></td><td>用例编号前缀，默认取功能点编号中段（F-RV-01 → RV）</td><td>需要自定义编号时在命令最后加 <code>--prefix TC</code></td></tr>
+  <tr><td><code>--force</code></td><td>跳过「必须评审修订版」检查（不推荐）</td><td>仅调试脚本时用，正常作业不要加</td></tr>
+</table>
+
+<div class="warn">
+门禁失败（退出码 3）时不得交付。常见原因：修订版缺功能点表、缺规则、缺异常章节——回到第 1 步补齐后重跑。
+</div>
+
+<h2>五、<span class="step">3</span>安装 PyCharm 插件</h2>
+<p>现成的 jar 已经构建好，直接用即可；只有改了 Java 源码才需要重新构建。</p>
+<div class="warn">
+<strong>jar 不需要解压！</strong><code>pycharm-testcase-runner.jar</code> 本身就是插件安装包（本质是 zip 容器，安装窗口里也写明 <em>JAR and ZIP archives are accepted</em>）。直接选中这个 jar 文件安装即可；解压后反而装不上（安装时只认 jar / zip 文件）。
+</div>
+
+<h3>方式 A：直接安装（推荐，照下面 4 步点）</h3>
+<table>
+  <tr><th style="width:8%">步骤</th><th style="width:40%">操作</th><th>说明</th></tr>
+  <tr><td>1</td><td>打开 PyCharm → <code>File → Settings</code>（快捷键 <code>Ctrl+Alt+S</code>）→ 左侧选 <strong>Plugins</strong></td><td>进入插件管理页，顶部有 Marketplace / Installed 标签</td></tr>
+  <tr><td>2</td><td>点插件页右上角的<strong>齿轮</strong>图标 → 在菜单里选 <code>Install Plugin from Disk…</code></td><td>菜单里还有 Manage Plugin Repositories、HTTP Proxy Settings 等，认准 Install Plugin from Disk…（见图 1）</td></tr>
+  <tr><td>3</td><td>在「Choose Plugin File」窗口选中 <code>req-review-suite\plugin\pycharm-testcase-runner\dist\pycharm-testcase-runner.jar</code>，点 <code>OK</code></td><td>窗口里提示 <em>JAR and ZIP archives are accepted</em>；直接选 jar，不要解压（见图 2）</td></tr>
+  <tr><td>4</td><td>点 Settings 窗口底部的 <code>OK</code>，按提示重启 PyCharm</td><td>重启后右侧边栏出现 <strong>TestCaseRunner</strong> 工具窗口</td></tr>
+</table>
+
+<figure>
+  <img src="images/安装-1-齿轮菜单.png" alt="PyCharm：Settings → Plugins → 右上角齿轮 → 菜单中选 Install Plugin from Disk…">
+  <figcaption>图 1　<code>File → Settings → Plugins</code> → 点右上角<strong>齿轮</strong> → 菜单中选 <code>Install Plugin from Disk…</code></figcaption>
+</figure>
+
+<figure>
+  <img src="images/安装-2-选择jar.png" alt="Choose Plugin File 窗口，选中 req-review-suite\plugin\pycharm-testcase-runner\dist\pycharm-testcase-runner.jar">
+  <figcaption>图 2　Choose Plugin File：选中 <code>req-review-suite\plugin\pycharm-testcase-runner\dist\pycharm-testcase-runner.jar</code> → 点 <code>OK</code>（jar 不用解压）</figcaption>
+</figure>
+
+<h3>怎么确认装好了</h3>
+<p>重启 PyCharm 后打开 <code>File → Settings</code>：左侧列表里能看到 <strong>测试用例执行与禅道</strong>（见图 3），说明插件已经装好；这一页也是第八节配置禅道的地方。同时右侧边栏会出现 <strong>TestCaseRunner</strong> 工具窗口。</p>
+
+<figure>
+  <img src="images/安装-3-设置页入口.png" alt="Settings 左侧列表中出现「测试用例执行与禅道」">
+  <figcaption>图 3　安装成功后：Settings 左侧列表出现「测试用例执行与禅道」，说明插件已生效</figcaption>
+</figure>
+
+<h3>方式 B：重新构建（改了源码才用）</h3>
+<pre><code>cd plugin\pycharm-testcase-runner
+powershell -ExecutionPolicy Bypass -File build.ps1
+
+# 或 Git Bash：
+bash build.sh</code></pre>
+<p class="muted">构建脚本会自动查找本机 JDK 与 PyCharm 的 <code>lib</code> 目录；找不到时用环境变量 <code>JDK_HOME</code>、<code>PYCHARM_LIB</code> 指定你自己的安装路径。</p>
+
+<h2>六、<span class="step">4</span>在 PyCharm 里执行用例（漫画版流程）</h2>
+
+<!-- 漫画标题横幅 -->
+<div class="comic-banner">
+  <svg viewBox="0 0 1100 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="测试用例执行器漫画使用指南横幅">
+    <defs>
+      <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+        <circle cx="4" cy="4" r="2" fill="#BFD7FF"/>
+      </pattern>
+    </defs>
+    <rect width="1100" height="210" fill="#EAF3FF"/>
+    <rect width="1100" height="210" fill="url(#dots)" opacity="0.55"/>
+    <rect x="26" y="26" width="700" height="158" rx="18" fill="#FFFFFF" stroke="#2563EB" stroke-width="4"/>
+    <text x="56" y="84" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="36" font-weight="bold" fill="#0B3B8C">测试用例执行器 · 漫画使用指南</text>
+    <text x="56" y="128" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="20" fill="#1E3A8A">打开用例 → 填学号 → 逐条标记 → 生成报告 → 凭证校验</text>
+    <text x="56" y="164" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" fill="#57606A">跟着下面 5 格漫画一步步做，3 分钟学会在 PyCharm 里执行测试用例</text>
+    <!-- 学生角色 -->
+    <circle cx="905" cy="82" r="38" fill="#FFE0BD" stroke="#1F2328" stroke-width="3"/>
+    <path d="M867 74 Q905 32 943 74 Q935 52 905 48 Q875 52 867 74 Z" fill="#1F2328"/>
+    <circle cx="892" cy="84" r="4" fill="#1F2328"/>
+    <circle cx="918" cy="84" r="4" fill="#1F2328"/>
+    <path d="M892 98 Q905 110 918 98" stroke="#1F2328" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <rect x="860" y="122" width="90" height="66" rx="16" fill="#2563EB" stroke="#1F2328" stroke-width="3"/>
+    <rect x="884" y="138" width="42" height="30" rx="4" fill="#FFFFFF" stroke="#1F2328" stroke-width="2"/>
+    <rect x="892" y="145" width="26" height="4" rx="2" fill="#2DA44E"/>
+    <rect x="892" y="154" width="18" height="4" rx="2" fill="#CF222E"/>
+    <!-- 对话气泡 -->
+    <path d="M700 48 Q700 28 720 28 L836 28 Q856 28 856 48 L856 70 Q856 90 836 90 L764 90 L744 108 L748 90 L720 90 Q700 90 700 70 Z" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+    <text x="778" y="68" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="18" font-weight="bold" fill="#0B3B8C">开始执行吧！</text>
+  </svg>
+</div>
+
+<div class="comic-grid">
+  <!-- 第 1 格：打开用例 -->
+  <div class="comic-panel">
+    <svg viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="漫画第一格：双击用例文件打开工具窗口">
+      <rect width="520" height="330" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="520" height="42" fill="#EAF3FF"/>
+      <circle cx="26" cy="21" r="14" fill="#2563EB"/>
+      <text x="26" y="27" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">1</text>
+      <text x="52" y="27" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="bold" fill="#0B3B8C">打开用例文件，工具窗口自动出现</text>
+      <!-- 笔记本 -->
+      <rect x="150" y="66" width="300" height="170" rx="10" fill="#F6F8FA" stroke="#1F2328" stroke-width="3"/>
+      <rect x="150" y="66" width="300" height="28" rx="10" fill="#DDEBFF" stroke="#1F2328" stroke-width="3"/>
+      <text x="168" y="86" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" font-weight="bold" fill="#0B3B8C">TestCaseRunner · 用例清单</text>
+      <rect x="164" y="104" width="272" height="22" rx="4" fill="#FFFFFF" stroke="#D0D7DE"/>
+      <text x="174" y="120" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="12" fill="#24292F">☐  TC-RV-001  组织管理列表查询</text>
+      <rect x="164" y="132" width="272" height="22" rx="4" fill="#E6F4EA" stroke="#2DA44E"/>
+      <text x="174" y="148" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="12" fill="#1A7F37">☐  TC-RV-002  默认列表加载  通过</text>
+      <rect x="164" y="160" width="272" height="22" rx="4" fill="#FFEBE9" stroke="#CF222E"/>
+      <text x="174" y="176" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="12" fill="#CF222E">☐  TC-RV-003  组合筛选      未通过</text>
+      <rect x="164" y="188" width="272" height="22" rx="4" fill="#FFF0DC" stroke="#E08A00"/>
+      <text x="174" y="204" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="12" fill="#C25E00">☐  TC-RV-004  权限校验      跳过</text>
+      <rect x="120" y="236" width="360" height="14" rx="7" fill="#C8CDD3"/>
+      <!-- 文件标签 -->
+      <rect x="24" y="112" width="112" height="60" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+      <text x="80" y="136" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="12" font-weight="bold" fill="#0B3B8C">.testcases.json</text>
+      <text x="80" y="156" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="11" fill="#57606A">双击打开</text>
+      <!-- 气泡 -->
+      <path d="M330 44 Q330 30 344 30 L486 30 Q500 30 500 44 L500 58 Q500 72 486 72 L398 72 L384 84 L386 72 L344 72 Q330 72 330 58 Z" fill="#FFFFFF" stroke="#1F2328" stroke-width="2"/>
+      <text x="415" y="56" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" font-weight="bold" fill="#1F2328">用例加载好啦！</text>
+      <!-- 角色 -->
+      <circle cx="66" cy="222" r="24" fill="#FFE0BD" stroke="#1F2328" stroke-width="3"/>
+      <circle cx="58" cy="224" r="3" fill="#1F2328"/><circle cx="74" cy="224" r="3" fill="#1F2328"/>
+      <path d="M58 234 Q66 241 74 234" stroke="#1F2328" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <rect x="40" y="246" width="52" height="40" rx="12" fill="#2DA44E" stroke="#1F2328" stroke-width="3"/>
+      <!-- 字幕 -->
+      <rect x="14" y="286" width="492" height="34" rx="8" fill="#F0F7FF" stroke="#BFD7FF"/>
+      <text x="26" y="308" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="14" fill="#1E3A8A">双击 .testcases.json（或点「打开用例文件」），右侧弹出 TestCaseRunner</text>
+    </svg>
+  </div>
+
+  <!-- 第 2 格：填写身份 -->
+  <div class="comic-panel">
+    <svg viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="漫画第二格：填写学号、执行人、报告目录">
+      <rect width="520" height="330" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="520" height="42" fill="#EAF3FF"/>
+      <circle cx="26" cy="21" r="14" fill="#2563EB"/>
+      <text x="26" y="27" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">2</text>
+      <text x="52" y="27" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="bold" fill="#0B3B8C">先填学号、执行人、报告目录</text>
+      <!-- 工具栏 -->
+      <rect x="34" y="62" width="452" height="86" rx="10" fill="#F6F8FA" stroke="#D0D7DE"/>
+      <text x="50" y="90" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="14" font-weight="bold" fill="#24292F">学号：</text>
+      <rect x="100" y="72" width="140" height="28" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+      <text x="110" y="91" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="14" fill="#0B3B8C">249970420</text>
+      <text x="256" y="90" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="14" font-weight="bold" fill="#24292F">执行人：</text>
+      <rect x="320" y="72" width="150" height="28" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+      <text x="330" y="91" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="14" fill="#0B3B8C">王梦雪</text>
+      <text x="50" y="130" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="14" font-weight="bold" fill="#24292F">报告目录：</text>
+      <rect x="128" y="112" width="342" height="28" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+      <text x="138" y="131" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="13" fill="#0B3B8C">D:\reports\20261231_testcase_execution</text>
+      <!-- 红色提醒 -->
+      <rect x="34" y="164" width="452" height="42" rx="8" fill="#FFF8E6" stroke="#E08A00" stroke-width="2"/>
+      <text x="50" y="190" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="14" fill="#9A6700">⚠ 不填学号不能标记；改学号/执行人会同步到已标记用例并重签凭证</text>
+      <!-- 角色 + 气泡 -->
+      <circle cx="96" cy="252" r="26" fill="#FFE0BD" stroke="#1F2328" stroke-width="3"/>
+      <path d="M70 248 Q96 214 122 248 Q114 228 96 226 Q78 228 70 248 Z" fill="#1F2328"/>
+      <circle cx="87" cy="254" r="3.5" fill="#1F2328"/><circle cx="105" cy="254" r="3.5" fill="#1F2328"/>
+      <path d="M86 266 Q96 274 106 266" stroke="#1F2328" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <rect x="66" y="280" width="60" height="12" rx="6" fill="#2563EB" stroke="#1F2328" stroke-width="2.5"/>
+      <path d="M140 224 Q140 208 156 208 L330 208 Q346 208 346 224 L346 244 Q346 260 330 260 L214 260 L196 274 L200 260 L156 260 Q140 260 140 244 Z" fill="#FFFFFF" stroke="#1F2328" stroke-width="2.5"/>
+      <text x="243" y="240" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="bold" fill="#1F2328">先报上名号：学号 + 姓名！</text>
+      <!-- 字幕 -->
+      <rect x="14" y="294" width="492" height="28" rx="8" fill="#F0F7FF" stroke="#BFD7FF"/>
+      <text x="26" y="313" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13.5" fill="#1E3A8A">报告目录可留空（默认生成到用例文件同目录 / 项目根目录）</text>
+    </svg>
+  </div>
+
+  <!-- 第 3 格：标记结果 -->
+  <div class="comic-panel">
+    <svg viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="漫画第三格：逐条标记通过、未通过、跳过">
+      <rect width="520" height="330" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="520" height="42" fill="#EAF3FF"/>
+      <circle cx="26" cy="21" r="14" fill="#2563EB"/>
+      <text x="26" y="27" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">3</text>
+      <text x="52" y="27" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="bold" fill="#0B3B8C">逐条执行，点行尾按钮标记</text>
+      <!-- 表格 -->
+      <rect x="28" y="60" width="464" height="34" rx="6" fill="#F0F1F3" stroke="#D0D7DE"/>
+      <text x="52" y="82" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" font-weight="bold" fill="#24292F">编号</text>
+      <text x="140" y="82" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" font-weight="bold" fill="#24292F">标题</text>
+      <text x="300" y="82" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" font-weight="bold" fill="#24292F">执行情况</text>
+      <text x="372" y="82" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" font-weight="bold" fill="#24292F">执行人</text>
+      <text x="430" y="82" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" font-weight="bold" fill="#24292F">操作</text>
+      <!-- 行 1 通过 -->
+      <rect x="28" y="96" width="464" height="38" rx="4" fill="#E6F4EA" stroke="#2DA44E"/>
+      <text x="42" y="121" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" fill="#1A7F37">TC-RV-001</text>
+      <text x="140" y="121" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" fill="#1A7F37">列表查询-正常流程</text>
+      <text x="304" y="121" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" font-weight="bold" fill="#1A7F37">通过</text>
+      <text x="378" y="121" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" fill="#1A7F37">王梦雪</text>
+      <rect x="418" y="102" width="30" height="24" rx="6" fill="#1A7F37"/><text x="433" y="119" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="11" fill="#FFFFFF">通过</text>
+      <rect x="451" y="102" width="34" height="24" rx="6" fill="#CF222E"/><text x="468" y="119" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="11" fill="#FFFFFF">未通过</text>
+      <!-- 行 2 未通过 -->
+      <rect x="28" y="138" width="464" height="38" rx="4" fill="#FFEBE9" stroke="#CF222E"/>
+      <text x="42" y="163" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" fill="#CF222E">TC-RV-002</text>
+      <text x="140" y="163" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" fill="#CF222E">默认列表加载</text>
+      <text x="304" y="163" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" font-weight="bold" fill="#CF222E">未通过</text>
+      <text x="378" y="163" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" fill="#CF222E">王梦雪</text>
+      <rect x="418" y="144" width="30" height="24" rx="6" fill="#2DA44E"/><text x="433" y="161" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="11" fill="#FFFFFF">通过</text>
+      <rect x="451" y="144" width="34" height="24" rx="6" fill="#A40E26"/><text x="468" y="161" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="11" fill="#FFFFFF">未通过</text>
+      <!-- 行 3 跳过 -->
+      <rect x="28" y="180" width="464" height="38" rx="4" fill="#FFF0DC" stroke="#E08A00"/>
+      <text x="42" y="205" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" fill="#C25E00">TC-RV-003</text>
+      <text x="140" y="205" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" fill="#C25E00">组合筛选</text>
+      <text x="304" y="205" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" font-weight="bold" fill="#C25E00">跳过</text>
+      <text x="378" y="205" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" fill="#C25E00">王梦雪</text>
+      <rect x="418" y="186" width="30" height="24" rx="6" fill="#2DA44E"/><text x="433" y="203" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="11" fill="#FFFFFF">通过</text>
+      <rect x="451" y="186" width="34" height="24" rx="6" fill="#E08A00"/><text x="468" y="203" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="11" fill="#FFFFFF">跳过</text>
+      <!-- 详情提示 -->
+      <rect x="28" y="228" width="464" height="44" rx="8" fill="#F6F8FA" stroke="#D0D7DE"/>
+      <text x="42" y="246" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="12.5" fill="#24292F">下方详情：执行情况、执行结果（实际）、执行凭证、前置条件、步骤、预期</text>
+      <text x="42" y="264" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="12.5" fill="#1A7F37">执行凭证：有效（设备 5F8C-D920-2616-D1F0）</text>
+      <!-- 字幕 -->
+      <rect x="14" y="282" width="492" height="38" rx="8" fill="#F0F7FF" stroke="#BFD7FF"/>
+      <text x="26" y="299" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" fill="#1E3A8A">未通过先双击「实际结果」写现象；每次标记立刻写回文件并生成凭证</text>
+      <text x="26" y="315" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" fill="#1E3A8A">状态只有 4 种：未执行 / 通过 / 未通过 / 跳过（重置可清空）</text>
+    </svg>
+  </div>
+
+  <!-- 第 4 格：生成报告 -->
+  <div class="comic-panel">
+    <svg viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="漫画第四格：点击汇总报告生成到指定目录">
+      <rect width="520" height="330" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="520" height="42" fill="#EAF3FF"/>
+      <circle cx="26" cy="21" r="14" fill="#2563EB"/>
+      <text x="26" y="27" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">4</text>
+      <text x="52" y="27" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="bold" fill="#0B3B8C">点「汇总报告 / 全部汇总」，生成到报告目录</text>
+      <!-- 按钮 -->
+      <rect x="34" y="60" width="96" height="32" rx="8" fill="#2563EB"/>
+      <text x="82" y="81" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" fill="#FFFFFF">汇总报告</text>
+      <rect x="142" y="60" width="96" height="32" rx="8" fill="#2563EB"/>
+      <text x="190" y="81" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" fill="#FFFFFF">全部汇总</text>
+      <text x="254" y="81" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="12.5" fill="#57606A">→ 弹窗勾选文件（白底蓝钮）</text>
+      <!-- 报告纸张 -->
+      <rect x="120" y="106" width="370" height="168" rx="8" fill="#FFFFFF" stroke="#1F2328" stroke-width="3"/>
+      <text x="138" y="134" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="16" font-weight="bold" fill="#24292F">全部测试用例执行汇总</text>
+      <rect x="136" y="144" width="338" height="30" rx="6" fill="#E8F1FF" stroke="#BFD7FF"/>
+      <text x="146" y="163" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="10.5" font-weight="bold" fill="#0B3B8C">执行人：王梦雪 ｜ 学号：249970420 ｜ 设备：5F8C-D920-…</text>
+      <rect x="136" y="184" width="104" height="34" rx="5" fill="#F6F8FA" stroke="#D0D7DE"/>
+      <text x="188" y="200" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="11" fill="#57606A">用例总数</text>
+      <text x="188" y="214" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="14" font-weight="bold" fill="#24292F">132</text>
+      <rect x="248" y="184" width="104" height="34" rx="5" fill="#F6F8FA" stroke="#D0D7DE"/>
+      <text x="300" y="200" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="11" fill="#57606A">未通过</text>
+      <text x="300" y="214" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="14" font-weight="bold" fill="#CF222E">12</text>
+      <rect x="360" y="184" width="114" height="34" rx="5" fill="#F6F8FA" stroke="#D0D7DE"/>
+      <text x="417" y="200" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="11" fill="#57606A">完成率</text>
+      <text x="417" y="214" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="14" font-weight="bold" fill="#2563EB">69.7%</text>
+      <rect x="136" y="226" width="338" height="18" rx="4" fill="#FFEBE9" stroke="#CF222E"/>
+      <text x="148" y="240" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="11.5" fill="#CF222E">失败用例清单（共 12 条）：只列未通过的用例</text>
+      <rect x="136" y="250" width="338" height="12" rx="4" fill="#F6F8FA" stroke="#D0D7DE"/>
+      <!-- 文件夹 -->
+      <path d="M34 140 L84 140 L96 152 L142 152 L142 214 L34 214 Z" fill="#FFD966" stroke="#1F2328" stroke-width="3"/>
+      <text x="88" y="190" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="12" font-weight="bold" fill="#1F2328">报告目录</text>
+      <!-- 字幕 -->
+      <rect x="14" y="286" width="492" height="34" rx="8" fill="#F0F7FF" stroke="#BFD7FF"/>
+      <text x="26" y="308" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13.5" fill="#1E3A8A">单文件：&lt;用例名&gt;-执行汇总.html；全部汇总：全部用例执行汇总.html</text>
+    </svg>
+  </div>
+
+  <!-- 第 5 格：执行凭证 -->
+  <div class="comic-panel">
+    <svg viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="漫画第五格：执行凭证">
+      <rect width="520" height="330" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="520" height="42" fill="#EAF3FF"/>
+      <circle cx="26" cy="21" r="14" fill="#2563EB"/>
+      <text x="26" y="27" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">5</text>
+      <text x="52" y="27" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="bold" fill="#0B3B8C">自动写执行凭证，记录执行人和电脑设备</text>
+      <!-- 盾牌 -->
+      <path d="M120 66 L232 66 L232 158 Q232 210 176 236 Q120 210 120 158 Z" fill="#E6F4EA" stroke="#1A7F37" stroke-width="4"/>
+      <path d="M148 150 L168 172 L204 124" stroke="#1A7F37" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="176" y="262" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="bold" fill="#1A7F37">执行凭证：有效</text>
+      <!-- 凭证信息 -->
+      <rect x="266" y="66" width="232" height="154" rx="10" fill="#F6F8FA" stroke="#2563EB" stroke-width="2.5"/>
+      <text x="282" y="94" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" font-weight="bold" fill="#0B3B8C">每条已标记用例写入：</text>
+      <text x="282" y="120" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="12.5" fill="#24292F">• 学号：249970420</text>
+      <text x="282" y="142" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="12.5" fill="#24292F">• 执行人：王梦雪</text>
+      <text x="282" y="164" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="12.5" fill="#24292F">• 执行时间：精确到秒</text>
+      <text x="282" y="186" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="11.5" fill="#24292F">• 设备：5F8C-D920-2616-D1F0</text>
+      <text x="282" y="208" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="12.5" fill="#24292F">• 签名：HMAC-SHA256</text>
+      <!-- 教师印章 -->
+      <g transform="rotate(-8 400 256)">
+        <rect x="306" y="236" width="180" height="42" rx="8" fill="#FFFFFF" stroke="#CF222E" stroke-width="3"/>
+        <text x="396" y="263" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="bold" fill="#1A7F37">执行凭证：有效 ✓</text>
+      </g>
+      <!-- 字幕 -->
+      <rect x="14" y="286" width="492" height="34" rx="8" fill="#F0F7FF" stroke="#BFD7FF"/>
+      <text x="26" y="308" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" fill="#1E3A8A">标记后自动记录学号、执行人、时间和设备信息，请勿手工修改用例文件</text>
+    </svg>
+  </div>
+</div>
+
+<div class="comic-tip">
+  <strong>记住这 5 步：</strong>① 打开 <code>.testcases.json</code> → ② 填学号 / 执行人 / 报告目录 → ③ 逐条点「通过 / 未通过 / 跳过」→ ④ 点「汇总报告 / 全部汇总」→ ⑤ 查看详情区「执行凭证：有效」，提交时把用例文件和报告一起交。
+</div>
+
+<h3>窗口长什么样</h3>
+<table>
+  <tr><th style="width:26%">区域</th><th>内容</th></tr>
+  <tr><td>顶部第一行</td><td>蓝色「打开用例文件」按钮 + <strong>学号</strong>输入框 + <strong>执行人</strong>输入框 + <strong>报告目录</strong>输入框（填写框都会记住上次填写的值）</td></tr>
+  <tr><td>顶部第二行</td><td>蓝色按钮：刷新、<strong>汇总报告</strong>（当前文件，输出到报告目录）、<strong>全部汇总</strong>（先弹窗勾选要汇总的用例文件，再生成 <code>全部用例执行汇总.html</code>）、<strong>禅道配置</strong>、提交禅道缺陷、测试连接</td></tr>
+  <tr><td>顶部第三行</td><td>浅蓝底<strong>文件/统计信息块</strong>：文件：xxx.json　共 N 条 ｜ 通过 x ｜ 未通过 y ｜ 跳过 z ｜ 未执行 w</td></tr>
+  <tr><td>用例表格</td><td><strong>选择（首列复选框，表头可全选）</strong> / 编号 / 标题 / 优先级 / 类型 / <strong>执行情况</strong> / <strong>执行人（可双击修改）</strong> / <strong>实际结果（可双击填写）</strong> / 缺陷编号 / <strong>操作（通过、未通过、跳过、重置 实心色块按钮）</strong></td></tr>
+  <tr><td>下方详情区</td><td>默认占约 45% 高度；选中一条后<strong>最上面显示执行情况、执行人、学号、执行时间、缺陷编号、执行凭证</strong>，下面依次是执行结果（实际）、前置条件、测试步骤、预期结果</td></tr>
+  <tr><td>配色</td><td>面板固定白底深色字（不跟随 IDE 暗色主题）</td></tr>
+</table>
+
+<h3>标记与颜色</h3>
+<table>
+  <tr><th style="width:16%">状态</th><th style="width:20%">整行颜色</th><th>怎么操作</th></tr>
+  <tr><td><span class="tag t-gray">未执行</span></td><td>白底</td><td>初始状态；行内按钮为普通色块（绿 / 红 / 橙 / 灰，白字）</td></tr>
+  <tr><td><span class="tag t-green">通过</span></td><td>绿色</td><td>点该行末尾绿色「通过」按钮（整行变绿，该按钮颜色加深加粗亮起）</td></tr>
+  <tr><td><span class="tag t-red">未通过</span></td><td>红色</td><td>双击「实际结果」列写现象 → 点该行末尾红色「未通过」按钮</td></tr>
+  <tr><td><span class="tag t-amber">跳过</span></td><td>橙色</td><td>点该行末尾橙色「跳过」按钮</td></tr>
+</table>
+
+<div class="note">
+<strong>每次标记都会立刻写回 <code>.testcases.json</code>：</strong>
+<code>status</code>（状态）、<code>executor</code>（工具栏「执行人」填写框的值）、<code>studentId</code>（工具栏「学号」）、<code>executedAt</code>（精确到秒的时间）、<code>actual</code>（实际结果）、<code>deviceId</code>（设备指纹）、<code>signature</code>（执行凭证签名）。不需要再点保存。
+</div>
+
+<h3>三个填写框怎么用</h3>
+<table>
+  <tr><th style="width:18%">填写框</th><th style="width:32%">填什么</th><th>作用</th></tr>
+  <tr><td>学号</td><td>你的学号，如 <code>249970420</code></td><td><strong>必填</strong>，不填不能标记；会写入执行凭证，教师端与提交文件夹「学号-姓名」核对</td></tr>
+  <tr><td>执行人</td><td>你的姓名，默认是电脑用户名，改成自己的真实姓名</td><td>写入每条用例的执行人，并显示在汇总报告标题下方；修改后会同步到本文件已标记用例</td></tr>
+  <tr><td>报告目录</td><td>如 <code>D:\reports\20261231</code>（支持相对项目根目录的路径）</td><td>「汇总报告」「全部汇总」的 HTML 输出目录，目录不存在会自动创建；留空则输出到用例文件同目录 / 项目根目录</td></tr>
+</table>
+
+<div class="warn">
+如果打开的是 <code>.testcases.md</code>，同目录存在同名 <code>.testcases.json</code> 时插件会自动切换到 json（可执行、可提交缺陷）；若没有 json，则按只读方式解析 md 中的前置条件、测试步骤、预期结果和追溯需求，仅用于查看和提交缺陷，不能标记执行状态。
+</div>
+
+<h2>七、<span class="step">5</span>生成汇总报告</h2>
+
+<h3>报告怎么生成、生成在哪</h3>
+<ol>
+  <li>先在「报告目录」填写框写好输出文件夹（不填就用默认位置）。</li>
+  <li>点<strong>「汇总报告」</strong>：汇总当前打开的用例文件，输出 <code>&lt;用例文件名&gt;-执行汇总.html</code> 到报告目录。</li>
+  <li>点<strong>「全部汇总」</strong>：弹窗勾选要纳入汇总的用例文件（白底蓝钮，默认全选），输出 <code>全部用例执行汇总.html</code> 到报告目录。</li>
+</ol>
+<table>
+  <tr><th style="width:34%">报告里有什么</th><th>说明</th></tr>
+  <tr><td>标题下方的身份标识条</td><td>醒目显示 <strong>执行人、学号、电脑设备指纹</strong>（取自已标记用例的多数值），一眼看出报告是谁在这台电脑上生成的</td></tr>
+  <tr><td>统计卡片与图表</td><td>用例总数、通过、未通过、跳过、未执行、完成率、通过率；模块完成情况总览、执行状态分布饼图、各模块条形图</td></tr>
+  <tr><td>失败用例清单</td><td>全部汇总中只列出「未通过」的用例（含用例文件、编号、标题、模块、优先级、执行人、执行时间、缺陷编号）</td></tr>
+  <tr><td>用例文件汇总 / 模块明细</td><td>全部汇总中按文件和模块统计执行进度与状态</td></tr>
+</table>
+
+<h3>执行凭证</h3>
+<p>插件在标记每条用例时，会把 <strong>学号 + 执行人 + 精确到秒的执行时间 + 电脑设备指纹 + 签名</strong> 写进 <code>.testcases.json</code>；选中用例时，详情区最上方显示「执行凭证：有效（设备 xxxx）/ 无效 / 缺失」。</p>
+<table>
+  <tr><th style="width:26%">凭证状态</th><th>说明</th></tr>
+  <tr><td><span class="tag t-green">有效</span></td><td>正常标记后生成，内容与签名一致</td></tr>
+  <tr><td><span class="tag t-red">无效</span></td><td>用例文件内容被手工改过，与签名不符；重新标记该条用例即可恢复</td></tr>
+  <tr><td><span class="tag t-gray">缺失</span></td><td>旧版插件生成或手工写入的文件，重新标记一次即可生成凭证</td></tr>
+</table>
+
+<h2>八、<span class="step">6</span>连接禅道，一键提交缺陷</h2>
+
+<h3>先配置</h3>
+<p>点工具窗口顶部的 <strong>「禅道配置」</strong> 按钮会弹出蓝白配置弹窗，填写禅道地址（本机 IP）、账号、密码、产品ID 后点「保存并测试」。点「测试连接」也会先弹出该弹窗（预填当前地址/IP，换 IP 时直接改地址再点「测试连接」）；点「提交禅道缺陷」前会自动检查连接，连接失败也会弹出这个弹窗让你修改 IP。</p>
+<table>
+  <tr><th style="width:24%">字段</th><th style="width:30%">示例</th><th>说明</th></tr>
+  <tr><td>禅道地址</td><td><code>http://192.168.0.101/zentao</code></td><td>不带 <code>/api.php</code>，结尾斜杠可省略；误填 <code>/my.html</code> 等页面地址会自动截断</td></tr>
+  <tr><td>登录账号</td><td>你的禅道账号</td><td>用于取 API token</td></tr>
+  <tr><td>登录密码</td><td>—</td><td>明文保存在 IDE 配置目录，仅适合教学/内网</td></tr>
+  <tr><td>产品ID</td><td><code>1</code></td><td>缺陷提到哪个产品</td></tr>
+  <tr><td>模块ID</td><td>可留空</td><td>留空用产品默认模块</td></tr>
+  <tr><td>默认严重程度</td><td><code>3</code></td><td>1 致命 / 2 严重 / 3 一般 / 4 建议</td></tr>
+  <tr><td>默认优先级</td><td><code>3</code></td><td>1 最高 / 2 高 / 3 中 / 4 低</td></tr>
+</table>
+
+<h3>验证连接</h3>
+<p>面板启动时会自动测试一次连接并提示结果；也可以随时点「测试连接」。提示 <code>连接成功，已获取 token</code> 即可；失败会弹出具体原因。</p>
+
+<h3>提交缺陷</h3>
+<ol>
+  <li>选中状态为「未通过」的用例，点「提交禅道缺陷」</li>
+  <li>弹窗里会显示自动生成的<strong>缺陷标题</strong>（格式 <code>【用例编号】用例标题 执行未通过_年月日</code>，如 <code>_20261227</code>）和<strong>缺陷内容</strong>（含前置条件、复现步骤、预期结果、实际结果），都可以直接修改</li>
+  <li>严重程度、优先级可调整；附件是可选的，可点「选择截图/视频…」或直接在路径框粘贴文件路径（多个用分号分隔），支持 png/jpg/jpeg/gif/bmp 截图和 mp4/mov/avi 视频，单个不超过 50MB；不传附件只填文字描述也能正常提交</li>
+  <li>确定后自动提交，缺陷编号写回用例的「缺陷编号」列</li>
+</ol>
+<p>缺陷内容会自动带上：用例编号、标题、优先级、类型、追溯需求、<strong>前置条件、复现步骤、预期结果、实际结果</strong>。</p>
+
+<h3>接口调用链（了解即可）</h3>
+<pre><code>POST {地址}/api.php/v1/tokens                       body: {"account":"...","password":"..."}  → 取 token
+POST {地址}/api.php/v1/files?uid={uid}              Header: Token: &lt;token&gt;，multipart 字段 imgFile（有附件时）
+POST {地址}/api.php/v1/products/{产品ID}/bugs        Header: Token: &lt;token&gt;
+                                                     body: title / severity / pri / type / steps / product / module / openedBuild / uid
+                                                     → 响应里的 id 写回用例 bugId</code></pre>
+
+<h2>九、命令速查（一页搞定）</h2>
+<div class="warn">
+<strong>先看终端在哪：</strong>所有命令默认都在 <code>req-review-suite</code> 根目录执行。如果终端不在这个目录，先 <code>cd</code> 进去；或者不切换目录，把脚本路径和文档路径都写成完整路径（含中文/空格加双引号）。否则会报 <code>can't open file 'D:\skills\...'</code>。
+</div>
+<pre><code># 第 0 步：进入套件根目录（相对仓库根目录 test-case-pj）
+cd cqietesting-course\req-review-suite
+dir   # 确认能看到 skills、scripts、samples 文件夹
+
+# 1) 评审需求（通过或有条件通过时自动生成修订版；默认输出到文档同目录 评审结果\）
+python skills\requirement-review\scripts\requirement_review.py "samples\医护基本信息需求细化文档-示例.md"
+
+# 1.1) 只出报告不生成修订版
+python skills\requirement-review\scripts\requirement_review.py "你的需求文档.md" --no-revise
+
+# 1.2) 指定输出目录
+python skills\requirement-review\scripts\requirement_review.py "你的需求文档.md" --out-dir "reports\评审结果"
+
+# 1.3) 并入人工复核结论 / 只要一行结论
+python skills\requirement-review\scripts\requirement_review.py "你的需求文档.md" --manual manual.json
+python skills\requirement-review\scripts\requirement_review.py "你的需求文档.md" --quiet
+
+# 2) 用修订版生成用例（默认输出到修订版同目录 用例结果\）
+python skills\testcase-generation\scripts\generate_testcases.py "samples\评审结果\医护基本信息需求细化文档-示例-评审修订版.md"
+
+# 2.1) 指定用例输出目录
+python skills\testcase-generation\scripts\generate_testcases.py "samples\评审结果\医护基本信息需求细化文档-示例-评审修订版.md" --out-dir "reports\用例结果"
+
+# 3) 终端不在 req-review-suite 目录时：脚本和文档都写完整路径
+python "完整路径\req-review-suite\skills\requirement-review\scripts\requirement_review.py" "完整路径\需求文档.md"
+python "完整路径\req-review-suite\skills\testcase-generation\scripts\generate_testcases.py" "完整路径\评审修订版.md"
+
+# 4) 重新构建插件（只有改了 Java 源码才需要）
+powershell -ExecutionPolicy Bypass -File plugin\pycharm-testcase-runner\build.ps1
+
+# 5) 看示例产物
+start "" "samples\评审结果\医护基本信息需求细化文档-示例-评审报告.html"
+start "" "docs\需求评审到用例执行.html"</code></pre>
+
+<h2>十、常见问题</h2>
+<table>
+  <tr><th style="width:34%">现象</th><th>原因与处理</th></tr>
+  <tr><td>终端中文乱码</td><td>执行 <code>chcp 65001</code> 切到 UTF-8；脚本本身已设置 UTF-8 输出</td></tr>
+  <tr><td>提示「找不到文档」</td><td>路径含空格或中文时用双引号包住；确认当前目录是套件根目录</td></tr>
+  <tr><td>报 <code>can't open file 'D:\skills\...'</code></td><td>终端没在套件根目录。先 <code>cd 你的路径\req-review-suite</code> 再执行，或者把脚本路径写成完整路径（如 <code>python "D:\...\req-review-suite\skills\requirement-review\scripts\requirement_review.py" "文档完整路径"</code>）</td></tr>
+  <tr><td>退出码 1</td><td>评审结论是「退回修改」，正常；打开报告看阻断/严重项，改完再评</td></tr>
+  <tr><td>退出码 2</td><td>用例生成的输入不是评审修订版，或修订版评审结论为「退回修改」；回到第 1 步去掉 <code>--no-revise</code> 重新评审生成修订版，退回修改的先整改并重评</td></tr>
+  <tr><td>退出码 3</td><td>自校验或质量门禁失败，看控制台失败项（SC-xx / TC-SC-xx）</td></tr>
+  <tr><td>点「通过」没反应，提示先填学号</td><td>工具栏「学号」为空，先填自己的学号再标记（执行凭证必须带学号）</td></tr>
+  <tr><td>详情区显示「执行凭证：缺失」</td><td>用例是旧版插件或手工写入的，重新用当前插件点一次「通过 / 未通过 / 跳过」即可生成凭证</td></tr>
+  <tr><td>详情区显示「执行凭证：无效」</td><td>用例文件内容被手工修改过，与签名不符；重新标记该条用例，或恢复未修改的文件</td></tr>
+  <tr><td>改了执行人/学号，表格没变</td><td>改完填写框按回车或点空白处（失去焦点）即同步；也可直接双击「执行人」单元格修改；点「汇总报告 / 全部汇总」前也会自动同步</td></tr>
+  <tr><td>报告不知道生成到哪了</td><td>看「报告目录」填写框；留空时单文件报告在用例文件同目录，全部汇总在项目根目录；生成成功会弹出完整路径通知</td></tr>
+  <tr><td>汇总文件选择弹窗看不清</td><td>已改为白底蓝钮样式，不再跟随 IDE 暗色主题</td></tr>
+  <tr><td>构建插件报「找不到 javac」</td><td>设置环境变量 <code>JDK_HOME</code> 指向 JDK 安装目录</td></tr>
+  <tr><td>构建插件报「找不到 PyCharm lib」</td><td>设置 <code>PYCHARM_LIB</code> 指向 PyCharm 安装目录的 <code>lib</code></td></tr>
+  <tr><td>插件 jar 要不要解压</td><td>不要解压。直接 <code>Install Plugin from Disk…</code> 选 <code>pycharm-testcase-runner.jar</code>；解压后反而装不上</td></tr>
+  <tr><td>插件装不上 / 提示不兼容</td><td>插件按 PyCharm 2021.2.x（since-build 212）编译；其他版本改 <code>plugin.xml</code> 的 <code>until-build</code> 后重编</td></tr>
+  <tr><td>工具窗口里不能标记</td><td>打开的是 <code>.testcases.md</code> 且同目录没有同名 <code>.testcases.json</code>（只读兜底）；重新生成用例或改开 <code>.testcases.json</code></td></tr>
+  <tr><td>提交禅道失败</td><td>先点「测试连接」：401 查账号密码，404 查地址与产品ID，超时查网络/防火墙</td></tr>
+</table>
+
+<h2>十一、交给学生的最小清单</h2>
+<ul>
+  <li>只装插件：拷贝 <code>plugin\pycharm-testcase-runner\dist\pycharm-testcase-runner.jar</code> 这一个文件</li>
+  <li>要用脚本：拷贝整个 <code>req-review-suite</code> 文件夹（约 1 MB），学生机装 Python 3.8+ 即可</li>
+  <li>讲课投屏：打开 <code>docs\需求评审到用例执行.html</code></li>
+</ul>
+
+<table class="check">
+  <tr><th>✓</th><th>学生交付检查项</th></tr>
+  <tr><td>□</td><td>需求文档跑出了评审报告，结论不是「退回修改」</td></tr>
+  <tr><td>□</td><td>报告每条问题都能在原文对应行找到证据</td></tr>
+  <tr><td>□</td><td>修订版的 <code>[待确认]</code> 项都写了建议口径与确认方</td></tr>
+  <tr><td>□</td><td>用例覆盖异常、边界、权限三类，trace 能回指需求编号</td></tr>
+  <tr><td>□</td><td>插件工具栏填写了本人学号与姓名，每条用例都有执行状态，未通过项附了实际结果并提了缺陷</td></tr>
+  <tr><td>□</td><td>用例详情区执行凭证均为「有效」，<code>.testcases.json</code> 内有 <code>studentId / deviceId / signature</code></td></tr>
+  <tr><td>□</td><td>汇总报告生成在指定报告目录，标题下方身份标识（执行人 / 学号 / 电脑设备）与本人一致</td></tr>
+  <tr><td>□</td><td>禅道缺陷标题能看出「哪个用例、什么现象」，描述含前置/步骤/预期/实际</td></tr>
+</table>
+
+<footer>
+本指南随 req-review-suite 一起分发，离线可用，可直接打印。所有命令均以套件根目录为当前目录。
+</footer>
+
+</div>
+</body>
+</html>

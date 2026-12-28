@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub 账号注册指南 · QQ 邮箱版</title>
+<style>
+  :root{
+    --blue:#0E3F8C;
+    --blue2:#2563EB;
+    --blue-light:#EFF5FC;
+    --line:#D7E3F0;
+    --ink:#1F2937;
+    --ink2:#5B6B7F;
+    --green:#2EA043;
+    --shadow:0 4px 18px rgba(14,63,140,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,#F4F8FD 0%,#FFFFFF 260px);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 80px}
+
+  /* 头部 */
+  header{text-align:center;padding:52px 0 30px}
+  .badge{
+    display:inline-block;font-size:13px;letter-spacing:.5px;
+    color:var(--blue2);background:#E7F0FD;border:1px solid #CFE0F8;
+    padding:5px 14px;border-radius:20px;margin-bottom:18px;
+  }
+  h1{font-size:34px;color:var(--blue);font-weight:800;letter-spacing:-.5px}
+  .sub{color:var(--ink2);font-size:16px;margin-top:10px}
+
+  /* 准备条 */
+  .prepare{
+    display:flex;align-items:center;gap:14px;
+    background:#FFF8E8;border:1px solid #F5DFA6;border-radius:14px;
+    padding:16px 20px;margin:8px 0 40px;font-size:15px;
+  }
+  .prepare .ico{font-size:22px;flex:none}
+  .prepare b{color:#9A6700}
+
+  /* 步骤 */
+  .step{
+    display:grid;grid-template-columns:52px 1fr;gap:20px;
+    margin-bottom:34px;position:relative;
+  }
+  .step:not(:last-child)::before{
+    content:"";position:absolute;left:25px;top:56px;bottom:-34px;
+    width:2px;background:var(--line);
+  }
+  .num{
+    width:52px;height:52px;border-radius:50%;
+    background:var(--blue);color:#fff;font-size:22px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 12px rgba(14,63,140,.25);position:relative;z-index:1;
+  }
+  .body{padding-top:4px}
+  .body h2{font-size:20px;color:var(--blue);margin-bottom:6px}
+  .body p{color:var(--ink2);font-size:15px;margin-bottom:14px}
+  .body p b{color:var(--ink)}
+  code{
+    background:#EEF2F7;border:1px solid #E2E8F0;border-radius:6px;
+    padding:1px 7px;font-family:Consolas,Monaco,monospace;font-size:14px;color:#B5305B;
+  }
+
+  /* 浏览器示意图 */
+  .mock{
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    background:#fff;box-shadow:var(--shadow);font-size:14px;
+  }
+  .bar{background:#F6F8FB;border-bottom:1px solid var(--line);padding:9px 14px;display:flex;align-items:center;gap:8px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#CBD5E1}
+  .dot:nth-child(1){background:#F87171}.dot:nth-child(2){background:#FBBF24}.dot:nth-child(3){background:#34D399}
+  .addr{
+    flex:1;background:#fff;border:1px solid var(--line);border-radius:6px;
+    padding:4px 12px;color:#475569;font-family:Consolas,monospace;font-size:13px;margin-left:6px;
+  }
+  .canvas{padding:22px 26px}
+
+  /* 注册表单示意 */
+  .form{max-width:420px;margin:0 auto}
+  .octo{text-align:center;font-weight:800;font-size:20px;color:#24292F;margin-bottom:4px}
+  .formtitle{text-align:center;color:#57606A;font-size:13px;margin-bottom:18px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12px;font-weight:600;color:#24292F;margin-bottom:5px}
+  .field .input{
+    border:1px solid #D0D7DE;border-radius:6px;padding:9px 11px;
+    color:#8C959F;background:#fff;font-size:13px;
+  }
+  .field .input.hl{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  .btn{
+    width:100%;background:var(--green);color:#fff;border:none;border-radius:6px;
+    padding:10px;font-size:14px;font-weight:600;margin-top:4px;
+  }
+  .hint{font-size:12px;color:#6E7781;margin-top:8px;text-align:center}
+
+  /* 邮箱验证码示意 */
+  .mail{display:flex;gap:16px;align-items:stretch}
+  .mailbox{
+    flex:1;border:1px solid var(--line);border-radius:8px;padding:14px;background:#FBFCFE;
+  }
+  .mailbox .mfrom{font-size:12px;color:#8C959F}
+  .mailbox .mtitle{font-weight:700;color:#24292F;margin:4px 0}
+  .code{
+    display:inline-block;background:#EEF5FF;border:1px dashed var(--blue2);
+    color:var(--blue);font-size:22px;letter-spacing:8px;font-weight:700;
+    padding:8px 14px;border-radius:8px;margin-top:6px;
+  }
+  .arrow{align-self:center;color:var(--blue2);font-size:26px}
+  .codebox{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .codebox .input{border:1px solid var(--blue2);border-radius:6px;padding:10px;color:#8C959F;text-align:center;letter-spacing:6px;font-size:18px}
+
+  /* 完成卡 */
+  .done{text-align:center;padding:8px 0}
+  .check{
+    width:54px;height:54px;border-radius:50%;background:#E6F6EA;color:var(--green);
+    font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;
+  }
+  .done .t{font-size:17px;font-weight:700;color:var(--ink)}
+  .done .d{font-size:13px;color:var(--ink2);margin-top:4px}
+
+  /* 结尾 */
+  .finish{
+    background:var(--blue);color:#fff;border-radius:16px;padding:26px 30px;
+    margin-top:8px;box-shadow:0 8px 24px rgba(14,63,140,.2);
+  }
+  .finish h3{font-size:20px;margin-bottom:8px}
+  .finish p{font-size:15px;color:#D6E4F7}
+  .finish code{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.25);color:#fff}
+
+  .notes{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px}
+  .notes h4{font-size:15px;color:var(--blue);margin-bottom:10px}
+  .notes ul{list-style:none;font-size:14px;color:var(--ink2)}
+  .notes li{padding-left:22px;position:relative;margin-bottom:7px}
+  .notes li::before{content:"•";position:absolute;left:4px;color:var(--blue2);font-size:18px;line-height:1}
+
+  footer{text-align:center;color:#9AA7B8;font-size:13px;margin-top:44px}
+
+  @media(max-width:600px){
+    h1{font-size:26px}
+    .step{grid-template-columns:42px 1fr;gap:14px}
+    .num{width:42px;height:42px;font-size:18px}
+    .step:not(:last-child)::before{left:20px}
+    .canvas{padding:16px}
+    .mail{flex-direction:column}
+    .arrow{transform:rotate(90deg)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="badge">软件测试课程 · 学生必读</span>
+    <h1>GitHub 账号注册指南</h1>
+    <p class="sub">用 QQ 邮箱注册，5 步搞定 —— 只讲最简单的一条路</p>
+  </header>
+
+  <div class="prepare">
+    <span class="ico">📮</span>
+    <div><b>开始前只需准备一样：</b>一个能正常收信的 QQ 邮箱。有浏览器、能上网就行。</div>
+  </div>
+
+  <!-- 步骤 1 -->
+  <div class="step">
+    <div class="num">1</div>
+    <div class="body">
+      <h2>打开注册页面</h2>
+      <p>在浏览器地址栏输入 <code>github.com/signup</code>，回车。国内有时打开较慢，多刷几次或换个网络时段。</p>
+      <div class="mock">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="addr">github.com/signup</span></div>
+        <div class="canvas" style="text-align:center;padding:34px">
+          <div style="font-size:30px">🐙</div>
+          <div style="font-weight:700;color:#24292F;margin-top:6px">Join GitHub</div>
+          <div style="color:#8C959F;font-size:13px">创建你的免费账号</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 步骤 2 -->
+  <div class="step">
+    <div class="num">2</div>
+    <div class="body">
+      <h2>填写三项信息</h2>
+      <p>邮箱填<b>你的 QQ 邮箱</b>（如 <code>123456@qq.com</code>）；密码至少 15 位；用户名只能用<b>小写字母、数字、连字符</b>，建议用拼音或英文。</p>
+      <div class="mock">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="addr">github.com/signup</span></div>
+        <div class="canvas">
+          <div class="form">
+            <div class="octo">🐙 GitHub</div>
+            <div class="formtitle">Create your account</div>
+            <div class="field"><label>Email（填 QQ 邮箱）</label><div class="input hl">123456@qq.com</div></div>
+            <div class="field"><label>Password（至少 15 位）</label><div class="input">•••••••••••••••</div></div>
+            <div class="field"><label>Username（小写字母/数字）</label><div class="input hl">zhang-san-2026</div></div>
+            <div class="btn">Create account</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 步骤 3 -->
+  <div class="step">
+    <div class="num">3</div>
+    <div class="body">
+      <h2>点绿按钮，过验证</h2>
+      <p>填完后点绿色的 <b>Create account</b>。如果弹出图形验证（选图片），按提示点选即可。点完页面会提示"去邮箱查收验证邮件"。</p>
+      <div class="mock">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="addr">github.com/signup</span></div>
+        <div class="canvas" style="text-align:center;padding:30px">
+          <div style="font-size:30px">✉️</div>
+          <div style="font-weight:700;color:#24292F;margin:8px 0">Check your email</div>
+          <div style="color:#57606A;font-size:14px">我们已向你的 QQ 邮箱发送了一封验证邮件</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 步骤 4 -->
+  <div class="step">
+    <div class="num">4</div>
+    <div class="body">
+      <h2>去 QQ 邮箱收验证码</h2>
+      <p>打开 QQ 邮箱，找到 GitHub 的邮件，把里面的 <b>8 位数字验证码</b>填回网页。<b>收件箱没有就去垃圾邮件里找</b>。</p>
+      <div class="mock">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="addr">QQ 邮箱</span></div>
+        <div class="canvas">
+          <div class="mail">
+            <div class="mailbox">
+              <div class="mfrom">来自 GitHub 的邮件</div>
+              <div class="mtitle">Your verification code</div>
+              <div class="code">4 8 2 9 1 7 3 6</div>
+            </div>
+            <div class="arrow">➜</div>
+            <div class="codebox">
+              <div style="font-size:12px;color:#57606A;margin-bottom:6px">填回网页的验证码框</div>
+              <div class="input">4 8 2 9 1 7 3 6</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 步骤 5 -->
+  <div class="step">
+    <div class="num">5</div>
+    <div class="body">
+      <h2>选 Free，完成</h2>
+      <p>验证通过后，页面会让你选套餐，选 <b>Free（免费）</b>，一路下一步，账号就注册好了。</p>
+      <div class="mock">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="addr">github.com</span></div>
+        <div class="canvas">
+          <div class="done">
+            <div class="check">✓</div>
+            <div class="t">注册成功！</div>
+            <div class="d">你已拥有自己的 GitHub 账号</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 完成后 -->
+  <div class="finish">
+    <h3>✅ 注册完成后做什么？</h3>
+    <p>把你的 <b>GitHub 用户名</b>（不是邮箱）发给老师，例如 <code>zhang-san-2026</code>，老师把你加入课程用例仓库后，就能用 PyCharm 提交用例了。</p>
+  </div>
+
+  <div class="notes">
+    <h4>两个小提醒</h4>
+    <ul>
+      <li>邮箱一定要验证，否则连仓库都建不了 —— 这是 GitHub 的硬性要求。</li>
+      <li>用户名会出现在仓库地址里（<code>github.com/用户名/...</code>），取个简单的拼音或英文即可。</li>
+    </ul>
+  </div>
+
+  <footer>软件测试课程 · GitHub 注册指南（QQ 邮箱版）</footer>
+
+</div>
+</body>
+</html>
