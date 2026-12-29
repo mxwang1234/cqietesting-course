@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "project": "造口患者术后回访应用系统",
+    "module": "人工咨询服务",
+    "source": "人工咨询服务需求细化文档-249970739-杨立恒-评审修订版.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 10
+  },
+  "cases": [
+    {
+      "id": "TC-CHAT-001",
+      "title": "患者查询历史咨询列表与单条详情",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "无 PC 独立页面，使用 Postman/Swagger/curl 调用 http://127.0.0.1:8080",
+        "stoma.chat_consultation_record 初始有 19 行记录（patient_id=109, nurse_id=106）"
+      ],
+      "steps": [
+        "携带患者 Token 调用 POST /chatConsultationRecord/getPatientHistoryChat 与 POST /chatConsultationRecord/queryPatientChat",
+        "调用 GET /chatConsultationRecord/queryById/4 查看单条咨询记录"
+      ],
+      "expected": [
+        "接口均返回 HTTP 200 且 success=true，返回内容与数据库对应患者记录一致"
+      ],
+      "trace": "UC-MSG-05",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-CHAT-002",
+      "title": "护士查询名下咨询列表与绑定医护信息",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "无 PC 页面，使用绑定护士 Token（nurse_id=106）与患者 Token（patient_id=109）"
+      ],
+      "steps": [
+        "护士调用 POST /chatConsultationRecord/queryChatByNurse 与 POST /chatConsultationRecord/getNurseHistoryChat",
+        "患者调用 POST /chatConsultationRecord/getNurseInfo 查询可咨询绑定护士"
+      ],
+      "expected": [
+        "护士仅看到本人负责患者的咨询列表，患者准确获取其绑定护士信息"
+      ],
+      "trace": "UC-MSG-05",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-CHAT-003",
+      "title": "患者发起纯文本人工咨询正向落库",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "无 PC 页面，已获取绑定护士的患者 Token"
+      ],
+      "steps": [
+        "调用 POST /chatConsultationRecord/insertChatInfo 发送纯文本提问「造口袋底盘轻微渗漏如何处理？」",
+        "查询 stoma.chat_consultation_record 核对记录写入"
+      ],
+      "expected": [
+        "返回 HTTP 200 且 success=true，数据库新增 1 行并正确关联 patient_id、nurse_id 与提问时间"
+      ],
+      "trace": "UC-MSG-05",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-CHAT-004",
+      "title": "带伤口图片咨询回填真实自增ID防止并发错绑",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "无 PC 页面，准备两名不同测试患者 A 与 B 的 Token 及两张不同测试图片"
+      ],
+      "steps": [
+        "使用并发工具让患者 A 与患者 B 同时调用 POST /chatConsultationRecord/insertChatInfo 提交带图咨询",
+        "查询 stoma.chat_consultation_record 与 stoma.image_resource 核对每张图片的关联业务 ID"
+      ],
+      "expected": [
+        "修复源码 L83-85 用 max(id)+1 预测主键的并发严重缺陷；改为先插主表回填真实自增 ID 后再绑定图片，A/B 患者隐私伤口图绝不互相错绑"
+      ],
+      "trace": "UC-MSG-05 / BUG-006",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-CHAT-005",
+      "title": "绑定护士回复咨询正向流程与状态更新",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "无 PC 页面，存在患者已发起的待回复咨询 testChatId"
+      ],
+      "steps": [
+        "携带对应绑定护士 Token 调用 POST /chatConsultationRecord/insertChatInfo（回复分支）填写回复内容",
+        "调用 GET /chatConsultationRecord/queryById/{testChatId} 核对回复内容、时间与已回复状态"
+      ],
+      "expected": [
+        "回复成功并准确落库，患者再次查询历史即可看到护士回复内容"
+      ],
+      "trace": "UC-MSG-05",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-CHAT-006",
+      "title": "咨询内容为空、回复为空与超长文本边界拦截",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "无 PC 页面，已获取患者与护士 Token"
+      ],
+      "steps": [
+        "患者发起内容为空或纯空格的 POST /chatConsultationRecord/insertChatInfo（无图片）",
+        "护士提交空回复内容或超过上限（如 1001 字）的超长消息"
+      ],
+      "expected": [
+        "空消息与超长消息均被拦截并返回清晰参数提示，数据库无新增空咨询或脏回复"
+      ],
+      "trace": "UC-MSG-05 / BUG-006",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-CHAT-007",
+      "title": "查询不存在咨询ID容错处理",
+      "module": "人工咨询服务",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "无 PC 页面，已获取登录 Token"
+      ],
+      "steps": [
+        "调用 GET /chatConsultationRecord/queryById/999999 发起请求",
+        "核对 HTTP 状态码及返回 JSON 错误提示，确认无空指针 500 报错"
+      ],
+      "expected": [
+        "返回明确提示「咨询记录不存在」（HTTP 200 success=false 或 HTTP 404），不返回 HTTP 500 堆栈异常"
+      ],
+      "trace": "UC-MSG-05",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-CHAT-008",
+      "title": "WebSocket在线咨询连接与消息收发基础联通",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "无 PC 页面，后端 8080 已启动，准备 WebSocket 客户端（对应 WebSocket.java）"
+      ],
+      "steps": [
+        "患者端与护士端携带有效用户标识建立 WebSocket 连接",
+        "患者发送测试文本消息，验证护士端实时收到且断开后重连正常"
+      ],
+      "expected": [
+        "WebSocket 握手成功、消息无乱码实时送达，异常断开时服务端不抛未捕获异常"
+      ],
+      "trace": "UC-MSG-05",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-CHAT-009",
+      "title": "防伪造护士回复校验（角色与绑定关系双重验证）",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "无 PC 页面，准备患者 Token 与非绑定护士B Token"
+      ],
+      "steps": [
+        "患者携带自身 Token 调用 POST /chatConsultationRecord/insertChatInfo 的回复分支试图伪造护士回复",
+        "非绑定护士B尝试回复患者A的咨询记录"
+      ],
+      "expected": [
+        "修复源码 L88-92 无校验漏洞；仅角色为 005222 且与患者存在绑定关系的护士允许回复，其余一律拒绝"
+      ],
+      "trace": "UC-MSG-05 / BUG-006",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-CHAT-010",
+      "title": "未登录及跨患者跨护士越权查看他人隐私图拦截",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "无 PC 页面，准备未登录会话、患者B Token、非绑定护士B Token"
+      ],
+      "steps": [
+        "未登录调用 POST /chatConsultationRecord/getPatientHistoryChat 与 GET /chatConsultationRecord/queryById/4",
+        "患者B与非绑定护士B分别调用 GET /chatConsultationRecord/queryById/4（患者109隐私记录）"
+      ],
+      "expected": [
+        "未登录与所有越权查看均被拒绝，严防患者伤口隐私照片与问诊文本泄露"
+      ],
+      "trace": "UC-MSG-05 / BUG-006",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 10 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 10 个 / 标题 10 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    }
+  ]
+}

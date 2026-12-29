@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "project": "造口患者术后回访应用系统",
+    "module": "患者基本信息",
+    "source": "患者基本信息需求细化文档-249970739-杨立恒-评审修订版.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 10
+  },
+  "cases": [
+    {
+      "id": "TC-PAT-001",
+      "title": "查看患者详情三处接口返回一致性核验",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录，base_patient_info 存在测试/种子患者（如 id=42 王霜）"
+      ],
+      "steps": [
+        "分别调用 GET /basePatientInfo/detail/42、GET /basePatientInfo/getPatientInfoById 与 GET /basePatientInfo/getBasePatientInfoById",
+        "核对姓名、性别、出生日期、民族（014）、自理程度（015）、医保（016）、收入（017）字段"
+      ],
+      "expected": [
+        "返回数据与数据库 base_patient_info 字段一致，无空指针或字典映射错乱"
+      ],
+      "trace": "UC-ORG-06",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PAT-002",
+      "title": "PC端新增患者基本信息正向流程与落库",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录并打开 http://localhost:8091/#/mamagement/patient",
+        "手机号 13900139031 未注册"
+      ],
+      "steps": [
+        "点击新增，填写姓名「测试患者甲」、性别、出生日期 1985-06-01、手机号 13900139031、民族「汉族(1)」、自理程度「完全(01)」、医保「职工医保(02)」、收入「年收入8万—20万(02)」，提交保存（POST /basePatientInfo/save）",
+        "查询 stoma.base_patient_info 验证落库与字典码存储"
+      ],
+      "expected": [
+        "返回 HTTP 200 且 success=true，列表新增「测试患者甲」且各项字典编码与前端一致"
+      ],
+      "trace": "UC-ORG-06",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PAT-003",
+      "title": "新增患者必填项为空及非法出生日期拦截",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "边界",
+      "precondition": [
+        "已用管理员登录并打开患者新增弹窗"
+      ],
+      "steps": [
+        "必填项留空直接提交保存",
+        "出生日期填入未来日期 2099-01-01 或非法格式，手机号填入 \"abc123\" 提交保存"
+      ],
+      "expected": [
+        "必填为空逐项拦截提示；未来出生日期与非法手机号均被阻止保存并给出明确错误提示"
+      ],
+      "trace": "UC-ORG-06",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PAT-004",
+      "title": "新增与编辑患者手机号唯一性查重校验",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已用管理员登录，患者P1手机号为 13900139031，患者P2手机号为 13900139032"
+      ],
+      "steps": [
+        "尝试新增手机号为 13900139031 的患者（POST /basePatientInfo/save）",
+        "编辑患者P2将手机号改为 13900139031 提交保存（恢复源码 L93 被注释查重逻辑）"
+      ],
+      "expected": [
+        "新增与编辑重复手机号均被拦截并提示「该手机号已存在」，不产生重复档案"
+      ],
+      "trace": "UC-ORG-06 / BUG-024",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PAT-005",
+      "title": "编辑患者基本信息正向流程与修复isNull(false)断言",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员或患者本人登录，存在测试患者 P1"
+      ],
+      "steps": [
+        "在 PC 端编辑 P1 地址与文化程度提交（POST /basePatientInfo/save）",
+        "调用 POST /basePatientInfo/updateUserInfo 更新患者本人基础信息"
+      ],
+      "expected": [
+        "修复原源码 L243 误写 BizAssertUtils.isNull(false, \"用户不存在\") 的失效断言；两接口均正常更新并返回 success=true",
+        "刷新详情核对更新后字段落库正确"
+      ],
+      "trace": "UC-ORG-06 / BUG-024",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PAT-006",
+      "title": "字典字段传入非法编码边界校验",
+      "module": "患者基本信息",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已用管理员登录获取 Token"
+      ],
+      "steps": [
+        "调用 POST /basePatientInfo/save 传入不存在的民族码 nation=\"999\"、医保码 medicalInsurance=\"99\"",
+        "再查询详情接口观察是否抛出 NoSuchElementException"
+      ],
+      "expected": [
+        "非法字典码在保存时即被校验拦截并提示合法取值范围（修复源码 L330 直接 .findFirst().get() 崩坏风险）"
+      ],
+      "trace": "UC-ORG-06 / BUG-024",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PAT-007",
+      "title": "删除无关联测试患者正向流程",
+      "module": "患者基本信息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录，存在无手术/随访/绑定记录的测试患者 testPatId"
+      ],
+      "steps": [
+        "调用 POST /basePatientInfo/remove/{testPatId} 或 POST /basePatientInfo/removes 删除该患者",
+        "刷新列表并查库确认"
+      ],
+      "expected": [
+        "删除成功，列表与 base_patient_info 均不再显示该测试患者"
+      ],
+      "trace": "UC-ORG-06",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PAT-008",
+      "title": "删除已关联手术或随访记录的患者引用保护",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已用管理员登录，患者 id=109 已存在关联手术记录与家属记录"
+      ],
+      "steps": [
+        "尝试调用 POST /basePatientInfo/remove/109（或按实际关联患者 ID）",
+        "查询 base_patient_info、medical_information 与 base_dependents_info 核对记录完整性"
+      ],
+      "expected": [
+        "系统阻止删除并提示「患者存在关联手术/随访/家属记录，不可删除」",
+        "患者及所有关联业务表记录保持完整"
+      ],
+      "trace": "UC-ORG-06",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PAT-009",
+      "title": "长文本边界与手机号脱敏回显校验",
+      "module": "患者基本信息",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已用管理员登录并打开患者新增/编辑与详情页"
+      ],
+      "steps": [
+        "在居住地址输入超过上限（201 字）字符提交保存",
+        "查看正常患者详情与列表手机号展示"
+      ],
+      "expected": [
+        "超长地址被拦截并保留已填其他字段；手机号在列表与非编辑态脱敏展示"
+      ],
+      "trace": "UC-ORG-06 / BUG-015",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PAT-010",
+      "title": "未登录及跨患者/跨医护水平越权修改拦截",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "准备未登录会话、患者A Token、非绑定护士 Token"
+      ],
+      "steps": [
+        "未登录调用 POST /basePatientInfo/save 与 POST /basePatientInfo/updateUserInfo",
+        "患者A尝试修改患者B档案；非绑定护士尝试修改非名下患者档案"
+      ],
+      "expected": [
+        "未登录与所有越权修改均被拒绝（HTTP 403 或无权限提示），他人档案字段未被改动"
+      ],
+      "trace": "UC-ORG-06 / BUG-001",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 10 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 10 个 / 标题 10 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    }
+  ]
+}

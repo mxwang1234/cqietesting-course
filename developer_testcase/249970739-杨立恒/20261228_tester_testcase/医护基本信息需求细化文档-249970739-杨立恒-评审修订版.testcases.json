@@ -1,0 +1,339 @@
+{
+  "meta": {
+    "project": "造口患者术后回访应用系统",
+    "module": "医护基本信息",
+    "source": "医护基本信息需求细化文档-249970739-杨立恒-评审修订版.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 11
+  },
+  "cases": [
+    {
+      "id": "TC-NUR-001",
+      "title": "医护列表分页加载与初始档案账号关联核查",
+      "module": "医护基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员 15088889999 / 123456 登录系统",
+        "已知 stoma.base_nurse_info 初始有 7 行档案（user_id 在 base_user_info 中均缺失）"
+      ],
+      "steps": [
+        "打开 http://localhost:8091/#/mamagement/nurse ，观察 POST /baseNurseInfo/page 与 POST /baseNurseInfo/queryList 返回",
+        "按科室「胃肠外科」与字典 009 职称筛选并重置",
+        "比对 stoma.base_nurse_info 与 stoma.base_user_info 的 user_id 关联完整性"
+      ],
+      "expected": [
+        "分页列表不再因关联账号缺失而展示为空；开发修复种子数据后 7 名护士档案与账号一一对应",
+        "按科室与职称（009）组合筛选结果准确"
+      ],
+      "trace": "UC-ORG-03 / BUG-030",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-NUR-002",
+      "title": "查看医护详情与医护下拉列表接口核验",
+      "module": "医护基本信息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录，base_nurse_info 存在 id=33 档案"
+      ],
+      "steps": [
+        "调用 GET /baseNurseInfo/detail/33 与 GET /baseNurseInfo/ddlist",
+        "携带护士账号 Token 调用 GET /baseNurseInfo/getInfo"
+      ],
+      "expected": [
+        "详情返回护士姓名、职称、科室、头像与联系方式",
+        "ddlist 返回启用态医护供患者绑定/随访选择"
+      ],
+      "trace": "UC-ORG-03",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-NUR-003",
+      "title": "新增医护档案正向流程与账号联动一致性",
+      "module": "医护基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录并打开 http://localhost:8091/#/mamagement/nurse",
+        "手机号 13900139011 未注册"
+      ],
+      "steps": [
+        "点击新增，填写姓名「林护师」、手机号 13900139011、科室「胃肠外科（id=12）」、职称「主管护师（NurseInCharge）」并保存（POST /baseNurseInfo/save）",
+        "分别查询 stoma.base_nurse_info 与 stoma.base_user_info 核对记录是否联动写入",
+        "尝试用 13900139011 与默认密码登录系统"
+      ],
+      "expected": [
+        "保存成功且列表回显「林护师」",
+        "base_nurse_info 与 base_user_info 同步创建关联记录（user_id 一致，role=005222）",
+        "新账号可正常登录并访问护士端个人信息接口"
+      ],
+      "trace": "UC-ORG-03",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-NUR-004",
+      "title": "新增医护必填项为空拦截",
+      "module": "医护基本信息",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已用管理员登录并打开医护新增弹窗"
+      ],
+      "steps": [
+        "姓名、手机号、所属科室、职称全部留空点击确定",
+        "绕过前端向 POST /baseNurseInfo/save 发送空对象 {}"
+      ],
+      "expected": [
+        "前端阻止提交并逐项高亮提示必填不能为空",
+        "后端拦截返回参数错误，base_nurse_info 与 base_user_info 均无新增记录"
+      ],
+      "trace": "UC-ORG-03",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-NUR-005",
+      "title": "新增医护手机号重复、非法格式与简介超长边界",
+      "module": "医护基本信息",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已用管理员登录，手机号 15088889999 已存在"
+      ],
+      "steps": [
+        "填写已存在手机号 15088889999 或非法手机号 \"12345abc\" 提交 POST /baseNurseInfo/save",
+        "姓名输入 51 个字符、个人简介输入超过字段上限字符提交"
+      ],
+      "expected": [
+        "重复手机号提示冲突且不入库；非法格式与超长文本均被拦截并保留已填字段"
+      ],
+      "trace": "UC-ORG-03",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-NUR-006",
+      "title": "编辑医护档案正向流程与修复恒真防越权校验",
+      "module": "医护基本信息",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "已用管理员和护士A（user_id=A）分别登录",
+        "存在护士B（user_id=B）档案"
+      ],
+      "steps": [
+        "管理员调用 POST /baseNurseInfo/updateNurseInfo 修改护士A职称并保存",
+        "护士A携带自身 Token 尝试调用 POST /baseNurseInfo/updateNurseInfo 或 POST /baseAdmin/updateNurseInfo 修改护士B的档案"
+      ],
+      "expected": [
+        "管理员合法编辑成功并落库回显",
+        "护士A越权修改护士B档案被拦截（修复原 updateNurseInfo 恒真校验 Bug），护士B数据未变动"
+      ],
+      "trace": "UC-ORG-03 / GAP-NUR-01",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-NUR-007",
+      "title": "删除医护档案联动账号清理及已绑定患者保护",
+      "module": "医护基本信息",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已用管理员登录",
+        "存在无绑定患者的测试护士 N1 与已绑定患者的护士 N2"
+      ],
+      "steps": [
+        "尝试删除已绑定患者的护士 N2（POST /baseNurseInfo/remove/{id}）",
+        "删除无绑定患者的测试护士 N1（POST /baseNurseInfo/remove/{id} / POST /baseNurseInfo/removes）",
+        "查询 base_user_info 确认 N1 关联账号状态"
+      ],
+      "expected": [
+        "删除已绑定患者的 N2 被拦截并提示先转移名下患者",
+        "删除 N1 后同步停用或逻辑删除关联登录账号（修复原注释删账号逻辑的缺陷）"
+      ],
+      "trace": "UC-ORG-03 / GAP-NUR-02",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-NUR-008",
+      "title": "生成与查询医护专属绑定二维码",
+      "module": "医护基本信息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "纯后端 API（PC 端无制码按钮），使用 Postman/curl 携带护士账号 Token"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/createQrcode 为当前护士生成专属二维码",
+        "调用 POST /baseNurseInfo/queryQrcode 查询已生成的二维码内容与图片路径"
+      ],
+      "expected": [
+        "返回 HTTP 200 且 success=true，包含有效二维码地址与医护信息",
+        "再次查询返回同一可用二维码并包含生成时间/有效期"
+      ],
+      "trace": "UC-ORG-04",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-NUR-009",
+      "title": "医护二维码防篡改签名、有效期与去除域名硬编码",
+      "module": "医护基本信息",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "纯后端 API，已获取医护二维码参数"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/createQrcode 与 POST /baseNurseInfo/queryQrcode 检查返回 URL",
+        "篡改二维码中的 nurseId 或签名参数后调用 POST /baseNurseInfo/passQrCode/{check}",
+        "使用过期时间戳参数调用 POST /baseNurseInfo/passQrCode/{check}"
+      ],
+      "expected": [
+        "返回二维码包含有效 md5 防篡改签名（修复源码注释掉 qrCodeDto.setMd5(md5) 的缺陷），域名改为配置项而非硬编码 https://cqhz.site",
+        "篡改或过期二维码校验均被拒绝并提示「二维码无效或已过期」"
+      ],
+      "trace": "UC-ORG-04 / BUG-018",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-NUR-010",
+      "title": "医护头像保存非法格式与空参数边界校验",
+      "module": "医护基本信息",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "纯后端 API，已携带护士 Token"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/preservationHead 传入空头像 URL",
+        "传入非法路径或 .txt 后缀地址调用 POST /baseNurseInfo/preservationHead"
+      ],
+      "expected": [
+        "空参数与非法非图片地址均被拦截并返回清晰错误提示，原头像未被覆盖"
+      ],
+      "trace": "UC-ORG-03 / BUG-013",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-NUR-011",
+      "title": "未登录及患者角色越权增删改医护档案拦截",
+      "module": "医护基本信息",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "准备未登录会话与患者角色账号 Token"
+      ],
+      "steps": [
+        "未登录访问 http://localhost:8091/#/mamagement/nurse 与 POST /baseNurseInfo/page",
+        "携带患者 Token 调用 POST /baseNurseInfo/save、POST /baseNurseInfo/remove/33"
+      ],
+      "expected": [
+        "未登录访问被拦截并跳转登录页",
+        "患者角色无权增删改医护档案，全部返回无权限拒绝且数据不变"
+      ],
+      "trace": "UC-ORG-03 / BUG-001",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 11 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 11 个 / 标题 11 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    }
+  ]
+}

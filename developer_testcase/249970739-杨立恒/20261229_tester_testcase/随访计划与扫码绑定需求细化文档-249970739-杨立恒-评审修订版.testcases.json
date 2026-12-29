@@ -1,0 +1,305 @@
+{
+  "meta": {
+    "project": "造口患者术后回访应用系统",
+    "module": "随访计划与扫码绑定",
+    "source": "随访计划与扫码绑定需求细化文档-249970739-杨立恒-评审修订版.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 10
+  },
+  "cases": [
+    {
+      "id": "TC-FPL-001",
+      "title": "护士问卷五期配置列表加载与期次展示",
+      "module": "随访计划与扫码绑定",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员或护士账号登录",
+        "stoma.five_sheets 初始有 27 行配置（release_order 仅含 0/1/2）"
+      ],
+      "steps": [
+        "打开 http://localhost:8091/#/bussiness/setpaper ，观察 POST /fiveSheets/findFiveSheet2/ 调用",
+        "同时用接口测试工具调用 POST /fiveSheets/findFiveSheet 核对返回结构"
+      ],
+      "expected": [
+        "页面正常渲染五期配置表格与对应量表名称，无白屏或控制台报错"
+      ],
+      "trace": "UC-FOL-05",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-FPL-002",
+      "title": "新增五期问卷配置正向流程与落库",
+      "module": "随访计划与扫码绑定",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用护士/管理员登录并打开 http://localhost:8091/#/bussiness/setpaper"
+      ],
+      "steps": [
+        "选择一个启用问卷模板与合法期次提交 POST /fiveSheets/addFiveSheet",
+        "刷新页面并查询 stoma.five_sheets 验证新增记录"
+      ],
+      "expected": [
+        "接口返回 HTTP 200 且 success=true，five_sheets 新增 1 行并正确关联 template_id 与 release_order"
+      ],
+      "trace": "UC-FOL-05",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-FPL-003",
+      "title": "五期字典019补齐0至4期并消除10_6冲突防NPE",
+      "module": "随访计划与扫码绑定",
+      "priority": "P0",
+      "type": "边界",
+      "precondition": [
+        "连接 stoma.data_dictionary 与使用护士/管理员 Token",
+        "已知原字典 019 仅有 0/1/2 三期且存在 10_6 与 10_30 冲突"
+      ],
+      "steps": [
+        "调用 GET /dataDictionary/getDictionaryByType?t=019 检查期次定义",
+        "依次配置满 0/1/2/3/4 全部五期问卷（POST /fiveSheets/addFiveSheet）并触发期次计算逻辑"
+      ],
+      "expected": [
+        "字典 019 完整定义 0~4 五期且无 10_6 重复键冲突；配满 5 期不再因 map.get(\"30\") 触发 NullPointerException"
+      ],
+      "trace": "UC-FOL-05 / BUG-017",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-FPL-004",
+      "title": "删除五期配置节点正向与不存在ID容错",
+      "module": "随访计划与扫码绑定",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已用护士/管理员登录，存在测试新增五期配置 testSheetId"
+      ],
+      "steps": [
+        "调用 POST /fiveSheets/delete/{testSheetId} 删除配置",
+        "再次调用 POST /fiveSheets/delete/999999 验证不存在 ID"
+      ],
+      "expected": [
+        "测试节点删除成功并刷新页面消失；不存在 ID 返回友好业务提示而非 HTTP 500"
+      ],
+      "trace": "UC-FOL-05",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-FPL-005",
+      "title": "默认随访模板关联增查改接口核验",
+      "module": "随访计划与扫码绑定",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "无 PC 独立页面，使用 Postman/curl 调用 http://127.0.0.1:8080",
+        "已获取管理员 Token（stoma.default_sheet 初始 0 行）"
+      ],
+      "steps": [
+        "调用 POST /defaultSheet/createAssociations 新增默认关联（兼容 /{id}）",
+        "调用 POST /defaultSheet/findAssociationsByPage 分页查看",
+        "调用 POST /defaultSheet/updateAssociationsStatus/{id} 切换状态"
+      ],
+      "expected": [
+        "增、查、改状态三类接口均返回 HTTP 200 且 success=true，default_sheet 表落库与状态变更准确"
+      ],
+      "trace": "UC-FOL-05",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-FPL-006",
+      "title": "随访完成状态计算isCompelectRecored逻辑修复校验",
+      "module": "随访计划与扫码绑定",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已构造患者完成部分期次与全部期次的测试随访记录"
+      ],
+      "steps": [
+        "在仅完成第 0 期、未完成第 1 期时查询随访完成状态",
+        "全部已发布期次完成后再次查询完成状态"
+      ],
+      "expected": [
+        "未全部完成时明确返回未完成，全部完成后返回已完成，修复源码 isCompelectRecored 双重逻辑错误"
+      ],
+      "trace": "UC-FOL-05 / BUG-017",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-FPL-007",
+      "title": "患者扫码获取医护信息与签名防篡改校验",
+      "module": "随访计划与扫码绑定",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "无 PC 页面，准备患者账号 Token 与有效/篡改的护士二维码参数"
+      ],
+      "steps": [
+        "调用 GET /basePatientInfo/getQrCode 获取患者端二维码相关数据",
+        "使用合法二维码调用 POST /baseNurseInfo/passQrCode/{check}",
+        "篡改 check 参数后再次调用 POST /baseNurseInfo/passQrCode/{check}"
+      ],
+      "expected": [
+        "合法签名二维码正常返回对应医护信息；被篡改签名被拒绝并提示「二维码无效或已篡改」"
+      ],
+      "trace": "UC-ORG-09 / BUG-018",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-FPL-008",
+      "title": "患者确认绑定医护与查询绑定关系",
+      "module": "随访计划与扫码绑定",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "无 PC 页面，准备未绑定测试患者 patientId 与目标护士"
+      ],
+      "steps": [
+        "通过绑定流程建立关系后调用 GET /basePatientInfo/getBingDingInfo/{patientId}",
+        "查询 stoma.base_nurse_patient 核对 nurse_id 与 patient_id"
+      ],
+      "expected": [
+        "返回结果与 base_nurse_patient 绑定记录完全一致，展示正确绑定护士姓名与科室"
+      ],
+      "trace": "UC-ORG-09",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-FPL-009",
+      "title": "同一患者绑定多名医护边界验证（修复selectOne崩溃）",
+      "module": "随访计划与扫码绑定",
+      "priority": "P0",
+      "type": "边界",
+      "precondition": [
+        "无 PC 页面，在 stoma.base_nurse_patient 为同一患者同时绑定 2 名不同护士"
+      ],
+      "steps": [
+        "调用 GET /basePatientInfo/getBingDingInfo/{patientId} 检查绑定关系返回",
+        "继续调用护士视角随访与患者查询接口（POST /basePatientInfo/queryPatientByPage）确认不抛 TooManyResultsException"
+      ],
+      "expected": [
+        "修复 4 处业务查询误用 selectOne 的缺陷；多医护绑定下所有接口均正常返回列表或主绑定关系，不再抛出 TooManyResultsException"
+      ],
+      "trace": "UC-ORG-09 / BUG-018",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-FPL-010",
+      "title": "未登录越权及部署包前端setpaper路由一致性核验",
+      "module": "随访计划与扫码绑定",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "准备未登录会话与患者角色 Token",
+        "分别访问 Nginx http://localhost:8091 与后端 http://127.0.0.1:8080"
+      ],
+      "steps": [
+        "未登录或使用患者 Token 调用 POST /fiveSheets/addFiveSheet 与 POST /fiveSheets/delete/27",
+        "分别检查 Nginx 托管 dist 与 ostomy.jar 内嵌前端是否均包含 /bussiness/setpaper 路由与最新 JS 包"
+      ],
+      "expected": [
+        "未登录及患者角色均被拒绝修改五期配置",
+        "Nginx dist 与 ostomy.jar 内嵌静态资源版本保持一致，均包含 /bussiness/setpaper 路由"
+      ],
+      "trace": "UC-FOL-05 / BUG-028",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 10 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 10 个 / 标题 10 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    }
+  ]
+}

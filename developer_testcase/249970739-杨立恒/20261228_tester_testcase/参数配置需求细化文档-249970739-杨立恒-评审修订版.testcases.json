@@ -1,0 +1,310 @@
+{
+  "meta": {
+    "project": "造口患者术后回访应用系统",
+    "module": "参数配置",
+    "source": "参数配置需求细化文档-249970739-杨立恒-评审修订版.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 10
+  },
+  "cases": [
+    {
+      "id": "TC-CFG-001",
+      "title": "查询全量字典类型与全量字典项接口",
+      "module": "参数配置",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "无 PC 独立菜单页面，使用 Postman/Swagger/curl 调用 http://127.0.0.1:8080",
+        "已用管理员 15088889999 / 123456 获取 Token"
+      ],
+      "steps": [
+        "携带 Token 调用 GET /dataDictionary/getAllDictionaryType",
+        "携带 Token 调用 GET /dataDictionary/getAllDictionary"
+      ],
+      "expected": [
+        "两个接口均返回 HTTP 200 且 success=true，全量字典项条数与 stoma.data_dictionary（初始 92 条）一致"
+      ],
+      "trace": "UC-SYS-04",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-CFG-002",
+      "title": "按类型查询字典与免登录字典接口核验",
+      "module": "参数配置",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "无 PC 页面，使用 Postman/curl 调用 http://127.0.0.1:8080"
+      ],
+      "steps": [
+        "携带 Token 分别调用 GET /dataDictionary/getDictionaryByType?t=005 、009、014、019",
+        "不带 Token 调用 GET /noauth/getDictionaryByType?t=005 与 GET /noauth/ddlist"
+      ],
+      "expected": [
+        "返回结果与对应 type_code 字典项完全匹配，014 民族字典完整返回",
+        "免登录接口仅返回允许公开的基础下拉项，不暴露敏感内部配置"
+      ],
+      "trace": "UC-SYS-04",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-CFG-003",
+      "title": "关键字典编码一致性核验（005、016、019）",
+      "module": "参数配置",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "无 PC 页面，连接 stoma.data_dictionary 并调用 GET /dataDictionary/getDictionaryByType"
+      ],
+      "steps": [
+        "核查 type_code='005' 中患者编码与后端 RoleEnum.PATIENT",
+        "核查 type_code='016'（医保类型）中「居民医保」与「新农合」是否同占编码 03",
+        "核查 type_code='019'（随访周期）是否缺失第 3/4 期且存在 10_6 与 10_30 冲突"
+      ],
+      "expected": [
+        "005 患者编码与代码枚举统一；016 医保类型各项 code 唯一无冲突",
+        "019 完整覆盖 0~4 五期且无重复前缀冲突（修复 10_6 脏数据）"
+      ],
+      "trace": "UC-SYS-04 / BUG-002 / BUG-017",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-CFG-004",
+      "title": "新增字典项正向落库与递增生成最大编码",
+      "module": "参数配置",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "无 PC 页面，已获取管理员 Token",
+        "选择已有多个编码的字典类型（如 009 职称）"
+      ],
+      "steps": [
+        "调用 POST /dataDictionary/addDataDictionary 新增「自测字典项」，typeCode=\"009\"",
+        "查询 stoma.data_dictionary 核对新记录的 code 与 valid 字段"
+      ],
+      "expected": [
+        "返回 HTTP 200 且 success=true，数据库新增 1 条 valid=1 记录",
+        "新 code 取该类型现有最大编码递增生成，修复原源码 `< 0` 误取最小编码的 Bug"
+      ],
+      "trace": "UC-SYS-04 / BUG-014",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-CFG-005",
+      "title": "新增字典项必填为空与同类型重名拦截",
+      "module": "参数配置",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "无 PC 页面，已获取管理员 Token"
+      ],
+      "steps": [
+        "调用 POST /dataDictionary/addDataDictionary 传入 typeCode=\"\" 或 name=\"\"",
+        "传入同类型已存在名称（如 typeCode=\"009\", name=\"护士\"）再次调用"
+      ],
+      "expected": [
+        "空必填项被阻止并提示字段不能为空",
+        "同类型重名被拦截并提示「该字典项名称已存在」，数据库无重复记录"
+      ],
+      "trace": "UC-SYS-04",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-CFG-006",
+      "title": "编辑字典项正确更新落库",
+      "module": "参数配置",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "无 PC 页面，已获取管理员 Token",
+        "已存在新增的测试字典项 id=testDictId"
+      ],
+      "steps": [
+        "调用 PUT /dataDictionary/updateDataDictionary 将 testDictId 的 name 改为「自测字典项-改」",
+        "调用 GET /dataDictionary/getAllDictionary 并查询 stoma.data_dictionary 确认原记录更新"
+      ],
+      "expected": [
+        "原记录 id=testDictId 的 name 成功更新为「自测字典项-改」",
+        "修复原源码复制到 byId 后误保存新建空 dictionary 对象的 Bug，不产生脏行或报错"
+      ],
+      "trace": "UC-SYS-04 / BUG-014",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-CFG-007",
+      "title": "字典项启停状态切换校验",
+      "module": "参数配置",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "无 PC 页面，已获取管理员 Token，存在启用态测试字典项 testDictId"
+      ],
+      "steps": [
+        "调用 PUT /dataDictionary/updateDictionaryValid 将 testDictId 置为停用（valid=0）",
+        "查询数据库确认 valid=0 后再次启用（valid=1）"
+      ],
+      "expected": [
+        "停用后 valid 变为 0 且业务下拉接口不再返回该项；重新启用后恢复返回"
+      ],
+      "trace": "UC-SYS-04",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-CFG-008",
+      "title": "删除已停用字典项成功与启用态拦截",
+      "module": "参数配置",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "无 PC 页面，已获取管理员 Token",
+        "准备 1 条启用态测试字典项（valid=1）与 1 条已停用测试字典项（valid=0）"
+      ],
+      "steps": [
+        "调用 DELETE /dataDictionary/deleteDataDictionary/{启用态id}",
+        "调用 DELETE /dataDictionary/deleteDataDictionary/{停用态id}"
+      ],
+      "expected": [
+        "删除启用态字典项被拦截并提示「启用中的字典项不可删除，请先停用」",
+        "删除已停用字典项返回 success=true 并从库中移除（修复原源码 isTrue(byId.getValid()) 逻辑反转 Bug）"
+      ],
+      "trace": "UC-SYS-04 / BUG-014",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-CFG-009",
+      "title": "非法字典类型、不存在ID与超长名称边界校验",
+      "module": "参数配置",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "无 PC 页面，已获取管理员 Token"
+      ],
+      "steps": [
+        "调用 GET /dataDictionary/getDictionaryByType?t=9999",
+        "调用 DELETE /dataDictionary/deleteDataDictionary/999999",
+        "调用 POST /dataDictionary/addDataDictionary 传入 101 位超长 name"
+      ],
+      "expected": [
+        "不存在 typeCode 返回空列表不报错；不存在 ID 返回友好业务提示而非 HTTP 500；超长 name 被拦截"
+      ],
+      "trace": "UC-SYS-04",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-CFG-010",
+      "title": "字典管理写删接口管理员RBAC鉴权拦截",
+      "module": "参数配置",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "无 PC 页面，准备未登录会话、普通护士 Token（005222）与患者 Token"
+      ],
+      "steps": [
+        "未登录调用 POST /dataDictionary/addDataDictionary 与 DELETE /dataDictionary/deleteDataDictionary/1",
+        "携带护士 Token 与患者 Token 分别调用 addDataDictionary、updateDataDictionary、updateDictionaryValid、deleteDataDictionary"
+      ],
+      "expected": [
+        "仅管理员（005888）允许新增/修改/启停/删除字典；未登录及护士/患者全部被拒绝（HTTP 403 或无权限提示），种子字典未受损"
+      ],
+      "trace": "UC-SYS-04 / BUG-014",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 10 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 10 个 / 标题 10 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    }
+  ]
+}

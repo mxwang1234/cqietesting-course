@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "project": "造口患者术后回访应用系统",
+    "module": "公益活动发布",
+    "source": "公益活动发布需求细化文档-249970739-杨立恒-评审修订版.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 10
+  },
+  "cases": [
+    {
+      "id": "TC-ACT-001",
+      "title": "公益活动分页查询与筛选逻辑反转修复校验",
+      "module": "公益活动发布",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员 15088889999 / 123456 登录系统",
+        "stoma.active_info 初始有 id=7 活动记录"
+      ],
+      "steps": [
+        "打开 http://localhost:8091/#/message/activity ，观察 POST /activeInfo/queryByPage",
+        "分别传空标题/有标题关键字、按状态筛选并重置（核验源码 L165/167）"
+      ],
+      "expected": [
+        "修复源码 L165/167 `.equals(\"\")` 筛选条件反转 Bug；传关键字返回匹配活动，留空返回全部"
+      ],
+      "trace": "UC-MSG-02 / BUG-032",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-ACT-002",
+      "title": "首页推荐活动展示与活动详情查看",
+      "module": "公益活动发布",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已用管理员或患者 Token 登录，库内存在已发布活动"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/homePageDisplayActive 获取首页推荐活动列表",
+        "调用 GET /activeInfo/selectKnowledgeById/7 查看活动详情"
+      ],
+      "expected": [
+        "首页接口返回已发布且未过期推荐活动；详情完整返回活动标题、富文本正文与起止时间"
+      ],
+      "trace": "UC-MSG-02",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-ACT-003",
+      "title": "查询不存在活动ID返回友好提示而非HTTP 500",
+      "module": "公益活动发布",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已获取登录 Token"
+      ],
+      "steps": [
+        "调用 GET /activeInfo/selectKnowledgeById/999999 发起请求",
+        "核对 HTTP 状态码与返回 JSON，确认无阅读量+1 前置 NPE 异常堆栈"
+      ],
+      "expected": [
+        "修复源码 L105 先执行阅读量+1 后在 L107 判空必 NPE 的缺陷；返回明确提示「活动不存在」，不再抛出 HTTP 500"
+      ],
+      "trace": "UC-MSG-02 / BUG-032",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-ACT-004",
+      "title": "PC端新增公益活动及封面校验修复",
+      "module": "公益活动发布",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员或护士登录并打开 http://localhost:8091/#/message/activity",
+        "准备合法封面图片 active.png"
+      ],
+      "steps": [
+        "点击新增，上传 active.png，填写标题「造口关爱沙龙自测」、合理未来起止时间与正文，提交（POST /activeInfo/addActive）",
+        "检查富文本上传路径确认无外网域名 cqhz.site 硬编码"
+      ],
+      "expected": [
+        "修复 chunk-1b24cdac 中 toLowerCase== 漏括号缺陷与 cqhz.site 硬编码；新增成功且列表回显"
+      ],
+      "trace": "UC-MSG-02 / BUG-020",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-ACT-005",
+      "title": "新增活动时间倒挂与必填为空拦截",
+      "module": "公益活动发布",
+      "priority": "P0",
+      "type": "边界",
+      "precondition": [
+        "已用管理员登录获取 Token"
+      ],
+      "steps": [
+        "标题/正文留空直接调用 POST /activeInfo/addActive",
+        "传入开始时间晚于结束时间（如 start=2027-08-10, end=2027-08-01）或结束早于当前时间提交"
+      ],
+      "expected": [
+        "必填为空与时间倒挂/过期均被拦截并提示明确原因，stoma.active_info 不写入脏记录"
+      ],
+      "trace": "UC-MSG-02 / BUG-020",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-ACT-006",
+      "title": "编辑公益活动正向与修复notNull四连Bug",
+      "module": "公益活动发布",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录，存在测试活动 testActId"
+      ],
+      "steps": [
+        "调用 PUT /activeInfo/updateActive 修改活动标题、正文与时间",
+        "再传入非法空标题或倒挂时间调用 PUT /activeInfo/updateActive"
+      ],
+      "expected": [
+        "修复源码 L90-93 误用 BizAssertUtils.notNull(boolean) 恒非空的四连 Bug；合法编辑正常保存，非法参数正确拦截"
+      ],
+      "trace": "UC-MSG-02 / BUG-020",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-ACT-007",
+      "title": "过期活动状态自动归档校验",
+      "module": "公益活动发布",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "连接 stoma.active_info，已知种子记录 id=7 结束时间为 2024-07-31"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/queryByPage 核查 id=7 活动当前展示状态",
+        "调用 POST /activeInfo/homePageDisplayActive 确认已过期活动是否不再出现在首页推荐中"
+      ],
+      "expected": [
+        "已过期活动（id=7）状态应自动展示为已结束或从首页推荐中剔除，不再维持已发布态 000002"
+      ],
+      "trace": "UC-MSG-02 / BUG-032",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-ACT-008",
+      "title": "活动审核状态合法枚举校验与非法值拦截",
+      "module": "公益活动发布",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已用管理员（005888）登录，存在待审测试活动 testActId"
+      ],
+      "steps": [
+        "调用 PUT /activeInfo/updateKnowledgeStatus 传入合法状态 000002（审核通过）验证正常流转",
+        "再传入非法状态值 \"999999\" 并查库确认 stoma.active_info 未被写入非法状态"
+      ],
+      "expected": [
+        "000002 审核成功；非法状态值 \"999999\" 被拒绝并提示仅允许合法审核状态枚举"
+      ],
+      "trace": "UC-MSG-02 / BUG-005",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-ACT-009",
+      "title": "删除公益活动及阅读量关注度更新",
+      "module": "公益活动发布",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录，存在测试活动 testActId"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/updateReadingVolume 与 PUT /activeInfo/updateAttention 后查询详情",
+        "调用 POST /activeInfo/deleteById/{testActId} 删除测试活动"
+      ],
+      "expected": [
+        "阅读量与关注度正常累加回显；删除后列表与数据库均移除该测试活动"
+      ],
+      "trace": "UC-MSG-02",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-ACT-010",
+      "title": "活动审核接口恢复管理员RBAC鉴权拦截",
+      "module": "公益活动发布",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "准备未登录会话、普通护士 Token（005222）与患者 Token",
+        "存在草稿/待审测试活动 testActId"
+      ],
+      "steps": [
+        "未登录访问 http://localhost:8091/#/message/activity 与 POST /activeInfo/queryByPage",
+        "携带护士/患者 Token 调用 PUT /activeInfo/updateKnowledgeStatus 试图将活动改为 000002（审核通过）"
+      ],
+      "expected": [
+        "恢复源码 ActiveInfoServiceImpl L144-148 被整段注释的管理员校验；未登录及护士/患者越权审核全部被拒绝"
+      ],
+      "trace": "UC-MSG-02 / BUG-005",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 10 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 10 个 / 标题 10 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    }
+  ]
+}

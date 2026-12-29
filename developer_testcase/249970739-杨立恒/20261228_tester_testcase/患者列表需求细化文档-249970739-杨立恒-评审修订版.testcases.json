@@ -1,0 +1,277 @@
+{
+  "meta": {
+    "project": "造口患者术后回访应用系统",
+    "module": "患者列表",
+    "source": "患者列表需求细化文档-249970739-杨立恒-评审修订版.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 9
+  },
+  "cases": [
+    {
+      "id": "TC-PATL-001",
+      "title": "患者列表默认分页加载与分页统计核验",
+      "module": "患者列表",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员 15088889999 / 123456 登录系统",
+        "stoma.base_patient_info 初始存在 24 行患者档案"
+      ],
+      "steps": [
+        "打开 http://localhost:8091/#/mamagement/patient ，观察 POST /basePatientInfo/page 返回",
+        "切换每页条数（10/20）并翻页至第 2 页核对记录不重不漏"
+      ],
+      "expected": [
+        "默认展示第 1 页，total 与数据库有效患者数一致，翻页数据无重复或丢失"
+      ],
+      "trace": "UC-ORG-05",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PATL-002",
+      "title": "患者列表多条件组合筛选与重置",
+      "module": "患者列表",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录并打开 http://localhost:8091/#/mamagement/patient"
+      ],
+      "steps": [
+        "输入患者姓名（如「王霜」）、选择字典条件（民族 014/医保 016）组合查询（POST /basePatientInfo/page）",
+        "清空其中一个条件重新查询，再点击重置按钮"
+      ],
+      "expected": [
+        "筛选结果同时满足所有选中条件，清空条件后范围扩大，重置后恢复全量列表"
+      ],
+      "trace": "UC-ORG-05",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PATL-003",
+      "title": "患者列表手机号脱敏展示核验",
+      "module": "患者列表",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "已用管理员登录并打开 http://localhost:8091/#/mamagement/patient"
+      ],
+      "steps": [
+        "抓包查看 POST /basePatientInfo/page 与界面表格列中的手机号字段",
+        "对比数据库 base_patient_info 原始 11 位手机号"
+      ],
+      "expected": [
+        "列表界面与响应 VO 中的手机号必须脱敏展示（如 138****1234），禁止明文返回完整 11 位手机号"
+      ],
+      "trace": "UC-ORG-05 / BUG-015",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PATL-004",
+      "title": "护士视角名下患者列表数据隔离校验",
+      "module": "患者列表",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "存在护士A（仅绑定患者P1）与护士B（仅绑定患者P2）"
+      ],
+      "steps": [
+        "携带护士A Token 调用 POST /basePatientInfo/queryPatientByPage 与 POST /basePatientInfo/page",
+        "核查返回列表是否包含仅绑定于护士B的患者P2"
+      ],
+      "expected": [
+        "护士A仅可查询本人名下绑定患者P1，不得越权查看全量患者或护士B名下的患者P2"
+      ],
+      "trace": "UC-ORG-05 / BUG-015",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PATL-005",
+      "title": "关联字典脏码不引发列表接口崩溃",
+      "module": "患者列表",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已用管理员登录，已知前端请求字典 014（民族）、015（自理）、016（医保）、017（收入）"
+      ],
+      "steps": [
+        "在测试库准备 1 条字典编码不在有效枚举内的患者记录（如民族字段异常码）",
+        "刷新 http://localhost:8091/#/mamagement/patient 调用 POST /basePatientInfo/page"
+      ],
+      "expected": [
+        "列表正常返回 HTTP 200 且该字段显示为空或「未知」，不因 findFirst().get() 抛出 NoSuchElementException"
+      ],
+      "trace": "UC-ORG-05 / BUG-024",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PATL-006",
+      "title": "初始库24条患者档案与登录账号完整性核查",
+      "module": "患者列表",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "连接 stoma 库执行 SQL 检查 base_patient_info 与 base_user_info"
+      ],
+      "steps": [
+        "比对 base_patient_info.user_id 在 base_user_info 中是否存在对应记录",
+        "打开 PC 端患者列表核查展示行数与账号字段关联状态"
+      ],
+      "expected": [
+        "排查并修复种子数据中 24/24 条患者档案缺失对应 base_user_info 登录账号的问题，确保测试账号可登录联调"
+      ],
+      "trace": "UC-ORG-05 / BUG-030",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PATL-007",
+      "title": "分页边界值与无匹配关键字空状态展示",
+      "module": "患者列表",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已用管理员登录系统"
+      ],
+      "steps": [
+        "向 POST /basePatientInfo/page 分别传入 pageNum=0 与 pageNum=9999 发起查询",
+        "在 http://localhost:8091/#/mamagement/patient 搜索姓名「不存在患者XYZ999」并核对空态渲染"
+      ],
+      "expected": [
+        "pageNum=0 自动修正为第 1 页或返回参数提示，超大页码与无匹配条件返回空列表并在界面展示「暂无数据」，均不报错"
+      ],
+      "trace": "UC-ORG-05",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PATL-008",
+      "title": "查询不存在患者详情ID返回友好提示而非HTTP 500",
+      "module": "患者列表",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已用管理员登录获取 Token"
+      ],
+      "steps": [
+        "调用 GET /basePatientInfo/detail/999999 发起请求",
+        "检查 HTTP 状态码、响应 JSON 的 code/message 字段以及后台日志是否无未捕获堆栈"
+      ],
+      "expected": [
+        "返回明确的业务错误提示「未找到该患者档案」（HTTP 200 success=false 或 HTTP 404），不再抛出 HTTP 500 Whitelabel 未知异常"
+      ],
+      "trace": "UC-ORG-05 / BUG-015",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PATL-009",
+      "title": "未登录与患者角色越权查询全量患者列表拦截",
+      "module": "患者列表",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "准备未登录会话与普通患者账号 Token"
+      ],
+      "steps": [
+        "未登录访问 http://localhost:8091/#/mamagement/patient 与 POST /basePatientInfo/page",
+        "携带患者 Token 调用 POST /basePatientInfo/list 与 POST /basePatientInfo/page"
+      ],
+      "expected": [
+        "未登录跳转登录页且接口拒绝",
+        "患者角色无权查看全量患者列表，返回无权限或仅限本人信息"
+      ],
+      "trace": "UC-ORG-05 / BUG-001",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": ""
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 9 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 9 个 / 标题 9 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    }
+  ]
+}
