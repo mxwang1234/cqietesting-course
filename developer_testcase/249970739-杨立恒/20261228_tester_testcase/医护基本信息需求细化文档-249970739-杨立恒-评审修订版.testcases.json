@@ -27,7 +27,7 @@
         "分页列表不再因关联账号缺失而展示为空；开发修复种子数据后 7 名护士档案与账号一一对应",
         "按科室与职称（009）组合筛选结果准确"
       ],
-      "trace": "UC-ORG-03 / BUG-030",
+      "trace": "UC-ORG-03 / BUG-030 / F-NUR-01 / R-NUR-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -51,7 +51,7 @@
         "详情返回护士姓名、职称、科室、头像与联系方式",
         "ddlist 返回启用态医护供患者绑定/随访选择"
       ],
-      "trace": "UC-ORG-03",
+      "trace": "UC-ORG-03 / F-NUR-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -76,9 +76,9 @@
       "expected": [
         "保存成功且列表回显「林护师」",
         "base_nurse_info 与 base_user_info 同步创建关联记录（user_id 一致，role=005222）",
-        "新账号可正常登录并访问护士端个人信息接口"
+        "新账号登录返回 HTTP 200 且签发有效 Token，可成功拉取护士端个人信息接口"
       ],
-      "trace": "UC-ORG-03",
+      "trace": "UC-ORG-03 / F-NUR-02 / R-NUR-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -102,7 +102,7 @@
         "前端阻止提交并逐项高亮提示必填不能为空",
         "后端拦截返回参数错误，base_nurse_info 与 base_user_info 均无新增记录"
       ],
-      "trace": "UC-ORG-03",
+      "trace": "UC-ORG-03 / F-NUR-02 / R-NUR-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -125,7 +125,7 @@
       "expected": [
         "重复手机号提示冲突且不入库；非法格式与超长文本均被拦截并保留已填字段"
       ],
-      "trace": "UC-ORG-03",
+      "trace": "UC-ORG-03 / F-NUR-02 / R-NUR-01 / R-NUR-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -150,7 +150,7 @@
         "管理员合法编辑成功并落库回显",
         "护士A越权修改护士B档案被拦截（修复原 updateNurseInfo 恒真校验 Bug），护士B数据未变动"
       ],
-      "trace": "UC-ORG-03 / GAP-NUR-01",
+      "trace": "UC-ORG-03 / GAP-NUR-01 / F-NUR-03 / R-NUR-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -176,7 +176,7 @@
         "删除已绑定患者的 N2 被拦截并提示先转移名下患者",
         "删除 N1 后同步停用或逻辑删除关联登录账号（修复原注释删账号逻辑的缺陷）"
       ],
-      "trace": "UC-ORG-03 / GAP-NUR-02",
+      "trace": "UC-ORG-03 / GAP-NUR-02 / F-NUR-03 / R-NUR-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -200,7 +200,7 @@
         "返回 HTTP 200 且 success=true，包含有效二维码地址与医护信息",
         "再次查询返回同一可用二维码并包含生成时间/有效期"
       ],
-      "trace": "UC-ORG-04",
+      "trace": "UC-ORG-04 / F-NUR-04 / R-NUR-04",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -225,7 +225,7 @@
         "返回二维码包含有效 md5 防篡改签名（修复源码注释掉 qrCodeDto.setMd5(md5) 的缺陷），域名改为配置项而非硬编码 https://cqhz.site",
         "篡改或过期二维码校验均被拒绝并提示「二维码无效或已过期」"
       ],
-      "trace": "UC-ORG-04 / BUG-018",
+      "trace": "UC-ORG-04 / BUG-018 / F-NUR-04 / R-NUR-04",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -248,7 +248,7 @@
       "expected": [
         "空参数与非法非图片地址均被拦截并返回清晰错误提示，原头像未被覆盖"
       ],
-      "trace": "UC-ORG-03 / BUG-013",
+      "trace": "UC-ORG-03 / BUG-013 / F-NUR-05 / R-NUR-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -272,7 +272,7 @@
         "未登录访问被拦截并跳转登录页",
         "患者角色无权增删改医护档案，全部返回无权限拒绝且数据不变"
       ],
-      "trace": "UC-ORG-03 / BUG-001",
+      "trace": "UC-ORG-03 / BUG-001 / F-NUR-05 / R-NUR-05",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -330,10 +330,22 @@
       "note": "状态均为未执行，回写字段为空"
     },
     {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
       "id": "TC-SC-10",
       "name": "异常边界权限覆盖",
       "ok": true,
       "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
     }
   ]
 }

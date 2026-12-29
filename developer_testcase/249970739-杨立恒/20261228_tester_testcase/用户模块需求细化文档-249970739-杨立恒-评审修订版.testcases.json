@@ -28,7 +28,7 @@
         "退出登录返回 success=true 并跳转登录页",
         "退出后旧 Token 再次请求 GET /baseUserInfo/getMyInfo 被拦截，返回未登录/Token 失效提示"
       ],
-      "trace": "UC-SYS-01",
+      "trace": "UC-SYS-01 / F-USR-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -55,7 +55,7 @@
         "连续 5 次密码错误后触发账号临时锁定或验证码风控提示",
         "第 6 次即使输入正确密码仍被拦截并提示锁定状态及解锁时间"
       ],
-      "trace": "UC-SYS-01 / BUG-009",
+      "trace": "UC-SYS-01 / BUG-009 / F-USR-01 / R-USR-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -81,7 +81,7 @@
         "POST /baseUserInfo/page 返回结果与条件一致，分页 total 与数据库匹配，重置后恢复全部数据",
         "POST /baseAdmin/queryUserList 不出现 SQL 笛卡尔积导致的重复 admin 记录"
       ],
-      "trace": "UC-SYS-01 / BUG-029",
+      "trace": "UC-SYS-01 / BUG-029 / F-USR-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -107,7 +107,7 @@
         "接口返回 HTTP 200 且 success=true，弹窗关闭并刷新列表出现「自测护士01」",
         "base_user_info 新增 1 行记录，status=1、role=005222，password 为手机号后 6 位加盐哈希值（非明文）"
       ],
-      "trace": "UC-SYS-01",
+      "trace": "UC-SYS-01 / F-USR-03 / R-USR-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -133,7 +133,7 @@
         "选择所属医院后红字校验提示即时消除",
         "后端直接返回业务参数错误提示，base_user_info 表无新增记录"
       ],
-      "trace": "UC-SYS-01",
+      "trace": "UC-SYS-01 / F-USR-03 / R-USR-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -157,7 +157,7 @@
         "重复手机号被阻止并仅弹出一条「手机号已存在」提示，不叠加「请求失败，请联系管理员」",
         "Controller 开启 @Validated 校验，4 种非法手机号全部返回参数校验失败，不触发 substring 越界 UNKNOWN_ERROR 且不入库"
       ],
-      "trace": "UC-SYS-01 / BUG-012",
+      "trace": "UC-SYS-01 / BUG-012 / F-USR-03 / R-USR-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -180,9 +180,9 @@
       ],
       "expected": [
         "数据字典 005 中患者编码（原 005333）与代码枚举 RoleEnum.PATIENT（原 005000）保持统一",
-        "POST /baseUserInfo/page 返回 HTTP 200 且 success=true，用户列表正常渲染「患者」标签，不报 UNKNOWN_ERROR 崩溃"
+        "POST /baseUserInfo/page 返回 HTTP 200 且 success=true，用户列表准确渲染「患者」标签，不报 UNKNOWN_ERROR 崩溃"
       ],
-      "trace": "UC-SYS-01 / BUG-002",
+      "trace": "UC-SYS-01 / BUG-002 / F-USR-02 / R-USR-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -206,7 +206,7 @@
         "仅修改用户名时保存成功且列表回显「自测护士01-改」",
         "修改为他人已存在手机号时返回友好业务错误提示「手机号已存在」，不直接透出底层 DB_ERROR 索引冲突"
       ],
-      "trace": "UC-SYS-01 / BUG-022",
+      "trace": "UC-SYS-01 / BUG-022 / F-USR-03 / R-USR-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -233,7 +233,7 @@
         "停用后旧 Token_T 再次调用受保护接口立即失效并提示账号已停用/请重新登录",
         "新登录请求被拒绝并提示账号已停用"
       ],
-      "trace": "UC-SYS-01 / BUG-010 / BUG-011",
+      "trace": "UC-SYS-01 / BUG-010 / BUG-011 / F-USR-04 / R-USR-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -257,9 +257,9 @@
       "expected": [
         "重置密码接口返回 success=true 且数据库 password 字段已更新（页面应提供重置密码操作入口）",
         "缺少护士档案时返回明确提示「请先完善护士档案」，不得报 UNKNOWN_ERROR 空指针",
-        "补齐档案后登录返回 success=true 并正常签发 Token"
+        "补齐档案后登录返回 HTTP 200、success=true 并签发有效 Token"
       ],
-      "trace": "UC-SYS-01 / BUG-022",
+      "trace": "UC-SYS-01 / BUG-022 / F-USR-04 / R-USR-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -284,7 +284,7 @@
         "系统阻止删除并提示「该用户存在关联业务数据，建议停用而非删除」",
         "base_user_info 与 base_nurse_info 中的关联记录均完整保留，不发生双表物理级联删除"
       ],
-      "trace": "UC-SYS-01 / BUG-003",
+      "trace": "UC-SYS-01 / BUG-003 / F-USR-04 / R-USR-04",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -309,9 +309,9 @@
       "expected": [
         "前端修复 toLowerCase()== 漏括号缺陷，选择 fake.txt 时即时拦截并提示仅支持图片格式",
         "后端校验真实扩展名与文件头 MIME，拒绝 .txt 落盘并返回错误提示",
-        "合法 avatar.png 上传成功并可正常访问回显"
+        "合法 avatar.png 上传成功并返回可访问图片 URL，页面完整回显头像"
       ],
-      "trace": "UC-SYS-01 / BUG-013",
+      "trace": "UC-SYS-01 / BUG-013 / F-USR-05 / R-USR-04",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -338,7 +338,7 @@
         "伪造 Token 请求均被拒绝",
         "代码中无硬编码万能测试 Token 及明文数据库/云存储凭据"
       ],
-      "trace": "UC-SYS-01 / BUG-007",
+      "trace": "UC-SYS-01 / BUG-007 / F-USR-05 / R-USR-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -363,7 +363,7 @@
         "上述仅管理员（005888）可用的用户管理接口均被 RBAC 校验拒绝（返回无权限提示或 HTTP 403）",
         "他人密码与用户数据未被篡改或删除"
       ],
-      "trace": "UC-SYS-01 / BUG-001",
+      "trace": "UC-SYS-01 / BUG-001 / F-USR-05 / R-USR-05",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -421,10 +421,22 @@
       "note": "状态均为未执行，回写字段为空"
     },
     {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
       "id": "TC-SC-10",
       "name": "异常边界权限覆盖",
       "ok": true,
       "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
     }
   ]
 }

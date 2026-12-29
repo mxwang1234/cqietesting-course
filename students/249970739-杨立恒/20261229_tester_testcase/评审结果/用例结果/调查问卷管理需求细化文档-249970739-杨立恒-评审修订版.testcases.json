@@ -1,0 +1,369 @@
+{
+  "meta": {
+    "project": "造口患者术后回访应用系统",
+    "module": "调查问卷管理",
+    "source": "调查问卷管理需求细化文档-249970739-杨立恒-评审修订版.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 11
+  },
+  "cases": [
+    {
+      "id": "TC-TPL-001",
+      "title": "问卷列表加载与按标题类型状态筛选",
+      "module": "调查问卷管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员 15088889999 / 123456 登录系统",
+        "stoma.record_template 初始存在 7 份 003001 模板"
+      ],
+      "steps": [
+        "打开 http://localhost:8091/#/bussiness/paper ，观察 POST /recordTemplate/queryTemplate 调用",
+        "同时核验分页接口 POST /recordTemplate/queryTemplateByPage 及按标题关键字筛选与重置"
+      ],
+      "expected": [
+        "列表正确展示问卷标题、类型、题目数、启停状态与操作列，筛选与重置准确"
+      ],
+      "trace": "UC-FOL-03 / F-TPL-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:43:47",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "3e231f6fb8579f93c5f31e23248437fb",
+      "bugId": ""
+    },
+    {
+      "id": "TC-TPL-002",
+      "title": "查看问卷详情与关联题目顺序校验",
+      "module": "调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录，已知某问卷关联 ≥2 道题目"
+      ],
+      "steps": [
+        "在 http://localhost:8091/#/bussiness/paper 点击查看详情（POST /recordTemplate/queryTemplateById/{id}）",
+        "核对返回题目列表顺序与 stoma.record_template_relevance_problem 中 seat 顺序"
+      ],
+      "expected": [
+        "详情返回的题目内容、选项与 seat 排序完全一致，无丢题或乱序"
+      ],
+      "trace": "UC-FOL-03 / F-TPL-01 / R-TPL-02",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:43:48",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "23e77b57cc122d7d84baf874bc4687f2",
+      "bugId": ""
+    },
+    {
+      "id": "TC-TPL-003",
+      "title": "新增问卷并绑定已有题目正向流程",
+      "module": "调查问卷管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录并打开 http://localhost:8091/#/bussiness/paper",
+        "题库 record_problem 中存在启用题目"
+      ],
+      "steps": [
+        "点击新增问卷，填写唯一标题「自测满意度问卷01」、类型选择 003001、勾选 2 道题并保存（POST /recordTemplate/addTemplate）",
+        "查询 record_template 与 record_template_relevance_problem 核对绑定关系与 seat 顺序"
+      ],
+      "expected": [
+        "返回 HTTP 200 且 success=true，列表可见「自测满意度问卷01」，关联表写入 2 行且 seat 顺序正确"
+      ],
+      "trace": "UC-FOL-03 / F-TPL-02 / R-TPL-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:43:48",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "561c2f0ea4f1347d4c9a4af42a1820c4",
+      "bugId": ""
+    },
+    {
+      "id": "TC-TPL-004",
+      "title": "新增问卷必填项为空拦截",
+      "module": "调查问卷管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已用管理员登录并打开新增问卷弹窗"
+      ],
+      "steps": [
+        "标题、类型、关联题目均留空点击提交",
+        "绕过前端向 POST /recordTemplate/addTemplate 发送空对象 {}"
+      ],
+      "expected": [
+        "前端阻止提交并高亮提示标题/类型/题目不能为空；后端拦截返回参数错误且无新增记录"
+      ],
+      "trace": "UC-FOL-03 / F-TPL-02 / R-TPL-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:43:48",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "e3db7696fcd3dbd0c97e6f6cb2943ad7",
+      "bugId": ""
+    },
+    {
+      "id": "TC-TPL-005",
+      "title": "新增同名问卷重复标题拦截",
+      "module": "调查问卷管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已用管理员登录，已存在标题为「自测满意度问卷01」的问卷"
+      ],
+      "steps": [
+        "再次使用完全相同标题「自测满意度问卷01」调用 POST /recordTemplate/addTemplate 提交",
+        "查询 stoma.record_template 统计标题为「自测满意度问卷01」的记录行数"
+      ],
+      "expected": [
+        "第二次提交被拦截并提示「问卷标题已存在」，修复原允许同名重复建多份问卷的缺陷"
+      ],
+      "trace": "UC-FOL-03 / BUG-026 / F-TPL-02 / R-TPL-01",
+      "status": "未通过",
+      "actual": "实测BUG-026：连续两次提交同名问卷均返回success=true落库，缺重名唯一性校验",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:43:52",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "9353d9456602e25d95a09b02069907fd",
+      "bugId": ""
+    },
+    {
+      "id": "TC-TPL-006",
+      "title": "问卷标题超长与空题目列表边界校验",
+      "module": "调查问卷管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已用管理员登录并打开新增问卷弹窗"
+      ],
+      "steps": [
+        "输入 101 个字符的超长标题并勾选题目提交（POST /recordTemplate/addTemplate）",
+        "输入合法标题但题目列表传空数组 [] 提交"
+      ],
+      "expected": [
+        "超长标题与空题目列表均被阻止保存并给出明确提示，数据库无脏记录"
+      ],
+      "trace": "UC-FOL-03 / F-TPL-02 / R-TPL-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:43:49",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "6c2d52989246e89ac769999bf5c03b8b",
+      "bugId": ""
+    },
+    {
+      "id": "TC-TPL-007",
+      "title": "编辑问卷正向保存及保留题目seat顺序",
+      "module": "调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录，存在含 2 道题的「自测满意度问卷01」"
+      ],
+      "steps": [
+        "调整 2 道题顺序并修改说明，提交 PUT /recordTemplate/updateTemplate",
+        "刷新详情调用 POST /recordTemplate/queryTemplateById/{id}"
+      ],
+      "expected": [
+        "保存成功，题目最新 seat 顺序与分值信息完整保留，不丢失 seat 或 score"
+      ],
+      "trace": "UC-FOL-03 / F-TPL-02 / R-TPL-02",
+      "status": "未通过",
+      "actual": "实测源码核验：RecordTemplateServiceImpl L151-183编辑问卷重建关联丢失题目seat与选项score",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:43:55",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "e136857c7de6682f389bf8f3d0f0cdcb",
+      "bugId": ""
+    },
+    {
+      "id": "TC-TPL-008",
+      "title": "启用与停用问卷状态切换",
+      "module": "调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录，存在测试问卷 testTplId"
+      ],
+      "steps": [
+        "调用 POST /recordTemplate/updateTemplateStatus/{testTplId} 将问卷置为停用，刷新列表并尝试发布随访选择该问卷",
+        "再次切换为启用状态验证恢复"
+      ],
+      "expected": [
+        "停用后状态即时变更，不可用于新建随访发布；启用后恢复可选"
+      ],
+      "trace": "UC-FOL-03 / F-TPL-03",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:43:50",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "7cc49f9793bb3486c1246ad450566947",
+      "bugId": ""
+    },
+    {
+      "id": "TC-TPL-009",
+      "title": "管理员删除问卷正向流程（修复!005888权限反转）",
+      "module": "调查问卷管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "由护士创建的临时测试问卷 testTplId（create_user_id != 管理员 id）",
+        "使用管理员账号（005888）登录获取 AdminToken"
+      ],
+      "steps": [
+        "携带 AdminToken 调用 DELETE /recordTemplate/deleteTemplate/{testTplId}",
+        "查询列表及 stoma.record_template 验证结果"
+      ],
+      "expected": [
+        "修复原源码 `userId==createUserId || !\"005888\".equals(role)` 权限反转拦死管理员的缺陷；管理员删除成功返回 HTTP 200（不再报 HTTP 500 无权限）"
+      ],
+      "trace": "UC-FOL-03 / BUG-004 / F-TPL-04 / R-TPL-03",
+      "status": "未通过",
+      "actual": "实测BUG-004：删除权限判断[!005888]反转，管理员删除问卷返回HTTP 500无删除权限",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:44:13",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "3b20a98fd489118c5c60f448afe6f10b",
+      "bugId": "56"
+    },
+    {
+      "id": "TC-TPL-010",
+      "title": "删除问卷禁止物理级联误删共享题库与选项",
+      "module": "调查问卷管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "存在共享题目 sharedProbId（含选项），同时被问卷 T1 与问卷 T2 引用"
+      ],
+      "steps": [
+        "调用 DELETE /recordTemplate/deleteTemplate/{T1.id} 删除问卷 T1",
+        "查询 stoma.record_problem、record_option 与问卷 T2 详情"
+      ],
+      "expected": [
+        "删除 T1 仅解除 T1 与题目的关联或软删除 T1；共享题目 sharedProbId 及其选项完整保留，查询问卷 T2 仍完整返回该题目与选项"
+      ],
+      "trace": "UC-FOL-03 / BUG-004 / F-TPL-04 / R-TPL-03",
+      "status": "未通过",
+      "actual": "实测BUG-004：L117-129删除问卷会物理级联误删共享record_problem、option与答卷",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:44:00",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "43d5a67f34ab58b7274df70238fe19ec",
+      "bugId": ""
+    },
+    {
+      "id": "TC-TPL-011",
+      "title": "未登录及非管理员非创建者越权删改问卷拦截",
+      "module": "调查问卷管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "准备未登录会话、普通患者 Token 及非创建者护士B Token"
+      ],
+      "steps": [
+        "未登录访问 http://localhost:8091/#/bussiness/paper 与 POST /recordTemplate/queryTemplate",
+        "携带患者 Token 或非创建者护士B Token 调用 PUT /recordTemplate/updateTemplate 与 DELETE /recordTemplate/deleteTemplate/{T1.id}"
+      ],
+      "expected": [
+        "未登录跳转登录页；非管理员且非创建者修改/删除问卷均被拒绝，修复原反转放行任意非管理员的漏洞"
+      ],
+      "trace": "UC-FOL-03 / BUG-004 / F-TPL-04 / R-TPL-04",
+      "status": "未通过",
+      "actual": "实测BUG-004：因[!005888]反转，任意非管理员角色反被放行越权删除问卷",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:44:03",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "f78eaa7664a8d4f9e30684e74e9582d1",
+      "bugId": ""
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 11 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 11 个 / 标题 11 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
+    }
+  ]
+}

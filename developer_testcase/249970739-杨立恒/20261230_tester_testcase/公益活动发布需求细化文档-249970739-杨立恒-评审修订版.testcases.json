@@ -25,7 +25,7 @@
       "expected": [
         "修复源码 L165/167 `.equals(\"\")` 筛选条件反转 Bug；传关键字返回匹配活动，留空返回全部"
       ],
-      "trace": "UC-MSG-02 / BUG-032",
+      "trace": "UC-MSG-02 / BUG-032 / F-ACT-01 / R-ACT-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -48,7 +48,7 @@
       "expected": [
         "首页接口返回已发布且未过期推荐活动；详情完整返回活动标题、富文本正文与起止时间"
       ],
-      "trace": "UC-MSG-02",
+      "trace": "UC-MSG-02 / F-ACT-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -71,7 +71,7 @@
       "expected": [
         "修复源码 L105 先执行阅读量+1 后在 L107 判空必 NPE 的缺陷；返回明确提示「活动不存在」，不再抛出 HTTP 500"
       ],
-      "trace": "UC-MSG-02 / BUG-032",
+      "trace": "UC-MSG-02 / BUG-032 / F-ACT-01 / R-ACT-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -95,7 +95,7 @@
       "expected": [
         "修复 chunk-1b24cdac 中 toLowerCase== 漏括号缺陷与 cqhz.site 硬编码；新增成功且列表回显"
       ],
-      "trace": "UC-MSG-02 / BUG-020",
+      "trace": "UC-MSG-02 / BUG-020 / F-ACT-02 / R-ACT-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -118,7 +118,7 @@
       "expected": [
         "必填为空与时间倒挂/过期均被拦截并提示明确原因，stoma.active_info 不写入脏记录"
       ],
-      "trace": "UC-MSG-02 / BUG-020",
+      "trace": "UC-MSG-02 / BUG-020 / F-ACT-02 / R-ACT-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -139,9 +139,9 @@
         "再传入非法空标题或倒挂时间调用 PUT /activeInfo/updateActive"
       ],
       "expected": [
-        "修复源码 L90-93 误用 BizAssertUtils.notNull(boolean) 恒非空的四连 Bug；合法编辑正常保存，非法参数正确拦截"
+        "修复源码 L90-93 误用 BizAssertUtils.notNull(boolean) 恒非空的四连 Bug；合法编辑成功保存落库，非法参数返回校验失败并拦截"
       ],
-      "trace": "UC-MSG-02 / BUG-020",
+      "trace": "UC-MSG-02 / BUG-020 / F-ACT-02 / R-ACT-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -164,7 +164,7 @@
       "expected": [
         "已过期活动（id=7）状态应自动展示为已结束或从首页推荐中剔除，不再维持已发布态 000002"
       ],
-      "trace": "UC-MSG-02 / BUG-032",
+      "trace": "UC-MSG-02 / BUG-032 / F-ACT-03 / R-ACT-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -181,13 +181,13 @@
         "已用管理员（005888）登录，存在待审测试活动 testActId"
       ],
       "steps": [
-        "调用 PUT /activeInfo/updateKnowledgeStatus 传入合法状态 000002（审核通过）验证正常流转",
+        "调用 PUT /activeInfo/updateKnowledgeStatus 传入合法状态 000002（审核通过）验证状态流转落库",
         "再传入非法状态值 \"999999\" 并查库确认 stoma.active_info 未被写入非法状态"
       ],
       "expected": [
         "000002 审核成功；非法状态值 \"999999\" 被拒绝并提示仅允许合法审核状态枚举"
       ],
-      "trace": "UC-MSG-02 / BUG-005",
+      "trace": "UC-MSG-02 / BUG-005 / F-ACT-03 / R-ACT-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -208,9 +208,9 @@
         "调用 POST /activeInfo/deleteById/{testActId} 删除测试活动"
       ],
       "expected": [
-        "阅读量与关注度正常累加回显；删除后列表与数据库均移除该测试活动"
+        "阅读量与关注度按调用次数准确加 1 回显；删除后列表与数据库均移除该测试活动"
       ],
-      "trace": "UC-MSG-02",
+      "trace": "UC-MSG-02 / F-ACT-04",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -234,7 +234,7 @@
       "expected": [
         "恢复源码 ActiveInfoServiceImpl L144-148 被整段注释的管理员校验；未登录及护士/患者越权审核全部被拒绝"
       ],
-      "trace": "UC-MSG-02 / BUG-005",
+      "trace": "UC-MSG-02 / BUG-005 / F-ACT-04 / R-ACT-04",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -292,10 +292,22 @@
       "note": "状态均为未执行，回写字段为空"
     },
     {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
       "id": "TC-SC-10",
       "name": "异常边界权限覆盖",
       "ok": true,
       "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
     }
   ]
 }

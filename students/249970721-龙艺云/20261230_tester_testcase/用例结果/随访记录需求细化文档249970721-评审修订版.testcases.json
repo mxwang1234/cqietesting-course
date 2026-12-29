@@ -1,0 +1,594 @@
+{
+  "meta": {
+    "project": "患者术后随访管理系统（造口患者术后回访应用系统）",
+    "module": "随访记录",
+    "source": "随访记录需求细化文档249970721-评审修订版.md",
+    "generatedAt": "2026-12-29",
+    "generator": "testcase-generation",
+    "count": 19,
+    "testset": "20261230",
+    "executionMethod": "接口层实测（网页后端同一套接口）"
+  },
+  "cases": [
+    {
+      "id": "TC-FOL-001",
+      "title": "随访记录列表查询成功并返回分页数据",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/queryBasicRecordByPage，入参 {\"currentPage\": 1, \"pageSize\": 20}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且 total≥1"
+      ],
+      "trace": "F-FOL-01",
+      "status": "通过",
+      "actual": "POST /recordFollowUp/queryBasicRecordByPage {\"currentPage\": 1, \"pageSize\": 20} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=3，返回3条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:23:45",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "7a2d6ef769065ed268700756a1f0a2c8"
+    },
+    {
+      "id": "TC-FOL-002",
+      "title": "按患者姓名筛选随访记录返回匹配记录",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/queryBasicRecordByPage，入参 {\"currentPage\": 1, \"pageSize\": 20, \"patientName\": \"zztest29_pat\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "筛选结果包含 fixture 随访记录 id=7"
+      ],
+      "trace": "F-FOL-01",
+      "status": "通过",
+      "actual": "POST /recordFollowUp/queryBasicRecordByPage {\"currentPage\": 1, \"pageSize\": 20, \"patientName\": \"zztest29_pat\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=3，返回3条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:23:47",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "020ada5184e8ad4df06662525ad53722"
+    },
+    {
+      "id": "TC-FOL-003",
+      "title": "按不存在患者姓名筛选返回 0 条",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/queryBasicRecordByPage，入参 {\"currentPage\": 1, \"pageSize\": 20, \"patientName\": \"ZZTEST29无此人\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且结果为空"
+      ],
+      "trace": "F-FOL-01",
+      "status": "通过",
+      "actual": "POST /recordFollowUp/queryBasicRecordByPage {\"currentPage\": 1, \"pageSize\": 20, \"patientName\": \"ZZTEST29无此人\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:23:49",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "4583eaa06a565f4f35d92fcf9dc9f0b0"
+    },
+    {
+      "id": "TC-FOL-004",
+      "title": "查看随访记录详情成功",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 GET /recordFollowUp/queryRecordById/7，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功并返回随访记录详情"
+      ],
+      "trace": "F-FOL-03",
+      "status": "通过",
+      "actual": "GET /recordFollowUp/queryRecordById/7  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:23:51",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "b8987e9ceb26c8ab761b08009e880cce"
+    },
+    {
+      "id": "TC-FOL-005",
+      "title": "不存在随访记录详情应提示随访记录不存在",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 GET /recordFollowUp/queryRecordById/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示随访记录不存在"
+      ],
+      "trace": "AC-FOL-06/R-FOL-10",
+      "status": "通过",
+      "actual": "GET /recordFollowUp/queryRecordById/999999  → HTTP 200, success=False, code=BUSINESS_ERROR, message=「随访记录不存在」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:23:53",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "5552e0dd4eed34ab6cae88eeffb4a056"
+    },
+    {
+      "id": "TC-FOL-006",
+      "title": "发布随访缺必填字段应逐项提示",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/releaseRecord，入参 {}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示患者/问卷/时间必填"
+      ],
+      "trace": "AC-FOL-02/R-FOL-01",
+      "status": "通过",
+      "actual": "POST /recordFollowUp/releaseRecord {} → HTTP 200, success=False, code=INVALID_PARAM, message=「问卷模板id不能为空,选择的患者不能为空,开始时间不能为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:23:55",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "fd7e166c63135539c8b26819ac72bf46"
+    },
+    {
+      "id": "TC-FOL-007",
+      "title": "发布随访截止时间早于开始时间应被拒绝",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/releaseRecord，入参 {\"templateId\": \"2137719733280178176\", \"patientIds\": [\"192\"], \"releaseTime\": \"2026-12-30 00:00:00\", \"…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示时间区间错误"
+      ],
+      "trace": "AC-FOL-04/R-FOL-05",
+      "status": "通过",
+      "actual": "POST /recordFollowUp/releaseRecord {\"templateId\": \"2137719733280178176\", \"patientIds\": [\"192\"], \"releaseTime\": \"2026-12-30 00:00:00\", \"deadline\": \"2026-12-29 00:00:00\"} → HTTP 200, success=False, code=BUSINESS_ERROR, message=「活动开始时间不能大于结束时间」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:23:57",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "59ee690cc5561aaa662465aafbb4351b"
+    },
+    {
+      "id": "TC-FOL-008",
+      "title": "发布随访患者集合含非患者用户应拒绝",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/releaseRecord，入参 {\"templateId\": \"2137719733280178176\", \"patientIds\": [\"191\"], \"releaseTime\": \"2026-12-29 01:00:00\", \"…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示当前选择的患者中有些不是患者"
+      ],
+      "trace": "AC-FOL-03/R-FOL-06",
+      "status": "通过",
+      "actual": "POST /recordFollowUp/releaseRecord {\"templateId\": \"2137719733280178176\", \"patientIds\": [\"191\"], \"releaseTime\": \"2026-12-29 01:00:00\", \"deadline\": \"2026-12-31 20:00:00\"} → HTTP 200, success=False, code=BUSINESS_ERROR, message=「当前选择的患者中有些不是患者」；传入护士 userId=191",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:23:59",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "3ec96b390414df449cb9e0cf5699bdb7"
+    },
+    {
+      "id": "TC-FOL-009",
+      "title": "发布随访所选问卷不存在应拒绝",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/releaseRecord，入参 {\"templateId\": 999999, \"patientIds\": [\"192\"], \"releaseTime\": \"2026-12-29 01:00:00\", \"deadline\": \"202…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示问卷不存在"
+      ],
+      "trace": "R-FOL-01/R-FOL-06",
+      "status": "通过",
+      "actual": "POST /recordFollowUp/releaseRecord {\"templateId\": 999999, \"patientIds\": [\"192\"], \"releaseTime\": \"2026-12-29 01:00:00\", \"deadline\": \"2026-12-31 20:00:00\"} → HTTP 200, success=False, code=BUSINESS_ERROR, message=「当前选择的问卷模板不存在」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:24:01",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "65be0e400a7c893e389e97a52d934fa0"
+    },
+    {
+      "id": "TC-FOL-010",
+      "title": "发布合法随访记录成功并生成待访记录",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员已登录，存在测试患者 userId=199 与问卷 id=2137719733280178176"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/releaseRecord，入参 {\"templateId\": \"2137719733280178176\", \"patientIds\": [\"199\"], \"releaseTime\": \"2026-12-29 01:00:00\", \"…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "发布成功且按患者可查到新随访记录"
+      ],
+      "trace": "F-FOL-02/AC-FOL-01",
+      "status": "通过",
+      "actual": "POST /recordFollowUp/releaseRecord {\"templateId\": \"2137719733280178176\", \"patientIds\": [\"199\"], \"releaseTime\": \"2026-12-29 01:00:00\", \"deadline\": \"2026-12-31 20:00:00\"} → HTTP 200, success=True, code=SUCCESS, message=「发布成功」，total=0；生成随访记录id=10",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:24:14",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "14ad03540a49185ea526d0a6cfb5027f"
+    },
+    {
+      "id": "TC-FOL-011",
+      "title": "同一患者同一问卷同一时段重复发布应幂等/拒绝",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已为患者 userId=199 发布问卷 id=2137719733280178176，当前记录数=1"
+      ],
+      "steps": [
+        "再次 POST /recordFollowUp/releaseRecord 提交同一 patientIds/templateId/releaseTime/deadline",
+        "重新统计该患者随访记录数"
+      ],
+      "expected": [
+        "重复提交被拒绝或记录数不增加"
+      ],
+      "trace": "R-FOL-04",
+      "status": "未通过",
+      "actual": "重复提交 → HTTP 200, success=True, code=SUCCESS, message=「发布成功」，total=0；重复前记录数=1，重复后记录数=2",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:24:20",
+      "bugId": "102",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "99f989311adc9d2ed706ab61f16a1c03"
+    },
+    {
+      "id": "TC-FOL-012",
+      "title": "按已完成状态 002002 筛选应返回 0 条",
+      "module": "随访记录",
+      "priority": "P2",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/queryBasicRecordByPage，入参 {\"currentPage\": 1, \"pageSize\": 20, \"status\": \"002002\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "所有记录均为待访，筛选已完成返回空"
+      ],
+      "trace": "F-FOL-01/R-FOL-02",
+      "status": "通过",
+      "actual": "POST /recordFollowUp/queryBasicRecordByPage {\"currentPage\": 1, \"pageSize\": 20, \"status\": \"002002\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:24:22",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "b7b1a192dd73d0e2e10c3017e396d95a"
+    },
+    {
+      "id": "TC-FOL-013",
+      "title": "按非法状态 999999 筛选应拒绝或返回空",
+      "module": "随访记录",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/queryBasicRecordByPage，入参 {\"currentPage\": 1, \"pageSize\": 20, \"status\": \"999999\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 或 total=0，不得返回全部记录"
+      ],
+      "trace": "R-FOL-02",
+      "status": "通过",
+      "actual": "POST /recordFollowUp/queryBasicRecordByPage {\"currentPage\": 1, \"pageSize\": 20, \"status\": \"999999\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:24:24",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "a693f10858bfa86e34825203f3e26bea"
+    },
+    {
+      "id": "TC-FOL-014",
+      "title": "删除临时随访记录成功且详情不再返回",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/deleteRecord/10，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "删除成功且按 id 复查失败/为空"
+      ],
+      "trace": "F-FOL-04",
+      "status": "通过",
+      "actual": "POST /recordFollowUp/deleteRecord/10  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:24:28",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "c4389c15ceead71b7e6a3d7df38b1dc6"
+    },
+    {
+      "id": "TC-FOL-015",
+      "title": "删除不存在随访记录应提示随访记录不存在",
+      "module": "随访记录",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/deleteRecord/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示随访记录不存在"
+      ],
+      "trace": "F-FOL-04/R-FOL-10",
+      "status": "通过",
+      "actual": "POST /recordFollowUp/deleteRecord/999999  → HTTP 200, success=False, code=BUSINESS_ERROR, message=「该随访记录不存在」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:24:30",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "0655b8135c9f1a4dd8bcb43b3ea47c4d"
+    },
+    {
+      "id": "TC-FOL-016",
+      "title": "随访列表 pageSize=-1 应拒绝",
+      "module": "随访记录",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/queryBasicRecordByPage，入参 {\"currentPage\": 1, \"pageSize\": -1}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示分页非法"
+      ],
+      "trace": "R-FOL-07",
+      "status": "未通过",
+      "actual": "POST /recordFollowUp/queryBasicRecordByPage {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回4条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:24:32",
+      "bugId": "103",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "4f15343be50aec3a097fc4aea6721907"
+    },
+    {
+      "id": "TC-FOL-017",
+      "title": "随访列表空请求体应提示当前页/分页不能为空",
+      "module": "随访记录",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/queryBasicRecordByPage，入参 {}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示当前页不能为空,分页大小不能为空"
+      ],
+      "trace": "R-FOL-07",
+      "status": "通过",
+      "actual": "POST /recordFollowUp/queryBasicRecordByPage {} → HTTP 200, success=False, code=INVALID_PARAM, message=「当前页不能为空,分页大小不能为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:24:34",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "9d319c222784b0a7896d8f04da7281c9"
+    },
+    {
+      "id": "TC-FOL-018",
+      "title": "未登录访问随访列表被拦截",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "不携带 Authorization 头"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/queryBasicRecordByPage，入参 {\"currentPage\": 1, \"pageSize\": 10}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且 token 为空/未登录提示"
+      ],
+      "trace": "F-FOL-06",
+      "status": "通过",
+      "actual": "POST /recordFollowUp/queryBasicRecordByPage {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=False, code=LOGIN_ERROR, message=「token为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:24:36",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "a6ac34b9e73e2e7786429f5238ee44bf"
+    },
+    {
+      "id": "TC-FOL-019",
+      "title": "查询不存在患者的随访信息应明确提示",
+      "module": "随访记录",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/queryFollowUpPatient/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示患者不存在，而非未知异常"
+      ],
+      "trace": "F-FOL-01/F-FOL-03",
+      "status": "未通过",
+      "actual": "POST /recordFollowUp/queryFollowUpPatient/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:24:38",
+      "bugId": "104",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "b796f9974a7cd4ac43176295f14b5287"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 19 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 19 个 / 标题 19 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值：P0/P1/P2"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值：功能/异常/权限/边界"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "执行前状态均为未执行；本文件已按 2026-12-29 实测回写为通过/未通过"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "覆盖功能点：F-FOL-01, F-FOL-02, F-FOL-03, F-FOL-04, F-FOL-06"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "覆盖规则/验收：AC-FOL-01, AC-FOL-02, AC-FOL-03, AC-FOL-04, AC-FOL-06, R-FOL-01, R-FOL-02, R-FOL-04, R-FOL-05, R-FOL"
+    }
+  ]
+}

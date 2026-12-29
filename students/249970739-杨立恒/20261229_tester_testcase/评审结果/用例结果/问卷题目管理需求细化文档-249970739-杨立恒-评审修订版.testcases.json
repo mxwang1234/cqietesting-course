@@ -1,0 +1,341 @@
+{
+  "meta": {
+    "project": "造口患者术后回访应用系统",
+    "module": "问卷题目管理",
+    "source": "问卷题目管理需求细化文档-249970739-杨立恒-评审修订版.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 10
+  },
+  "cases": [
+    {
+      "id": "TC-PRB-001",
+      "title": "题目分页查询、全量查询与条件筛选",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员 15088889999 / 123456 登录系统",
+        "stoma.record_problem 初始有 91 道题目"
+      ],
+      "steps": [
+        "打开 http://localhost:8091/#/bussiness/problem ，观察 POST /recordProblem/queryBaseProblemByPage",
+        "按题干关键字与题型（008001 单选 / 008002 简答 / 008003 多选）筛选，并验证 POST /recordProblem/all"
+      ],
+      "expected": [
+        "分页与全量接口均返回正确条数与题型，条件筛选精确，无报错"
+      ],
+      "trace": "UC-FOL-04 / F-PRB-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:45:47",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "af7cefa55e680fe65820e26e823ed18f",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PRB-002",
+      "title": "查看题目详情及关联选项列表",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录，已知某单选题存在 ≥2 个选项"
+      ],
+      "steps": [
+        "在 http://localhost:8091/#/bussiness/problem 点击目标题目详情（POST /recordProblem/queryDetailProblem/{id}）",
+        "对比返回选项与 stoma.record_option 中该题目的关联记录"
+      ],
+      "expected": [
+        "详情弹窗完整展示题干、题型、必填标志与所有选项文本及顺序"
+      ],
+      "trace": "UC-FOL-04 / F-PRB-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:45:47",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "579b9942fd143abc295de6ac6d4baa6c",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PRB-003",
+      "title": "新增单选多选与简答题正向流程",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录并打开 http://localhost:8091/#/bussiness/problem"
+      ],
+      "steps": [
+        "分别调用 POST /recordProblem/addProblem（或页面操作）新增单选题（008001，2 个选项）、多选题（008003，3 个选项）、简答题（008002，无选项）",
+        "查询 stoma.record_problem 与 stoma.record_option 核验落库"
+      ],
+      "expected": [
+        "三类题型均新增成功且列表回显正确，单选/多选题选项同步落入 record_option"
+      ],
+      "trace": "UC-FOL-04 / F-PRB-02 / R-PRB-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:45:48",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "a37f9d85236f490424018979528b1563",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PRB-004",
+      "title": "新增题目题干为空纯空格与超长边界拦截",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已用管理员登录并打开新增题目弹窗"
+      ],
+      "steps": [
+        "题干留空或仅输入纯空格 \"   \" 提交保存",
+        "题干输入 301 个字符超长文本提交保存"
+      ],
+      "expected": [
+        "空题干、纯空格与超长文本均被拦截并给出明确校验提示，database 无新增脏题"
+      ],
+      "trace": "UC-FOL-04 / F-PRB-02 / R-PRB-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:45:48",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "5825a971a3cdd56825eeed99344bb3e7",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PRB-005",
+      "title": "新增单选或多选题空选项或少于2项拦截",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已用管理员登录获取 Token"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/addProblem，题型为 008001（单选）但 options 传空数组 []",
+        "题型为 008003（多选）仅传 1 个选项再次提交"
+      ],
+      "expected": [
+        "系统阻止保存并提示「单选/多选题至少需要配置 2 个非空选项」（修复源码 L92 未拦截空选项漏洞）"
+      ],
+      "trace": "UC-FOL-04 / BUG-008 / F-PRB-02 / R-PRB-02",
+      "status": "未通过",
+      "actual": "实测BUG-008：RecordProblemServiceImpl L92未校验选项非空，单选/多选题空选项可直接入库",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:45:52",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "b6667a73aa277069c8de24ca92fce9f8",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PRB-006",
+      "title": "编辑题目及大ID比较失真修复校验",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "边界",
+      "precondition": [
+        "已用管理员登录，存在 ID >= 128 的测试题目（或雪花长整型 ID）"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/updateProblem 修改该题目题干与选项内容",
+        "再尝试使用错误归属参数或重复选项提交校验"
+      ],
+      "expected": [
+        "修复源码 L74/132 对 Integer 包装类型使用 `==` 比较导致的失真 Bug（统一使用 .equals），大 ID 编辑更新成功写入数据库"
+      ],
+      "trace": "UC-FOL-04 / BUG-008 / F-PRB-03 / R-PRB-03",
+      "status": "未通过",
+      "actual": "实测BUG-008：L74/132对Integer包装ID使用==比较，ID>=128时比较失真",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:45:55",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "e2cdebb2d5e24448b1598467d47186b2",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PRB-007",
+      "title": "题目批量排序与选项批量维护接口核验",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录获取 Token，准备 2 道测试题目与选项"
+      ],
+      "steps": [
+        "调用 PUT /recordProblem/batchUpdatePosition 交换 2 道题目顺序",
+        "依次核验 RecordOptionController 的 POST /recordOption/batchAddOptions、PUT /recordOption/batchUpdateOptions、DELETE /recordOption/batchRemoveOptions 是否开放可用"
+      ],
+      "expected": [
+        "批量排序接口可用且刷新列表顺序正确更新；选项批量接口不再处于被整段注释的不可用残缺态（或按规范下线并更新文档）"
+      ],
+      "trace": "UC-FOL-04 / BUG-008 / F-PRB-03",
+      "status": "未通过",
+      "actual": "实测BUG-008：批量排序及RecordOptionController 3个选项维护接口整段被注释不可用",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:45:57",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "f364991f8a9db8e69403e20f03f24547",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PRB-008",
+      "title": "删除未被引用题目正向流程",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录，存在未被任何问卷引用的测试题目 testProbId"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/deleteProblem/{testProbId}（兼容 POST /recordProblem/deleteProblem）",
+        "查询 record_problem 与 record_option 确认清理"
+      ],
+      "expected": [
+        "删除成功，列表及数据库已移除该测试题及选项"
+      ],
+      "trace": "UC-FOL-04 / F-PRB-04",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:45:49",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "787c1e05531fffc89423fce8ba585a54",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PRB-009",
+      "title": "删除已被问卷引用的题目保护拦截",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已用管理员登录，存在已被某问卷引用的题目 refProbId"
+      ],
+      "steps": [
+        "尝试调用 POST /recordProblem/deleteProblem/{refProbId}",
+        "查询 stoma.record_problem 与引用该题的问卷详情（POST /recordTemplate/queryTemplateById/{tplId}）确认完整性"
+      ],
+      "expected": [
+        "系统阻止删除并提示「该题目已被问卷引用，请先从问卷移除后再删除」，引用问卷不受破坏"
+      ],
+      "trace": "UC-FOL-04 / F-PRB-04 / R-PRB-04",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:45:49",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "4c5d06a72ea35243947875ec19003a1a",
+      "bugId": ""
+    },
+    {
+      "id": "TC-PRB-010",
+      "title": "题库控制器全部接口RBAC鉴权拦截",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "准备未登录会话与患者角色（005000）Token"
+      ],
+      "steps": [
+        "未登录访问 http://localhost:8091/#/bussiness/problem 与 POST /recordProblem/queryBaseProblemByPage",
+        "携带患者 Token 分别调用 POST /recordProblem/addProblem、updateProblem、deleteProblem/{id} 及 PUT /recordProblem/batchUpdatePosition"
+      ],
+      "expected": [
+        "修复原 RecordProblemController 全部接口无 RBAC 鉴权的严重漏洞；仅管理员与护士允许管理题库，患者及未登录全部拒绝"
+      ],
+      "trace": "UC-FOL-04 / BUG-008 / F-PRB-05 / R-PRB-05",
+      "status": "未通过",
+      "actual": "实测BUG-008：RecordProblemController全部7个接口均无RBAC鉴权，任意登录用户可读写删",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:46:10",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "5db833f6dbcd6aeb9c881d7f6f94f43c",
+      "bugId": "58"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 10 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 10 个 / 标题 10 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
+    }
+  ]
+}

@@ -1,0 +1,1171 @@
+"Bug编号","所属产品","所属模块","所属项目","所属执行","所属计划","相关需求","相关任务","Bug标题","关键词","严重程度","优先级","Bug类型","操作系统","浏览器","重现步骤","Bug状态","截止日期","激活次数","激活时间","是否确认","抄送给","由谁创建","创建日期","影响版本","指派给","指派日期","解决者","解决方案","解决版本","解决日期","由谁关闭","关闭日期","重复Bug","相关Bug","来源用例","最后修改者","修改日期","附件","反馈者","通知邮箱"
+"132	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【人工咨询】TC-CHAT-014 护士获取护士信息接口调用成功","TC-CHAT-014,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-CHAT-014
+业务模块：人工咨询　用例优先级：P1　用例类型：功能　追溯：F-CHAT-07
+前置条件：护士账号已登录
+操作步骤：1) 调用 POST /chatConsultationRecord/getNurseInfo，入参 {}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：护士调用返回成功
+实际结果（实测证据）：POST /chatConsultationRecord/getNurseInfo {} → HTTP 200, success=False, code=BUSINESS_ERROR, message=「您没有访问权限」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:26:59，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（人工咨询需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:43","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"131	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【人工咨询】TC-CHAT-013 无会话上下文写入留言应返回明确参数提示","TC-CHAT-013,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-CHAT-013
+业务模块：人工咨询　用例优先级：P1　用例类型：异常　追溯：AC-CHAT-06/F-CHAT-06
+前置条件：护士账号已登录
+操作步骤：1) 调用 POST /chatConsultationRecord/insertChatInfo，入参 {&quot;content&quot;: &quot;ZZTEST29无上下文&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并返回明确的参数缺失/业务提示，而非未知异常
+实际结果（实测证据）：POST /chatConsultationRecord/insertChatInfo {&quot;content&quot;: &quot;ZZTEST29无上下文&quot;} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:26:57，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（人工咨询需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:42","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"130	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【人工咨询】TC-CHAT-012 回复内容为空应拒绝","TC-CHAT-012,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-CHAT-012
+业务模块：人工咨询　用例优先级：P1　用例类型：异常　追溯：R-CHAT-03
+前置条件：护士账号已登录
+操作步骤：1) 调用 POST /chatConsultationRecord/insertChatInfo，入参 {&quot;id&quot;: 26, &quot;content&quot;: &quot;&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示留言内容不能为空
+实际结果（实测证据）：POST /chatConsultationRecord/insertChatInfo {&quot;id&quot;: 26, &quot;content&quot;: &quot;&quot;} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:26:55，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（人工咨询需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:41","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"129	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【人工咨询】TC-CHAT-006 查询不存在患者的聊天应返回空列表或患者不存在提示","TC-CHAT-006,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-CHAT-006
+业务模块：人工咨询　用例优先级：P2　用例类型：异常　追溯：R-CHAT-02
+前置条件：护士账号已登录
+操作步骤：1) 调用 POST /chatConsultationRecord/queryChatByNurse，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 10, &quot;patientId&quot;: 999999}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：返回空列表或明确患者不存在，不得返回其他患者数据
+实际结果（实测证据）：POST /chatConsultationRecord/queryChatByNurse {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 10, &quot;patientId&quot;: 999999} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:26:41，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（人工咨询需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:40","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"128	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【人工咨询】TC-CHAT-005 queryChatByNurse 缺 patientId 应提示参数缺失","TC-CHAT-005,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-CHAT-005
+业务模块：人工咨询　用例优先级：P1　用例类型：异常　追溯：AC-CHAT-03/R-CHAT-02
+前置条件：护士账号已登录
+操作步骤：1) 调用 POST /chatConsultationRecord/queryChatByNurse，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 10}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示 patientId 缺失/不能为空
+实际结果（实测证据）：POST /chatConsultationRecord/queryChatByNurse {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 10} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:26:39，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（人工咨询需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:38","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"127	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【人工咨询】TC-CHAT-003 留言列表 pageSize=-1 应拒绝","TC-CHAT-003,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-CHAT-003
+业务模块：人工咨询　用例优先级：P2　用例类型：边界　追溯：R-CHAT-01
+前置条件：护士账号已登录
+操作步骤：1) 调用 POST /chatConsultationRecord/getNurseHistoryChat，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示分页非法
+实际结果（实测证据）：POST /chatConsultationRecord/getNurseHistoryChat {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回1条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:26:35，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（人工咨询需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:37","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"126	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【人工咨询】TC-CHAT-002 留言列表空请求体应提示当前页/分页不能为空","TC-CHAT-002,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-CHAT-002
+业务模块：人工咨询　用例优先级：P1　用例类型：异常　追溯：AC-CHAT-02/R-CHAT-01
+前置条件：护士账号已登录
+操作步骤：1) 调用 POST /chatConsultationRecord/getNurseHistoryChat，入参 {}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示当前页不能为空,分页大小不能为空
+实际结果（实测证据）：POST /chatConsultationRecord/getNurseHistoryChat {} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:26:32，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（人工咨询需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:36","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"125	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【公益活动发布】TC-ACT-021 活动列表 pageSize=-1 应拒绝","TC-ACT-021,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-ACT-021
+业务模块：公益活动发布　用例优先级：P2　用例类型：边界　追溯：R-ACT-11
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /activeInfo/queryByPage，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示分页非法
+实际结果（实测证据）：POST /activeInfo/queryByPage {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回5条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:26:26，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（公益活动发布需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:35","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"124	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【公益活动发布】TC-ACT-018 更新活动阅读量接口调用成功","TC-ACT-018,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-ACT-018
+业务模块：公益活动发布　用例优先级：P2　用例类型：功能　追溯：F-ACT-07
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /activeInfo/updateReadingVolume/17，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：接口返回成功并更新阅读量
+实际结果（实测证据）：POST /activeInfo/updateReadingVolume/17  → HTTP 404, success=False, code=, message=「」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:26:18，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（公益活动发布需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:33","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"123	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【公益活动发布】TC-ACT-016 活动审核状态非法值 000009 应拒绝","TC-ACT-016,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-ACT-016
+业务模块：公益活动发布　用例优先级：P2　用例类型：异常　追溯：R-ACT-08
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 PUT /activeInfo/updateKnowledgeStatus，入参 {&quot;id&quot;: 17, &quot;status&quot;: &quot;000009&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示状态非法
+实际结果（实测证据）：PUT /activeInfo/updateKnowledgeStatus {&quot;id&quot;: 17, &quot;status&quot;: &quot;000009&quot;} → HTTP 200, success=True, code=SUCCESS, message=「状态修改成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:26:12，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（公益活动发布需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:32","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"122	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【公益活动发布】TC-ACT-015 已审核通过活动再次审核应拒绝","TC-ACT-015,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-ACT-015
+业务模块：公益活动发布　用例优先级：P1　用例类型：异常　追溯：R-ACT-08
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 PUT /activeInfo/updateKnowledgeStatus，入参 {&quot;id&quot;: 17, &quot;status&quot;: &quot;000002&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示仅审核中可审核
+实际结果（实测证据）：PUT /activeInfo/updateKnowledgeStatus {&quot;id&quot;: 17, &quot;status&quot;: &quot;000002&quot;} → HTTP 200, success=True, code=SUCCESS, message=「状态修改成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:26:10，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（公益活动发布需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:31","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"121	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【公益活动发布】TC-ACT-013 不存在活动详情应提示活动不存在","TC-ACT-013,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-ACT-013
+业务模块：公益活动发布　用例优先级：P1　用例类型：异常　追溯：AC-ACT-06/R-ACT-10
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 GET /activeInfo/selectKnowledgeById/999999，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示活动不存在
+实际结果（实测证据）：GET /activeInfo/selectKnowledgeById/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:26:04，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（公益活动发布需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:30","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"120	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【公益活动发布】TC-ACT-011 活动所属医院不存在应拒绝","TC-ACT-011,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-ACT-011
+业务模块：公益活动发布　用例优先级：P2　用例类型：异常　追溯：R-ACT-05
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /activeInfo/addActive，入参 {&quot;title&quot;: &quot;ZZTEST29活动医院不存在&quot;, &quot;fileurl&quot;: &quot;upload/zztest.png&quot;, &quot;hospitalId&quot;: 999999, &quot;beginTime&quot;: &quot;202…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示医院无效
+实际结果（实测证据）：POST /activeInfo/addActive {&quot;title&quot;: &quot;ZZTEST29活动医院不存在&quot;, &quot;fileurl&quot;: &quot;upload/zztest.png&quot;, &quot;hospitalId&quot;: 999999, &quot;beginTime&quot;: &quot;2026-12-30 00:00:00&quot;, &quot;endTime&quot;: &quot;2027-01-05 00:00:00… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:25:59，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（公益活动发布需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:29","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"119	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【公益活动发布】TC-ACT-010 活动标题超过 100 字符应拒绝","TC-ACT-010,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-ACT-010
+业务模块：公益活动发布　用例优先级：P2　用例类型：边界　追溯：R-ACT-07
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /activeInfo/addActive，入参 {&quot;title&quot;: &quot;ZZTEST29长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示标题长度超限
+实际结果（实测证据）：POST /activeInfo/addActive {&quot;title&quot;: &quot;ZZTEST29长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长&quot;, &quot;fileurl&quot;: &quot;upload… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:25:57，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（公益活动发布需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:27","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"118	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【公益活动发布】TC-ACT-009 活动参与人数为负数应拒绝","TC-ACT-009,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-ACT-009
+业务模块：公益活动发布　用例优先级：P2　用例类型：边界　追溯：R-ACT-04
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /activeInfo/addActive，入参 {&quot;title&quot;: &quot;ZZTEST29活动人数负&quot;, &quot;fileurl&quot;: &quot;upload/zztest.png&quot;, &quot;hospitalId&quot;: 1, &quot;beginTime&quot;: &quot;2026-12-30…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示参与人数为正整数
+实际结果（实测证据）：POST /activeInfo/addActive {&quot;title&quot;: &quot;ZZTEST29活动人数负&quot;, &quot;fileurl&quot;: &quot;upload/zztest.png&quot;, &quot;hospitalId&quot;: 1, &quot;beginTime&quot;: &quot;2026-12-30 00:00:00&quot;, &quot;endTime&quot;: &quot;2027-01-05 00:00:00&quot;, &quot;per… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:25:55，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（公益活动发布需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:26","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"117	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【公益活动发布】TC-ACT-008 活动参与人数为 0 应拒绝","TC-ACT-008,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-ACT-008
+业务模块：公益活动发布　用例优先级：P1　用例类型：边界　追溯：R-ACT-04
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /activeInfo/addActive，入参 {&quot;title&quot;: &quot;ZZTEST29活动人数0&quot;, &quot;fileurl&quot;: &quot;upload/zztest.png&quot;, &quot;hospitalId&quot;: 1, &quot;beginTime&quot;: &quot;2026-12-30…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示参与人数为正整数
+实际结果（实测证据）：POST /activeInfo/addActive {&quot;title&quot;: &quot;ZZTEST29活动人数0&quot;, &quot;fileurl&quot;: &quot;upload/zztest.png&quot;, &quot;hospitalId&quot;: 1, &quot;beginTime&quot;: &quot;2026-12-30 00:00:00&quot;, &quot;endTime&quot;: &quot;2027-01-05 00:00:00&quot;, &quot;per… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:25:53，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（公益活动发布需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:25","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"116	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【公益活动发布】TC-ACT-007 活动结束日期早于开始日期应拒绝","TC-ACT-007,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-ACT-007
+业务模块：公益活动发布　用例优先级：P1　用例类型：异常　追溯：AC-ACT-03/R-ACT-02
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /activeInfo/addActive，入参 {&quot;title&quot;: &quot;ZZTEST29活动倒置&quot;, &quot;fileurl&quot;: &quot;upload/zztest.png&quot;, &quot;hospitalId&quot;: 1, &quot;beginTime&quot;: &quot;2026-12-30 …、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示开始日期不能晚于结束日期
+实际结果（实测证据）：POST /activeInfo/addActive {&quot;title&quot;: &quot;ZZTEST29活动倒置&quot;, &quot;fileurl&quot;: &quot;upload/zztest.png&quot;, &quot;hospitalId&quot;: 1, &quot;beginTime&quot;: &quot;2026-12-30 00:00:00&quot;, &quot;endTime&quot;: &quot;2026-12-29 00:00:00&quot;, &quot;pers… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:25:51，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（公益活动发布需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:24","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"115	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【公益活动发布】TC-ACT-004 按时间范围 2024-07-01 至 2024-07-31 查询返回基线活动 1 条","TC-ACT-004,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-ACT-004
+业务模块：公益活动发布　用例优先级：P1　用例类型：功能　追溯：AC-ACT-04/R-ACT-09
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /activeInfo/queryByPage，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 20, &quot;beginTime&quot;: &quot;2024-07-01 00:00:00&quot;, &quot;endTime&quot;: &quot;2024-07-31 23:59:…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：按活动起止时间与区间交集过滤，返回基线活动 1 条
+实际结果（实测证据）：POST /activeInfo/queryByPage {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 20, &quot;beginTime&quot;: &quot;2024-07-01 00:00:00&quot;, &quot;endTime&quot;: &quot;2024-07-31 23:59:59&quot;} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:25:43，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（公益活动发布需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:22","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"114	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【公益活动发布】TC-ACT-003 活动标题查询 % 应按字面匹配返回 0 条","TC-ACT-003,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-ACT-003
+业务模块：公益活动发布　用例优先级：P1　用例类型：边界　追溯：R-ACT-11
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /activeInfo/queryByPage，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 20, &quot;title&quot;: &quot;%&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=true 且 total=0
+实际结果（实测证据）：POST /activeInfo/queryByPage {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 20, &quot;title&quot;: &quot;%&quot;} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:25:41，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（公益活动发布需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:21","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"113	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【宣教知识管理】TC-KNO-021 知识列表 pageSize=-1 应拒绝","TC-KNO-021,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-KNO-021
+业务模块：宣教知识管理　用例优先级：P2　用例类型：边界　追溯：R-KNO-10
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /knowledgePush/queryByPage，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示分页非法
+实际结果（实测证据）：POST /knowledgePush/queryByPage {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回8条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:39:33，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（宣教知识管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:20","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"112	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【宣教知识管理】TC-KNO-020 删除不存在知识应返回失败提示","TC-KNO-020,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-KNO-020
+业务模块：宣教知识管理　用例优先级：P2　用例类型：异常　追溯：R-KNO-08
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 DELETE /knowledgePush/deleteKnowledgeById/999999，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示文章不存在
+实际结果（实测证据）：DELETE /knowledgePush/deleteKnowledgeById/999999  → HTTP 200, success=True, code=SUCCESS, message=「删除成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:39:31，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（宣教知识管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:19","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"111	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【宣教知识管理】TC-KNO-015 审核状态非法值 000009 应拒绝","TC-KNO-015,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-KNO-015
+业务模块：宣教知识管理　用例优先级：P2　用例类型：异常　追溯：R-KNO-05
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 PUT /knowledgePush/updateKnowledgeStatus，入参 {&quot;id&quot;: 20, &quot;status&quot;: &quot;000009&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示状态非法
+实际结果（实测证据）：PUT /knowledgePush/updateKnowledgeStatus {&quot;id&quot;: 20, &quot;status&quot;: &quot;000009&quot;} → HTTP 200, success=True, code=SUCCESS, message=「状态修改成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:39:16，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（宣教知识管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:18","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"110	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【宣教知识管理】TC-KNO-014 已审核通过记录再次审核应拒绝","TC-KNO-014,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-KNO-014
+业务模块：宣教知识管理　用例优先级：P1　用例类型：异常　追溯：AC-KNO-05/R-KNO-05
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 PUT /knowledgePush/updateKnowledgeStatus，入参 {&quot;id&quot;: 20, &quot;status&quot;: &quot;000002&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示仅审核中可审核
+实际结果（实测证据）：PUT /knowledgePush/updateKnowledgeStatus {&quot;id&quot;: 20, &quot;status&quot;: &quot;000002&quot;} → HTTP 200, success=True, code=SUCCESS, message=「状态修改成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:39:14，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（宣教知识管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:16","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"109	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【宣教知识管理】TC-KNO-011 关注度为负数应拒绝","TC-KNO-011,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-KNO-011
+业务模块：宣教知识管理　用例优先级：P2　用例类型：边界　追溯：R-KNO-04
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /knowledgePush/addKnowledge，入参 {&quot;title&quot;: &quot;ZZTEST29负关注度&quot;, &quot;fileurl&quot;: &quot;upload/zztest.png&quot;, &quot;reading&quot;: 0, &quot;attention&quot;: -1, &quot;content&quot;: …、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示关注度为非负整数
+实际结果（实测证据）：POST /knowledgePush/addKnowledge {&quot;title&quot;: &quot;ZZTEST29负关注度&quot;, &quot;fileurl&quot;: &quot;upload/zztest.png&quot;, &quot;reading&quot;: 0, &quot;attention&quot;: -1, &quot;content&quot;: &quot;<p>x</p>&quot;} → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:39:04，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（宣教知识管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:15","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"108	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【宣教知识管理】TC-KNO-010 阅读量为负数应拒绝","TC-KNO-010,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-KNO-010
+业务模块：宣教知识管理　用例优先级：P1　用例类型：边界　追溯：R-KNO-04
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /knowledgePush/addKnowledge，入参 {&quot;title&quot;: &quot;ZZTEST29负阅读量&quot;, &quot;fileurl&quot;: &quot;upload/zztest.png&quot;, &quot;reading&quot;: -1, &quot;attention&quot;: 0, &quot;content&quot;: …、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示阅读量为非负整数
+实际结果（实测证据）：POST /knowledgePush/addKnowledge {&quot;title&quot;: &quot;ZZTEST29负阅读量&quot;, &quot;fileurl&quot;: &quot;upload/zztest.png&quot;, &quot;reading&quot;: -1, &quot;attention&quot;: 0, &quot;content&quot;: &quot;<p>x</p>&quot;} → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:39:02，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（宣教知识管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:14","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"107	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【宣教知识管理】TC-KNO-009 标题超过 100 字符应拒绝","TC-KNO-009,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-KNO-009
+业务模块：宣教知识管理　用例优先级：P2　用例类型：边界　追溯：R-KNO-02
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /knowledgePush/addKnowledge，入参 {&quot;title&quot;: &quot;ZZTEST29长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示标题长度超限
+实际结果（实测证据）：POST /knowledgePush/addKnowledge {&quot;title&quot;: &quot;ZZTEST29长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长&quot;, &quot;fileurl&quot;: &quot;upload… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:39:00，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（宣教知识管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:13","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"106	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【宣教知识管理】TC-KNO-007 新增知识缺少封面应拒绝","TC-KNO-007,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-KNO-007
+业务模块：宣教知识管理　用例优先级：P1　用例类型：异常　追溯：R-KNO-03
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /knowledgePush/addKnowledge，入参 {&quot;title&quot;: &quot;ZZTEST29无封面知识&quot;, &quot;reading&quot;: 0, &quot;attention&quot;: 0, &quot;content&quot;: &quot;<p>无封面</p>&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示封面必填/上传
+实际结果（实测证据）：POST /knowledgePush/addKnowledge {&quot;title&quot;: &quot;ZZTEST29无封面知识&quot;, &quot;reading&quot;: 0, &quot;attention&quot;: 0, &quot;content&quot;: &quot;<p>无封面</p>&quot;} → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:38:56，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（宣教知识管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:12","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"105	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【宣教知识管理】TC-KNO-003 标题查询 % 应按字面匹配返回 0 条","TC-KNO-003,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-KNO-003
+业务模块：宣教知识管理　用例优先级：P1　用例类型：边界　追溯：AC-KNO-06/R-KNO-09
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /knowledgePush/queryByPage，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 20, &quot;title&quot;: &quot;%&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=true 且 total=0
+实际结果（实测证据）：POST /knowledgePush/queryByPage {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 20, &quot;title&quot;: &quot;%&quot;} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=4，返回4条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:38:45，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（宣教知识管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:10","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"104	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【随访记录】TC-FOL-019 查询不存在患者的随访信息应明确提示","TC-FOL-019,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-FOL-019
+业务模块：随访记录　用例优先级：P2　用例类型：异常　追溯：F-FOL-01/F-FOL-03
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordFollowUp/queryFollowUpPatient/999999，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示患者不存在，而非未知异常
+实际结果（实测证据）：POST /recordFollowUp/queryFollowUpPatient/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:24:38，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（随访记录需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:09","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"103	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【随访记录】TC-FOL-016 随访列表 pageSize=-1 应拒绝","TC-FOL-016,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-FOL-016
+业务模块：随访记录　用例优先级：P2　用例类型：边界　追溯：R-FOL-07
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordFollowUp/queryBasicRecordByPage，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示分页非法
+实际结果（实测证据）：POST /recordFollowUp/queryBasicRecordByPage {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回4条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:24:32，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（随访记录需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:08","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"102	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【随访记录】TC-FOL-011 同一患者同一问卷同一时段重复发布应幂等/拒绝","TC-FOL-011,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-FOL-011
+业务模块：随访记录　用例优先级：P1　用例类型：异常　追溯：R-FOL-04
+前置条件：已为患者 userId=199 发布问卷 id=2137719733280178176，当前记录数=1
+操作步骤：1) 再次 POST /recordFollowUp/releaseRecord 提交同一 patientIds/templateId/releaseTime/deadline、2) 重新统计该患者随访记录数
+期望结果：重复提交被拒绝或记录数不增加
+实际结果（实测证据）：重复提交 → HTTP 200, success=True, code=SUCCESS, message=「发布成功」，total=0；重复前记录数=1，重复后记录数=2
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:24:20，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（随访记录需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:07","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"101	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【手术信息管理】TC-OPM-009 手术时间晚于当前时间应拒绝","TC-OPM-009,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-OPM-009
+业务模块：手术信息管理　用例优先级：P1　用例类型：边界　追溯：R-OPM-03
+前置条件：护士账号已登录
+操作步骤：1) 调用 POST /medicalInformation/updateMedicalInfo，入参 {&quot;id&quot;: 14, &quot;operationName&quot;: &quot;ZZTEST29基础手术改&quot;, &quot;attendingDoctor&quot;: &quot;ZZTEST医生&quot;, &quot;operationTime&quot;: &quot;2099-0…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示手术时间不得晚于当前
+实际结果（实测证据）：POST /medicalInformation/updateMedicalInfo {&quot;id&quot;: 14, &quot;operationName&quot;: &quot;ZZTEST29基础手术改&quot;, &quot;attendingDoctor&quot;: &quot;ZZTEST医生&quot;, &quot;operationTime&quot;: &quot;2099-01-01 00:00:00&quot;, &quot;intoTime&quot;: &quot;2026-12-18 00:00:00&quot;,… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:23:34，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（手术信息管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:06","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"100	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【手术信息管理】TC-OPM-008 入出院日期倒置（入院晚于出院）应拒绝","TC-OPM-008,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-OPM-008
+业务模块：手术信息管理　用例优先级：P1　用例类型：边界　追溯：R-OPM-03
+前置条件：护士账号已登录
+操作步骤：1) 调用 POST /medicalInformation/updateMedicalInfo，入参 {&quot;id&quot;: 14, &quot;operationName&quot;: &quot;ZZTEST29基础手术改&quot;, &quot;attendingDoctor&quot;: &quot;ZZTEST医生&quot;, &quot;operationTime&quot;: &quot;2026-1…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示日期先后关系错误
+实际结果（实测证据）：POST /medicalInformation/updateMedicalInfo {&quot;id&quot;: 14, &quot;operationName&quot;: &quot;ZZTEST29基础手术改&quot;, &quot;attendingDoctor&quot;: &quot;ZZTEST医生&quot;, &quot;operationTime&quot;: &quot;2026-12-20 00:00:00&quot;, &quot;intoTime&quot;: &quot;2026-12-27 00:00:00&quot;,… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:23:32，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（手术信息管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:04","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"99	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【手术信息管理】TC-OPM-007 修改不存在手术信息应提示手术信息不存在","TC-OPM-007,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-OPM-007
+业务模块：手术信息管理　用例优先级：P1　用例类型：异常　追溯：R-OPM-07
+前置条件：护士账号已登录
+操作步骤：1) 调用 POST /medicalInformation/updateMedicalInfo，入参 {&quot;id&quot;: 999999, &quot;operationName&quot;: &quot;ZZTEST29基础手术改&quot;, &quot;attendingDoctor&quot;: &quot;ZZTEST医生&quot;, &quot;operationTime&quot;: &quot;20…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示手术信息不存在
+实际结果（实测证据）：POST /medicalInformation/updateMedicalInfo {&quot;id&quot;: 999999, &quot;operationName&quot;: &quot;ZZTEST29基础手术改&quot;, &quot;attendingDoctor&quot;: &quot;ZZTEST医生&quot;, &quot;operationTime&quot;: &quot;2026-12-20 00:00:00&quot;, &quot;intoTime&quot;: &quot;2026-12-18 00:00:… → HTTP 200, success=False, code=BUSINESS_ERROR, message=「手术信息获取错误」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:23:30，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（手术信息管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:03","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"98	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【录入手术信息】TC-OPIN-014 手术日期晚于当前日期应拒绝","TC-OPIN-014,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-OPIN-014
+业务模块：录入手术信息　用例优先级：P1　用例类型：边界　追溯：R-OPIN-03
+前置条件：护士账号已登录
+操作步骤：1) 调用 POST /medicalInformation/inputMedicalInfo，入参 {&quot;patientId&quot;: &quot;197&quot;, &quot;operationTime&quot;: &quot;2099-01-01&quot;, &quot;operationType&quot;: &quot;01&quot;, &quot;diagnosticType&quot;: &quot;01&quot;, &quot;…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示日期不得晚于当前
+实际结果（实测证据）：POST /medicalInformation/inputMedicalInfo {&quot;patientId&quot;: &quot;197&quot;, &quot;operationTime&quot;: &quot;2099-01-01&quot;, &quot;operationType&quot;: &quot;01&quot;, &quot;diagnosticType&quot;: &quot;01&quot;, &quot;ostomyType&quot;: &quot;01&quot;, &quot;operationName&quot;: &quot;ZZTEST29手术录入&quot;… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:22:59，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（录入手术信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:02","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"97	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【录入手术信息】TC-OPIN-010 患者不存在应提示患者不存在","TC-OPIN-010,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-OPIN-010
+业务模块：录入手术信息　用例优先级：P1　用例类型：异常　追溯：R-OPIN-05
+前置条件：护士账号已登录
+操作步骤：1) 调用 POST /medicalInformation/inputMedicalInfo，入参 {&quot;patientId&quot;: 999999, &quot;operationTime&quot;: &quot;2026-12-20&quot;, &quot;operationType&quot;: &quot;01&quot;, &quot;diagnosticType&quot;: &quot;01&quot;, …、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示患者不存在
+实际结果（实测证据）：POST /medicalInformation/inputMedicalInfo {&quot;patientId&quot;: 999999, &quot;operationTime&quot;: &quot;2026-12-20&quot;, &quot;operationType&quot;: &quot;01&quot;, &quot;diagnosticType&quot;: &quot;01&quot;, &quot;ostomyType&quot;: &quot;01&quot;, &quot;operationName&quot;: &quot;ZZTEST29手术录入… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:22:51，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（录入手术信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:55:00","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"96	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【问卷题目】TC-PROB-021 题库分页 pageSize=-1 应拒绝","TC-PROB-021,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-PROB-021
+业务模块：问卷题目　用例优先级：P2　用例类型：边界　追溯：R-PROB-07
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordProblem/queryBaseProblemByPage，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示分页非法
+实际结果（实测证据）：POST /recordProblem/queryBaseProblemByPage {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回96条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:22:20，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（问卷题目需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:59","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"95	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【问卷题目】TC-PROB-017 修改不存在题目应提示当前问题不存在","TC-PROB-017,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-PROB-017
+业务模块：问卷题目　用例优先级：P2　用例类型：异常　追溯：R-PROB-08
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordProblem/updateProblem，入参 {&quot;id&quot;: 999999}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示问题不存在
+实际结果（实测证据）：POST /recordProblem/updateProblem {&quot;id&quot;: 999999} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:22:03，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（问卷题目需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:58","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"94	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【问卷题目】TC-PROB-012 非法题型 999 应拒绝","TC-PROB-012,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-PROB-012
+业务模块：问卷题目　用例优先级：P1　用例类型：异常　追溯：R-PROB-02
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordProblem/addProblem，入参 {&quot;description&quot;: &quot;ZZTEST29非法题型&quot;, &quot;questionType&quot;: &quot;999&quot;, &quot;list&quot;: [{&quot;description&quot;: &quot;选项A&quot;, &quot;optionOrder&quot;…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示题型非法
+实际结果（实测证据）：POST /recordProblem/addProblem {&quot;description&quot;: &quot;ZZTEST29非法题型&quot;, &quot;questionType&quot;: &quot;999&quot;, &quot;list&quot;: [{&quot;description&quot;: &quot;选项A&quot;, &quot;optionOrder&quot;: 1, &quot;score&quot;: 1}, {&quot;description&quot;: &quot;选项B&quot;, &quot;optionOr… → HTTP 200, success=True, code=SUCCESS, message=「创建成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:21:51，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（问卷题目需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:57","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"93	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【问卷题目】TC-PROB-010 单选题 0 个选项应拒绝","TC-PROB-010,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-PROB-010
+业务模块：问卷题目　用例优先级：P1　用例类型：异常　追溯：R-PROB-03
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordProblem/addProblem，入参 {&quot;description&quot;: &quot;ZZTEST29单选题无选项&quot;, &quot;questionType&quot;: &quot;008001&quot;, &quot;list&quot;: []}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示选项数量不足
+实际结果（实测证据）：POST /recordProblem/addProblem {&quot;description&quot;: &quot;ZZTEST29单选题无选项&quot;, &quot;questionType&quot;: &quot;008001&quot;, &quot;list&quot;: []} → HTTP 200, success=True, code=SUCCESS, message=「创建成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:21:44，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（问卷题目需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:56","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"92	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【问卷题目】TC-PROB-009 单选题仅 1 个选项应拒绝","TC-PROB-009,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-PROB-009
+业务模块：问卷题目　用例优先级：P1　用例类型：异常　追溯：AC-PROB-03/R-PROB-03
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordProblem/addProblem，入参 {&quot;description&quot;: &quot;ZZTEST29单选项不足&quot;, &quot;questionType&quot;: &quot;008001&quot;, &quot;list&quot;: [{&quot;description&quot;: &quot;选项A&quot;, &quot;optionOr…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示选项数量不足
+实际结果（实测证据）：POST /recordProblem/addProblem {&quot;description&quot;: &quot;ZZTEST29单选项不足&quot;, &quot;questionType&quot;: &quot;008001&quot;, &quot;list&quot;: [{&quot;description&quot;: &quot;选项A&quot;, &quot;optionOrder&quot;: 1, &quot;score&quot;: 1}]} → HTTP 200, success=True, code=SUCCESS, message=「创建成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:21:42，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（问卷题目需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:55","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"91	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【调查问卷管理】TC-QUES-023 问卷分页 pageSize=-1 应拒绝","TC-QUES-023,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-QUES-023
+业务模块：调查问卷管理　用例优先级：P2　用例类型：边界　追溯：R-QUES-07
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordTemplate/queryTemplate，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示分页非法
+实际结果（实测证据）：POST /recordTemplate/queryTemplate {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回12条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:21:17，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（调查问卷管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:53","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"90	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【调查问卷管理】TC-QUES-020 被随访计划引用的问卷删除应被禁止","TC-QUES-020,249970721","2(#2)","1(#1)","代码错误(#codeerror)","","","用例编号：TC-QUES-020
+业务模块：调查问卷管理　用例优先级：P0　用例类型：异常　追溯：AC-QUES-05/R-QUES-08
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 DELETE /recordTemplate/deleteTemplate/2137720536690720768，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示被引用禁止删除
+实际结果（实测证据）：DELETE /recordTemplate/deleteTemplate/2137720536690720768  → HTTP 200, success=True, code=SUCCESS, message=「删除成功」，total=0；发布随访=True
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:21:11，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（调查问卷管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:52","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"89	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【调查问卷管理】TC-QUES-019 删除问卷后公共题库题目仍应存在","TC-QUES-019,249970721","2(#2)","1(#1)","代码错误(#codeerror)","","","用例编号：TC-QUES-019
+业务模块：调查问卷管理　用例优先级：P0　用例类型：功能　追溯：R-QUES-09/AC-QUES-06
+前置条件：临时问卷已删除，其引用题目 qp1=2137720362778099712 仍应保留
+操作步骤：1) 删除临时问卷、2) POST /recordProblem/queryDetailProblem/{qp1} 查询题目
+期望结果：题目仍可查询到
+实际结果（实测证据）：删除问卷后查询题目 2137720362778099712 → HTTP 200, success=False, code=BUSINESS_ERROR, message=「该问题不存在」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:21:01，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（调查问卷管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:51","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"88	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【调查问卷管理】TC-QUES-015 问卷题目分值 -5 应拒绝","TC-QUES-015,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-QUES-015
+业务模块：调查问卷管理　用例优先级：P1　用例类型：边界　追溯：AC-QUES-03/R-QUES-05
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordTemplate/addTemplate，入参 {&quot;title&quot;: &quot;ZZTEST29分值负数&quot;, &quot;desc&quot;: &quot;ZZTEST29描述&quot;, &quot;type&quot;: &quot;003002&quot;, &quot;nurseId&quot;: 1, &quot;problemList&quot;: [{&quot;id…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示输入不正确
+实际结果（实测证据）：POST /recordTemplate/addTemplate {&quot;title&quot;: &quot;ZZTEST29分值负数&quot;, &quot;desc&quot;: &quot;ZZTEST29描述&quot;, &quot;type&quot;: &quot;003002&quot;, &quot;nurseId&quot;: 1, &quot;problemList&quot;: [{&quot;id&quot;: &quot;2137720362778099712&quot;, &quot;seat&quot;: 1, &quot;score&quot;: -5}]… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:20:48，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（调查问卷管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:48","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"87	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【调查问卷管理】TC-QUES-014 问卷题目分值 101 应拒绝","TC-QUES-014,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-QUES-014
+业务模块：调查问卷管理　用例优先级：P1　用例类型：边界　追溯：AC-QUES-03/R-QUES-05
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordTemplate/addTemplate，入参 {&quot;title&quot;: &quot;ZZTEST29分值越界101&quot;, &quot;desc&quot;: &quot;ZZTEST29描述&quot;, &quot;type&quot;: &quot;003002&quot;, &quot;nurseId&quot;: 1, &quot;problemList&quot;: [{…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示输入不正确
+实际结果（实测证据）：POST /recordTemplate/addTemplate {&quot;title&quot;: &quot;ZZTEST29分值越界101&quot;, &quot;desc&quot;: &quot;ZZTEST29描述&quot;, &quot;type&quot;: &quot;003002&quot;, &quot;nurseId&quot;: 1, &quot;problemList&quot;: [{&quot;id&quot;: &quot;2137720362778099712&quot;, &quot;seat&quot;: 1, &quot;score&quot;: 1… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:20:46，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（调查问卷管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:47","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"86	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【调查问卷管理】TC-QUES-013 问卷描述超过 500 字符应拒绝","TC-QUES-013,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-QUES-013
+业务模块：调查问卷管理　用例优先级：P2　用例类型：边界　追溯：R-QUES-03
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordTemplate/addTemplate，入参 {&quot;title&quot;: &quot;ZZTEST29超长描述问卷&quot;, &quot;desc&quot;: &quot;描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示描述超长
+实际结果（实测证据）：POST /recordTemplate/addTemplate {&quot;title&quot;: &quot;ZZTEST29超长描述问卷&quot;, &quot;desc&quot;: &quot;描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描… → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:20:44，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（调查问卷管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:45","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"85	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【调查问卷管理】TC-QUES-012 问卷类型非法值 999 应拒绝","TC-QUES-012,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-QUES-012
+业务模块：调查问卷管理　用例优先级：P2　用例类型：异常　追溯：R-QUES-02
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordTemplate/addTemplate，入参 {&quot;title&quot;: &quot;ZZTEST29非法类型问卷&quot;, &quot;desc&quot;: &quot;ZZTEST29描述&quot;, &quot;type&quot;: &quot;999&quot;, &quot;nurseId&quot;: 1, &quot;problemList&quot;: [{&quot;id&quot;…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示类型非法
+实际结果（实测证据）：POST /recordTemplate/addTemplate {&quot;title&quot;: &quot;ZZTEST29非法类型问卷&quot;, &quot;desc&quot;: &quot;ZZTEST29描述&quot;, &quot;type&quot;: &quot;999&quot;, &quot;nurseId&quot;: 1, &quot;problemList&quot;: [{&quot;id&quot;: &quot;2137720362778099712&quot;, &quot;seat&quot;: 1, &quot;score&quot;: 10}]} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:20:42，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（调查问卷管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:44","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"84	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【调查问卷管理】TC-QUES-011 问卷标题重复应阻止并提示已存在","TC-QUES-011,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-QUES-011
+业务模块：调查问卷管理　用例优先级：P1　用例类型：异常　追溯：R-QUES-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordTemplate/addTemplate，入参 {&quot;title&quot;: &quot;ZZTEST29基础问卷&quot;, &quot;desc&quot;: &quot;ZZTEST29描述&quot;, &quot;type&quot;: &quot;003002&quot;, &quot;nurseId&quot;: 1, &quot;problemList&quot;: [{&quot;id…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示问卷名称已存在
+实际结果（实测证据）：POST /recordTemplate/addTemplate {&quot;title&quot;: &quot;ZZTEST29基础问卷&quot;, &quot;desc&quot;: &quot;ZZTEST29描述&quot;, &quot;type&quot;: &quot;003002&quot;, &quot;nurseId&quot;: 1, &quot;problemList&quot;: [{&quot;id&quot;: &quot;2137720362778099712&quot;, &quot;seat&quot;: 1, &quot;score&quot;: 10}]… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:20:40，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（调查问卷管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:43","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"83	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【调查问卷管理】TC-QUES-007 基线 7 条问卷逐个查看详情均应成功","TC-QUES-007,249970721","2(#2)","1(#1)","代码错误(#codeerror)","","","用例编号：TC-QUES-007
+业务模块：调查问卷管理　用例优先级：P0　用例类型：功能　追溯：F-QUES-03
+前置条件：基线问卷共 7 条
+操作步骤：1) 遍历基线问卷 id 调用详情接口、2) 统计成功/失败条数
+期望结果：7 条全部成功
+实际结果（实测证据）：基线问卷详情：共 7 条，成功 3 条，失败 4 条；失败：1771866699482660864(数据同步异常)、1810250708025475072(数据同步异常)、1905085146785251328(数据同步异常)、1905137081819201536(数据同步异常)
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:20:24，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（调查问卷管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:42","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"82	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【调查问卷管理】TC-QUES-005 问卷名称查询 % 应按字面匹配返回 0 条","TC-QUES-005,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-QUES-005
+业务模块：调查问卷管理　用例优先级：P1　用例类型：边界　追溯：AC-QUES-06/R-QUES-06
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordTemplate/queryTemplate，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 50, &quot;title&quot;: &quot;%&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=true 且 total=0
+实际结果（实测证据）：POST /recordTemplate/queryTemplate {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 50, &quot;title&quot;: &quot;%&quot;} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=8，返回8条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:20:05，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（调查问卷管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:41","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"81	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【家属管理】TC-FAM-020 家属列表 pageSize=-1 应拒绝","TC-FAM-020,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-FAM-020
+业务模块：家属管理　用例优先级：P2　用例类型：边界　追溯：F-FAM-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseDependentsInfo/page，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示分页非法
+实际结果（实测证据）：POST /baseDependentsInfo/page {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=3，返回3条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:43:27，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（家属管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:40","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"80	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【家属管理】TC-FAM-018 删除不存在家属应提示“家属不存在”","TC-FAM-018,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-FAM-018
+业务模块：家属管理　用例优先级：P2　用例类型：异常　追溯：R-FAM-08
+前置条件：患者账号已登录（测试患者 userId=222，openid 登录态）
+操作步骤：1) 调用 GET /baseDependentsInfo/delete/999999，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示家属不存在
+实际结果（实测证据）：GET /baseDependentsInfo/delete/999999  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:43:23，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（家属管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:38","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"79	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【家属管理】TC-FAM-016 不存在家属详情应提示“家属不存在”","TC-FAM-016,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-FAM-016
+业务模块：家属管理　用例优先级：P1　用例类型：异常　追溯：AC-FAM-05/R-FAM-08
+前置条件：管理员已登录
+操作步骤：1) 调用 GET /baseDependentsInfo/detail/999999，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示家属不存在，不得返回成功空数据
+实际结果（实测证据）：GET /baseDependentsInfo/detail/999999  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:43:16，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（家属管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:37","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"78	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【家属管理】TC-FAM-014 修改不存在家属应提示家属不存在","TC-FAM-014,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-FAM-014
+业务模块：家属管理　用例优先级：P2　用例类型：异常　追溯：R-FAM-08
+前置条件：患者账号已登录（测试患者 userId=222，openid 登录态）
+操作步骤：1) 调用 POST /baseDependentsInfo/add，入参 {&quot;id&quot;: 999999}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示家属不存在
+实际结果（实测证据）：POST /baseDependentsInfo/add {&quot;id&quot;: 999999} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:43:12，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（家属管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:36","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"77	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【家属管理】TC-FAM-010 与患者关系不在枚举范围内应拒绝","TC-FAM-010,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-FAM-010
+业务模块：家属管理　用例优先级：P2　用例类型：边界　追溯：R-FAM-05
+前置条件：患者账号已登录（测试患者 userId=222，openid 登录态）
+操作步骤：1) 调用 POST /baseDependentsInfo/add，入参 {&quot;name&quot;: &quot;ZZTEST29家属D&quot;, &quot;phoneNumber&quot;: &quot;13800139042&quot;, &quot;relation&quot;: &quot;邻居&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示关系取值非法
+实际结果（实测证据）：POST /baseDependentsInfo/add {&quot;name&quot;: &quot;ZZTEST29家属D&quot;, &quot;phoneNumber&quot;: &quot;13800139042&quot;, &quot;relation&quot;: &quot;邻居&quot;} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:43:00，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（家属管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:35","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"76	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【家属管理】TC-FAM-004 管理员按需求（管理员、护士可维护）新增家属应成功","TC-FAM-004,249970721","2(#2)","1(#1)","安全相关(#security)","","","用例编号：TC-FAM-004
+业务模块：家属管理　用例优先级：P0　用例类型：权限　追溯：F-FAM-02
+前置条件：管理员账号已登录；需求 F-FAM-02 允许管理员、护士维护家属
+操作步骤：1) 调用 POST /baseDependentsInfo/add，入参 {&quot;name&quot;: &quot;ZZTEST29家属A&quot;, &quot;phoneNumber&quot;: &quot;13800139041&quot;, &quot;relation&quot;: &quot;配偶&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：管理员调用新增家属接口应成功保存
+实际结果（实测证据）：POST /baseDependentsInfo/add {&quot;name&quot;: &quot;ZZTEST29家属A&quot;, &quot;phoneNumber&quot;: &quot;13800139041&quot;, &quot;relation&quot;: &quot;配偶&quot;} → HTTP 200, success=False, code=BUSINESS_ERROR, message=「你没有权限修改或者新增家属」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:42:45，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（家属管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:34","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"75	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【家属管理】TC-FAM-003 按不存在家属姓名筛选返回 0 条","TC-FAM-003,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-FAM-003
+业务模块：家属管理　用例优先级：P1　用例类型：边界　追溯：F-FAM-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseDependentsInfo/page，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 10, &quot;name&quot;: &quot;ZZTEST29不存在家属&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：查询成功且列表为空
+实际结果（实测证据）：POST /baseDependentsInfo/page {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 10, &quot;name&quot;: &quot;ZZTEST29不存在家属&quot;} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:42:43，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（家属管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:33","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"74	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者基本信息】TC-PATI-017 患者姓名查询 % 应按字面匹配返回 0 条","TC-PATI-017,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-PATI-017
+业务模块：患者基本信息　用例优先级：P2　用例类型：边界　追溯：F-PATI-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /basePatientInfo/page，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 50, &quot;patientName&quot;: &quot;%&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=true 且 total=0
+实际结果（实测证据）：POST /basePatientInfo/page {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 50, &quot;patientName&quot;: &quot;%&quot;} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=3，返回3条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:19:19，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:32","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"73	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者基本信息】TC-PATI-016 护士仅能查询绑定/负责的患者档案","TC-PATI-016,249970721","2(#2)","1(#1)","安全相关(#security)","","","用例编号：TC-PATI-016
+业务模块：患者基本信息　用例优先级：P0　用例类型：权限　追溯：R-PATI-10/AC-PATI-06
+前置条件：护士账号已登录，绑定患者 id=192
+操作步骤：1) 调用 POST /basePatientInfo/page，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 50}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：返回绑定患者、不含未绑定患者
+实际结果（实测证据）：POST /basePatientInfo/page {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 50} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=3，返回3条；返回记录id=[&#039;100&#039;, &#039;101&#039;, &#039;104&#039;]
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:19:17，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:30","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"72	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者基本信息】TC-PATI-015 患者档案 pageSize=-1 应拒绝","TC-PATI-015,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-PATI-015
+业务模块：患者基本信息　用例优先级：P2　用例类型：边界　追溯：F-PATI-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /basePatientInfo/page，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示分页非法
+实际结果（实测证据）：POST /basePatientInfo/page {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=2，返回2条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:19:07，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:29","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"71	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者基本信息】TC-PATI-013 删除不存在患者档案返回失败提示","TC-PATI-013,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-PATI-013
+业务模块：患者基本信息　用例优先级：P2　用例类型：异常　追溯：F-PATI-05
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /basePatientInfo/remove/999999，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示患者不存在
+实际结果（实测证据）：POST /basePatientInfo/remove/999999  → HTTP 200, success=False, code=fail, message=「删除失败！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:19:03，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:28","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"70	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者基本信息】TC-PATI-011 删除存在随访记录的患者档案应被禁止","TC-PATI-011,249970721","2(#2)","1(#1)","代码错误(#codeerror)","","","用例编号：TC-PATI-011
+业务模块：患者基本信息　用例优先级：P0　用例类型：异常　追溯：AC-PATI-05/R-PATI-09
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /basePatientInfo/remove/102，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示存在随访记录/仅允许停用
+实际结果（实测证据）：POST /basePatientInfo/remove/102  → HTTP 200, success=True, code=SUCCESS, message=「删除成功！」，total=0；随访发布=True 档案id=102
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:18:48，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:27","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"69	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者基本信息】TC-PATI-010 修改患者档案仅传 id 缺必填应逐字段提示","TC-PATI-010,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-PATI-010
+业务模块：患者基本信息　用例优先级：P1　用例类型：异常　追溯：R-PATI-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /basePatientInfo/save，入参 {&quot;id&quot;: &quot;100&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示必填字段
+实际结果（实测证据）：POST /basePatientInfo/save {&quot;id&quot;: &quot;100&quot;} → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:18:36，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:26","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"68	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者基本信息】TC-PATI-008 出生日期晚于当前日期应拒绝保存","TC-PATI-008,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-PATI-008
+业务模块：患者基本信息　用例优先级：P1　用例类型：边界　追溯：R-PATI-04/AC-PATI-04
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /basePatientInfo/save，入参 {&quot;userId&quot;: &quot;193&quot;, &quot;sex&quot;: true, &quot;age&quot;: &quot;2099-01-01&quot;, &quot;educationType&quot;: &quot;01&quot;, &quot;insuranceType&quot;: &quot;01&quot;, &quot;i…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示出生日期不得晚于当前日期
+实际结果（实测证据）：POST /basePatientInfo/save {&quot;userId&quot;: &quot;193&quot;, &quot;sex&quot;: true, &quot;age&quot;: &quot;2099-01-01&quot;, &quot;educationType&quot;: &quot;01&quot;, &quot;insuranceType&quot;: &quot;01&quot;, &quot;isEducation&quot;: false, &quot;ethnicGroup&quot;: &quot;1&quot;, &quot;address&quot;:… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:18:29，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:24","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"67	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者基本信息】TC-PATI-007 同一账号重复建档应提示“该患者已建档”并阻止","TC-PATI-007,249970721","2(#2)","1(#1)","代码错误(#codeerror)","","","用例编号：TC-PATI-007
+业务模块：患者基本信息　用例优先级：P0　用例类型：异常　追溯：AC-PATI-02/R-PATI-02/R-PATI-03
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /basePatientInfo/save，入参 {&quot;userId&quot;: &quot;192&quot;, &quot;sex&quot;: true, &quot;age&quot;: &quot;1990-01-01&quot;, &quot;educationType&quot;: &quot;01&quot;, &quot;insuranceType&quot;: &quot;01&quot;, &quot;i…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示该患者已建档
+实际结果（实测证据）：POST /basePatientInfo/save {&quot;userId&quot;: &quot;192&quot;, &quot;sex&quot;: true, &quot;age&quot;: &quot;1990-01-01&quot;, &quot;educationType&quot;: &quot;01&quot;, &quot;insuranceType&quot;: &quot;01&quot;, &quot;isEducation&quot;: false, &quot;ethnicGroup&quot;: &quot;1&quot;, &quot;address&quot;:… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:18:19，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:23","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"66	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者基本信息】TC-PATI-006 新增患者档案必填为空应逐字段提示","TC-PATI-006,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-PATI-006
+业务模块：患者基本信息　用例优先级：P1　用例类型：异常　追溯：AC-PATI-03/R-PATI-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /basePatientInfo/save，入参 {}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并逐字段提示必填项
+实际结果（实测证据）：POST /basePatientInfo/save {} → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:18:17，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:22","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"65	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者基本信息】TC-PATI-005 不存在患者档案详情应明确提示患者不存在","TC-PATI-005,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-PATI-005
+业务模块：患者基本信息　用例优先级：P1　用例类型：异常　追溯：F-PATI-04
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 GET /basePatientInfo/detail/999999，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示患者不存在
+实际结果（实测证据）：GET /basePatientInfo/detail/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:18:15，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:21","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"64	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【参数配置】TC-PARAM-024 问卷列表 pageSize=-1 应拒绝","TC-PARAM-024,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-PARAM-024
+业务模块：参数配置　用例优先级：P2　用例类型：边界　追溯：R-PARAM-07
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordTemplate/queryTemplate，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示分页非法
+实际结果（实测证据）：POST /recordTemplate/queryTemplate {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回12条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:37:47，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（参数配置需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:20","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"63	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【参数配置】TC-PARAM-021 被随访记录引用的问卷删除应被禁止","TC-PARAM-021,249970721","2(#2)","1(#1)","代码错误(#codeerror)","","","用例编号：TC-PARAM-021
+业务模块：参数配置　用例优先级：P0　用例类型：异常　追溯：R-PARAM-08/AC-QUES-05
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 DELETE /recordTemplate/deleteTemplate/2137724687969550336，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示被随访引用禁止删除
+实际结果（实测证据）：DELETE /recordTemplate/deleteTemplate/2137724687969550336  → HTTP 200, success=True, code=SUCCESS, message=「删除成功」，total=0；发布随访=True 问卷id=2137724687969550336
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:37:41，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（参数配置需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:19","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"62	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【参数配置】TC-PARAM-020 删除问卷后其关联的题目仍应存在","TC-PARAM-020,249970721","2(#2)","1(#1)","代码错误(#codeerror)","","","用例编号：TC-PARAM-020
+业务模块：参数配置　用例优先级：P0　用例类型：功能　追溯：R-PARAM-05/AC-PARAM-06
+前置条件：临时问卷 T3 已删除，其题目 p1=2137724513675247616 为题库公共题目
+操作步骤：1) DELETE /recordTemplate/deleteTemplate/{id} 删除问卷、2) POST /recordProblem/queryDetailProblem/{p1} 查询题目是否保留
+期望结果：题目查询仍成功，未被级联删除
+实际结果（实测证据）：删除问卷后查询题目 2137724513675247616 → HTTP 200, success=False, code=BUSINESS_ERROR, message=「该问题不存在」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:37:31，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（参数配置需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:17","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"61	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【参数配置】TC-PARAM-016 题目分值 -5 应拒绝","TC-PARAM-016,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-PARAM-016
+业务模块：参数配置　用例优先级：P1　用例类型：边界　追溯：AC-PARAM-03/R-PARAM-05
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordTemplate/addTemplate，入参 {&quot;title&quot;: &quot;ZZTEST29分值负数&quot;, &quot;desc&quot;: &quot;ZZTEST29描述&quot;, &quot;type&quot;: &quot;003002&quot;, &quot;nurseId&quot;: 1, &quot;problemList&quot;: [{&quot;id…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示输入不正确
+实际结果（实测证据）：POST /recordTemplate/addTemplate {&quot;title&quot;: &quot;ZZTEST29分值负数&quot;, &quot;desc&quot;: &quot;ZZTEST29描述&quot;, &quot;type&quot;: &quot;003002&quot;, &quot;nurseId&quot;: 1, &quot;problemList&quot;: [{&quot;id&quot;: &quot;2137724513675247616&quot;, &quot;seat&quot;: 1, &quot;score&quot;: -5}]… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:37:18，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（参数配置需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:16","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"60	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【参数配置】TC-PARAM-015 题目分值 101 超出 0-100 应拒绝","TC-PARAM-015,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-PARAM-015
+业务模块：参数配置　用例优先级：P1　用例类型：边界　追溯：AC-PARAM-03/R-PARAM-05
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordTemplate/addTemplate，入参 {&quot;title&quot;: &quot;ZZTEST29分值越界101&quot;, &quot;desc&quot;: &quot;ZZTEST29描述&quot;, &quot;type&quot;: &quot;003002&quot;, &quot;nurseId&quot;: 1, &quot;problemList&quot;: [{…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示输入不正确
+实际结果（实测证据）：POST /recordTemplate/addTemplate {&quot;title&quot;: &quot;ZZTEST29分值越界101&quot;, &quot;desc&quot;: &quot;ZZTEST29描述&quot;, &quot;type&quot;: &quot;003002&quot;, &quot;nurseId&quot;: 1, &quot;problemList&quot;: [{&quot;id&quot;: &quot;2137724513675247616&quot;, &quot;seat&quot;: 1, &quot;score&quot;: 1… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:37:16，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（参数配置需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:15","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"59	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【参数配置】TC-PARAM-014 问卷描述超过 500 字符应拒绝","TC-PARAM-014,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-PARAM-014
+业务模块：参数配置　用例优先级：P2　用例类型：边界　追溯：R-PARAM-03
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordTemplate/addTemplate，入参 {&quot;title&quot;: &quot;ZZTEST29超长描述问卷&quot;, &quot;desc&quot;: &quot;描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示描述长度超限
+实际结果（实测证据）：POST /recordTemplate/addTemplate {&quot;title&quot;: &quot;ZZTEST29超长描述问卷&quot;, &quot;desc&quot;: &quot;描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描… → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:37:14，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（参数配置需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:14","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"58	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【参数配置】TC-PARAM-013 问卷类型非法值 999 应拒绝","TC-PARAM-013,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-PARAM-013
+业务模块：参数配置　用例优先级：P2　用例类型：异常　追溯：R-PARAM-02
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordTemplate/addTemplate，入参 {&quot;title&quot;: &quot;ZZTEST29非法类型问卷&quot;, &quot;desc&quot;: &quot;ZZTEST29描述&quot;, &quot;type&quot;: &quot;999&quot;, &quot;nurseId&quot;: 1, &quot;problemList&quot;: [{&quot;id&quot;…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示类型不合法
+实际结果（实测证据）：POST /recordTemplate/addTemplate {&quot;title&quot;: &quot;ZZTEST29非法类型问卷&quot;, &quot;desc&quot;: &quot;ZZTEST29描述&quot;, &quot;type&quot;: &quot;999&quot;, &quot;nurseId&quot;: 1, &quot;problemList&quot;: [{&quot;id&quot;: &quot;2137724513675247616&quot;, &quot;seat&quot;: 1, &quot;score&quot;: 10}]} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:37:12，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（参数配置需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:13","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"57	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【参数配置】TC-PARAM-012 问卷名称重复应阻止并提示已存在","TC-PARAM-012,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-PARAM-012
+业务模块：参数配置　用例优先级：P1　用例类型：异常　追溯：R-PARAM-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordTemplate/addTemplate，入参 {&quot;title&quot;: &quot;ZZTEST29基础问卷&quot;, &quot;desc&quot;: &quot;ZZTEST29描述&quot;, &quot;type&quot;: &quot;003002&quot;, &quot;nurseId&quot;: 1, &quot;problemList&quot;: [{&quot;id…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示问卷名称已存在
+实际结果（实测证据）：POST /recordTemplate/addTemplate {&quot;title&quot;: &quot;ZZTEST29基础问卷&quot;, &quot;desc&quot;: &quot;ZZTEST29描述&quot;, &quot;type&quot;: &quot;003002&quot;, &quot;nurseId&quot;: 1, &quot;problemList&quot;: [{&quot;id&quot;: &quot;2137724513675247616&quot;, &quot;seat&quot;: 1, &quot;score&quot;: 10}]… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:37:10，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（参数配置需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:11","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"56	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【参数配置】TC-PARAM-008 基线 7 条问卷逐个查看详情均应成功","TC-PARAM-008,249970721","2(#2)","1(#1)","代码错误(#codeerror)","","","用例编号：TC-PARAM-008
+业务模块：参数配置　用例优先级：P0　用例类型：功能　追溯：F-PARAM-03/F-PARAM-01
+前置条件：基线问卷共 7 条
+操作步骤：1) 遍历基线问卷 id 逐个 POST /recordTemplate/queryTemplateById/{id}、2) 统计成功数量
+期望结果：7 条全部 success=true
+实际结果（实测证据）：逐个查询基线问卷详情：共 7 条，成功 3 条，失败 4 条；失败明细：1771866699482660864(数据同步异常)、1810250708025475072(数据同步异常)、1905085146785251328(数据同步异常)、1905137081819201536(数据同步异常)
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:36:53，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（参数配置需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:10","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"55	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【参数配置】TC-PARAM-006 问卷名称查询 trim 首尾空格后匹配","TC-PARAM-006,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-PARAM-006
+业务模块：参数配置　用例优先级：P2　用例类型：边界　追溯：R-PARAM-06
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordTemplate/queryTemplate，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 20, &quot;title&quot;: &quot; 量表 &quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：带首尾空格查询结果与不带的相同
+实际结果（实测证据）：POST /recordTemplate/queryTemplate {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 20, &quot;title&quot;: &quot; 量表 &quot;} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0；无空格 total=5
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:36:34，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（参数配置需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:09","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"54	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【参数配置】TC-PARAM-005 问卷名称查询 % 应按字面匹配返回 0 条","TC-PARAM-005,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-PARAM-005
+业务模块：参数配置　用例优先级：P1　用例类型：边界　追溯：R-PARAM-06
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /recordTemplate/queryTemplate，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 50, &quot;title&quot;: &quot;%&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=true 且 total=0，不应把 % 当通配符返回全部
+实际结果（实测证据）：POST /recordTemplate/queryTemplate {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 50, &quot;title&quot;: &quot;%&quot;} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=8，返回8条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:36:30，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（参数配置需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:08","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"53	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者列表】TC-PATL-018 患者详情手机号应按角色脱敏展示","TC-PATL-018,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-PATL-018
+业务模块：患者列表　用例优先级：P1　用例类型：功能　追溯：R-PATL-10
+前置条件：护士账号已登录
+操作步骤：1) 调用 GET /basePatientInfo/detail/207，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：护士视角手机号应脱敏（含 *）
+实际结果（实测证据）：GET /basePatientInfo/detail/207  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0；返回手机号=13800139002
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:36:20，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者列表需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:07","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"52	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者列表】TC-PATL-017 护士访问患者列表仅返回负责/绑定患者","TC-PATL-017,249970721","2(#2)","1(#1)","安全相关(#security)","","","用例编号：TC-PATL-017
+业务模块：患者列表　用例优先级：P0　用例类型：权限　追溯：R-PATL-09/AC-PATL-05
+前置条件：护士账号已登录，绑定患者 id=207、未绑定患者 id=220
+操作步骤：1) 调用 POST /basePatientInfo/page，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 50}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：结果包含绑定患者，不含未绑定患者
+实际结果（实测证据）：POST /basePatientInfo/page {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 50} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=3，返回3条；返回id=[&#039;109&#039;, &#039;110&#039;, &#039;113&#039;]
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:36:18，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者列表需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:05","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"51	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者列表】TC-PATL-016 患者姓名查询 % 应按字面匹配返回 0 条","TC-PATL-016,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-PATL-016
+业务模块：患者列表　用例优先级：P2　用例类型：边界　追溯：F-PATL-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /basePatientInfo/page，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 50, &quot;patientName&quot;: &quot;%&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=true 且 total=0，不应把 % 当通配符返回全部
+实际结果（实测证据）：POST /basePatientInfo/page {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 50, &quot;patientName&quot;: &quot;%&quot;} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=2，返回2条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:36:07，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者列表需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:04","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"50	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者列表】TC-PATL-015 患者列表 pageSize=-1 应拒绝","TC-PATL-015,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-PATL-015
+业务模块：患者列表　用例优先级：P2　用例类型：边界　追溯：F-PATL-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /basePatientInfo/page，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示分页非法
+实际结果（实测证据）：POST /basePatientInfo/page {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=2，返回2条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:36:05，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者列表需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:03","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"49	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者列表】TC-PATL-013 删除不存在患者返回失败提示","TC-PATL-013,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-PATL-013
+业务模块：患者列表　用例优先级：P2　用例类型：异常　追溯：F-PATL-05
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /basePatientInfo/remove/999999，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示患者不存在
+实际结果（实测证据）：POST /basePatientInfo/remove/999999  → HTTP 200, success=False, code=fail, message=「删除失败！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:36:01，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者列表需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:02","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"48	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者列表】TC-PATL-011 删除存在随访记录的患者应被禁止","TC-PATL-011,249970721","2(#2)","1(#1)","代码错误(#codeerror)","","","用例编号：TC-PATL-011
+业务模块：患者列表　用例优先级：P0　用例类型：异常　追溯：AC-PATL-06/R-PATL-08
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /basePatientInfo/remove/111，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示存在随访记录/仅允许停用
+实际结果（实测证据）：POST /basePatientInfo/remove/111  → HTTP 200, success=True, code=SUCCESS, message=「删除成功！」，total=0；随访发布=True 患者档案id=111
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:35:47，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者列表需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:54:01","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"47	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者列表】TC-PATL-010 修改患者档案仅传 id 缺必填应逐字段提示","TC-PATL-010,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-PATL-010
+业务模块：患者列表　用例优先级：P1　用例类型：异常　追溯：R-PATL-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /basePatientInfo/save，入参 {&quot;id&quot;: &quot;109&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示必填字段
+实际结果（实测证据）：POST /basePatientInfo/save {&quot;id&quot;: &quot;109&quot;} → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:35:34，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者列表需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:59","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"46	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者列表】TC-PATL-008 出生日期晚于当前日期应拒绝","TC-PATL-008,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-PATL-008
+业务模块：患者列表　用例优先级：P1　用例类型：边界　追溯：R-PATL-03/AC-PATL-04
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /basePatientInfo/save，入参 {&quot;userId&quot;: &quot;217&quot;, &quot;sex&quot;: true, &quot;age&quot;: &quot;2099-01-01&quot;, &quot;educationType&quot;: &quot;01&quot;, &quot;insuranceType&quot;: &quot;01&quot;, &quot;i…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示出生日期不得晚于当前日期
+实际结果（实测证据）：POST /basePatientInfo/save {&quot;userId&quot;: &quot;217&quot;, &quot;sex&quot;: true, &quot;age&quot;: &quot;2099-01-01&quot;, &quot;educationType&quot;: &quot;01&quot;, &quot;insuranceType&quot;: &quot;01&quot;, &quot;isEducation&quot;: false, &quot;ethnicGroup&quot;: &quot;1&quot;, &quot;address&quot;:… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:35:28，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者列表需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:58","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"45	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者列表】TC-PATL-007 同一患者账号重复建档应提示“该患者已建档”并阻止","TC-PATL-007,249970721","2(#2)","1(#1)","代码错误(#codeerror)","","","用例编号：TC-PATL-007
+业务模块：患者列表　用例优先级：P0　用例类型：异常　追溯：AC-PATL-02/R-PATL-02/R-PATL-03
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /basePatientInfo/save，入参 {&quot;userId&quot;: &quot;207&quot;, &quot;sex&quot;: true, &quot;age&quot;: &quot;1990-01-01&quot;, &quot;educationType&quot;: &quot;01&quot;, &quot;insuranceType&quot;: &quot;01&quot;, &quot;i…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示该患者已建档
+实际结果（实测证据）：POST /basePatientInfo/save {&quot;userId&quot;: &quot;207&quot;, &quot;sex&quot;: true, &quot;age&quot;: &quot;1990-01-01&quot;, &quot;educationType&quot;: &quot;01&quot;, &quot;insuranceType&quot;: &quot;01&quot;, &quot;isEducation&quot;: false, &quot;ethnicGroup&quot;: &quot;1&quot;, &quot;address&quot;:… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:35:18，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者列表需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:57","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"44	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者列表】TC-PATL-006 新增患者档案必填为空应逐字段提示","TC-PATL-006,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-PATL-006
+业务模块：患者列表　用例优先级：P1　用例类型：异常　追溯：AC-PATL-03/R-PATL-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /basePatientInfo/save，入参 {}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并逐字段提示必填项
+实际结果（实测证据）：POST /basePatientInfo/save {} → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:35:16，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者列表需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:56","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"43	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【患者列表】TC-PATL-005 不存在患者详情明确提示患者不存在","TC-PATL-005,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-PATL-005
+业务模块：患者列表　用例优先级：P1　用例类型：异常　追溯：F-PATL-04
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 GET /basePatientInfo/detail/999999，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示患者不存在
+实际结果（实测证据）：GET /basePatientInfo/detail/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:35:13，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（患者列表需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:55","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"42	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医护基本信息】TC-NURSE-023 护士列表 pageSize=-1 应拒绝","TC-NURSE-023,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-NURSE-023
+业务模块：医护基本信息　用例优先级：P2　用例类型：边界　追溯：F-NURSE-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseNurseInfo/page，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示分页非法
+实际结果（实测证据）：POST /baseNurseInfo/page {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=4，返回4条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:35:03，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医护基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:53","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"41	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医护基本信息】TC-NURSE-021 删除不存在护士返回明确失败提示","TC-NURSE-021,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-NURSE-021
+业务模块：医护基本信息　用例优先级：P2　用例类型：异常　追溯：F-NURSE-06
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseNurseInfo/remove/999999，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示护士不存在
+实际结果（实测证据）：POST /baseNurseInfo/remove/999999  → HTTP 200, success=False, code=fail, message=「删除失败！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:34:59，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医护基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:52","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"40	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医护基本信息】TC-NURSE-019 护士所属科室不存在应拒绝","TC-NURSE-019,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-NURSE-019
+业务模块：医护基本信息　用例优先级：P2　用例类型：异常　追溯：R-NURSE-05
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseNurseInfo/save，入参 {&quot;userId&quot;: &quot;216&quot;, &quot;nurseName&quot;: &quot;ZZTEST29护士4&quot;, &quot;age&quot;: &quot;1995-05-01&quot;, &quot;sex&quot;: false, &quot;departmentId&quot;: 999…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示科室不存在/无效
+实际结果（实测证据）：POST /baseNurseInfo/save {&quot;userId&quot;: &quot;216&quot;, &quot;nurseName&quot;: &quot;ZZTEST29护士4&quot;, &quot;age&quot;: &quot;1995-05-01&quot;, &quot;sex&quot;: false, &quot;departmentId&quot;: 999999, &quot;position&quot;: &quot;Nurse&quot;, &quot;userName&quot;: &quot;zztest29_nu… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:34:53，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医护基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:51","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"39	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医护基本信息】TC-NURSE-017 停用后护士原登录令牌应立即失效","TC-NURSE-017,249970721","3(#3)","2(#2)","安全相关(#security)","","","用例编号：TC-NURSE-017
+业务模块：医护基本信息　用例优先级：P1　用例类型：权限　追溯：R-NURSE-07
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseNurseInfo/page，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 10}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：使用停用前 token 访问接口被拒绝
+实际结果（实测证据）：POST /baseNurseInfo/page {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 10} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=5，返回5条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:34:47，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医护基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:50","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"38	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医护基本信息】TC-NURSE-014 修改护士档案仅传 id 缺必填应逐字段提示","TC-NURSE-014,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-NURSE-014
+业务模块：医护基本信息　用例优先级：P1　用例类型：异常　追溯：R-NURSE-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseNurseInfo/save，入参 {&quot;id&quot;: 55}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示必填字段
+实际结果（实测证据）：POST /baseNurseInfo/save {&quot;id&quot;: 55} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:34:40，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医护基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:49","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"37	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医护基本信息】TC-NURSE-012 护士出生日期晚于当前日期应拒绝","TC-NURSE-012,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-NURSE-012
+业务模块：医护基本信息　用例优先级：P2　用例类型：边界　追溯：R-NURSE-04
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseNurseInfo/save，入参 {&quot;userId&quot;: &quot;216&quot;, &quot;nurseName&quot;: &quot;ZZTEST29护士4&quot;, &quot;age&quot;: &quot;2099-01-01&quot;, &quot;sex&quot;: false, &quot;departmentId&quot;: 31,…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示出生日期不得晚于当前
+实际结果（实测证据）：POST /baseNurseInfo/save {&quot;userId&quot;: &quot;216&quot;, &quot;nurseName&quot;: &quot;ZZTEST29护士4&quot;, &quot;age&quot;: &quot;2099-01-01&quot;, &quot;sex&quot;: false, &quot;departmentId&quot;: 31, &quot;position&quot;: &quot;Nurse&quot;, &quot;userName&quot;: &quot;zztest29_nurse4… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:34:34，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医护基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:48","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"36	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医护基本信息】TC-NURSE-011 护士用户名重复应阻止并提示用户名已存在","TC-NURSE-011,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-NURSE-011
+业务模块：医护基本信息　用例优先级：P1　用例类型：异常　追溯：R-NURSE-03
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseNurseInfo/save，入参 {&quot;userId&quot;: &quot;216&quot;, &quot;nurseName&quot;: &quot;ZZTEST29护士4&quot;, &quot;age&quot;: &quot;1995-05-01&quot;, &quot;sex&quot;: false, &quot;departmentId&quot;: 31,…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示用户名已存在
+实际结果（实测证据）：POST /baseNurseInfo/save {&quot;userId&quot;: &quot;216&quot;, &quot;nurseName&quot;: &quot;ZZTEST29护士4&quot;, &quot;age&quot;: &quot;1995-05-01&quot;, &quot;sex&quot;: false, &quot;departmentId&quot;: 31, &quot;position&quot;: &quot;Nurse&quot;, &quot;userName&quot;: &quot;zztest29_nurse&quot;… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:34:32，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医护基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:47","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"35	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医护基本信息】TC-NURSE-010 护士手机号重复应阻止并提示已存在","TC-NURSE-010,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-NURSE-010
+业务模块：医护基本信息　用例优先级：P1　用例类型：异常　追溯：R-NURSE-02/AC-NURSE-02
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseNurseInfo/save，入参 {&quot;userId&quot;: &quot;216&quot;, &quot;nurseName&quot;: &quot;ZZTEST29护士4&quot;, &quot;age&quot;: &quot;1995-05-01&quot;, &quot;sex&quot;: false, &quot;departmentId&quot;: 31,…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示手机号已存在
+实际结果（实测证据）：POST /baseNurseInfo/save {&quot;userId&quot;: &quot;216&quot;, &quot;nurseName&quot;: &quot;ZZTEST29护士4&quot;, &quot;age&quot;: &quot;1995-05-01&quot;, &quot;sex&quot;: false, &quot;departmentId&quot;: 31, &quot;position&quot;: &quot;Nurse&quot;, &quot;userName&quot;: &quot;zztest29_nurse4… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:34:30，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医护基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:45","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"34	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医护基本信息】TC-NURSE-009 护士手机号非 11 位合法号码应拒绝","TC-NURSE-009,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-NURSE-009
+业务模块：医护基本信息　用例优先级：P1　用例类型：边界　追溯：R-NURSE-02
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseNurseInfo/save，入参 {&quot;userId&quot;: &quot;215&quot;, &quot;nurseName&quot;: &quot;ZZTEST29护士3&quot;, &quot;age&quot;: &quot;1995-05-01&quot;, &quot;sex&quot;: false, &quot;departmentId&quot;: 31,…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示手机号格式错误
+实际结果（实测证据）：POST /baseNurseInfo/save {&quot;userId&quot;: &quot;215&quot;, &quot;nurseName&quot;: &quot;ZZTEST29护士3&quot;, &quot;age&quot;: &quot;1995-05-01&quot;, &quot;sex&quot;: false, &quot;departmentId&quot;: 31, &quot;position&quot;: &quot;Nurse&quot;, &quot;userName&quot;: &quot;zztest29_nurse3… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:34:24，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医护基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:44","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"33	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医护基本信息】TC-NURSE-008 新增护士必填为空应逐字段提示","TC-NURSE-008,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-NURSE-008
+业务模块：医护基本信息　用例优先级：P1　用例类型：异常　追溯：R-NURSE-01/AC-NURSE-03
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseNurseInfo/save，入参 {}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示护士姓名/手机号/科室等必填
+实际结果（实测证据）：POST /baseNurseInfo/save {} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:34:17，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医护基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:43","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"32	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医护基本信息】TC-NURSE-005 不存在护士详情明确提示护士不存在","TC-NURSE-005,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-NURSE-005
+业务模块：医护基本信息　用例优先级：P1　用例类型：异常　追溯：F-NURSE-02
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 GET /baseNurseInfo/detail/999999，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示护士不存在
+实际结果（实测证据）：GET /baseNurseInfo/detail/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:34:05，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医护基本信息需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:42","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"31	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【科室管理】TC-DEPT-019 科室列表 pageSize=-1 应拒绝","TC-DEPT-019,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-DEPT-019
+业务模块：科室管理　用例优先级：P2　用例类型：边界　追溯：F-DEPT-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /medicalDepartment/page，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示分页非法
+实际结果（实测证据）：POST /medicalDepartment/page {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=8，返回8条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:33:54，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（科室管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:41","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"30	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【科室管理】TC-DEPT-017 删除不存在科室返回失败提示","TC-DEPT-017,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-DEPT-017
+业务模块：科室管理　用例优先级：P2　用例类型：异常　追溯：F-DEPT-05
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /medicalDepartment/deleteDepartment/999999，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示科室不存在
+实际结果（实测证据）：POST /medicalDepartment/deleteDepartment/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:33:50，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（科室管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:39","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"29	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【科室管理】TC-DEPT-014 修改科室缺少名称应拒绝","TC-DEPT-014,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-DEPT-014
+业务模块：科室管理　用例优先级：P1　用例类型：异常　追溯：R-DEPT-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /medicalDepartment/updateDepartment，入参 {&quot;id&quot;: 33, &quot;hospitalId&quot;: 1}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示科室名称不能为空
+实际结果（实测证据）：POST /medicalDepartment/updateDepartment {&quot;id&quot;: 33, &quot;hospitalId&quot;: 1} → HTTP 200, success=True, code=SUCCESS, message=「修改成功」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:33:32，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（科室管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:38","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"28	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【科室管理】TC-DEPT-011 科室名称含脚本标签应拒绝","TC-DEPT-011,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-DEPT-011
+业务模块：科室管理　用例优先级：P2　用例类型：边界　追溯：R-DEPT-04
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /medicalDepartment/save，入参 {&quot;hospitalId&quot;: 1, &quot;name&quot;: &quot;<script>alert(1)</script>&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并拦截不安全字符
+实际结果（实测证据）：POST /medicalDepartment/save {&quot;hospitalId&quot;: 1, &quot;name&quot;: &quot;<script>alert(1)</script>&quot;} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:33:23，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（科室管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:37","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"27	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【科室管理】TC-DEPT-010 科室名称纯空格应拒绝","TC-DEPT-010,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-DEPT-010
+业务模块：科室管理　用例优先级：P1　用例类型：边界　追溯：R-DEPT-04
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /medicalDepartment/save，入参 {&quot;hospitalId&quot;: 1, &quot;name&quot;: &quot;   &quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示名称无效
+实际结果（实测证据）：POST /medicalDepartment/save {&quot;hospitalId&quot;: 1, &quot;name&quot;: &quot;   &quot;} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:33:21，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（科室管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:36","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"26	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【科室管理】TC-DEPT-009 科室名称为空应阻止并提示","TC-DEPT-009,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-DEPT-009
+业务模块：科室管理　用例优先级：P1　用例类型：异常　追溯：R-DEPT-01/AC-DEPT-03
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /medicalDepartment/save，入参 {&quot;hospitalId&quot;: 1}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示科室名称不能为空
+实际结果（实测证据）：POST /medicalDepartment/save {&quot;hospitalId&quot;: 1} → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:33:19，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（科室管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:35","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"25	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【科室管理】TC-DEPT-005 不存在科室详情明确提示科室不存在","TC-DEPT-005,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-DEPT-005
+业务模块：科室管理　用例优先级：P1　用例类型：异常　追溯：F-DEPT-04
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 GET /medicalDepartment/detail/999999，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示科室不存在
+实际结果（实测证据）：GET /medicalDepartment/detail/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:33:09，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（科室管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:33","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"24	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医院管理】TC-HOSP-022 医院列表 pageSize=-1 应拒绝","TC-HOSP-022,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-HOSP-022
+业务模块：医院管理　用例优先级：P2　用例类型：边界　追溯：F-HOSP-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /medicalAuthorizedHospital/list，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示分页参数非法
+实际结果（实测证据）：POST /medicalAuthorizedHospital/list {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=7，返回7条
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:32:58，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医院管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:32","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"23	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医院管理】TC-HOSP-019 删除不存在医院返回失败提示","TC-HOSP-019,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-HOSP-019
+业务模块：医院管理　用例优先级：P2　用例类型：异常　追溯：F-HOSP-05
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /medicalAuthorizedHospital/remove/999999，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示医院不存在
+实际结果（实测证据）：POST /medicalAuthorizedHospital/remove/999999  → HTTP 200, success=False, code=fail, message=「删除失败！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:32:52，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医院管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:31","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"22	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医院管理】TC-HOSP-017 删除存在关联科室的医院应被禁止","TC-HOSP-017,249970721","2(#2)","1(#1)","代码错误(#codeerror)","","","用例编号：TC-HOSP-017
+业务模块：医院管理　用例优先级：P0　用例类型：异常　追溯：R-HOSP-11/AC-HOSP-05
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /medicalAuthorizedHospital/remove/18，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示存在关联数据/仅允许停用
+实际结果（实测证据）：POST /medicalAuthorizedHospital/remove/18  → HTTP 200, success=True, code=SUCCESS, message=「删除成功！」，total=0；关联科室id=32
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:32:42，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医院管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:30","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"21	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医院管理】TC-HOSP-015 上级医院不存在应拒绝保存","TC-HOSP-015,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-HOSP-015
+业务模块：医院管理　用例优先级：P1　用例类型：异常　追溯：R-HOSP-09/AC-HOSP-06
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /medicalAuthorizedHospital/save，入参 {&quot;name&quot;: &quot;ZZTEST29医院P&quot;, &quot;code&quot;: &quot;ZZTEST29-008&quot;, &quot;address&quot;: &quot;ZZTEST29地址&quot;, &quot;phoneNumber&quot;: &quot;023-1234567…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示上级医院无效
+实际结果（实测证据）：POST /medicalAuthorizedHospital/save {&quot;name&quot;: &quot;ZZTEST29医院P&quot;, &quot;code&quot;: &quot;ZZTEST29-008&quot;, &quot;address&quot;: &quot;ZZTEST29地址&quot;, &quot;phoneNumber&quot;: &quot;023-12345678&quot;, &quot;authorizedPerson&quot;: &quot;admin&quot;, &quot;authorizedBeginT… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:32:32，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医院管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:29","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"20	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医院管理】TC-HOSP-014 医院名称超过 100 字符应拒绝","TC-HOSP-014,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-HOSP-014
+业务模块：医院管理　用例优先级：P2　用例类型：边界　追溯：R-HOSP-07
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /medicalAuthorizedHospital/save，入参 {&quot;name&quot;: &quot;ZZTEST29长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示名称长度超限
+实际结果（实测证据）：POST /medicalAuthorizedHospital/save {&quot;name&quot;: &quot;ZZTEST29长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长&quot;, &quot;code&quot;: &quot;ZZTEST29-006&quot;, &quot;add… → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:32:29，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医院管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:27","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"19	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医院管理】TC-HOSP-013 排序值为负数应拒绝","TC-HOSP-013,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-HOSP-013
+业务模块：医院管理　用例优先级：P2　用例类型：边界　追溯：R-HOSP-05
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /medicalAuthorizedHospital/save，入参 {&quot;name&quot;: &quot;ZZTEST29医院S&quot;, &quot;code&quot;: &quot;ZZTEST29-005&quot;, &quot;address&quot;: &quot;ZZTEST29地址&quot;, &quot;phoneNumber&quot;: &quot;023-1234567…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示排序值非负
+实际结果（实测证据）：POST /medicalAuthorizedHospital/save {&quot;name&quot;: &quot;ZZTEST29医院S&quot;, &quot;code&quot;: &quot;ZZTEST29-005&quot;, &quot;address&quot;: &quot;ZZTEST29地址&quot;, &quot;phoneNumber&quot;: &quot;023-12345678&quot;, &quot;authorizedPerson&quot;: &quot;admin&quot;, &quot;authorizedBeginT… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:32:27，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医院管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:26","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"18	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医院管理】TC-HOSP-012 预约链接非 http/https 应拒绝","TC-HOSP-012,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-HOSP-012
+业务模块：医院管理　用例优先级：P1　用例类型：边界　追溯：R-HOSP-06
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /medicalAuthorizedHospital/save，入参 {&quot;name&quot;: &quot;ZZTEST29医院D&quot;, &quot;code&quot;: &quot;ZZTEST29-004&quot;, &quot;address&quot;: &quot;ZZTEST29地址&quot;, &quot;phoneNumber&quot;: &quot;023-1234567…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示链接格式错误
+实际结果（实测证据）：POST /medicalAuthorizedHospital/save {&quot;name&quot;: &quot;ZZTEST29医院D&quot;, &quot;code&quot;: &quot;ZZTEST29-004&quot;, &quot;address&quot;: &quot;ZZTEST29地址&quot;, &quot;phoneNumber&quot;: &quot;023-12345678&quot;, &quot;authorizedPerson&quot;: &quot;admin&quot;, &quot;authorizedBeginT… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:32:25，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医院管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:25","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"17	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医院管理】TC-HOSP-011 授权结束日期早于开始日期应拒绝保存","TC-HOSP-011,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-HOSP-011
+业务模块：医院管理　用例优先级：P1　用例类型：异常　追溯：R-HOSP-04/AC-HOSP-04
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /medicalAuthorizedHospital/save，入参 {&quot;name&quot;: &quot;ZZTEST29医院C&quot;, &quot;code&quot;: &quot;ZZTEST29-003&quot;, &quot;address&quot;: &quot;ZZTEST29地址&quot;, &quot;phoneNumber&quot;: &quot;023-1234567…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示日期区间错误
+实际结果（实测证据）：POST /medicalAuthorizedHospital/save {&quot;name&quot;: &quot;ZZTEST29医院C&quot;, &quot;code&quot;: &quot;ZZTEST29-003&quot;, &quot;address&quot;: &quot;ZZTEST29地址&quot;, &quot;phoneNumber&quot;: &quot;023-12345678&quot;, &quot;authorizedPerson&quot;: &quot;admin&quot;, &quot;authorizedBeginT… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:32:23，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医院管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:24","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"16	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医院管理】TC-HOSP-010 医院编码重复应阻止并提示已存在","TC-HOSP-010,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-HOSP-010
+业务模块：医院管理　用例优先级：P1　用例类型：异常　追溯：R-HOSP-03/AC-HOSP-02
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /medicalAuthorizedHospital/save，入参 {&quot;name&quot;: &quot;ZZTEST29医院B&quot;, &quot;code&quot;: &quot;ZZTEST29-001&quot;, &quot;address&quot;: &quot;ZZTEST29地址&quot;, &quot;phoneNumber&quot;: &quot;023-1234567…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示医院编码已存在
+实际结果（实测证据）：POST /medicalAuthorizedHospital/save {&quot;name&quot;: &quot;ZZTEST29医院B&quot;, &quot;code&quot;: &quot;ZZTEST29-001&quot;, &quot;address&quot;: &quot;ZZTEST29地址&quot;, &quot;phoneNumber&quot;: &quot;023-12345678&quot;, &quot;authorizedPerson&quot;: &quot;admin&quot;, &quot;authorizedBeginT… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:32:21，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医院管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:23","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"15	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医院管理】TC-HOSP-008 新增医院必填为空应逐字段提示","TC-HOSP-008,249970721","2(#2)","1(#1)","代码错误(#codeerror)","","","用例编号：TC-HOSP-008
+业务模块：医院管理　用例优先级：P0　用例类型：异常　追溯：AC-HOSP-03/R-HOSP-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /medicalAuthorizedHospital/save，入参 {}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示医院名称/地址/授权等必填项
+实际结果（实测证据）：POST /medicalAuthorizedHospital/save {} → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:32:17，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医院管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:21","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"14	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【医院管理】TC-HOSP-005 不存在医院详情明确提示医院不存在","TC-HOSP-005,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-HOSP-005
+业务模块：医院管理　用例优先级：P1　用例类型：异常　追溯：F-HOSP-04
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 GET /medicalAuthorizedHospital/detail/999999，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示医院不存在
+实际结果（实测证据）：GET /medicalAuthorizedHospital/detail/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:32:09，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（医院管理需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:20","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"13	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【用户模块】TC-SYS-027 护士令牌越权访问用户管理列表应被拒绝","TC-SYS-027,249970721","2(#2)","1(#1)","安全相关(#security)","","","用例编号：TC-SYS-027
+业务模块：用户模块　用例优先级：P0　用例类型：权限　追溯：权限矩阵-F-SYS-01
+前置条件：已登录测试护士账号
+操作步骤：1) 调用 POST /baseUserInfo/page，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 10}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且返回无权限提示，不返回用户数据
+实际结果（实测证据）：POST /baseUserInfo/page {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: 10} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:46:26，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（用户模块需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:19","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"12	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【用户模块】TC-SYS-024 用户分页 pageSize=-1 应拒绝","TC-SYS-024,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-SYS-024
+业务模块：用户模块　用例优先级：P2　用例类型：边界　追溯：F-SYS-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseUserInfo/page，入参 {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示分页参数非法
+实际结果（实测证据）：POST /baseUserInfo/page {&quot;currentPage&quot;: 1, &quot;pageSize&quot;: -1} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:46:19，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（用户模块需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:18","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"11	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【用户模块】TC-SYS-022 删除不存在用户应返回明确失败提示","TC-SYS-022,249970721","4(#4)","3(#3)","代码错误(#codeerror)","","","用例编号：TC-SYS-022
+业务模块：用户模块　用例优先级：P2　用例类型：异常　追溯：F-SYS-05
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseUserInfo/remove/999999，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示用户不存在
+实际结果（实测证据）：POST /baseUserInfo/remove/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:46:13，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（用户模块需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:16","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"10	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【用户模块】TC-SYS-017 修改用户仅传 id 缺必填字段应拒绝并提示","TC-SYS-017,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-SYS-017
+业务模块：用户模块　用例优先级：P1　用例类型：异常　追溯：R-SYS-01/AC-SYS-03
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseUserInfo/save，入参 {&quot;id&quot;: &quot;230&quot;}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示必填字段缺失
+实际结果（实测证据）：POST /baseUserInfo/save {&quot;id&quot;: &quot;230&quot;} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:45:57，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（用户模块需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:15","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"9	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【用户模块】TC-SYS-015 新增用户角色不在字典 005 范围内应拒绝","TC-SYS-015,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-SYS-015
+业务模块：用户模块　用例优先级：P1　用例类型：异常　追溯：R-SYS-05
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseUserInfo/save，入参 {&quot;userName&quot;: &quot;zztest29_sys05&quot;, &quot;phoneNumber&quot;: &quot;13800139015&quot;, &quot;hospitalId&quot;: 1, &quot;role&quot;: &quot;999999&quot;, &quot;sta…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示角色非法
+实际结果（实测证据）：POST /baseUserInfo/save {&quot;userName&quot;: &quot;zztest29_sys05&quot;, &quot;phoneNumber&quot;: &quot;13800139015&quot;, &quot;hospitalId&quot;: 1, &quot;role&quot;: &quot;999999&quot;, &quot;status&quot;: true} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:45:52，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（用户模块需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:14","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"8	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【用户模块】TC-SYS-014 新增用户所属医院不存在应拒绝","TC-SYS-014,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-SYS-014
+业务模块：用户模块　用例优先级：P1　用例类型：异常　追溯：R-SYS-04
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseUserInfo/save，入参 {&quot;userName&quot;: &quot;zztest29_sys04&quot;, &quot;phoneNumber&quot;: &quot;13800139014&quot;, &quot;hospitalId&quot;: 999999, &quot;role&quot;: &quot;005888&quot;,…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 并提示医院无效
+实际结果（实测证据）：POST /baseUserInfo/save {&quot;userName&quot;: &quot;zztest29_sys04&quot;, &quot;phoneNumber&quot;: &quot;13800139014&quot;, &quot;hospitalId&quot;: 999999, &quot;role&quot;: &quot;005888&quot;, &quot;status&quot;: true} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:45:48，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（用户模块需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:13","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"7	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【用户模块】TC-SYS-013 新增用户手机号非 11 位合法号码应拒绝","TC-SYS-013,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-SYS-013
+业务模块：用户模块　用例优先级：P1　用例类型：边界　追溯：R-SYS-03
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseUserInfo/save，入参 {&quot;userName&quot;: &quot;zztest29_sys03&quot;, &quot;phoneNumber&quot;: &quot;12345&quot;, &quot;hospitalId&quot;: 1, &quot;role&quot;: &quot;005888&quot;, &quot;status&quot;: …、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示手机号格式错误
+实际结果（实测证据）：POST /baseUserInfo/save {&quot;userName&quot;: &quot;zztest29_sys03&quot;, &quot;phoneNumber&quot;: &quot;12345&quot;, &quot;hospitalId&quot;: 1, &quot;role&quot;: &quot;005888&quot;, &quot;status&quot;: true} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:45:42，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（用户模块需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:11","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"6	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【用户模块】TC-SYS-011 新增用户用户名重复（admin）应阻止并提示已存在","TC-SYS-011,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-SYS-011
+业务模块：用户模块　用例优先级：P1　用例类型：异常　追溯：R-SYS-02/AC-SYS-02
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseUserInfo/save，入参 {&quot;userName&quot;: &quot;admin&quot;, &quot;phoneNumber&quot;: &quot;13800139012&quot;, &quot;hospitalId&quot;: 1, &quot;role&quot;: &quot;005888&quot;, &quot;status&quot;: tru…、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示用户名已存在
+实际结果（实测证据）：POST /baseUserInfo/save {&quot;userName&quot;: &quot;admin&quot;, &quot;phoneNumber&quot;: &quot;13800139012&quot;, &quot;hospitalId&quot;: 1, &quot;role&quot;: &quot;005888&quot;, &quot;status&quot;: true} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0；已清理重复创建记录：[&#039;231&#039;]
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:45:38，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（用户模块需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:10","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"5	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【用户模块】TC-SYS-010 新增用户必填为空时逐字段提示","TC-SYS-010,249970721","2(#2)","1(#1)","代码错误(#codeerror)","","","用例编号：TC-SYS-010
+业务模块：用户模块　用例优先级：P0　用例类型：异常　追溯：AC-SYS-03/R-SYS-01
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 POST /baseUserInfo/save，入参 {}、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示用户名/手机号/所属医院/角色必填
+实际结果（实测证据）：POST /baseUserInfo/save {} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:45:32，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（用户模块需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:09","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"4	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【用户模块】TC-SYS-008 新建账号使用手机号后六位默认密码可登录","TC-SYS-008,249970721","2(#2)","1(#1)","代码错误(#codeerror)","","","用例编号：TC-SYS-008
+业务模块：用户模块　用例优先级：P0　用例类型：功能　追溯：F-SYS-02
+前置条件：用户 zztest29_sys01（role=005888）已创建且状态启用
+操作步骤：1) POST /baseUserInfo/login 用手机号 13800139011 与后六位 139011 登录
+期望结果：登录成功并返回 token
+实际结果（实测证据）：POST /baseUserInfo/login {&quot;phoneNumber&quot;: &quot;13800139011&quot;, &quot;password&quot;: &quot;***&quot;, &quot;loginType&quot;: &quot;010002&quot;} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」；token=无
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:45:28，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（用户模块需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:08","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""
+"3	","患者术后随访管理系统(#1)","/(#0)","","","","","(#0)","【用户模块】TC-SYS-006 不存在用户详情返回明确“用户不存在”提示","TC-SYS-006,249970721","3(#3)","2(#2)","代码错误(#codeerror)","","","用例编号：TC-SYS-006
+业务模块：用户模块　用例优先级：P1　用例类型：异常　追溯：F-SYS-06
+前置条件：管理员账号 admin 已登录被测系统
+操作步骤：1) 调用 GET /baseUserInfo/detail/999999，入参 空、2) 读取 HTTP 状态码与响应 JSON（success/code/message/data）、3) 与需求预期比对并记录实际返回
+期望结果：success=false 且提示用户不存在，而非未知异常
+实际结果（实测证据）：GET /baseUserInfo/detail/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」
+执行信息：执行人 龙艺云，学号 249970721，执行时间 2026-12-29 09:45:21，设备 0963-0158-8EE9-7E39；被测系统 http://localhost:8091 患者术后随访管理系统
+来源：按需求细化文档与网页系统重写后的实测用例（用户模块需求细化文档249970721-评审修订版.md）
+","激活(#active)","","0	","","未确认(#0)","","admin","2026-12-29 09:53:06","主干(#trunk)","","","","","","","","","","","(#0)","","","","","",""

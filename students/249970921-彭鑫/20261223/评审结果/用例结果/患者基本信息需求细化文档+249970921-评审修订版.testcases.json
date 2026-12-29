@@ -30,11 +30,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：/basePatientInfo/page{currentPage:1,pageSize:10} 返回 SUCCESS、total=0、data=[]；库中 base_patient_info 有 24 条患者记录，管理员按数据范围应可查看全部。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "a496a2c9924c6c3488e301060a5c30a6"
     },
     {
       "id": "TC-RV-002",
@@ -57,11 +60,14 @@
         "无数据时显示空状态提示"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：默认分页请求同样返回 total=0（库中 24 条），默认列表为空。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "e106cc9323e1f57f828326c672ec927f"
     },
     {
       "id": "TC-RV-003",
@@ -84,11 +90,14 @@
         "无匹配数据时显示空结果提示，不报错"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：列表接口返回 0 条（BUG-ORG06-01），无数据可筛选。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "cd65ee558818d3b0426ac57d2f743da1"
     },
     {
       "id": "TC-RV-004",
@@ -112,11 +121,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：save 提交 {name:接口测试患者B, sex:1, age:1990-01-01, phoneNumber:13500001111, hospitalId:1, departmentId:1} 返回 PARAM_FORMAT_ERROR「参数格式错误」，新增功能对合法业务字段仍不可用，字段契约与接口文档不一致。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-02",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "d4284f4eeaf16a9f63178df2ebfbb7ed"
     },
     {
       "id": "TC-RV-005",
@@ -139,11 +151,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：save 传空对象 {} 返回 DB_ERROR「数据库错误」，由数据库异常兜底，未返回任何字段级必填提示。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-03",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "c2983c866433039d6cfe99ea3ff13103"
     },
     {
       "id": "TC-RV-006",
@@ -166,11 +181,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：sex=9、age=bad、phoneNumber=abc 与合法数据一样返回 PARAM_FORMAT_ERROR「参数格式错误」，系统无法区分格式非法与正常提交。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-02",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "0c6b4fee8d4cdd7797a6387839db6ccd"
     },
     {
       "id": "TC-RV-007",
@@ -193,11 +211,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：新增接口 BUG-ORG06-02 返回 PARAM_FORMAT_ERROR「参数格式错误」，无法构造测试数据。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-02",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "10db6ada7f5230322bff39a1e13ebace"
     },
     {
       "id": "TC-RV-008",
@@ -221,11 +242,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：患者列表接口 BUG-ORG06-01 返回 0 条，无可操作的既有记录。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "7d44fad3b9f236147838b9762341922b"
     },
     {
       "id": "TC-RV-009",
@@ -248,11 +272,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：患者列表接口 BUG-ORG06-01 返回 0 条，无可操作的既有记录。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "c52cf48c15af64a9048e6e02e3e234e0"
     },
     {
       "id": "TC-RV-010",
@@ -275,11 +302,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：患者列表接口 BUG-ORG06-01 返回 0 条，无可操作的既有记录。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "cc6ee3c419c1a6ebb03ebca3b71e8206"
     },
     {
       "id": "TC-RV-011",
@@ -302,11 +332,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：患者列表接口 BUG-ORG06-01 返回 0 条，无可操作的既有记录。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "11c9a074a680ac6052e4f06074bf3533"
     },
     {
       "id": "TC-RV-012",
@@ -330,11 +363,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统未提供患者批量导入接口（/basePatientInfo/* 无 import/upload）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "00028353edd934e9f9ab54a7d9cc9eeb"
     },
     {
       "id": "TC-RV-013",
@@ -357,11 +393,14 @@
         "操作日志记录导入人、时间、文件"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统未提供患者批量导入接口（/basePatientInfo/* 无 import/upload）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "9fd2109711ba6f9a2180f9ae460d2518"
     },
     {
       "id": "TC-RV-014",
@@ -384,11 +423,14 @@
         "失败行不影响合法行入库"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统未提供患者批量导入接口（/basePatientInfo/* 无 import/upload）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "9d237c47e526a8740c433b054a693bc3"
     },
     {
       "id": "TC-RV-015",
@@ -410,11 +452,14 @@
         "提示文案说明拆分方式"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统未提供患者批量导入接口（/basePatientInfo/* 无 import/upload）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "623bd172be68fcbf9d360b92190f8eb0"
     },
     {
       "id": "TC-RV-016",
@@ -438,11 +483,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：患者列表接口 BUG-ORG06-01 返回 0 条，无可操作的既有记录。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "4c4c067c13cb51670bf3fa462172d1da"
     },
     {
       "id": "TC-RV-017",
@@ -465,11 +513,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：库中无患者状态字段可用数据，且列表返回 0 条，停用场景无法构造。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "b3bb65845fc4f69c0f7b57b5a03c7696"
     },
     {
       "id": "TC-RV-018",
@@ -492,11 +543,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：此前以 /basePatientInfo/remove/{id} 删除测试患者（id=92）后直查数据库，该行完全消失、无 is_deleted 标记，属物理删除，与需求「逻辑删除、历史保留」不符。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-04",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "f03a59cf798bcceec10eeda411de9848"
     },
     {
       "id": "TC-RV-019",
@@ -519,11 +573,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：空对象保存返回 DB_ERROR「数据库错误」，异常由数据库兜底（BUG-ORG06-03）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-03",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "027037867a7f776db514f7ef4e71fb8e"
     },
     {
       "id": "TC-RV-020",
@@ -546,11 +603,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：新增接口 BUG-ORG06-02 返回 PARAM_FORMAT_ERROR「参数格式错误」，无法构造测试数据。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-02",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "f831206218e9bbe09daa386bbe4f66d9"
     },
     {
       "id": "TC-RV-021",
@@ -573,11 +633,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：格式非法数据仅返回 PARAM_FORMAT_ERROR，无字段级定位信息（BUG-ORG06-02）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-02",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "b14f4d2ff688e5cd1138a3e032b1d2e2"
     },
     {
       "id": "TC-RV-022",
@@ -600,11 +663,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统仅 1 个管理员账号（admin / 005888），无低权限账号可构造越权。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "d057131510c6d8d00ee3e757bea9f3e9"
     },
     {
       "id": "TC-RV-023",
@@ -627,11 +693,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：新增接口 BUG-ORG06-02 返回 PARAM_FORMAT_ERROR「参数格式错误」，无法构造测试数据。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-02",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "134bff73f32591a6a8146f7823af0e5a"
     },
     {
       "id": "TC-RV-024",
@@ -654,11 +723,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：新增接口 BUG-ORG06-02 返回 PARAM_FORMAT_ERROR「参数格式错误」，无法构造测试数据。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-02",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "cf777f1a6d4f24a192227e13025cb651"
     },
     {
       "id": "TC-RV-025",
@@ -680,11 +752,14 @@
         "越权日志有记录"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "实测：无 token 调用 /basePatientInfo/page 返回 success=false、code=LOGIN_ERROR、message=token为空；无效 token 返回 token失效，请重新登录。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "76b7b97ff55cb62acb3025193f589fa1"
     },
     {
       "id": "TC-RV-026",
@@ -706,11 +781,14 @@
         "越权行为写入审计日志"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统仅 1 个管理员账号（admin / 005888），无低权限账号可构造越权。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "dfb3d2fab985fe751abef7d80ec532fa"
     },
     {
       "id": "TC-RV-027",
@@ -731,11 +809,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：100 并发压测需独立环境与脚本，当前单机演示环境不宜执行。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "4413c4532b7157b85bef7081f0127b77"
     },
     {
       "id": "TC-RV-028",
@@ -756,11 +837,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：/basePatientInfo/page（20 条/页）连续 3 次耗时 2035/2058/2072 ms，均值约 2055 ms，超过 2000 ms 指标。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-05",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "f30ee311210cb3bee6fe184b5d869ebe"
     },
     {
       "id": "TC-RV-029",
@@ -781,11 +865,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：同上 3 次采样均大于 2030 ms，未满足分页查询响应时间指标。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-05",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "737ae488b06d7db8a63babdede398278"
     },
     {
       "id": "TC-RV-030",
@@ -805,11 +892,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：新增返回「参数格式错误」，列表仍为 0 条，保存成功与列表可见均未达成（BUG-ORG06-02）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-02",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "39568a0a14d77c425bb1912f65740ec6"
     },
     {
       "id": "TC-RV-031",
@@ -829,11 +919,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：新增接口 BUG-ORG06-02 返回 PARAM_FORMAT_ERROR「参数格式错误」，无法构造测试数据。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-02",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "6100b47fbcf0fe6a42a6c430dc524b3f"
     },
     {
       "id": "TC-RV-032",
@@ -853,11 +946,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：必填为空返回「数据库错误」，未逐字段提示缺失项（BUG-ORG06-03）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-03",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "bd02c54dd260599a54b2ea5409790f9c"
     },
     {
       "id": "TC-RV-033",
@@ -877,11 +973,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：无患者停用数据，且列表 0 条，停用被拒场景无法构造。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "a95099811eebea6ee274116a1afd5dbd"
     },
     {
       "id": "TC-RV-034",
@@ -901,11 +1000,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统未提供患者批量导入接口（/basePatientInfo/* 无 import/upload）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "78f827ffde8d5e2717f57be06caff468"
     },
     {
       "id": "TC-RV-035",
@@ -926,11 +1028,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：新增接口 BUG-ORG06-02 返回 PARAM_FORMAT_ERROR「参数格式错误」，无法构造测试数据。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-02",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "d350ab6c0a7aedc5e5db9bcc0e25fb68"
     },
     {
       "id": "TC-RV-036",
@@ -951,11 +1056,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：必填为空由数据库异常兜底，逐字段提示未实现（BUG-ORG06-03）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-03",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "f62a2a67eb3ed2ca0b441a762f70090c"
     },
     {
       "id": "TC-RV-037",
@@ -976,11 +1084,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：无状态字段可变更数据，列表 0 条。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "85a19148c5fdeeb4a49318042dfbe168"
     },
     {
       "id": "TC-RV-038",
@@ -1001,11 +1112,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：删除为物理删除，历史数据无法保留可查（BUG-ORG06-04）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "BUG-ORG06-04",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "ec549224099c0248459e56593e235bfc"
     },
     {
       "id": "TC-RV-039",
@@ -1026,11 +1140,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统未提供患者批量导入接口（/basePatientInfo/* 无 import/upload）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 13:15:07",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "af456f1cd5f06a50909eca03f9522c75"
     }
   ],
   "qualityGate": [

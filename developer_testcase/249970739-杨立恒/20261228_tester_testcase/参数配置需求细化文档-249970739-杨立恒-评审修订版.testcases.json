@@ -25,7 +25,7 @@
       "expected": [
         "两个接口均返回 HTTP 200 且 success=true，全量字典项条数与 stoma.data_dictionary（初始 92 条）一致"
       ],
-      "trace": "UC-SYS-04",
+      "trace": "UC-SYS-04 / F-CFG-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -49,7 +49,7 @@
         "返回结果与对应 type_code 字典项完全匹配，014 民族字典完整返回",
         "免登录接口仅返回允许公开的基础下拉项，不暴露敏感内部配置"
       ],
-      "trace": "UC-SYS-04",
+      "trace": "UC-SYS-04 / F-CFG-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -74,7 +74,7 @@
         "005 患者编码与代码枚举统一；016 医保类型各项 code 唯一无冲突",
         "019 完整覆盖 0~4 五期且无重复前缀冲突（修复 10_6 脏数据）"
       ],
-      "trace": "UC-SYS-04 / BUG-002 / BUG-017",
+      "trace": "UC-SYS-04 / BUG-002 / BUG-017 / F-CFG-01 / R-CFG-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -99,7 +99,7 @@
         "返回 HTTP 200 且 success=true，数据库新增 1 条 valid=1 记录",
         "新 code 取该类型现有最大编码递增生成，修复原源码 `< 0` 误取最小编码的 Bug"
       ],
-      "trace": "UC-SYS-04 / BUG-014",
+      "trace": "UC-SYS-04 / BUG-014 / F-CFG-02 / R-CFG-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -123,7 +123,7 @@
         "空必填项被阻止并提示字段不能为空",
         "同类型重名被拦截并提示「该字典项名称已存在」，数据库无重复记录"
       ],
-      "trace": "UC-SYS-04",
+      "trace": "UC-SYS-04 / F-CFG-02 / R-CFG-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -148,7 +148,7 @@
         "原记录 id=testDictId 的 name 成功更新为「自测字典项-改」",
         "修复原源码复制到 byId 后误保存新建空 dictionary 对象的 Bug，不产生脏行或报错"
       ],
-      "trace": "UC-SYS-04 / BUG-014",
+      "trace": "UC-SYS-04 / BUG-014 / F-CFG-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -171,7 +171,7 @@
       "expected": [
         "停用后 valid 变为 0 且业务下拉接口不再返回该项；重新启用后恢复返回"
       ],
-      "trace": "UC-SYS-04",
+      "trace": "UC-SYS-04 / F-CFG-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -196,7 +196,7 @@
         "删除启用态字典项被拦截并提示「启用中的字典项不可删除，请先停用」",
         "删除已停用字典项返回 success=true 并从库中移除（修复原源码 isTrue(byId.getValid()) 逻辑反转 Bug）"
       ],
-      "trace": "UC-SYS-04 / BUG-014",
+      "trace": "UC-SYS-04 / BUG-014 / F-CFG-04 / R-CFG-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -220,7 +220,7 @@
       "expected": [
         "不存在 typeCode 返回空列表不报错；不存在 ID 返回友好业务提示而非 HTTP 500；超长 name 被拦截"
       ],
-      "trace": "UC-SYS-04",
+      "trace": "UC-SYS-04 / F-CFG-01 / R-CFG-04",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -243,7 +243,7 @@
       "expected": [
         "仅管理员（005888）允许新增/修改/启停/删除字典；未登录及护士/患者全部被拒绝（HTTP 403 或无权限提示），种子字典未受损"
       ],
-      "trace": "UC-SYS-04 / BUG-014",
+      "trace": "UC-SYS-04 / BUG-014 / F-CFG-05 / R-CFG-05",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -301,10 +301,22 @@
       "note": "状态均为未执行，回写字段为空"
     },
     {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
       "id": "TC-SC-10",
       "name": "异常边界权限覆盖",
       "ok": true,
       "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
     }
   ]
 }
