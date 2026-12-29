@@ -30,13 +30,10 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-01",
-      "status": "通过",
-      "actual": "分页查询返回成功，data.totalCount=90、list=10 条，按问题 id 查询详情返回描述与 5 个选项；顶层 total=0 与 totalCount 矛盾另见 TC-RV-002；实测：POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=90 list=10 | total=0 | POST /recordProblem/queryDetailProblem/1771721256266235904 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1771721256266235904 description=即使有造口，我也感到生活有意义 options=5 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "630cb326caa3861e18c14220abfa8f51",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -60,13 +57,10 @@
         "无数据时显示空状态提示"
       ],
       "trace": "F-RV-01",
-      "status": "未通过",
-      "actual": "默认列表返回 10 条数据且 data.totalCount=90，但响应顶层 total=0，与实际条数矛盾，分页总数展示错误；实测：POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=90 list=10 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "18cefd7ba692670a2b7dfc93d923bf71",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -90,13 +84,10 @@
         "无匹配数据时显示空结果提示，不报错"
       ],
       "trace": "F-RV-01",
-      "status": "通过",
-      "actual": "组合筛选 description=造口 + questionType=008002 返回 0 条，单独 questionType=008002 返回 5 条，条件均生效；实测：POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=0 list=0 | total=0 | POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=49 list=10 | total=0 | POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=5 list=5 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "b5a3997b920a0a13ec9e075034fad7ec",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -121,13 +112,10 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "新增合法题目 TC_PROBLEM_A 返回「创建成功」，含 2 个选项落库；但同描述重复提交仍返回「创建成功」，库中生成 2 条同名记录，题目问题描述无唯一性校验；实测：POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0 | POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a2b6ac70e73e5d097633419c348e8ae9",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -151,13 +139,10 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-02",
-      "status": "通过",
-      "actual": "空请求返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」；描述留空返回「问题描述不能为空」，逐字段校验提示正确；实测：POST /recordProblem/addProblem -> HTTP 200 | success=False code=INVALID_PARAM message=问题描述不能为空,问题类型不能为空 | POST /recordProblem/addProblem -> HTTP 200 | success=False code=INVALID_PARAM message=问题描述不能为空",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "dcb154982927e59f5438fa7f0477cf02",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -181,13 +166,10 @@
         "列表条数不变"
       ],
       "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "超长描述（300 字符 > varchar(255)）仅返回 DB_ERROR「数据库错误」，无字段长度上限提示；非法问题类型 009999（字典仅 008001/008002/008003）仍创建成功，枚举值未校验；实测：POST /recordProblem/addProblem -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a95ac9c573cfe8cbba17ee57f787a7b1",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -211,13 +193,10 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "相同新增请求连续提交两次均返回「创建成功」，库中生成 2 条同名题目与 4 条选项，无重复提交幂等拦截；实测：POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0 | POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=2 list=2 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "e38192d1d98cd0b949c9748174b4e4e6",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -242,13 +221,10 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "预置题目 id=2137737822835179520；带 id 修改描述与选项列表返回「修改成功」，再查详情描述与选项（score=3）与提交一致；实测：POST /recordProblem/updateProblem -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | POST /recordProblem/queryDetailProblem/2137737822835179520 -> HTTP 200 | success=True code=SUCCESS message=成功 id=2137737822835179520 description=TC_PROBLEM_A_EDIT options=1 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "21f4ced2a5f966b353fd7281488dc9e5",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -272,13 +248,10 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "编辑必填为空返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」；缺 id 返回 BUSINESS_ERROR「修改问题必须传递id」；实测：POST /recordProblem/updateProblem -> HTTP 200 | success=False code=INVALID_PARAM message=问题描述不能为空,问题类型不能为空 | POST /recordProblem/updateProblem -> HTTP 200 | success=False code=BUSINESS_ERROR message=修改问题必须传递id",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "788e09f30a415fea376c884aa8302014",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -302,13 +275,10 @@
         "列表条数不变"
       ],
       "trace": "F-RV-03",
-      "status": "未通过",
-      "actual": "编辑超长描述（300 字符）返回 DB_ERROR 无长度提示；编辑非法问题类型 009999 仍返回「修改成功」，未校验字典枚举；实测：POST /recordProblem/updateProblem -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | POST /recordProblem/updateProblem -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "50b4269e286f6a6792f8a3f2e3bd01d3",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -332,13 +302,10 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "预置题目 id=2137737822835179520；相同编辑连续提交两次均返回「修改成功」，库中仍仅 1 条记录且详情与提交一致，编辑幂等；实测：POST /recordProblem/updateProblem -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | POST /recordProblem/updateProblem -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | POST /recordProblem/queryDetailProblem/2137737822835179520 -> HTTP 200 | success=True code=SUCCESS message=成功 id=2137737822835179520 description=TC_PROBLEM_A_EDIT options=1 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "291eb38b829b7aacca2f6ebfb409d509",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -363,13 +330,10 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /recordProblem/* 仅 7 个单条增删改查接口，未提供题目批量导入/模板下载/失败回执接口；批量导入正常流程无法执行；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "5884b4c16b409092e7d6431b4999d917",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -393,13 +357,10 @@
         "操作日志记录导入人、时间、文件"
       ],
       "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /recordProblem/* 仅 7 个单条增删改查接口，未提供题目批量导入/模板下载/失败回执接口；模板下载与 10 条合法数据导入无法执行；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "c4f536ac678fff673efa93bace82b7e0",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -423,13 +384,10 @@
         "失败行不影响合法行入库"
       ],
       "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /recordProblem/* 仅 7 个单条增删改查接口，未提供题目批量导入/模板下载/失败回执接口；部分失败回执无法执行；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "041ebeb4fc08c5cbffa999dbbf75a541",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -452,13 +410,10 @@
         "提示文案说明拆分方式"
       ],
       "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /recordProblem/* 仅 7 个单条增删改查接口，未提供题目批量导入/模板下载/失败回执接口；单次导入上限无法验证；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "cbb6253972c49f7e2954f48257e55cdd",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -483,13 +438,10 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-05",
-      "status": "未通过",
-      "actual": "预置题目 id=2137737824202522624；删除接口可用（返回「删除成功」），但 record_problem 表无 status 字段且无启用/停用接口，状态变更能力未实现；实测：POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | POST /recordProblem/deleteProblem/2137737824202522624 -> HTTP 200 | success=True code=SUCCESS message=删除成功 | total=0 | POST /recordProblem/queryDetailProblem/2137737824202522624 -> HTTP 200 | success=False code=BUSINESS_ERROR message=该问题不存在",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "6ac7e4cea759912035666b4ecf9a9791",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -513,13 +465,10 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "F-RV-05",
-      "status": "跳过",
-      "actual": "record_problem 表无 status 字段，Swagger 无启用/停用接口，无法构造「停用」状态验证即时生效；当前仅可查询题目详情；实测：POST /recordProblem/queryDetailProblem/1771721256266235904 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1771721256266235904 description=即使有造口，我也感到生活有意义 options=5 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "4b708e5ec1eb950b13f6205b2a3774ed",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -543,13 +492,10 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "F-RV-05",
-      "status": "未通过",
-      "actual": "预置题目 id=2137737824936525824（关联 2 个选项）；删除后问题行与关联选项均被物理删除，详情返回 BUSINESS_ERROR「该问题不存在」，相同描述再次新增仍成功，不满足逻辑删除保留历史可查；实测：POST /recordProblem/deleteProblem/2137737824936525824 -> HTTP 200 | success=True code=SUCCESS message=删除成功 | total=0 | POST /recordProblem/queryDetailProblem/2137737824936525824 -> HTTP 200 | success=False code=BUSINESS_ERROR message=该问题不存在 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "e09f9914ad67fad3b2cc3241bca8ca0c",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -573,13 +519,10 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "通过",
-      "actual": "必填字段为空返回 INVALID_PARAM，逐字段提示「问题描述不能为空,问题类型不能为空」；实测：POST /recordProblem/addProblem -> HTTP 200 | success=False code=INVALID_PARAM message=问题描述不能为空,问题类型不能为空",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "8971923af2c924c064803477484ac675",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -603,13 +546,10 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未通过",
-      "actual": "相同问题描述重复新增两次均返回「创建成功」，库中 2 条同名记录，无唯一字段冲突拦截与冲突提示；实测：POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "19fb070e7d82eef758d3b2a962313325",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -633,13 +573,10 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未通过",
-      "actual": "超长描述返回 DB_ERROR 无长度提示；非法问题类型 ABC 仍创建成功，格式与枚举校验缺失；实测：POST /recordProblem/addProblem -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "cc73a245f316a30332023aa024e5afa6",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -663,13 +600,10 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "通过",
-      "actual": "未登录（token 为空）与伪造 token 均返回 LOGIN_ERROR 拦截；携带有效 token 可正常创建；实测：POST /recordProblem/addProblem -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /recordProblem/addProblem -> HTTP 200 | success=False code=LOGIN_ERROR message=token失效，请重新登录 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "c0b125811d4fc529f93526cf1b9a4c86",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -693,13 +627,10 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未通过",
-      "actual": "依赖选项 id=999999 被 BUSINESS_ERROR「该选项不存在」正确拦截；但不存在的问题类型字典值 009999 仍创建成功，编辑不存在的问题 id=999999 返回笼统 UNKNOWN_ERROR 未明确提示依赖不存在；实测：POST /recordProblem/addProblem -> HTTP 200 | success=False code=BUSINESS_ERROR message=该选项不存在 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0 | POST /recordProblem/updateProblem -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "c8447ef022e30bbd9616e749abb11eb3",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -723,13 +654,10 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未通过",
-      "actual": "相同请求连续提交两次均成功，生成重复题目与选项，无幂等或防重机制；实测：POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "c09907f89e5ee98a5b09c5d50a849715",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -752,13 +680,10 @@
         "越权日志有记录"
       ],
       "trace": "RQ-SEC-01",
-      "status": "通过",
-      "actual": "未登录访问返回 LOGIN_ERROR「token为空」被拦截；登录后同一接口返回成功；实测：POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=90 list=5 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "4f425403ab88222de2e1c4eae3e76279",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -781,13 +706,10 @@
         "越权行为写入审计日志"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未通过",
-      "actual": "系统按单一管理员 token 放行全部题库数据：任意已登录用户可读取既有基线题目 id=1771721256266235904 详情，也可修改、删除其他账号创建的题目；后端未做 create_user_id 归属隔离或越权 403 拦截；实测：POST /recordProblem/queryDetailProblem/1771721256266235904 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1771721256266235904 description=即使有造口，我也感到生活有意义 options=5 | total=0 | POST /recordProblem/updateProblem -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | POST /recordProblem/deleteProblem/2137737828531044352 -> HTTP 200 | success=True code=SUCCESS message=删除成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "78fdb2d343cc9e39b1fd86d240596981",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -809,13 +731,10 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "跳过",
-      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应性能压测/操作日志/脱敏实现可测；RQ-UNV-01（100 并发 10 万条 ≤2 秒）无法实测；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "4d9c9312ad51f08595278252d42b2ae6",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -837,13 +756,10 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "跳过",
-      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应性能压测/操作日志/脱敏实现可测；RQ-NFR-01（操作日志记录）无法实测；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "c187ead6d2877f61030702bb3f589eb8",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -865,13 +781,10 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "跳过",
-      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应性能压测/操作日志/脱敏实现可测；RQ-SEC-01（403/脱敏/加密通道）无法实测；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "9815e67c68d966bcf5b608b772e9b667",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -892,13 +805,10 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-01",
-      "status": "通过",
-      "actual": "给定合法输入新增返回「创建成功」，按描述筛选可在列表中查到 id=2137737829256658944，详情描述与 2 个选项与提交一致；实测：POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | POST /recordProblem/queryDetailProblem/2137737829256658944 -> HTTP 200 | success=True code=SUCCESS message=成功 id=2137737829256658944 description=TC_PROBLEM_A options=2 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "b72d5ffdef240e323bfb3627e58e77fb",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -919,13 +829,10 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-02",
-      "status": "未通过",
-      "actual": "唯一字段（问题描述）重复提交均返回「创建成功」，未阻止保存，也未提示冲突字段或冲突值；实测：POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "92370fd080c7c6b1efa90072edac7c43",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -946,13 +853,10 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-03",
-      "status": "通过",
-      "actual": "必填字段为空返回 INVALID_PARAM，逐字段提示「问题描述不能为空,问题类型不能为空」，阻止保存；实测：POST /recordProblem/addProblem -> HTTP 200 | success=False code=INVALID_PARAM message=问题描述不能为空,问题类型不能为空",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "8ade90e82b6da9d6f1f02278e3039716",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -973,13 +877,10 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-04",
-      "status": "跳过",
-      "actual": "record_problem 无 status 字段且无停用接口，无法构造「已停用记录」验证操作拒绝；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "846e2a8e9ff75c99a225130b056f33ad",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -1000,13 +901,10 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-05",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /recordProblem/* 仅 7 个单条增删改查接口，未提供题目批量导入/模板下载/失败回执接口；导入文件含非法行的验收场景无法执行；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "1397e675aa462081b37a7456f8230422",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -1028,13 +926,10 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-01",
-      "status": "未通过",
-      "actual": "唯一字段冲突未阻止保存，两次均返回「创建成功」，无具体冲突字段/冲突值提示；实测：POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "668ccc5c0f38e50c5b66274910c0b94a",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -1056,13 +951,10 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-02",
-      "status": "通过",
-      "actual": "必填字段为空返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」，逐字段提示并阻止提交；实测：POST /recordProblem/updateProblem -> HTTP 200 | success=False code=INVALID_PARAM message=问题描述不能为空,问题类型不能为空",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "ebf7e7965986fa39a275d9daefa1ecdf",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -1084,13 +976,10 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-03",
-      "status": "跳过",
-      "actual": "record_problem 无 status 字段与状态变更接口，状态变更即时生效规则无法验证；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "dd06d96eb8388687af8b890252cf33b6",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -1112,13 +1001,10 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-04",
-      "status": "未通过",
-      "actual": "预置题目 id=2137737830959546368（含 2 个选项）；删除采用物理删除，删除后详情返回 BUSINESS_ERROR「该问题不存在」，关联选项一并消失，历史数据不可查；实测：POST /recordProblem/deleteProblem/2137737830959546368 -> HTTP 200 | success=True code=SUCCESS message=删除成功 | total=0 | POST /recordProblem/queryDetailProblem/2137737830959546368 -> HTTP 200 | success=False code=BUSINESS_ERROR message=该问题不存在",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "1c345d2c587cc939202f68efb852a7d7",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -1140,13 +1026,10 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-05",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /recordProblem/* 仅 7 个单条增删改查接口，未提供题目批量导入/模板下载/失败回执接口；导入部分成功规则无法验证；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "e5b4625f28670a6723cf6ee435d67974",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     }
   ],

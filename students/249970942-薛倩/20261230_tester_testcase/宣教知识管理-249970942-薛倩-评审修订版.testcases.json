@@ -30,13 +30,10 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-01",
-      "status": "通过",
-      "actual": "预置合法知识 id=6；按标题分页查询成功且 data.totalCount=1，列表条目标题/状态/发布人 admin 与输入一致；按 id 查询详情标题、正文、状态、发布人一致（详情接口每访问一次 reading 自增 1）；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | GET /knowledgePush/selectKnowledgeById/6 -> HTTP 200 | success=True code=SUCCESS message=成功 id=6 title=TC宣教知识A status=000001 reading=1 attention=0 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "91cd287c67b39cc157144f59a39faf5f",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -60,13 +57,10 @@
         "无数据时显示空状态提示"
       ],
       "trace": "F-RV-01",
-      "status": "未通过",
-      "actual": "默认列表返回全部 4 条基线知识且 data.totalCount=4，但响应顶层 total=0，与实际条数矛盾，分页总数展示错误；列表按 id 升序返回；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "be2d8f64764134364feb7ad3b8630366",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -90,13 +84,10 @@
         "无匹配数据时显示空结果提示，不报错"
       ],
       "trace": "F-RV-01",
-      "status": "未通过",
-      "actual": "按标题模糊筛选生效（TC筛选→2 条）；叠加 status=000001 应得 1 条、实测 2 条，叠加阅读量区间 [100,200] 应得 0 条、实测 2 条，status 与 reading/attention 区间条件被后端忽略，组合筛选结果不收敛；标题无匹配时返回 totalCount=0 空列表不报错；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=2 list=2 | total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=2 list=2 | total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=2 list=2 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "b6bb55aabd426a25101063f2f35619c2",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -121,13 +112,10 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "新增合法知识 TC宣教知识A 返回「新增成功」，按标题查询列表可见且字段与输入一致；但同标题连续提交两次均成功，库中生成 2 条同名记录，标题无唯一性校验，未触发唯一性冲突拦截；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "12f6acf953c7bdbe2babc59919ed1605",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -151,13 +139,10 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-02",
-      "status": "通过",
-      "actual": "空请求返回 INVALID_PARAM「推送的内容不能为空,标题不能为空」逐字段提示并阻止保存；仅标题、正文为空串返回「推送的内容不能为空」；纯空格标题/正文同样被拦截（探测验证）；但封面 fileurl 后端未做必填校验，不带封面仍可保存成功；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=INVALID_PARAM message=推送的内容不能为空,标题不能为空 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=INVALID_PARAM message=推送的内容不能为空",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "f332f049b8c50116d6ad4f678ed0f27c",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -181,13 +166,10 @@
         "列表条数不变"
       ],
       "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "超长标题 300 字符（超 varchar(255)）仅返回 DB_ERROR「数据库错误」无字段长度提示；正文 20000 字符（超建议上限 10000）仍新增成功，无长度上限；含 <script> 的正文原样落库（库中命中 1 条），未做脚本/恶意标签过滤；新增失败后已填字段是否保留无法从接口核验；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "bef8fd05353546603b3ac12b390a02f5",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -211,13 +193,10 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "相同新增请求连续提交两次均返回「新增成功」，库中生成 2 条同名知识，无幂等键或防重拦截，也未提示「请勿重复提交」；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=2 list=2 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "c53ee8994ae193980f180a4d12da0554",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -242,13 +221,10 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "预置知识 id=17；带 id 修改标题、正文、阅读量、关注度返回「修改成功」，详情标题/正文/关注度与提交一致（reading 提交 5，详情访问后返回 6），库中 update_user_id=1、update_time 已刷新；实测：PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | GET /knowledgePush/selectKnowledgeById/17 -> HTTP 200 | success=True code=SUCCESS message=成功 id=17 title=TC宣教知识A改 status=000001 reading=6 attention=6 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "50e20c3bf0dcbfb051668ed4dbc38e0f",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -272,13 +248,10 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "编辑请求必填为空返回 INVALID_PARAM「推送的内容不能为空,标题不能为空」逐字段提示；仅传 id 同样逐字段提示；标题置空返回「标题不能为空」；原记录未被改动；实测：PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=False code=INVALID_PARAM message=推送的内容不能为空,标题不能为空 | PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=False code=INVALID_PARAM message=推送的内容不能为空,标题不能为空 | PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=False code=INVALID_PARAM message=标题不能为空",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "2263736e18fdd0b0843c87916a4d1424",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -302,13 +275,10 @@
         "列表条数不变"
       ],
       "trace": "F-RV-03",
-      "status": "未通过",
-      "actual": "编辑超长标题 300 字符返回 DB_ERROR「数据库错误」无字段级长度提示；正文 20000 字符编辑成功（无长度限制）；status 传入非法枚举 999999 编辑成功并落库（当前记录 status=999999）；reading/attention 传负数 -9/-8 仍编辑成功（当前 reading=-9 attention=-8），格式与枚举校验缺失；实测：PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "80d7f1730d46030699a8a85a2722d884",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -332,13 +302,10 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "预置知识 id=18；相同编辑请求连续提交两次均返回「修改成功」，库中仍仅 1 条记录且详情标题/正文与提交一致，编辑操作幂等；实测：PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | GET /knowledgePush/selectKnowledgeById/18 -> HTTP 200 | success=True code=SUCCESS message=成功 id=18 title=TC宣教知识A改 status=000001 reading=1 attention=0 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "25187a3ab827b3312c5777209f40ebeb",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -363,13 +330,10 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /knowledgePush/* 仅 8 个单条接口（addKnowledge、updateKnowledge、deleteKnowledgeById、selectKnowledgeById、updateKnowledgeStatus、updateAttention、updateReadingVolume、queryByPage），无批量导入、模板下载与失败回执接口；批量导入正常流程无法执行；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "7ab83c098eaf1f2d59457e91cbf0301b",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -393,13 +357,10 @@
         "操作日志记录导入人、时间、文件"
       ],
       "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /knowledgePush/* 仅 8 个单条接口（addKnowledge、updateKnowledge、deleteKnowledgeById、selectKnowledgeById、updateKnowledgeStatus、updateAttention、updateReadingVolume、queryByPage），无批量导入、模板下载与失败回执接口；模板下载与 10 条合法数据导入无法执行；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "d47c7767c7130cdd424c050559cb4fcf",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -423,13 +384,10 @@
         "失败行不影响合法行入库"
       ],
       "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /knowledgePush/* 仅 8 个单条接口（addKnowledge、updateKnowledge、deleteKnowledgeById、selectKnowledgeById、updateKnowledgeStatus、updateAttention、updateReadingVolume、queryByPage），无批量导入、模板下载与失败回执接口；部分失败回执无法执行；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "e844c7a8050f2713ebf0c48930688599",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -452,13 +410,10 @@
         "提示文案说明拆分方式"
       ],
       "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /knowledgePush/* 仅 8 个单条接口（addKnowledge、updateKnowledge、deleteKnowledgeById、selectKnowledgeById、updateKnowledgeStatus、updateAttention、updateReadingVolume、queryByPage），无批量导入、模板下载与失败回执接口；单次导入上限 500 条无法验证；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "0e14c3a0d8764e0627c5bc9e9eb1f1c1",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -483,13 +438,10 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-05",
-      "status": "通过",
-      "actual": "预置知识 id=19；状态由 000001 审核中改为 000002 审核通过返回「状态修改成功」，列表中该条 status 变为 000002；删除返回「删除成功」后再查列表 totalCount=0 不再展示（删除为物理删除，另见 TC-RV-018；状态变更接口权限与存在性校验另见 TC-RV-026、TC-RV-023）；实测：PUT /knowledgePush/updateKnowledgeStatus -> HTTP 200 | success=True code=SUCCESS message=状态修改成功 | total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | DELETE /knowledgePush/deleteKnowledgeById/19 -> HTTP 200 | success=True code=SUCCESS message=删除成功 | total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=0 list=0 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "e63e21ec007d77fd8338e31d35a107ae",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -513,13 +465,10 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "F-RV-05",
-      "status": "未通过",
-      "actual": "预置审核通过（status=000002，对应已发布/生效状态）知识 id=20；停用/状态约束未在修改时即时生效，/updateKnowledge 仍返回「修改成功」并改写标题，查询可见已改为「TC已发布仍可改」；且 queryByPage 的 status 条件不生效（见 TC-RV-003），无法通过状态过滤使记录失效；实测：PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "426a25144d78d6873b931dde07072abf",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -543,13 +492,10 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "F-RV-05",
-      "status": "未通过",
-      "actual": "预置知识 id=21；删除为物理删除（DELETE 后库中该 id 行数为 0），删除后详情返回 BUSINESS_ERROR「该文章不存在」，历史数据与关联阅读量不可查；相同标题再次新增仍返回「新增成功」，不满足逻辑删除保留历史可查的要求；实测：DELETE /knowledgePush/deleteKnowledgeById/21 -> HTTP 200 | success=True code=SUCCESS message=删除成功 | total=0 | GET /knowledgePush/selectKnowledgeById/21 -> HTTP 200 | success=False code=BUSINESS_ERROR message=该文章不存在 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "fc41409959f0383029224088bec086b4",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -573,13 +519,10 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "通过",
-      "actual": "必填字段为空返回 INVALID_PARAM，逐字段提示「推送的内容不能为空,标题不能为空」并阻止保存，库中无新增记录；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=INVALID_PARAM message=推送的内容不能为空,标题不能为空",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "1d9568d7f94be4e9f12063ff2dfdfe6e",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -603,13 +546,10 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未通过",
-      "actual": "相同标题重复新增两次均返回「新增成功」，库中生成 2 条同名知识，无唯一字段冲突拦截与冲突值提示；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "b166dcfe31c16eeace2a37539f195b94",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -633,13 +573,10 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未通过",
-      "actual": "超长标题 300 字符返回 DB_ERROR「数据库错误」无长度与格式提示；正文 20000 字符仍新增成功，格式与长度校验缺失；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a731c03567f8e32d4b8e3db55cdc4d1c",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -663,13 +600,10 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "通过",
-      "actual": "未登录返回 LOGIN_ERROR「token为空」、伪造 token 返回「token失效，请重新登录」均被拦截，不写入数据；有效 token 正常新增（管理员专属接口的越权拦截见 TC-RV-026）；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=LOGIN_ERROR message=token失效，请重新登录 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "14eca94b35f7d0c921ab0b44d28a9b66",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -693,13 +627,10 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未通过",
-      "actual": "依赖对象不存在时行为不一致：状态变更 id=999999 仍返回「状态修改成功」（无存在性校验，未提示记录不存在）；关注度修改 id=999999 返回笼统 UNKNOWN_ERROR；详情/编辑不存在 id 返回 BUSINESS_ERROR「该文章不存在」；新增时封面 fileurl 亦不校验文件是否存在；实测：PUT /knowledgePush/updateKnowledgeStatus -> HTTP 200 | success=True code=SUCCESS message=状态修改成功 | total=0 | GET /knowledgePush/selectKnowledgeById/999999 -> HTTP 200 | success=False code=BUSINESS_ERROR message=该文章不存在 | PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=False code=BUSINESS_ERROR message=该文章不存在 | PUT /knowledgePush/updateAttention -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "eb1389b7cd0bfcedebd8f700d5dd4379",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -723,13 +654,10 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未通过",
-      "actual": "相同请求连续提交两次均返回「新增成功」，库中生成 2 条记录，未按幂等键拦截，无「请勿重复提交」提示；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "1aa78bb8ee106294845c79c388bf57e6",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -752,13 +680,10 @@
         "越权日志有记录"
       ],
       "trace": "RQ-SEC-01",
-      "status": "通过",
-      "actual": "未登录访问返回 LOGIN_ERROR「token为空」被拦截、不返回业务数据；伪造 token 返回「token失效，请重新登录」；登录后同一接口正常返回列表（系统无越权审计日志表/接口）；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /knowledgePush/queryByPage -> HTTP 200 | success=False code=LOGIN_ERROR message=token失效，请重新登录 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "87454fc0c644819ccb0daea14a864352",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -781,13 +706,10 @@
         "越权行为写入审计日志"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未通过",
-      "actual": "以患者角色（role=005000）低权限账号登录实测：可越权分页读取全部知识列表与详情；调用 /updateKnowledge 返回「修改成功」改写他人知识标题与正文；调用 /deleteKnowledgeById 返回「删除成功」物理删除他人知识（删除后该 id 行数=0）；仅 /updateKnowledgeStatus 校验管理员身份返回 BUSINESS_ERROR「当前登录用户不是管理员」；修改/删除接口无归属与角色校验，也无越权审计日志；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=5 list=5 | total=0 | GET /knowledgePush/selectKnowledgeById/29 -> HTTP 200 | success=True code=SUCCESS message=成功 id=29 title=TC宣教知识A status=000001 reading=1 attention=0 | total=0 | PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | PUT /knowledgePush/updateKnowledgeStatus -> HTTP 200 | success=False code=BUSINESS_ERROR message=当前登录用户不是管理员 | DELETE /knowledgePush/deleteKnowledgeById/29 -> HTTP 200 | success=True code=SUCCESS message=删除成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "51c66370c4789a9c7b7235eb98fc6fbb",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -809,13 +731,10 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "跳过",
-      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应压测/操作日志/脱敏实现可测；RQ-UNV-01（100 并发 10 万条 ≤2 秒）无法实测；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "7e23f715d41fe7d2c58da913f87fe0a1",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -837,13 +756,10 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "跳过",
-      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应压测/操作日志/脱敏实现可测；RQ-NFR-01（操作日志记录）无法实测；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "92346473405a1adb62fe16eee4511ea8",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -865,13 +781,10 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "跳过",
-      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应压测/操作日志/脱敏实现可测；RQ-SEC-01（403/脱敏/加密通道）无法实测；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "ecc6b55f9d996a9daa5e42943dc30646",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -892,13 +805,10 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-01",
-      "status": "通过",
-      "actual": "给定合法输入新增「新增成功」，按标题分页查询列表可见（totalCount=1）且字段与输入一致，详情可查，与验收标准一致；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | GET /knowledgePush/selectKnowledgeById/30 -> HTTP 200 | success=True code=SUCCESS message=成功 id=30 title=TC宣教知识A status=000001 reading=1 attention=0 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "860844ccbc5f393a57cf8f894c01eff2",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -919,13 +829,10 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-02",
-      "status": "未通过",
-      "actual": "唯一字段（标题）重复提交两次均返回「新增成功」，未阻止保存，也未提示冲突字段或冲突值；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "2c3086087333f63a5a20e991bac828f9",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -946,13 +853,10 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-03",
-      "status": "通过",
-      "actual": "必填字段为空返回 INVALID_PARAM，逐字段提示「推送的内容不能为空,标题不能为空」并阻止保存；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=INVALID_PARAM message=推送的内容不能为空,标题不能为空",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "06d8161b65c12ca5f0f5a21805549ec3",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -973,13 +877,10 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-04",
-      "status": "未通过",
-      "actual": "预置审核通过（status=000002，对应已发布生效记录）知识；按验收标准应拒绝操作，实测 /updateKnowledge 仍返回「修改成功」，未拒绝；实测：PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "f1eb4074322a5c11fd9922e7a9beb8d2",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -1000,13 +901,10 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-05",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /knowledgePush/* 仅 8 个单条接口（addKnowledge、updateKnowledge、deleteKnowledgeById、selectKnowledgeById、updateKnowledgeStatus、updateAttention、updateReadingVolume、queryByPage），无批量导入、模板下载与失败回执接口；导入文件含非法行的验收场景无法执行；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "d42c8634d23f6513f6a0ddc9c9f7bd2e",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -1028,13 +926,10 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-01",
-      "status": "未通过",
-      "actual": "唯一字段（标题）冲突未阻止保存，两次均返回「新增成功」，库中 2 条同名记录，无具体冲突字段/冲突值提示；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "fe4a52bb905a4896ef269e5526719e7a",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -1056,13 +951,10 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-02",
-      "status": "通过",
-      "actual": "必填字段为空返回 INVALID_PARAM，逐字段提示并阻止提交；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=INVALID_PARAM message=推送的内容不能为空,标题不能为空",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "573bf4b614b77c53d673f85a940a1c02",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -1084,13 +976,10 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-03",
-      "status": "未通过",
-      "actual": "预置知识 id=36 状态改为 000001（审核中）后，/updateKnowledge 仍返回「修改成功」并改写标题；queryByPage 的 status 过滤条件不生效且新标题可被查出，状态变更后下一次请求未按新状态校验；实测：PUT /knowledgePush/updateKnowledgeStatus -> HTTP 200 | success=True code=SUCCESS message=状态修改成功 | total=0 | PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "b2c88ca4d8f00d09c987cdeef37cb1c7",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -1112,13 +1001,10 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-04",
-      "status": "未通过",
-      "actual": "预置知识 id=37；删除为物理删除（未置逻辑删除标记），删除后详情返回 BUSINESS_ERROR「该文章不存在」，历史数据不可查；相同标题可再次新增，不满足逻辑删除要求；实测：DELETE /knowledgePush/deleteKnowledgeById/37 -> HTTP 200 | success=True code=SUCCESS message=删除成功 | total=0 | GET /knowledgePush/selectKnowledgeById/37 -> HTTP 200 | success=False code=BUSINESS_ERROR message=该文章不存在 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "c6776daeafd123d5ae5423dbccf40e63",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     },
     {
@@ -1140,13 +1026,10 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-05",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /knowledgePush/* 仅 8 个单条接口（addKnowledge、updateKnowledge、deleteKnowledgeById、selectKnowledgeById、updateKnowledgeStatus、updateAttention、updateReadingVolume、queryByPage），无批量导入、模板下载与失败回执接口；导入部分成功规则无法验证；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "82e14fd4235bb6b0ff48d9929b7d6cc2",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
       "bugId": ""
     }
   ],
