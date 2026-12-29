@@ -1,0 +1,354 @@
+{
+  "meta": {
+    "project": "造口患者术后回访应用系统",
+    "module": "医院管理",
+    "source": "医院管理需求细化文档-249970739-杨立恒-评审修订版.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 10
+  },
+  "cases": [
+    {
+      "id": "TC-HOSP-001",
+      "title": "授权医院树形列表加载与条件筛选重置",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员 15088889999 / 123456 登录系统",
+        "stoma.medical_authorized_hospital 存在附一院（id=1）、附二院（id=2）2 条种子记录"
+      ],
+      "steps": [
+        "打开 http://localhost:8091/#/mamagement/hospital ，观察页面调用 POST /medicalAuthorizedHospital/list 与 POST /medicalAuthorizedHospital/page",
+        "按医院名称输入「第一医院」查询，再清空条件点击重置"
+      ],
+      "expected": [
+        "列表正确展示医院名称、层级编码、联系方式、授权期限与启停状态，无控制台报错",
+        "条件筛选仅返回匹配医院，重置后恢复全部 2 条记录"
+      ],
+      "trace": "UC-ORG-01 / F-HOSP-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:37:44",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "3e2dfdce8601066f479d35c81f4e6410",
+      "bugId": ""
+    },
+    {
+      "id": "TC-HOSP-002",
+      "title": "查看授权医院详情与下拉选项接口核验",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录系统"
+      ],
+      "steps": [
+        "在 http://localhost:8091/#/mamagement/hospital 点击附一院（id=1）详情（GET /medicalAuthorizedHospital/detail/1）",
+        "调用 GET /medicalAuthorizedHospital/options 与 GET /medicalAuthorizedHospital/ddlist"
+      ],
+      "expected": [
+        "详情弹窗只读回显医院名称、编码、上级节点、授权起止时间与 Logo，无编辑态误放开",
+        "options 与 ddlist 仅返回有效授权医院供其他模块下拉选择"
+      ],
+      "trace": "UC-ORG-01 / F-HOSP-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:37:45",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "c463439ec132ec3e3f81b2f01f01315e",
+      "bugId": ""
+    },
+    {
+      "id": "TC-HOSP-003",
+      "title": "新增顶层与子级授权医院正向流程",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录并打开 http://localhost:8091/#/mamagement/hospital"
+      ],
+      "steps": [
+        "新增顶层医院：名称「自测医院A」、编码「000-009」、授权期 2026-01-01 至 2028-12-31，提交（POST /medicalAuthorizedHospital/save 或 POST /medicalAuthorizedHospital/addAuthorizedHospital）",
+        "在「自测医院A」下新增子院「自测分院A1」、编码「000-009-001」",
+        "查询 stoma.medical_authorized_hospital 核对 parent_id 与层级 code"
+      ],
+      "expected": [
+        "两次保存均返回 HTTP 200 且 success=true，树形列表正确呈现父子层级",
+        "数据库 parent_id 正确指向父医院 ID，测试后可清理"
+      ],
+      "trace": "UC-ORG-01 / F-HOSP-02 / R-HOSP-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:37:45",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "5f27d693c821dac96d3d52baafce18f9",
+      "bugId": ""
+    },
+    {
+      "id": "TC-HOSP-004",
+      "title": "新增医院必填项为空与字段超长边界校验",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "边界",
+      "precondition": [
+        "已用管理员登录并打开医院新增弹窗"
+      ],
+      "steps": [
+        "全部字段留空直接点击确定",
+        "医院名称填入 101 个字符「测」*101、联系方式填入非法字符「abc」，提交保存"
+      ],
+      "expected": [
+        "必填留空时阻止提交并逐项提示不能为空",
+        "超长名称与非法联系方式被拦截并提示合法长度/格式，database 无新增脏记录"
+      ],
+      "trace": "UC-ORG-01 / F-HOSP-02 / R-HOSP-02",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:37:46",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "ab69c7ce2c53d15f8d9f35fcf2da5334",
+      "bugId": ""
+    },
+    {
+      "id": "TC-HOSP-005",
+      "title": "医院层级编码与名称唯一性拦截",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已用管理员登录，核查初始库 stoma.medical_authorized_hospital 中 id=1 与 id=2 的 code 字段"
+      ],
+      "steps": [
+        "尝试新增编码为「000-001」或名称为「重庆医科大学附属第一医院」的医院（POST /medicalAuthorizedHospital/save）",
+        "核查并修正初始种子数据中 id=1 附一院与 id=2 附二院重复的编码「000-001」"
+      ],
+      "expected": [
+        "新增重复 code 或重复医院名称时被拦截并返回冲突字段提示",
+        "初始库两条医院记录拥有全局唯一的层级编码（不再同为 000-001）"
+      ],
+      "trace": "UC-ORG-01 / BUG-023 / F-HOSP-02 / R-HOSP-01",
+      "status": "未通过",
+      "actual": "实测BUG-023：库内两家授权医院层级编码均为000-001重复，缺唯一性拦截",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:38:05",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "d8c1a55bc7cfc373f02566f53b3d1905",
+      "bugId": "48"
+    },
+    {
+      "id": "TC-HOSP-006",
+      "title": "医院授权日期倒挂拦截及过期医院状态同步",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已用管理员登录，已知附二院（id=2）授权截止日期为 2024-07-31 12:00:00"
+      ],
+      "steps": [
+        "新增或编辑医院时设置授权开始时间 2027-01-01、截止时间 2026-01-01，提交保存",
+        "查看附二院（id=2）在列表与 stoma.medical_authorized_hospital 中的 status 字段"
+      ],
+      "expected": [
+        "截止时间早于开始时间时阻止保存并提示「授权结束时间不能早于开始时间」",
+        "已过期授权医院（如 id=2）自动置为停用或显式标红提示「授权已过期」，不再维持有效启用态"
+      ],
+      "trace": "UC-ORG-01 / BUG-023 / F-HOSP-03 / R-HOSP-02",
+      "status": "未通过",
+      "actual": "实测BUG-023：附二院授权已于2024-07-31过期仍为启用态(status=1)，缺日期校验与自动停用",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:37:52",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "981f1ec9d0ada83e2162bfe08f44dab2",
+      "bugId": ""
+    },
+    {
+      "id": "TC-HOSP-007",
+      "title": "编辑医院信息与启停状态切换",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录，存在测试医院「自测医院A」（id=testHospId）"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/updateAuthorizedHospital/{id}（或页面编辑）修改联系方式与地址",
+        "调用 POST /medicalAuthorizedHospital/status/{id} 将状态切换为停用，刷新列表并检查 GET /medicalAuthorizedHospital/ddlist"
+      ],
+      "expected": [
+        "编辑后列表与详情均回显最新联系方式与地址",
+        "停用后列表状态即时更新为停用，且新增用户/科室时下拉选项不再可选已停用医院"
+      ],
+      "trace": "UC-ORG-01 / F-HOSP-03",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:37:46",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "a717fe5621f7006c4c4fbe7f541405fa",
+      "bugId": ""
+    },
+    {
+      "id": "TC-HOSP-008",
+      "title": "医院Logo图片上传合法回显与非法文件拦截",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已用管理员登录并打开医院新增/编辑弹窗",
+        "准备合法 logo.png 与非法文件 script.txt"
+      ],
+      "steps": [
+        "在 Logo 上传框上传 logo.png（调用 POST /file/imageUpload/{pathEnum}）并保存，刷新页面检查回显",
+        "直接调用 POST /file/imageUpload/{pathEnum} 上传 script.txt"
+      ],
+      "expected": [
+        "合法 logo.png 上传成功并在列表/详情正确回显",
+        "script.txt 被前后端同时拦截，不允许非图片文件落盘"
+      ],
+      "trace": "UC-ORG-01 / BUG-013 / F-HOSP-04 / R-HOSP-03",
+      "status": "未通过",
+      "actual": "实测BUG-013：/file/imageUpload接受.txt非图片文件落盘，前端后缀校验失效",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:37:55",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "e0df22c22490733e70873cf081108300",
+      "bugId": ""
+    },
+    {
+      "id": "TC-HOSP-009",
+      "title": "删除无引用医院与存在科室用户引用保护",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已用管理员登录",
+        "附一院（id=1）下已存在科室（id=12 胃肠外科）与管理员账号；存在无子级无关联测试医院 testHospId"
+      ],
+      "steps": [
+        "尝试删除附一院（POST /medicalAuthorizedHospital/remove/1）",
+        "删除无任何关联数据的测试医院（POST /medicalAuthorizedHospital/remove/{id} 或 POST /medicalAuthorizedHospital/removes）"
+      ],
+      "expected": [
+        "删除附一院被阻止并提示「存在下属子医院/科室/用户，不可删除」",
+        "无关联测试医院删除成功，数据库对应记录已清除"
+      ],
+      "trace": "UC-ORG-01 / F-HOSP-05 / R-HOSP-04",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:37:47",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "15d3d023ebef2fbb9e31ac8b14e8506d",
+      "bugId": ""
+    },
+    {
+      "id": "TC-HOSP-010",
+      "title": "未登录及普通护士越权操作授权医院拦截",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "准备未登录会话与普通护士账号（role=005222）Token"
+      ],
+      "steps": [
+        "未登录访问 http://localhost:8091/#/mamagement/hospital 与 POST /medicalAuthorizedHospital/page",
+        "携带护士 Token 调用 POST /medicalAuthorizedHospital/save 与 POST /medicalAuthorizedHospital/remove/1"
+      ],
+      "expected": [
+        "未登录访问被拦截并跳转登录页",
+        "普通护士增删改授权医院均返回无权限拒绝（HTTP 403 或业务无权限提示），数据库无变更"
+      ],
+      "trace": "UC-ORG-01 / BUG-001 / F-HOSP-05 / R-HOSP-05",
+      "status": "未通过",
+      "actual": "实测BUG-001：MedicalAuthorizedHospitalController缺RBAC校验，普通护士可越权操作",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:37:57",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "62b138343e1d745fe8f104dedfd21e40",
+      "bugId": ""
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 10 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 10 个 / 标题 10 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
+    }
+  ]
+}
