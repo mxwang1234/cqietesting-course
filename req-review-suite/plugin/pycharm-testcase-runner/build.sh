@@ -58,7 +58,7 @@ echo "编译源文件..."
 "$JAVAC" --release 11 -encoding UTF-8 -nowarn -cp "$IDE_LIB/*" \
   -d build/classes $(find src/main/java -name "*.java")
 
-printf 'Manifest-Version: 1.0\nImplementation-Title: pycharm-testcase-runner\nImplementation-Version: 1.1.1\n' \
+printf 'Manifest-Version: 1.0\nImplementation-Title: pycharm-testcase-runner\nImplementation-Version: 1.2.0\n' \
   > build/MANIFEST.MF
 
 rm -f dist/pycharm-testcase-runner.jar
