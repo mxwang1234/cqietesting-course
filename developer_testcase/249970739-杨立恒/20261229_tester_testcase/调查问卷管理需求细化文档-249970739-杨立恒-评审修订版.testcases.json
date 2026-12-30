@@ -25,7 +25,7 @@
       "expected": [
         "列表正确展示问卷标题、类型、题目数、启停状态与操作列，筛选与重置准确"
       ],
-      "trace": "UC-FOL-03",
+      "trace": "UC-FOL-03 / F-TPL-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -48,7 +48,7 @@
       "expected": [
         "详情返回的题目内容、选项与 seat 排序完全一致，无丢题或乱序"
       ],
-      "trace": "UC-FOL-03",
+      "trace": "UC-FOL-03 / F-TPL-01 / R-TPL-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -72,7 +72,7 @@
       "expected": [
         "返回 HTTP 200 且 success=true，列表可见「自测满意度问卷01」，关联表写入 2 行且 seat 顺序正确"
       ],
-      "trace": "UC-FOL-03",
+      "trace": "UC-FOL-03 / F-TPL-02 / R-TPL-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -95,7 +95,7 @@
       "expected": [
         "前端阻止提交并高亮提示标题/类型/题目不能为空；后端拦截返回参数错误且无新增记录"
       ],
-      "trace": "UC-FOL-03",
+      "trace": "UC-FOL-03 / F-TPL-02 / R-TPL-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -118,7 +118,7 @@
       "expected": [
         "第二次提交被拦截并提示「问卷标题已存在」，修复原允许同名重复建多份问卷的缺陷"
       ],
-      "trace": "UC-FOL-03 / BUG-026",
+      "trace": "UC-FOL-03 / BUG-026 / F-TPL-02 / R-TPL-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -141,7 +141,7 @@
       "expected": [
         "超长标题与空题目列表均被阻止保存并给出明确提示，数据库无脏记录"
       ],
-      "trace": "UC-FOL-03",
+      "trace": "UC-FOL-03 / F-TPL-02 / R-TPL-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -164,7 +164,7 @@
       "expected": [
         "保存成功，题目最新 seat 顺序与分值信息完整保留，不丢失 seat 或 score"
       ],
-      "trace": "UC-FOL-03",
+      "trace": "UC-FOL-03 / F-TPL-02 / R-TPL-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -187,7 +187,7 @@
       "expected": [
         "停用后状态即时变更，不可用于新建随访发布；启用后恢复可选"
       ],
-      "trace": "UC-FOL-03",
+      "trace": "UC-FOL-03 / F-TPL-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -211,7 +211,7 @@
       "expected": [
         "修复原源码 `userId==createUserId || !\"005888\".equals(role)` 权限反转拦死管理员的缺陷；管理员删除成功返回 HTTP 200（不再报 HTTP 500 无权限）"
       ],
-      "trace": "UC-FOL-03 / BUG-004",
+      "trace": "UC-FOL-03 / BUG-004 / F-TPL-04 / R-TPL-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -232,9 +232,9 @@
         "查询 stoma.record_problem、record_option 与问卷 T2 详情"
       ],
       "expected": [
-        "删除 T1 仅解除 T1 与题目的关联或软删除 T1；共享题目 sharedProbId 及其选项完整保留，问卷 T2 正常可读"
+        "删除 T1 仅解除 T1 与题目的关联或软删除 T1；共享题目 sharedProbId 及其选项完整保留，查询问卷 T2 仍完整返回该题目与选项"
       ],
-      "trace": "UC-FOL-03 / BUG-004",
+      "trace": "UC-FOL-03 / BUG-004 / F-TPL-04 / R-TPL-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -257,7 +257,7 @@
       "expected": [
         "未登录跳转登录页；非管理员且非创建者修改/删除问卷均被拒绝，修复原反转放行任意非管理员的漏洞"
       ],
-      "trace": "UC-FOL-03 / BUG-004",
+      "trace": "UC-FOL-03 / BUG-004 / F-TPL-04 / R-TPL-04",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -315,10 +315,22 @@
       "note": "状态均为未执行，回写字段为空"
     },
     {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
       "id": "TC-SC-10",
       "name": "异常边界权限覆盖",
       "ok": true,
       "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
     }
   ]
 }

@@ -23,9 +23,9 @@
         "同时用接口测试工具调用 POST /fiveSheets/findFiveSheet 核对返回结构"
       ],
       "expected": [
-        "页面正常渲染五期配置表格与对应量表名称，无白屏或控制台报错"
+        "页面完整渲染五期配置表格与对应量表名称，无白屏或控制台报错"
       ],
-      "trace": "UC-FOL-05",
+      "trace": "UC-FOL-05 / F-FPL-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -48,7 +48,7 @@
       "expected": [
         "接口返回 HTTP 200 且 success=true，five_sheets 新增 1 行并正确关联 template_id 与 release_order"
       ],
-      "trace": "UC-FOL-05",
+      "trace": "UC-FOL-05 / F-FPL-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -72,7 +72,7 @@
       "expected": [
         "字典 019 完整定义 0~4 五期且无 10_6 重复键冲突；配满 5 期不再因 map.get(\"30\") 触发 NullPointerException"
       ],
-      "trace": "UC-FOL-05 / BUG-017",
+      "trace": "UC-FOL-05 / BUG-017 / F-FPL-01 / R-FPL-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -95,7 +95,7 @@
       "expected": [
         "测试节点删除成功并刷新页面消失；不存在 ID 返回友好业务提示而非 HTTP 500"
       ],
-      "trace": "UC-FOL-05",
+      "trace": "UC-FOL-05 / F-FPL-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -120,7 +120,7 @@
       "expected": [
         "增、查、改状态三类接口均返回 HTTP 200 且 success=true，default_sheet 表落库与状态变更准确"
       ],
-      "trace": "UC-FOL-05",
+      "trace": "UC-FOL-05 / F-FPL-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -143,7 +143,7 @@
       "expected": [
         "未全部完成时明确返回未完成，全部完成后返回已完成，修复源码 isCompelectRecored 双重逻辑错误"
       ],
-      "trace": "UC-FOL-05 / BUG-017",
+      "trace": "UC-FOL-05 / BUG-017 / F-FPL-02 / R-FPL-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -165,9 +165,9 @@
         "篡改 check 参数后再次调用 POST /baseNurseInfo/passQrCode/{check}"
       ],
       "expected": [
-        "合法签名二维码正常返回对应医护信息；被篡改签名被拒绝并提示「二维码无效或已篡改」"
+        "合法签名二维码返回 HTTP 200 与对应医护姓名/科室信息；被篡改签名被拒绝并提示「二维码无效或已篡改」"
       ],
-      "trace": "UC-ORG-09 / BUG-018",
+      "trace": "UC-ORG-09 / BUG-018 / F-FPL-03 / R-FPL-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -190,7 +190,7 @@
       "expected": [
         "返回结果与 base_nurse_patient 绑定记录完全一致，展示正确绑定护士姓名与科室"
       ],
-      "trace": "UC-ORG-09",
+      "trace": "UC-ORG-09 / F-FPL-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -211,9 +211,9 @@
         "继续调用护士视角随访与患者查询接口（POST /basePatientInfo/queryPatientByPage）确认不抛 TooManyResultsException"
       ],
       "expected": [
-        "修复 4 处业务查询误用 selectOne 的缺陷；多医护绑定下所有接口均正常返回列表或主绑定关系，不再抛出 TooManyResultsException"
+        "修复 4 处业务查询误用 selectOne 的缺陷；多医护绑定下所有接口均返回 HTTP 200 及列表或主绑定关系，不再抛出 TooManyResultsException"
       ],
-      "trace": "UC-ORG-09 / BUG-018",
+      "trace": "UC-ORG-09 / BUG-018 / F-FPL-03 / R-FPL-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -238,7 +238,7 @@
         "未登录及患者角色均被拒绝修改五期配置",
         "Nginx dist 与 ostomy.jar 内嵌静态资源版本保持一致，均包含 /bussiness/setpaper 路由"
       ],
-      "trace": "UC-FOL-05 / BUG-028",
+      "trace": "UC-FOL-05 / BUG-028 / F-FPL-04 / R-FPL-04",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -296,10 +296,22 @@
       "note": "状态均为未执行，回写字段为空"
     },
     {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
       "id": "TC-SC-10",
       "name": "异常边界权限覆盖",
       "ok": true,
       "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
     }
   ]
 }

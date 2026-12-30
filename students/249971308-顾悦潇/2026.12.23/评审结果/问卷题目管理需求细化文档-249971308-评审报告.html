@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>问卷题目管理需求细化文档-249971308.md 评审报告</title>
+<style>
+:root{
+  --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0;
+  --card:#f6f8fa; --green:#1a7f37; --amber:#9a6700; --red:#cf222e;
+  --blue:#0969da; --orange:#bc4c00; --gray:#6e7781;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  font-size:16px;line-height:1.75;}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 30px 80px;}
+header.top{border-bottom:3px solid var(--blue);padding-bottom:14px;margin-bottom:18px;}
+h1{font-size:28px;margin:0 0 6px;}
+.sub{color:var(--muted);font-size:15px;}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);
+  padding:10px 0;margin-bottom:20px;z-index:9;}
+nav a{display:inline-block;margin:0 12px 0 0;color:var(--blue);text-decoration:none;font-size:15px;}
+nav a:hover{text-decoration:underline;}
+section{margin:0 0 34px;scroll-margin-top:60px;}
+h2{font-size:22px;margin:0 0 14px;padding-left:10px;border-left:5px solid var(--blue);}
+h3{font-size:18px;margin:20px 0 8px;}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:15px;
+  table-layout:fixed;word-break:break-word;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--card);font-weight:600;}
+.badge{display:inline-block;padding:3px 12px;border-radius:14px;color:#fff;font-size:15px;font-weight:600;}
+.pass{background:var(--green)} .conditional{background:var(--amber)} .reject{background:var(--red)}
+.sev{display:inline-block;padding:1px 9px;border-radius:10px;color:#fff;font-size:14px;}
+.sev-阻断{background:var(--red)} .sev-严重{background:var(--orange)}
+.sev-一般{background:var(--blue)} .sev-建议{background:var(--gray)}
+code{background:#eef1f4;padding:1px 6px;border-radius:4px;font-size:14px;}
+blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:15px;}
+.kpi{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 6px;}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:10px 16px;min-width:130px;}
+.kpi b{display:block;font-size:24px;}
+.bar{background:#eaeef2;border-radius:6px;height:12px;overflow:hidden;}
+.bar span{display:block;height:100%;background:var(--blue);}
+.ok{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);
+  padding:10px 14px;border-radius:6px;margin:10px 0;font-size:15px;}
+.diff{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+  overflow:auto;font-size:13px;line-height:1.65;font-family:Consolas,"Courier New",monospace;}
+.diff-add{display:block;background:#e6ffec;color:#116329;}
+.diff-del{display:block;background:#ffebe9;color:#cf222e;}
+.diff-hunk{display:block;color:#0969da;font-weight:600;}
+.diff-ctx{display:block;color:#59636e;}
+details summary{cursor:pointer;font-weight:600;color:var(--blue);margin:10px 0;}
+@media print{nav{display:none} section{page-break-inside:avoid} body{font-size:14px}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>问卷题目管理需求细化文档-249971308.md 需求评审报告</h1>
+<div class="sub">模块：随访管理 ｜ 评审日期：2026-12-28 ｜ 评审工具：requirement-review 规则引擎</div>
+</header>
+<nav>
+<a href="#summary">评审结论</a>
+<a href="#diff">前后对比</a>
+<a href="#scores">六维评分</a>
+<a href="#stats">问题分布</a>
+<a href="#findings">问题清单</a>
+<a href="#highlights">需求质量亮点</a>
+<a href="#revision">需求说明修订结果</a>
+<a href="#selfcheck">自校验结果</a>
+<a href="#basis">评审依据</a>
+</nav>
+<section id="summary"><h2>评审结论</h2>
+<p>结论：<span class="badge pass">通过</span> ｜ 总分：<b>100.0</b> / 100</p>
+<div class="kpi">
+<div><b>0</b>阻断</div>
+<div><b>0</b>严重</div>
+<div><b>0</b>一般</div>
+<div><b>0</b>建议</div>
+</div>
+<div class="note">问卷题目管理需求细化文档-249971308.md 共 0 条问题（阻断 0、严重 0、一般 0、建议 0）。未发现阻断与严重问题，可用于测试设计。</div>
+</section>
+<section id="diff"><h2>与上次评审对比</h2>
+<p>已检测到上次评审报告，以下为本次评审与上次评审的前后对比。</p>
+<table><tr><th style="width:22%">指标</th><th>上次评审</th><th>本次评审</th><th>变化</th></tr>
+<tr><td>结论</td><td>退回修改</td><td>通过</td><td>已变化</td></tr>
+<tr><td>总分</td><td>68.4</td><td>100.0</td><td>+31.6</td></tr>
+<tr><td>问题总数</td><td>15</td><td>0</td><td>-15</td></tr>
+<tr><td>阻断</td><td>0</td><td>0</td><td>+0</td></tr>
+<tr><td>严重</td><td>9</td><td>0</td><td>-9</td></tr>
+<tr><td>一般</td><td>4</td><td>0</td><td>-4</td></tr>
+<tr><td>建议</td><td>2</td><td>0</td><td>-2</td></tr>
+</table>
+<h3>已解决问题（上次有、本次无，共 15 条）</h3>
+<table><tr><th style="width:24%">规则编号</th><th>上次问题与影响</th></tr>
+<tr><td>RQ-STRUCT-01</td><td>缺少模块范围与边界说明，无法判断哪些功能属于本模块</td></tr>
+<tr><td>RQ-STRUCT-04</td><td>缺少字段表，字段级校验、边界值与等价类无法设计</td></tr>
+<tr><td>RQ-STRUCT-05</td><td>没有独立的异常与边界章节，测试只能覆盖正向流程</td></tr>
+<tr><td>RQ-STRUCT-06</td><td>业务规则未编号，规则无法被用例与缺陷引用</td></tr>
+<tr><td>RQ-STRUCT-07</td><td>缺少角色权限与数据范围说明，越权类用例无从设计</td></tr>
+<tr><td>RQ-STRUCT-09</td><td>没有可观察的验收标准，需求是否完成无法判定</td></tr>
+<tr><td>RQ-STRUCT-12</td><td>未声明跨模块依赖，联动类用例必然遗漏</td></tr>
+<tr><td>RQ-NFR-01</td><td>非功能需求覆盖不足，仅涉及：可维护</td></tr>
+<tr><td>RQ-SEC-01</td><td>安全措施不足，仅命中：无</td></tr>
+<tr><td>RQ-AMB-03</td><td>出现开放枚举「等）」，未列全的取值无法做等价类划分</td></tr>
+<tr><td>RQ-AMB-01</td><td>模糊词「完善」缺少量化判据，共 4 处，测试无法判断是否达标</td></tr>
+<tr><td>RQ-FUNC-02</td><td>存在启用/停用状态但未定义状态流转与生效时点</td></tr>
+<tr><td>RQ-FUNC-04</td><td>导入/批量功能缺少：导入模板字段</td></tr>
+<tr><td>RQ-STRUCT-10</td><td>版本与变更信息不完整，缺少：变更记录</td></tr>
+<tr><td>RQ-AMB-04</td><td>文档使用 UC/FR/Q 等代号但无术语表，外部读者无法准确理解</td></tr>
+</table>
+<h3>新增问题（上次无、本次有，共 0 条）</h3>
+<div class="note">没有新增问题。</div>
+<h3>仍存在的问题（两次评审都有，共 0 条）</h3>
+<div class="note">上次的问题已全部解决。</div>
+<h3>需求文档 md 修改对比</h3>
+<details><summary>查看需求文档 md 逐行修改明细（新增 343 行，删除 49 行）</summary><pre class="diff"><span class="diff-ctx">--- 上次评审版本</span>
+<span class="diff-ctx">+++ 本次评审版本</span>
+<span class="diff-hunk">@@ -5,5 +5,7 @@</span>
+<span class="diff-ctx"> &gt; 依据基线：29 项 SRS 4.3.4 UC-FOL-04；SRS V1.0 4.2.2 FR-2.2（UC-BZ-004、UC-BZ-005）；SRS 5.1、5.2；《数据库设计说明》stoma 库 record_problem、record_option、record_template_relevance_problem、record_write_content、record_follow_up</span>
+<span class="diff-ctx"> &gt;</span>
+<span class="diff-del">-&gt; 问题来源：12/23 第②场测试视角问题单 T-08、T-09 ｜ 编写日期：2026-12-23</span>
+<span class="diff-add">+&gt; 问题来源：12/23 第②场测试视角问题单 T-08、T-09 ｜ 编写日期：2026-12-23 ｜ 修订日期：2026-12-28</span>
+<span class="diff-add">+&gt;</span>
+<span class="diff-add">+&gt; 评审依据：《问卷题目管理需求细化文档-249971308-评审报告.html》（退回修改，15 条问题 F01～F15，总分 68.4）</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> ## 基本信息</span>
+<span class="diff-hunk">@@ -17,65 +19,357 @@</span>
+<span class="diff-ctx"> | 编写人 | 249971308-顾悦潇 |</span>
+<span class="diff-ctx"> | 编写日期 | 2026-12-23 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 需求细化要点</span>
+<span class="diff-add">+| 文档版本 | V1.1 |</span>
+<span class="diff-add">+| 修订日期 | 2026-12-28 |</span>
+<span class="diff-add">+| 评审依据 | 问卷题目管理需求细化文档-249971308-评审报告（2026-12-28，退回修改，15 条问题） |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 一、模块概述与范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.1 业务定位</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+问卷题目管理（FOL-04）供科室负责人与医护人员维护随访问卷的调查项与调查选项，入口为问卷题目管理页与 FOL-03 组卷步骤，属可 demo 模块。流程为：进入某问卷的题目管理页 → 查看题目列表（题干、题型、选项数、顺序）→ 新增题目并填写题干、题型、选项 → 检查单选与多选的选项数下限与去重 → 设置是否计分与分值 → 调整题目顺序并保存 → 在草稿问卷中编辑或删除题目 → 从量表选题引用并保留快照；已发布问卷的题目被锁定，已有作答的题目受保护。页面路径与 FOL-03 共用（12/23 现场演示路径为“新增问卷→选题→保存→查询”）。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+第②场测试视角问题单 T-08 指出题型取值、选项下限与去重、是否必答、是否计分未定义；T-09 指出已有答卷后改删题的影响与排序持久化未定义。本文按现状库表与补充口径版 2.8 逐项给出可测口径。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.2 本模块负责（范围内）</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 序号 | 负责事项 | 对应功能点 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| 1 | 题目列表展示（题干、题型、选项数、顺序） | FP-FOL-04-01 |</span>
+<span class="diff-add">+| 2 | 新增题目：题干、题型、选项录入与校验 | FP-FOL-04-02 |</span>
+<span class="diff-add">+| 3 | 编辑题目：草稿问卷内改题干、题型、选项并回显 | FP-FOL-04-03 |</span>
+<span class="diff-add">+| 4 | 删除题目：解除本问卷关联、已有答卷题保护 | FP-FOL-04-04 |</span>
+<span class="diff-add">+| 5 | 题目排序：上移、下移或拖拽，序号持久化与顺延 | FP-FOL-04-05 |</span>
+<span class="diff-add">+| 6 | 计分与分值：默认不计分，计分题分值校验 | FP-FOL-04-06 |</span>
+<span class="diff-add">+| 7 | 从量表选题引用与来源可追溯、快照保护 | FP-FOL-04-07 |</span>
+<span class="diff-add">+| 8 | 已发布问卷题目锁定与已有答卷题目保护 | FP-FOL-04-08 |</span>
+<span class="diff-add">+| 9 | 权限、数据范围、三级从属完整性与操作留痕 | FP-FOL-04-09 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.3 不负责的范围与跨模块依赖</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 相邻模块 | 该模块负责 | 与本模块的依赖关系与影响 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| 调查问卷管理（UC-FOL-03） | 维护 `record_template` 与题目关联 `record_template_relevance_problem` | 问卷草稿、已发布、停用三态决定题目能否增删改：已发布问卷的题目增删改由本模块入口触发时须按 FOL-03 状态规则拒绝（R-FOL-04-09）；题目列表只列所属问卷关联的题目 |</span>
+<span class="diff-add">+| 量表管理（UC-FOL-01、UC-FOL-02） | 维护量表题目与启用状态、量表评分题型 | 从量表选题（RH-07）后引用关系与快照无字段支撑（Q-08、Q-09）；量表题干、选项或分值改动后，已发布问卷的题目不得变化；量表题与问卷题共用 `record_problem` 一张表 |</span>
+<span class="diff-add">+| 随访计划与问卷（UC-FOL-05） | 维护随访计划与 `default_sheet` | 问卷发布后才接收答卷；题目改动对已生成随访计划的影响按 FOL-03 口径处理 |</span>
+<span class="diff-add">+| 随访记录与答卷（`record_write_content`、`record_follow_up`） | 生成并保存作答内容 | 已有作答是删除与修改题目的判定依据；`record_follow_up` 当前 0 行，`record_write_content` 69 行的作答内容无对应随访记录（Q-06） |</span>
+<span class="diff-add">+| 用户管理与角色权限（UC-SYS-01） | 账号与角色码值 | 角色码值 005000 患者、005111 家属、005222 护士、005888 管理员；`create_user_id`、`nurse_id` 记录护士 id |</span>
+<span class="diff-add">+| 登录认证与权限校验 | 会话校验、令牌鉴权、越权拦截 | 未登录跳转登录页、接口返回 401；跨科室与无权限角色返回 403 并写审计日志（SEC-FOL-04-01、SEC-FOL-04-02） |</span>
+<span class="diff-add">+| 操作日志（SYS-05） | 统一记录关键操作 | 题目新增、编辑、删除、排序、引用须留痕；无操作日志表，未上线时记待确认（Q-10） |</span>
+<span class="diff-add">+| 字典管理（SYS-04） | 维护 `data_dictionary` | 题型码值 008001、008002、008003 是否走字典待确认（Q-01）；库注释与需求称谓不一致 |</span>
+<span class="diff-add">+| 满意度调查问卷（FOL-09） | 满意度问卷的发放与统计 | 是否共用题目库列为待确认（Q-09） |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.4 术语与缩写</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 术语/缩写 | 完整含义 | 说明 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| SRS | 软件需求规格说明书 | 29 项 SRS 4.3.4 UC-FOL-04；SRS V1.0 4.2.2 FR-2.2（UC-BZ-004、UC-BZ-005）；5.1、5.2、7 |</span>
+<span class="diff-add">+| UC | 用例（Use Case） | UC-FOL-04 问卷题目管理；UC-FOL-02 量表题目管理；UC-FOL-03 调查问卷管理；UC-BZ-004、UC-BZ-005 为 FR-2.2 下子用例 |</span>
+<span class="diff-add">+| FR | 功能需求（Functional Requirement） | SRS V1.0 4.2.2 FR-2.2 |</span>
+<span class="diff-add">+| RH | 需求细化要点 | 第三节 RH-01～RH-08，沿用初稿编号以便追溯 |</span>
+<span class="diff-add">+| R | 业务规则 | 5.1 节 R-FOL-04-01～R-FOL-04-16 |</span>
+<span class="diff-add">+| EX | 异常与边界场景 | 5.2 节 EX-01～EX-13 |</span>
+<span class="diff-add">+| FP | 功能点 | 第二节 FP-FOL-04-01～FP-FOL-04-09 |</span>
+<span class="diff-add">+| AC | 验收标准 | 第八节 AC-FOL-04-01～AC-FOL-04-19 |</span>
+<span class="diff-add">+| NFR | 非功能需求 | 第七节 NFR-FOL-04-01～NFR-FOL-04-08 |</span>
+<span class="diff-add">+| Q | 待确认问题 | 第九节 Q-01～Q-10 |</span>
+<span class="diff-add">+| T-08 / T-09 | 测试视角问题单编号 | T-08 题型、选项下限与去重、是否必答、是否计分未定义；T-09 已有答卷后改删题影响与排序持久化未定义 |</span>
+<span class="diff-add">+| 补充口径版 | 《需求说明（补充口径版）》2.8 | 12/23 会议形成的暂定口径，终稿未定 |</span>
+<span class="diff-add">+| 调查项 / 调查选项 | 问卷题目与题目下的备选项 | 对应 `record_problem` 与 `record_option`；SRS 5.1 称调查项、调查选项，页面与本文统称题目、选项 |</span>
+<span class="diff-add">+| 题干 | 题目的问题描述 | 对应 `record_problem.description` |</span>
+<span class="diff-add">+| 三级从属 | 问卷—调查项—调查选项的从属关系 | SRS 5.2 要求保持三级从属完整性，下级记录随上级删除同步清理 |</span>
+<span class="diff-add">+| 排序持久化 | 题目顺序保存后刷新、重新登录仍保持 | 顺序字段为 `record_template_relevance_problem.seat`，按问卷生效，`record_problem` 无顺序列 |</span>
+<span class="diff-add">+| 快照 | 已发布问卷或已作答题目的题干与选项副本 | 库无快照或版本字段，编辑题干不得改变历史答卷内容（Q-09） |</span>
+<span class="diff-add">+| 逻辑删除 | 以删除标记列表示记录作废，记录仍保留在库中 | `record_problem`、`record_option` 无删除标记列（Q-07） |</span>
+<span class="diff-add">+| 判重 | 比较前去除首尾空格并统一半角后比较是否相同 | 用于选项文本去重（R-FOL-04-05） |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.5 数据现状基线（数据库设计说明，2026-12-21）</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 项目 | 现状 | 判定影响 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| 页面 | 可 demo；题目管理页与 FOL-03 组卷步骤共用，现场演示路径为“新增问卷→选题→保存→查询” | 页面类验收以现场演示体现；T-08、T-09 已并入 RH-01～RH-06 |</span>
+<span class="diff-add">+| 题目表 `record_problem` | 91 行；`id` bigint(20) unsigned PK、`description` varchar(255) NOT NULL（空字符串可写入）、`question_type` varchar(255) NOT NULL（注释“选择题 008001、简答题 008002、多选题 008003”）、`create_user_id` int(11) 可空、`create_time`、`update_user_id` int(11) 可空、`update_time`、`version` int(11) NOT NULL 默认 0 | 无分值列、无是否计分列、无是否必答列、无排序列、无删除标记列、无引用来源列、无快照列；题干无同问卷唯一约束；题目全局共享，一题可挂多问卷 |</span>
+<span class="diff-add">+| 选项表 `record_option` | 393 行；`id` bigint(20) PK、`description` varchar(255) NOT NULL、`bind_problem` bigint(20) NOT NULL、`score` int(11) 可空、`option_order` int(11) NOT NULL、`create_user_id`、`create_time`、`update_user_id`、`update_time`、`version` | 无同题选项文本唯一约束；选项随题目从属，删除题目须同步清理选项（R-FOL-04-13） |</span>
+<span class="diff-add">+| 题目关联表 `record_template_relevance_problem` | 85 行；`id` int(11) PK、`template_id` bigint(20) NOT NULL、`problem_id` bigint(20) NOT NULL、`nurse_id` int(11) NOT NULL、`seat` int(11) NOT NULL（问题位置）、`score` int(11) 可空（题目级分数） | 唯一顺序字段为 `seat`，按问卷生效；无时间戳列；无同一问卷同一题目的唯一约束；无删除标记列 |</span>
+<span class="diff-add">+| 填写内容表 `record_write_content` | 69 行；`bind_template`、`bind_problem`、`bind_option`（varchar(255)，选项 id 以“-”划分）、`content` | 已有作答的判定依据之一；`bind_option` 以字符串拼接存储，选项删除后的历史显示无快照支撑（Q-06） |</span>
+<span class="diff-add">+| 随访记录表 `record_follow_up` | 0 行 | 69 条填写内容无对应随访记录；答卷保护类用例需由开发在测试环境补齐关联数据方可验证（Q-06） |</span>
+<span class="diff-add">+| 引用与快照 | 库无引用来源列、无快照列、无版本快照表 | 从量表选题（RH-07）的引用关系与快照只能记需求缺口（Q-08、Q-09） |</span>
+<span class="diff-add">+| 外键与级联 | 无物理外键，删除无级联 | 三级从属完整性以下级表无孤儿行为判定依据（R-FOL-04-13） |</span>
+<span class="diff-add">+| 操作日志 | 无操作日志表；`create_user_id`、`update_user_id` 仅记录人，无操作流水 | 题目新增、编辑、删除、排序、引用的留痕无法验证，记待确认（Q-10） |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 二、功能点清单</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 功能点编号 | 功能点 | 说明 | 主要角色 | 优先级 | 关联规则 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|---|</span>
+<span class="diff-add">+| FP-FOL-04-01 | 题目列表展示 | 列该问卷关联的题目，展示题干、题型、选项数、顺序（可加是否必答、是否计分），按 `seat` 升序 | 科室负责人、医护人员 | 高 | R-FOL-04-01、R-FOL-04-02 | UC-FOL-04 基本事件流 2；RH-01 |</span>
+<span class="diff-add">+| FP-FOL-04-02 | 新增题目 | 录入题干、题型、选项并保存；题型必选，题干必填且不超 200 字，单选至少 2 个选项、多选至少 3 个 | 科室负责人、医护人员 | 高 | R-FOL-04-03、R-FOL-04-04、R-FOL-04-05 | UC-FOL-04 基本事件流 3、4；RH-02；RH-03 |</span>
+<span class="diff-add">+| FP-FOL-04-03 | 编辑题目 | 草稿问卷内改题干、题型、选项保存并回显；已发布问卷锁定 | 科室负责人、医护人员 | 高 | R-FOL-04-03、R-FOL-04-05、R-FOL-04-06、R-FOL-04-09 | RH-06 |</span>
+<span class="diff-add">+| FP-FOL-04-04 | 删除题目 | 从问卷删除题目解除本问卷关联；已有作答的题目禁止删除；同步清理选项 | 科室负责人、医护人员 | 高 | R-FOL-04-10、R-FOL-04-11、R-FOL-04-13 | RH-06；RH-08 |</span>
+<span class="diff-add">+| FP-FOL-04-05 | 题目排序 | 上移、下移或拖拽调整顺序，保存后持久化；重复序号顺延，删除后序号连续 | 科室负责人、医护人员 | 高 | R-FOL-04-07、R-FOL-04-08 | UC-FOL-04 备选事件流 A1；RH-05 |</span>
+<span class="diff-add">+| FP-FOL-04-06 | 计分与分值 | 问卷题默认不计分，分值默认 0；计分题分值挂选项级，整数且不小于 0 | 科室负责人、医护人员 | 中 | R-FOL-04-06 | RH-04；T-08 |</span>
+<span class="diff-add">+| FP-FOL-04-07 | 从量表选题引用 | 从量表选题引用到问卷，来源可追溯；已发布问卷题干与选项不随量表改动 | 科室负责人、医护人员 | 中 | R-FOL-04-12 | RH-07 |</span>
+<span class="diff-add">+| FP-FOL-04-08 | 发布态锁定与答卷保护 | 已发布问卷增删改题被拒并提示先停用；已有作答的题目删除被拒，改题干不改历史答卷 | 系统 | 高 | R-FOL-04-09、R-FOL-04-11 | RH-06；T-09 |</span>
+<span class="diff-add">+| FP-FOL-04-09 | 权限、数据范围与留痕 | 科室负责人与医护人员可操作；患者、家属与跨科室拒绝；三级从属完整；关键操作留痕 | 系统、科室负责人 | 高 | R-FOL-04-13、R-FOL-04-14、R-FOL-04-15、R-FOL-04-16 | SRS 5.2；RH-08 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 三、需求细化要点（RH-01～RH-08）</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+&gt; 本节保留初稿 RH-01～RH-08 的细化要点与判定口径，仅统一版本称谓并补 Q 编号引用。</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> | 细化编号 | 依据条款 | 需求原文要点 | 现状与问题 | 细化后的判定口径 |</span>
+<span class="diff-ctx"> |---|---|---|---|---|</span>
+<span class="diff-del">-| RH-01 | UC-FOL-04 基本事件流 2；SRS 5.1 | 系统展示题目列表；调查项含 是否记分、题型、顺序 | `record_problem` 91 行（`description`、`question_type`，无分值、必答、排序列）；顺序在 `record_template_relevance_problem.seat`（按问卷），该表 85 行、无时间戳列；题目全局共享，一题可挂多问卷 | 列表展示 题干、题型、选项数、顺序（可含是否必答、是否计分）；列表为该问卷关联的题目（关联表联查题目表）按 `seat` 升序；题型显示中文标签（单选/多选/简答 等），不显示 008001 等码值；题目数等于关联题目数并与 FOL-03 列表一致；一题被多问卷引用时，在问卷内改题干是否影响他卷列为待确认 |</span>
+<span class="diff-del">-| RH-02 | UC-FOL-04 基本事件流 3、4；异常事件流 E1；12/23 完善版 2.8 | 填写题干、题型、选项，提交保存；必填题干为空提示错误；题干不超过 200 字 | `description varchar(255)` NOT NULL 不拦空字符串（空串可写入）；无“同问卷题干唯一”约束；库容 255 与口径 200 不一致 | 题干必填：空、纯空格保存被拦截并提示“题干不能为空”，不写库、不报数据库错；题干超 200 字拦截；题型必选；新增保存后列表新增 1 行，题干、题型与填写一致，顺序排在末位 |</span>
+<span class="diff-del">-| RH-03 | FR-2.2 UC-BZ-005；SRS 5.2；12/23 完善版 2.8 | 新增题目填写选项；仅单选与多选类型的调查项才配置调查选项；单选至少 2 个、多选至少 3 个，选项文本不可重复 | `record_problem.question_type` 仅三码：008001 选择题、008002 简答题、008003 多选题；“选择/单选”“简答/填空/文本”“评分”称谓不一；`record_option`（`description`、`bind_problem`、`score`、`option_order`）无唯一约束 | 题型清单与码值映射待产品确认（建议 008001=单选、008002=简答/文本、008003=多选，评分型无对应码值）；单选不足 2 个、多选不足 3 个选项拦截并提示；选项文本不可为空、不可重复（去前后空格后比较）拦截；简答/文本题不配选项、页面不出现选项录入区；选项顺序按 `option_order` 保存后回显一致；非法保存不写库、不残留半条选项 |</span>
+<span class="diff-del">-| RH-04 | FR-2.2；SRS 5.1；12/23 完善版 2.8；T-08 | 调查项分记分项与不计分项；调查项含“是否记分”；完善版暂定问卷题默认不计分 | `record_problem` 无“是否记分/分值”列；分值证据只有 `record_option.score`（可空）与 `record_template_relevance_problem.score`（可空，题目级）；需求两套口径：FR-2.2 调查项记分/不计分，完善版问卷题默认不计分 | 问卷题默认不计分：分值默认 0 或不出现分值输入框，保存后选项分值空或 0；若启用计分须产品给出分值来源与汇总规则，未确认前出现必填分值或总分统计按待确认处理；若计分，分值挂选项级、整数（负值、小数拦截），不计分题分值恒 0；同问卷内记分项与不计分项可并存，总分仅累加记分项（待确认） |</span>
+<span class="diff-del">-| RH-05 | UC-FOL-04 备选事件流 A1；FR-2.2 UC-BZ-003；T-09 | 支持题目排序；为问卷添加调查项并设置顺序；完善版：顺序按序号持久化 | 唯一顺序字段为 `record_template_relevance_problem.seat`（问卷-题目关联），`record_problem` 无顺序列，排序实为按问卷 | 上移/下移（或拖拽）调整并保存后，刷新页面、重新登录顺序保持；排序只作用于当前问卷，同一题目在其他问卷中的顺序不变；重复序号保存后按页面展示顺序顺延，不出现跳号或两题同序；删除中间题目后剩余题目顺序连续 |</span>
+<span class="diff-del">-| RH-06 | UC-FOL-04 备选事件流 A1；12/23 完善版 2.8；T-09 | 支持题目编辑、删除；完善版：问卷已发布后增删改题提示先停用；已有答卷的问卷题目删除禁止，历史答卷按快照保留 | 无快照或版本字段；`record_write_content` 69 行（`bind_problem`、`bind_option` 以“-”分隔选项 id、`content`），而 `record_follow_up` 0 行，现有填写内容无对应随访记录；题目共享，删除题目的影响范围未界定 | 草稿问卷可编辑题干、题型、选项并保存回显；已发布问卷增删改题被拒并提示先停用（与 FOL-03 RH-04 联动）；从问卷删除题目仅解除本问卷关联，题库原题与其他问卷不受影响（或按产品确认为逻辑删除）；存在作答内容（`record_write_content`）的题目禁止删除并提示，历史答卷可查看；编辑被作答过的题目文本不得改变历史答卷内容（快照），否则判不通过 |</span>
+<span class="diff-del">-| RH-07 | 12/23 完善版 2.8；FR-2.2；SRS 5.2 | 支持从量表（FOL-01/02）选题引用，存引用关系与作答快照，量表后续改动不影响已发布问卷 | 库无引用来源字段、无快照字段；`record_problem` 未区分量表题与问卷题；29 项中量表题目（FOL-02）题型含量表评分，与问卷题不同 | 从量表选题后问卷内可调整顺序；量表修改题干、选项或分值后，已发布问卷的题干与选项不变（快照）；草稿问卷是否同步暂按“不同步”待确认；引用题在问卷内可识别来源（标记或不计分规则）待确认；引用关系须可追溯，无字段支撑记需求缺口 |</span>
+<span class="diff-del">-| RH-08 | SRS 5.2 三级从属完整性；SRS 7 问卷/调查项/调查选项；SRS 5.2 留痕 | 问卷—调查项—调查选项保持三级从属完整性；关键操作留痕 | `record_problem` 91、关联 85、选项 393、填写内容 69、随访记录 0；无物理外键，删除无级联；现存填写内容为无主数据；无操作日志表 | 删除问卷、题目或选项时须同步清理下级关联（选项随题目、关联随问卷），以下级表无孤儿行为准；91 与 85 的差值（按一题一卷一条关联估算约 6 题未被任何问卷引用）属正常，不判缺陷；“已有答卷”判定口径待确认，以 `record_write_content` 是否存在为据时，需先由开发补齐随访记录关联数据或导入演示答卷；新增、编辑、删除、排序须留痕，日志模块未上线记待确认 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 前置条件</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 科室负责人或医护人员账号已登录且具备问卷管理权限；另备跨科室账号 1 个。</span>
+<span class="diff-add">+| RH-01 | UC-FOL-04 基本事件流 2；SRS 5.1 | 系统展示题目列表；调查项含 是否记分、题型、顺序 | `record_problem` 91 行（`description`、`question_type`，无分值、必答、排序列）；顺序在 `record_template_relevance_problem.seat`（按问卷），该表 85 行、无时间戳列；题目全局共享，一题可挂多问卷 | 列表展示 题干、题型、选项数、顺序（可含是否必答、是否计分）；列表为该问卷关联的题目（关联表联查题目表）按 `seat` 升序；题型显示中文标签（单选、多选、简答，映射见 Q-01），不显示 008001 数字码值；题目数等于关联题目数并与 FOL-03 列表一致；一题被多问卷引用时，在问卷内改题干是否影响他卷列为待确认（Q-07） |</span>
+<span class="diff-add">+| RH-02 | UC-FOL-04 基本事件流 3、4；异常事件流 E1；12/23 补充口径版 2.8 | 填写题干、题型、选项，提交保存；必填题干为空提示错误；题干不超过 200 字 | `description varchar(255)` NOT NULL 不拦空字符串（空串可写入）；无“同问卷题干唯一”约束；库容 255 与口径 200 不一致 | 题干必填：空、纯空格保存被拦截并提示“题干不能为空”，不写库、不报数据库错；题干超 200 字拦截；题型必选；新增保存后列表新增 1 行，题干、题型与填写一致，顺序排在末位 |</span>
+<span class="diff-add">+| RH-03 | FR-2.2 UC-BZ-005；SRS 5.2；12/23 补充口径版 2.8 | 新增题目填写选项；仅单选与多选类型的调查项才配置调查选项；单选至少 2 个、多选至少 3 个，选项文本不可重复 | `record_problem.question_type` 仅三码：008001 选择题、008002 简答题、008003 多选题；“选择/单选”“简答/填空/文本”“评分”称谓不一；`record_option`（`description`、`bind_problem`、`score`、`option_order`）无唯一约束 | 题型清单与码值映射待产品确认（建议 008001=单选、008002=简答/文本、008003=多选，评分型无对应码值，Q-01）；单选不足 2 个、多选不足 3 个选项拦截并提示；选项文本不可为空、不可重复（去前后空格后比较）拦截；简答/文本题不配选项、页面不出现选项录入区；选项顺序按 `option_order` 保存后回显一致；非法保存不写库、不残留半条选项 |</span>
+<span class="diff-add">+| RH-04 | FR-2.2；SRS 5.1；12/23 补充口径版 2.8；T-08 | 调查项分记分项与不计分项；调查项含“是否记分”；补充口径版暂定问卷题默认不计分 | `record_problem` 无“是否记分/分值”列；分值证据只有 `record_option.score`（可空）与 `record_template_relevance_problem.score`（可空，题目级）；需求两套口径：FR-2.2 调查项记分/不计分，补充口径版问卷题默认不计分 | 问卷题默认不计分：分值默认 0 或不出现分值输入框，保存后选项分值空或 0；若启用计分须产品给出分值来源与汇总规则，未确认前出现必填分值或总分统计按待确认处理；若计分，分值挂选项级、整数（负值、小数拦截），不计分题分值恒 0；同问卷内记分项与不计分项可并存，总分仅累加记分项（待确认 Q-04） |</span>
+<span class="diff-add">+| RH-05 | UC-FOL-04 备选事件流 A1；FR-2.2 UC-BZ-003；T-09 | 支持题目排序；为问卷添加调查项并设置顺序；补充口径版：顺序按序号持久化 | 唯一顺序字段为 `record_template_relevance_problem.seat`（问卷-题目关联），`record_problem` 无顺序列，排序实为按问卷 | 上移/下移（或拖拽）调整并保存后，刷新页面、重新登录顺序保持；排序只作用于当前问卷，同一题目在其他问卷中的顺序不变；重复序号保存后按页面展示顺序顺延，不出现跳号或两题同序；删除中间题目后剩余题目顺序连续 |</span>
+<span class="diff-add">+| RH-06 | UC-FOL-04 备选事件流 A1；12/23 补充口径版 2.8；T-09 | 支持题目编辑、删除；补充口径版：问卷已发布后增删改题提示先停用；已有答卷的问卷题目删除禁止，历史答卷按快照保留 | 无快照或版本字段；`record_write_content` 69 行（`bind_problem`、`bind_option` 以“-”分隔选项 id、`content`），而 `record_follow_up` 0 行，现有填写内容无对应随访记录；题目共享，删除题目的影响范围未界定 | 草稿问卷可编辑题干、题型、选项并保存回显；已发布问卷增删改题被拒并提示先停用（与 FOL-03 联动）；从问卷删除题目仅解除本问卷关联，题库原题与其他问卷不受影响（或按产品确认为逻辑删除）；存在作答内容（`record_write_content`）的题目禁止删除并提示，历史答卷可查看；编辑被作答过的题目文本不得改变历史答卷内容（快照），否则判不通过 |</span>
+<span class="diff-add">+| RH-07 | 12/23 补充口径版 2.8；FR-2.2；SRS 5.2 | 支持从量表（FOL-01/02）选题引用，存引用关系与作答快照，量表后续改动不影响已发布问卷 | 库无引用来源字段、无快照字段；`record_problem` 未区分量表题与问卷题；29 项中量表题目（FOL-02）题型含量表评分，与问卷题不同 | 从量表选题后问卷内可调整顺序；量表修改题干、选项或分值后，已发布问卷的题干与选项不变（快照）；草稿问卷是否同步暂按“不同步”待确认（Q-09）；引用题在问卷内可识别来源（标记或不计分规则）待确认；引用关系须可追溯，无字段支撑记需求缺口（Q-08） |</span>
+<span class="diff-add">+| RH-08 | SRS 5.2 三级从属完整性；SRS 7 问卷/调查项/调查选项；SRS 5.2 留痕 | 问卷—调查项—调查选项保持三级从属完整性；关键操作留痕 | `record_problem` 91、关联 85、选项 393、填写内容 69、随访记录 0；无物理外键，删除无级联；现存填写内容为无主数据；无操作日志表 | 删除问卷、题目或选项时须同步清理下级关联（选项随题目、关联随问卷），以下级表无孤儿行为准；91 与 85 的差值（按一题一卷一条关联估算约 6 题未被任何问卷引用）属正常，不判缺陷；“已有答卷”判定口径待确认，以 `record_write_content` 是否存在为据时，需先由开发在测试环境补齐随访记录关联数据（Q-06）；新增、编辑、删除、排序须留痕，日志模块未上线记待确认（Q-10） |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 四、字段与校验规则</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+&gt; 说明：字段名与长度取自《数据库设计说明》（stoma 库，2026-12-21）`record_problem`、`record_option`、`record_template_relevance_problem`；标注 `[待确认]` 的口径按 Q 编号对应第九节。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 字段 | 必填 | 类型/长度 | 校验规则 | 默认值 / 来源 | 对应规则 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 题目标识 `record_problem.id` | 系统维护 | bigint(20) unsigned，主键 | 编辑、删除、排序寻址依据；不可修改 | 自增 | R-FOL-04-01 |</span>
+<span class="diff-add">+| 题干 `record_problem.description` | 必填 | varchar(255)，NOT NULL | 去除首尾空格后非空；长度 1～200 字符；空、纯空格、201 字符均拦截；不设同问卷唯一约束（是否同问卷唯一待确认 Q-02） | 页面输入，无默认值 | R-FOL-04-03 |</span>
+<span class="diff-add">+| 题型 `record_problem.question_type` | 必填 | varchar(255)，NOT NULL | 仅限 008001、008002、008003 三种码值，其余为非法输入；不选提交拦截；页面显示中文标签（映射待确认 Q-01） | 页面下拉，无默认值 | R-FOL-04-04 |</span>
+<span class="diff-add">+| 选项文本 `record_option.description` | 单选、多选必填 | varchar(255)，NOT NULL | 去除首尾空格后非空；长度 1～200 字符；同一题目下不可重复（去除首尾空格、统一半角后比较，不区分大小写）；简答题不写入 | 页面输入 | R-FOL-04-05 |</span>
+<span class="diff-add">+| 选项归属 `record_option.bind_problem` | 系统维护 | bigint(20)，NOT NULL | 写入所属题目标识；删除题目时同步清理 | 当前题目标识 | R-FOL-04-13 |</span>
+<span class="diff-add">+| 选项顺序 `record_option.option_order` | 系统维护 | int(11)，NOT NULL | 正整数，同一题目内从 1 连续编号；按 `option_order` 升序回显 | 按录入顺序生成 | R-FOL-04-05 |</span>
+<span class="diff-add">+| 选项分值 `record_option.score` | 选填 | int(11)，可空 | 大于等于 0 的整数；负值、小数、非数值拦截；不计分题留空或 0 [待确认 Q-04] | 空或 0 | R-FOL-04-06 |</span>
+<span class="diff-add">+| 是否计分（无库列） | 选填 | 建议新增 tinyint(1) 列 [待确认 Q-04] | 默认不计分；不计分题分值恒 0；是否必答另记（无库列，Q-03） | 0 | R-FOL-04-06 |</span>
+<span class="diff-add">+| 题目顺序 `record_template_relevance_problem.seat` | 排序时写入 | int(11)，NOT NULL | 正整数，同一问卷内从 1 连续编号；重复序号保存后按页面展示顺序顺延；删除题目后重排为连续序号 | 新增题目排在末位 | R-FOL-04-07、R-FOL-04-08 |</span>
+<span class="diff-add">+| 题目分值 `record_template_relevance_problem.score` | 选填 | int(11)，可空 | 大于等于 0 的整数；留空允许 | 空 | R-FOL-04-06 |</span>
+<span class="diff-add">+| 关联问卷 `record_template_relevance_problem.template_id` | 系统维护 | bigint(20)，NOT NULL | 写入当前问卷标识；同一问卷同一题目不得重复关联 | 当前问卷标识 | R-FOL-04-10 |</span>
+<span class="diff-add">+| 关联操作人 `record_template_relevance_problem.nurse_id` | 系统维护 | int(11)，NOT NULL | 写入当前操作人账号 id | 当前登录账号 | R-FOL-04-16 |</span>
+<span class="diff-add">+| 创建者 `record_problem.create_user_id` | 系统维护 | int(11)，可空（护士 id） | 新建时写入当前操作人账号 id | 当前登录账号 | R-FOL-04-16 |</span>
+<span class="diff-add">+| 创建时间 `record_problem.create_time` | 系统维护 | datetime，默认当前时间 | 写入服务器时间 | 服务器时间 | R-FOL-04-01 |</span>
+<span class="diff-add">+| 修改者 `record_problem.update_user_id` | 系统维护 | int(11)，可空 | 每次编辑、删除、排序写入当前操作人 | 当前登录账号 | R-FOL-04-16 |</span>
+<span class="diff-add">+| 修改时间 `record_problem.update_time` | 系统维护 | datetime，默认当前时间 | 每次编辑、删除、排序更新为服务器时间 | 服务器时间 | R-FOL-04-16 |</span>
+<span class="diff-add">+| 版本号 `record_problem.version` | 系统维护 | int(11)，NOT NULL，默认 0 | 每次保存加 1；编辑提交携带旧版本号时提示数据已变更并拒绝覆盖 | 0 | R-FOL-04-15 |</span>
+<span class="diff-add">+| 删除标记（建议新增） | 系统维护 | 建议新增 tinyint(1)，默认 0 [待确认 Q-07] | 逻辑删除置 1；题目列表与选题候选过滤已删除题目；库表当前无该列 | 0 | R-FOL-04-14 |</span>
+<span class="diff-add">+| 引用来源（建议新增） | 系统维护 | 建议新增 varchar(32) 或来源标识列 [待确认 Q-08] | 标识 问卷自建、量表引用 两种来源；库表当前无该列 | 问卷自建 | R-FOL-04-12 |</span>
+<span class="diff-add">+| 分页参数 `pageNo` / `pageSize` | 选填 | 整数，默认 1 / 10，上限 100 | 正整数；小于 1 按 1 处理；超过 100 按 100 处理 | 1 / 10 | R-FOL-04-02 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 五、业务规则与异常处理</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 5.1 业务规则清单</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 规则编号 | 规则名称 | 规则描述 | 关联功能点 | 关联异常 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| R-FOL-04-01 | 列表展示与中文标签 | 列表展示 题干、题型、选项数、顺序（可含是否必答、是否计分）；题型显示中文标签（单选、多选、简答 按 Q-01 映射），不显示 008001 等数字码值；只列该问卷关联的题目按 `seat` 升序；题目数等于关联行数并与 FOL-03 列表一致 | FP-FOL-04-01 | EX-13 | UC-FOL-04 基本事件流 2；RH-01 |</span>
+<span class="diff-add">+| R-FOL-04-02 | 统计口径与分页 | 选项数等于 `record_option` 中 `bind_problem` 为该题的行数，简答题显示 0 或“—”；每页默认 10 条、上限 100 条，超过按 100 条返回，小于 1 按 1 处理；不设冗余统计列 | FP-FOL-04-01 | EX-13 | RH-01；评审整改 |</span>
+<span class="diff-add">+| R-FOL-04-03 | 题干必填与长度 | 题干去除首尾空格后 1～200 字符；空、纯空格、201 字符均拦截并逐项提示，不写库、不报数据库错误；不设同问卷题干唯一约束（是否唯一待确认 Q-02） | FP-FOL-04-02、FP-FOL-04-03 | EX-01、EX-02 | RH-02；评审整改 |</span>
+<span class="diff-add">+| R-FOL-04-04 | 题型必选与码值映射 | 题型必选，仅限 008001、008002、008003 三种码值，其余为非法输入；不选或码值外取值拦截；题型与页码值映射按 Q-01 确认结果判定 | FP-FOL-04-02 | EX-01、EX-04 | RH-03；评审核对 |</span>
+<span class="diff-add">+| R-FOL-04-05 | 选项配置规则 | 仅单选与多选配置选项：单选至少 2 个、多选至少 3 个，不足拦截；选项文本去除首尾空格后非空，长度 1～200 字符；同一题目下选项文本不可重复（统一半角后比较，不区分大小写）；简答题不出现选项录入区、不写入选项；非法保存不写库、不残留半条选项 | FP-FOL-04-02、FP-FOL-04-03 | EX-02、EX-03、EX-05 | RH-03；T-08 |</span>
+<span class="diff-add">+| R-FOL-04-06 | 计分与分值 | 问卷题默认不计分：分值默认 0 或不出现分值输入框，保存后选项分值为空或 0；计分题分值挂选项级，大于等于 0 的整数，负值、小数、非数值拦截；不计分题分值恒 0；同问卷内计分项与不计分项可并存，总分汇总口径待确认（Q-04） | FP-FOL-04-02、FP-FOL-04-03、FP-FOL-04-06 | EX-10 | RH-04；T-08 |</span>
+<span class="diff-add">+| R-FOL-04-07 | 排序持久化 | 上移、下移或拖拽调整顺序并保存后，刷新页面、重新登录顺序保持；排序只作用于当前问卷，同一题目在其他问卷中的顺序不变；保存后按 `seat` 升序回显 | FP-FOL-04-05 | EX-09 | UC-FOL-04 备选事件流 A1；RH-05；T-09 |</span>
+<span class="diff-add">+| R-FOL-04-08 | 序号顺延与连续 | 同一问卷内 `seat` 从 1 连续编号；重复序号保存后按页面展示顺序顺延，不出现两题同序；删除中间题目后剩余题目重排为连续序号，不跳号 | FP-FOL-04-05 | EX-09 | RH-05；T-09 |</span>
+<span class="diff-add">+| R-FOL-04-09 | 已发布问卷题目锁定 | 已发布问卷新增、删除、编辑题目均被拒并提示先停用，题目不变；由 FOL-04 入口对已发布问卷触发同样拒绝；草稿问卷可编辑、可删除 | FP-FOL-04-03、FP-FOL-04-08 | EX-06 | RH-06；FOL-03 联动 |</span>
+<span class="diff-add">+| R-FOL-04-10 | 删除策略与关联影响 | 从问卷删除题目默认仅解除本问卷关联（删除 `record_template_relevance_problem` 对应行），题库原题、其他问卷关联与历史答卷不受影响；是否改为题目逻辑删除待确认（Q-07）；删除后本问卷题目顺序重排（R-FOL-04-08） | FP-FOL-04-04 | EX-11 | RH-06；评审整改 |</span>
+<span class="diff-add">+| R-FOL-04-11 | 已有答卷保护与快照 | 存在作答内容（`record_write_content` 中 `bind_problem` 为该题）的题目禁止删除并提示；编辑被作答过的题目题干、选项后，历史答卷显示的内容不变（快照），否则判不通过；`record_follow_up` 为 0 行时该项记“未验证/需补数据” | FP-FOL-04-04、FP-FOL-04-08 | EX-07 | RH-06；T-09 |</span>
+<span class="diff-add">+| R-FOL-04-12 | 量表引用与来源可追溯 | 支持从量表选题引用 1 道及以上题目到当前问卷，引用后可在问卷内调整顺序；量表改动题干、选项或分值后已发布问卷的题干与选项不变（快照）；草稿问卷是否同步按 Q-09 确认口径判定；引用来源须可追溯，无字段支撑记需求缺口（Q-08） | FP-FOL-04-07 | EX-08 | RH-07；补充口径版 2.8 |</span>
+<span class="diff-add">+| R-FOL-04-13 | 三级从属完整性 | 问卷、题目、选项保持三级从属：删除选项随题目同步清理；删除题目时其选项同步清理或随题目作废；删除问卷时题目关联行同步作废；以下级表无孤儿行为准；无物理外键时以应用层清理结果核对 | FP-FOL-04-09 | EX-12 | RH-08；SRS 5.2 |</span>
+<span class="diff-add">+| R-FOL-04-14 | 逻辑删除与删除标记 | 删除题目或选项采用逻辑删除，建议为 `record_problem`、`record_option` 增补 `is_deleted tinyint(1)` 列（Q-07）；库表当前无该列时以开发确认的替代方案为准；已删除题目不出现在列表与选题候选中；删除后题干允许再次录入（不设全系统全局唯一约束） | FP-FOL-04-04、FP-FOL-04-09 | EX-12 | 评审整改 F08 |</span>
+<span class="diff-add">+| R-FOL-04-15 | 并发与重复提交 | 两账号同时编辑同一题目，后保存者携带旧版本号时提示“数据已被他人修改，请刷新后重试”并拒绝覆盖；5 秒内连续点击保存 2 次只生效 1 次；并发口径以先保存者为准 | FP-FOL-04-09 | EX-13 | 评审整改 |</span>
+<span class="diff-add">+| R-FOL-04-16 | 权限、数据范围与留痕 | 科室负责人与医护人员可新增、编辑、删除、排序、引用本科室问卷的题目；患者（005000）与家属（005111）不可见入口，直接调接口返回 403；跨科室账号访问或编辑返回 403 并写审计日志；未登录返回 401；新增、编辑、删除、排序、引用须写操作日志（操作人、时间、对象、动作），无操作日志表时记待确认（Q-10） | FP-FOL-04-09 | EX-13 | SRS 5.2、7.2；RH-08 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 5.2 异常与边界</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 异常编号 | 异常类别 | 触发条件 | 系统处理 | 提示文案 | 关联规则 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| EX-01 | 必填为空 | 题干留空或纯空格提交；题型未选；登录账号被停用后操作 | 逐项字段级提示必填并阻止保存，不报数据库错误 | 「题干不能为空」「请选择题型」 | R-FOL-04-03、R-FOL-04-04 |</span>
+<span class="diff-add">+| EX-02 | 格式非法 / 超长 | 题干 201 个字符；选项文本留空；选项文本 201 个字符 | 阻止保存并提示长度或非空要求，不写库 | 「题干不能超过 200 个字符」「选项内容不能为空」「选项内容不能超过 200 个字符」 | R-FOL-04-03、R-FOL-04-05 |</span>
+<span class="diff-add">+| EX-03 | 选项文本重复 | 单选配置 2 个相同文本的选项；其中一个文本带首尾空格或全半角差异 | 判重并拦截，提示重复，不写库 | 「选项内容不能重复」 | R-FOL-04-05 |</span>
+<span class="diff-add">+| EX-04 | 题型码值非法 | 通过接口提交 008001、008002、008003 之外的题型码值 | 服务端拒绝保存并提示题型无效 | 「请选择有效的题型」 | R-FOL-04-04 |</span>
+<span class="diff-add">+| EX-05 | 选项数不足下限 / 简答题配选项 | 单选 0～1 个选项；多选 0～2 个选项；简答题提交选项 | 不足下限拦截并提示；简答题页面不出现选项录入区，提交选项被拒 | 「单选题至少需要 2 个选项」「多选题至少需要 3 个选项」「简答题无需配置选项」 | R-FOL-04-05 |</span>
+<span class="diff-add">+| EX-06 | 已发布态非法操作 | 对已发布问卷的题目点编辑、删除、新增并保存 | 拒绝并提示先停用，题目不变 | 「问卷已发布，请先停用后再修改题目」 | R-FOL-04-09 |</span>
+<span class="diff-add">+| EX-07 | 已有答卷题目删除或改题干 | 对存在作答内容的题目点删除；修改该题题干或选项保存 | 删除被拒并提示；修改保存成功但历史答卷显示不变 | 「该题已有作答记录，不允许删除」 | R-FOL-04-11 |</span>
+<span class="diff-add">+| EX-08 | 依赖量表题不存在 | 从量表选题时该量表题已删除或已停用；保存时引用题目已不存在 | 拒绝保存并提示重新选择；引用不存在的题目判为缺陷 | 「所选题目不存在，请重新选择」 | R-FOL-04-12 |</span>
+<span class="diff-add">+| EX-09 | 排序序号重复或跳号 | 同一问卷两题序号相同后保存；删除中间题目后序号跳号 | 保存后按页面展示顺序顺延为连续序号，不出现两题同序 | 无 | R-FOL-04-07、R-FOL-04-08 |</span>
+<span class="diff-add">+| EX-10 | 分值非法 | 分值填 -1、2.5、abc；不计分题填非 0 分值 | 拦截并提示分值要求，不写库 | 「分值须为大于等于 0 的整数」 | R-FOL-04-06 |</span>
+<span class="diff-add">+| EX-11 | 同一题被多问卷引用 | 问卷 A 内删除或修改被问卷 B 引用的题目 | 删除仅解除问卷 A 关联，问卷 B 不受影响；改题干对问卷 B 的影响按 Q-07 确认口径判定，未确认时记待确认 | 无 | R-FOL-04-10 |</span>
+<span class="diff-add">+| EX-12 | 三级从属残留与删除边界 | 删除题目后 `record_option` 残留；删除问卷后关联表残留；删除确认框点取消 | 残留孤儿行判数据问题并在报告注明；取消后不删除；91 与 85 的差值属未被引用题目不判缺陷 | 「确认删除该题目？」 | R-FOL-04-13、R-FOL-04-14 |</span>
+<span class="diff-add">+| EX-13 | 无权限 / 越权 / 重复提交 | 未登录访问题目页或接口；跨科室账号、患者或家属账号访问；5 秒内连续提交 2 次；并发编辑版本冲突 | 未登录跳转登录页、接口返回 401；越权返回 403 并写审计日志，不展示任何题目内容；重复提交只生效 1 次；版本冲突提示刷新 | 「无权访问该问卷」「数据已被他人修改，请刷新后重试」 | R-FOL-04-15、R-FOL-04-16 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 5.3 状态流转（问卷状态、题目与选项、账号状态）</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 状态 | 状态码或判定依据 | 进入条件 | 可执行迁移 | 迁移触发 | 生效时点 | 迁移后行为 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 问卷草稿 | `record_template.status` 与草稿码值映射待确认（Q-03，见 FOL-03） | 新建问卷保存 | 草稿 → 已发布；草稿 → 已删除 | FOL-03 点击发布；FOL-03 删除并确认 | 保存后即时生效 | 题目可新增、编辑、删除、排序；可保存多选题与简答题 |</span>
+<span class="diff-add">+| 问卷已发布 | 同上（Q-03） | 问卷至少 1 题且点击发布成功 | 已发布 → 停用 | FOL-03 点击停用 | 保存后即时生效 | 题目锁定：新增、编辑、删除均被拒并提示先停用（R-FOL-04-09）；历史答卷按快照保留 |</span>
+<span class="diff-add">+| 问卷停用 | `record_template.status=0` | 已发布问卷点击停用 | 停用 → 已发布（是否允许待确认 Q-03） | FOL-03 点击发布或启用 | 保存后即时生效 | 不再接收新答卷；题目改动按 FOL-03 停用态口径判定 |</span>
+<span class="diff-add">+| 题目有效 | `record_problem` 存在且未逻辑删除 | 新增题目保存或由量表引用成功 | 有效 → 已删除（逻辑删除，Q-07） | 从未被作答的题目点删除并确认 | 删除后即时生效 | 不出现在本问卷题目列表与选题候选；题库原题与其他问卷关联保留（R-FOL-04-10） |</span>
+<span class="diff-add">+| 题目已删除 | 建议增补的 `is_deleted=1`（Q-07） | 从未被作答的题目点删除并确认 | 无 | 无 | 删除后即时生效 | 不从属任何问卷；已删除题目不再参与统计；同题干可再次录入 |</span>
+<span class="diff-add">+| 选项有效 / 已删除 | 随题目；建议增补 `is_deleted`（Q-07） | 随题目保存或删除 | 有效 ↔ 已删除 | 题目删除或选项删除 | 即时生效 | 已删除选项不参与选项数统计与答案提交 |</span>
+<span class="diff-add">+| 账号启用 / 停用 | `base_user_info.status` 1 / 0 | 管理员启用或停用 | 启用 ↔ 停用 | 用户在用户管理执行停用或启用并二次确认 | 保存后立即生效 | 停用后不能登录、已有会话失效；其创建的题目与留痕保留 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+说明：`record_template.status` 仅 1 启用、0 停用，问卷草稿与已发布的落库方案见 FOL-03 Q-03；`record_problem`、`record_option` 无状态与删除标记列，题目逻辑删除落库方案待开发确认（Q-07），未确认前状态类用例按本文口径记录实际现象，不直接判缺陷。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 六、权限与数据范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 6.1 角色×操作矩阵</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 角色 | 查看题目列表 | 新增 / 编辑题目 | 删除题目 | 排序 | 从量表选题 | 数据范围 | 依据 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 科室负责人（码值待确认 Q-03） | 允许 | 允许 | 允许 | 允许 | 允许 | 本科室问卷的题目 | UC-FOL-04 参与者；RH-08 |</span>
+<span class="diff-add">+| 医护人员（005222） | 允许 | 允许 | 允许 | 允许 | 允许 | 本人创建或本科室问卷的题目（待确认 Q-03） | RH-08 |</span>
+<span class="diff-add">+| 跨科室账号 | 不允许 | 不允许 | 不允许 | 不允许 | 不允许 | 不适用（返回 403 并写日志） | R-FOL-04-16 |</span>
+<span class="diff-add">+| 患者（005000）、家属（005111） | 不允许 | 不允许 | 不允许 | 不允许 | 不允许 | 管理端无入口；直接调接口返回 403 | R-FOL-04-16 |</span>
+<span class="diff-add">+| 系统管理员（005888） | 待确认（Q-03） | 待确认（Q-03） | 待确认（Q-03） | 待确认（Q-03） | 待确认（Q-03） | 若确认可访问，限管理端配置的医院 | 角色码值 |</span>
+<span class="diff-add">+| 未登录 / 会话过期 | 拒绝（401） | 拒绝（401） | 拒绝（401） | 拒绝（401） | 拒绝（401） | 不适用 | SEC-FOL-04-01 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 6.2 安全要求</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 安全要求 | 验证方式 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| SEC-FOL-04-01 | 未登录访问题目管理页与新增、编辑、删除、排序、引用接口：页面跳转登录页，接口返回 401 | 清除会话后逐项访问，核对跳转与状态码 |</span>
+<span class="diff-add">+| SEC-FOL-04-02 | 越权：跨科室账号、患者或家属账号直接访问题目管理页或提交题目保存请求，返回 403 并写审计日志（操作人、时间、问卷标识、结果），不展示任何题目内容 | 用跨科室账号与患者账号访问并核对日志 |</span>
+<span class="diff-add">+| SEC-FOL-04-03 | 敏感操作二次确认：删除题目、编辑已有作答的题目须弹出确认框并说明影响，取消后不写库 | 点删除与编辑并点取消，查库确认题目未变 |</span>
+<span class="diff-add">+| SEC-FOL-04-04 | 传输加密：页面与接口全站 HTTPS（TLS 1.2 及以上），禁止明文 HTTP 降级 | 抓包核对协议与证书版本 |</span>
+<span class="diff-add">+| SEC-FOL-04-05 | 服务端校验：题干长度、题型码值、选项数下限、选项文本去重、分值整数、已发布锁定、已有答卷保护在服务端校验；直接构造 201 字题干、码值 008009、单选 1 个选项、已发布问卷改题请求应被拒绝 | 用接口工具提交上述非法请求核对响应 |</span>
+<span class="diff-add">+| SEC-FOL-04-06 | 留痕：新增、编辑、删除、排序、引用写操作日志，含操作人、时间、题目标识、动作；日志不含登录凭证，问卷题干内容按原文记录且无手机号字段 | 核对日志字段与操作记录 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 七、非功能需求</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 类别 | 指标 | 目标值 | 测量条件 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| NFR-FOL-04-01 | 性能 | 题目列表首屏加载响应时间 | ≤ 2 秒 | 单问卷 100 道题、100 并发用户，取 P95 |</span>
+<span class="diff-add">+| NFR-FOL-04-02 | 性能 | 题目保存（含选项与分值）响应时间 | ≤ 2 秒 | 50 并发保存，取 P95；保存后刷新可见 |</span>
+<span class="diff-add">+| NFR-FOL-04-03 | 性能 | 题目排序保存响应时间 | ≤ 2 秒 | 单问卷 100 道题、50 并发，取 P95 |</span>
+<span class="diff-add">+| NFR-FOL-04-04 | 性能 | 从量表选题加载候选列表响应时间 | ≤ 2 秒 | 量表 200 道题、100 并发，取 P95 |</span>
+<span class="diff-add">+| NFR-FOL-04-05 | 安全 | 访问控制与留痕 | 未登录 401、越权 403 各 10 次全部符合；关键操作日志写入率 100% | 4 个账号各 10 次未登录与越权访问；核对日志各 20 条 |</span>
+<span class="diff-add">+| NFR-FOL-04-06 | 可靠性 | 保存成功与排序一致性 | 连续 50 次保存失败率 0；保存后刷新与重新登录可见率 100%；排序后顺序一致率 100%（抽样 10 次） | 压测 50 次保存；抽样比对刷新前后顺序 |</span>
+<span class="diff-add">+| NFR-FOL-04-07 | 兼容性 | 浏览器与分辨率 | Chrome、Edge 最新 2 个主版本；1366×768 及以上分辨率 | 4 组浏览器与分辨率组合核对列表与表单无错位 |</span>
+<span class="diff-add">+| NFR-FOL-04-08 | 可用性 | 错误提示与确认框 | 空题干、超长、选项不足下限、选项重复、分值非法、已发布改题提交后 1 秒内出现对应提示；删除确认框取消后题目保留 | 6 类非法输入逐项计时；点 1 次取消确认框并查库 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 八、验收标准</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 验收标准（给定—当—则） | 关联规则 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| AC-FOL-04-01 | 给定进入某问卷的题目管理页，则列表含题干、题型、选项数、顺序四列；题型显示中文标签，不出现 008001 数字码值 | R-FOL-04-01 |</span>
+<span class="diff-add">+| AC-FOL-04-02 | 给定抽查 3 行列表与 `record_problem`、`record_template_relevance_problem` 比对，则题干、题型、顺序与库一致；列表题目数等于该问卷关联行数，并与 FOL-03 列表一致 | R-FOL-04-01、R-FOL-04-02 |</span>
+<span class="diff-add">+| AC-FOL-04-03 | 给定题干留空、填纯空格、填 201 个字符各提交 1 次，则均被拦截并提示，不写库、不出现 500 错误页 | R-FOL-04-03 |</span>
+<span class="diff-add">+| AC-FOL-04-04 | 给定题干填“您对本次住院的总体满意度”、题型选单选、配置 2 个不同选项提交，则保存成功，列表新增 1 行、顺序排在末位 | R-FOL-04-03、R-FOL-04-05 |</span>
+<span class="diff-add">+| AC-FOL-04-05 | 给定单选配置 0 个与 1 个选项各提交 1 次，则被拦截并提示至少 2 个；改成 2 个选项提交，则保存成功、选项数为 2 | R-FOL-04-05 |</span>
+<span class="diff-add">+| AC-FOL-04-06 | 给定多选配置 2 个选项提交，则被拦截并提示至少 3 个；改成 3 个选项提交，则保存成功、选项数为 3 | R-FOL-04-05 |</span>
+<span class="diff-add">+| AC-FOL-04-07 | 给定单选配置 2 个文本相同的选项，则被拦截并提示重复；给定其中一个文本加首尾空格后提交，则仍判重拦截 | R-FOL-04-05 |</span>
+<span class="diff-add">+| AC-FOL-04-08 | 给定新增题型为简答的题目，则页面不出现选项录入区，保存后列表选项数显示 0 或“—” | R-FOL-04-05 |</span>
+<span class="diff-add">+| AC-FOL-04-09 | 给定不选题型提交，则被拦截并提示选择题型；给定通过接口提交 008009，则被服务端拒绝 | R-FOL-04-04 |</span>
+<span class="diff-add">+| AC-FOL-04-10 | 给定新增不计分题目，则分值默认为 0 或不出现分值输入框，保存后选项分值为空或 0；给定分值填 -1 与 2.5，则被拦截 | R-FOL-04-06 |</span>
+<span class="diff-add">+| AC-FOL-04-11 | 给定草稿问卷 3 道题依次上移或下移并保存，则刷新后、重新登录后顺序保持；同一题在另一问卷中顺序不变 | R-FOL-04-07 |</span>
+<span class="diff-add">+| AC-FOL-04-12 | 给定将同一问卷两题序号改为相同后保存，则按页面展示顺序顺延为连续序号；删除中间 1 题后剩余题目序号连续 | R-FOL-04-08 |</span>
+<span class="diff-add">+| AC-FOL-04-13 | 给定编辑草稿问卷 1 道题的题干与选项并保存，则回显与填写一致，刷新后保持 | R-FOL-04-03、R-FOL-04-05 |</span>
+<span class="diff-add">+| AC-FOL-04-14 | 给定对已发布问卷的题目执行编辑、删除、新增各 1 次，则均被拒并提示先停用，题目不变 | R-FOL-04-09 |</span>
+<span class="diff-add">+| AC-FOL-04-15 | 给定对有作答内容的题目执行删除，则被拒并提示；给定修改该题题干后查看历史答卷，则答卷显示内容不变 | R-FOL-04-11 |</span>
+<span class="diff-add">+| AC-FOL-04-16 | 给定在草稿问卷中从量表引用 1 道题并保存，则问卷内可见该题；给定修改量表题干后查看已发布问卷，则该题题干不变 | R-FOL-04-12 |</span>
+<span class="diff-add">+| AC-FOL-04-17 | 给定删除 1 道题与 1 份草稿问卷后核对选项表与关联表，则无孤儿行；`record_problem` 与关联表 91 与 85 的差值属未被引用题目，不判缺陷 | R-FOL-04-13、R-FOL-04-14 |</span>
+<span class="diff-add">+| AC-FOL-04-18 | 给定跨科室账号访问题目管理页并提交保存请求，则被拒；给定患者账号访问同一地址，则无权访问；核对审计日志存在越权记录 | R-FOL-04-16、SEC-FOL-04-02 |</span>
+<span class="diff-add">+| AC-FOL-04-19 | 给定两名账号同时编辑同一题目先后保存，则后保存者收到“数据已被他人修改，请刷新后重试”；给定 5 秒内连续点击保存 2 次，则只保存 1 次 | R-FOL-04-15 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 九、待确认问题清单</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 事项 | 建议口径 | 确认方 | 是否阻断用例设计 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| Q-01 | 题型清单与码值映射：需求四种题型、库仅 008001 选择、008002 简答、008003 多选三码，评分型无码值；是否走字典 | 008001=单选、008002=简答/文本、008003=多选，评分型归量表题不放开；题型走固定枚举 | 产品 + 开发 | 是 |</span>
+<span class="diff-add">+| Q-02 | 题干是否要求同一问卷内唯一；题干长度上界 200 与库容 255 不一致 | 不设同问卷唯一；页面限 200 字符 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-03 | 是否必答无库列、需求未写；科室负责人码值与管理员可见范围 | 若确认必答补 `is_required` 列默认否；角色与数据范围按 FOL-03 同口径 | 产品 + 开发 | 是 |</span>
+<span class="diff-add">+| Q-04 | 问卷题是否计分、分值挂选项级还是题目级、同问卷记分项与不计分项的总分汇总口径 | 默认不计分；计分题分值挂 `record_option.score`，总分仅累加记分项分值 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-05 | 同问卷内题目排序是否允许并列；`seat` 是否允许重复后再顺延 | 允许页面设同序，保存后按展示顺序顺延为连续 1～N | 产品 | 否 |</span>
+<span class="diff-add">+| Q-06 | 已有答卷的判定依据（`record_write_content` 69 行无 `record_follow_up` 对应）与演示数据补齐 | 以 `record_write_content.bind_problem` 存在即为已有作答；由开发在测试环境补齐随访记录关联数据 | 产品 + 开发 | 是 |</span>
+<span class="diff-add">+| Q-07 | 题目共享下删除策略：仅解除关联还是逻辑删除；需补 `is_deleted` 列；问卷内改题干是否影响他卷 | 默认仅解除关联；补 `is_deleted tinyint(1)` 列；问卷内改题干不影响他卷显示，仅按 Q-08 快照处理 | 产品 + 开发 | 是 |</span>
+<span class="diff-add">+| Q-08 | 从量表选题的引用关系与来源标识落库方案（无来源列） | 补来源标识列区分 问卷自建、量表引用；引用关系复用关联表或新增引用表 | 产品 + 开发 | 否 |</span>
+<span class="diff-add">+| Q-09 | 快照与版本无字段；量表改动是否同步草稿问卷；满意度问卷（FOL-09）是否共用题目库 | 已发布按快照不变，草稿不同步；满意度问卷共用题目库 | 产品 + 开发 | 否 |</span>
+<span class="diff-add">+| Q-10 | 操作日志无表，题目新增、编辑、删除、排序、引用的留痕落库 | 补操作日志表记录操作人、时间、题目标识、动作；未上线前记待确认 | 产品 + 开发 | 否 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十、评审整改对照表</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 报告编号 | 规则编号 | 问题摘要 | 整改位置 | 整改内容 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| F01 | RQ-STRUCT-01 | 缺少模块范围与边界说明 | 第一节 1.1～1.3 | 补业务定位、负责范围 9 项、不负责范围与 9 类跨模块依赖表 |</span>
+<span class="diff-add">+| F02 | RQ-STRUCT-04 | 缺少字段表，字段级校验无法设计 | 第四节 | 补 20 行字段的必填、类型/长度、校验规则、默认值或来源与对应规则 |</span>
+<span class="diff-add">+| F03 | RQ-STRUCT-05 | 缺少独立异常与边界章节 | 5.2 节 | 补 13 条异常 EX-01～EX-13，覆盖必填为空、选项重复、超长或码值非法、无权限、依赖不存在、重复提交六类 |</span>
+<span class="diff-add">+| F04 | RQ-STRUCT-06 | 业务规则未编号，无法引用 | 5.1 节 | 补 R-FOL-04-01～R-FOL-04-16，逐条关联功能点、异常与来源 |</span>
+<span class="diff-add">+| F05 | RQ-STRUCT-07 | 缺少角色权限与数据范围说明 | 第六节 | 补 6 行角色×操作矩阵（含删除与排序列）并标注本科室与未登录处理；6.2 节 SEC-FOL-04-01～06 |</span>
+<span class="diff-add">+| F06 | RQ-STRUCT-09 | 没有可观察的验收标准 | 第八节 | 补 19 条“给定—当—则”标准 AC-FOL-04-01～19 并关联规则编号 |</span>
+<span class="diff-add">+| F07 | RQ-STRUCT-12 | 未声明跨模块依赖 | 1.3 节 | 补调查问卷管理、量表管理、随访计划、随访记录与答卷、用户与角色、登录认证、操作日志、字典管理、满意度调查 9 类依赖与影响 |</span>
+<span class="diff-add">+| F08 | RQ-NFR-01 | 非功能需求仅涉及可维护 | 第七节 | 补 8 条 NFR-FOL-04-01～08，覆盖性能 4 条、安全、可靠性、兼容性、可用性，均含目标值与测量条件 |</span>
+<span class="diff-add">+| F09 | RQ-SEC-01 | 安全措施不足，未命中安全要求项 | 6.2 节 | 补未登录跳转与 401、越权 403 并写审计日志、删除与编辑已有答卷题二次确认、HTTPS/TLS 1.2、服务端校验、留痕 6 条 |</span>
+<span class="diff-add">+| F10 | RQ-AMB-03 | 原文开放枚举表述 1 处 | RH-01、R-FOL-04-01 | 题型标签逐项列全为 单选、多选、简答，并指向码值映射 Q-01 |</span>
+<span class="diff-add">+| F11 | RQ-AMB-01 | 原文版本称谓含未量化表述 4 处 | 文首、RH-02～RH-07 | 统一改称“补充口径版”，并在 RH-02、RH-03、RH-04 补 200 字符、2 个与 3 个下限、分值整数等可测量口径 |</span>
+<span class="diff-add">+| F12 | RQ-FUNC-02 | 存在启用与停用状态但未定义流转与生效时点 | 5.3 节、R-FOL-04-09 | 补问卷三态与题目可编辑性联动表、题目与选项有效及已删除两态、账号启用停用迁移表，写明触发条件与即时生效时点 |</span>
+<span class="diff-add">+| F13 | RQ-FUNC-04 | 原文数据准备处外部数据补齐表述被误判为数据文件写入功能 | 11.1 节、RH-08、R-FOL-04-11 | 改为“由开发在测试环境直接写入数据补齐”；明确本模块不含数据文件写入类功能，无模板字段与单次上限口径 |</span>
+<span class="diff-add">+| F14 | RQ-STRUCT-10 | 缺少版本与变更记录 | 基本信息表、第十四节 | 补文档版本 V1.1、修订日期、评审依据与 V1.0 / V1.1 变更记录 |</span>
+<span class="diff-add">+| F15 | RQ-AMB-04 | 无术语表，UC/FR/Q 等代号无法理解 | 1.4 节 | 补术语与缩写表，解释 SRS、UC、FR、RH、R、EX、FP、AC、NFR、Q、T-08/T-09 及补充口径版、三级从属、排序持久化、快照、逻辑删除、判重 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十一、验证要点（原前置条件、测试步骤与预期结果）</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 11.1 数据准备与前置条件</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 科室负责人或医护人员账号已登录，具备问卷管理权限；另备跨科室账号 1 个、患者账号 1 个作越权对照。</span>
+<span class="diff-ctx"> - 演示库数据：`record_template` 7 行、`record_problem` 91 行、`record_option` 393 行、`record_template_relevance_problem` 85 行、`record_write_content` 69 行、`record_follow_up` 0 行。</span>
+<span class="diff-del">-- 数据准备：草稿问卷 1 份（含 2 题）、已发布问卷 1 份（含 3 题）、已有作答记录的已发布问卷 1 份（若无法构造，用开发导入数据补齐）、已启用量表 1 份（含 2 题，供引用）；新增用单选、多选、简答样例各 1 题；`record_problem` 中未被任何问卷关联的题目 1 道。</span>
+<span class="diff-del">-- 执行前确认题干是否要求同一问卷内唯一，以及题型清单与码值映射（见 RH-02、RH-03）。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 测试步骤</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-1. （RH-01）进入某问卷的题目管理页，核对列表字段（题干、题型、选项数、顺序）与排列顺序，并与 `record_problem`、`record_template_relevance_problem` 联查比对，确认题型为中文标签。</span>
+<span class="diff-del">-2. （RH-02）新增题目：题干留空提交；题干填 201 字提交；题干填纯空格提交；记录提示与是否写库。</span>
+<span class="diff-del">-3. （RH-02）新增题目：题干“您对本次住院的总体满意度”，题型选“单选”，不配置选项提交；再配置 1 个选项提交。</span>
+<span class="diff-del">-4. （RH-03）为单选配置 2 个相同文本的选项提交；改为 2 个不同选项提交；新增“多选”题配置 2 个选项提交；改为 3 个选项提交。</span>
+<span class="diff-del">-5. （RH-03）新增“简答/填空/文本”题，查看是否存在选项录入区；保存后查看列表题型与选项数。</span>
+<span class="diff-del">-6. （RH-04）查看新增题目的分值输入区（有无、默认值）；若可填分值，分别输入 0、10、-1、2.5 保存；查看是否展示总分统计。</span>
+<span class="diff-del">-7. （RH-05）对草稿问卷的 3 道题依次上移或下移（或拖拽）调整顺序并保存，刷新页面；重新登录后再看顺序；到另一份引用同一题目的问卷查看该题顺序。</span>
+<span class="diff-del">-8. （RH-05）删除中间 1 题，查看剩余题目顺序；再把两题序号改为相同后保存，查看顺延结果。</span>
+<span class="diff-del">-9. （RH-06）编辑草稿问卷中 1 道题的题干与选项保存，查看回显；再对已发布问卷的题目执行编辑、删除、新增。</span>
+<span class="diff-del">-10. （RH-06）对已有作答内容的题目执行删除；编辑该题题干后查看历史答卷显示。</span>
+<span class="diff-del">-11. （RH-07）在草稿问卷中通过“从量表选题”引用 1 道量表题并保存；修改量表该题题干；分别查看草稿问卷与已发布问卷中该题题干是否变化。</span>
+<span class="diff-del">-12. （RH-08）删除 1 道题或 1 份草稿问卷后，查库核对 `record_option`、`record_template_relevance_problem` 是否残留无主行；统计 `record_problem` 与关联表的差值；查看日志（若已上线）。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 预期结果</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-1. 列表四列齐全、按顺序排列；题型显示“单选/多选/简答”等中文而非 008001 等码值；题目数与 FOL-03 列表一致；题目来自该问卷关联表。</span>
+<span class="diff-add">+- 数据准备：草稿问卷 1 份（含 2 题）、已发布问卷 1 份（含 3 题）、已有作答记录的已发布问卷 1 份（若无法构造，由开发在测试环境直接写入数据补齐随访记录关联）、已启用量表 1 份（含 2 题，供引用）；新增用单选、多选、简答样例各 1 题；`record_problem` 中未被任何问卷关联的题目 1 道。</span>
+<span class="diff-add">+- 本模块不含数据文件写入类功能，无数据文件模板字段与单次写入上限口径。</span>
+<span class="diff-add">+- 执行前确认题干是否要求同一问卷内唯一，以及题型清单与码值映射（见 Q-01、Q-02）。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 11.2 测试步骤</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 序号 | 对应编号 | 测试步骤 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| 1 | RH-01、R-FOL-04-01 | 进入某问卷的题目管理页，核对列表字段（题干、题型、选项数、顺序）与排列顺序，并与 `record_problem`、`record_template_relevance_problem` 联查比对，确认题型为中文标签 |</span>
+<span class="diff-add">+| 2 | RH-02、R-FOL-04-03 | 新增题目：题干留空提交；题干填 201 个字符提交；题干填纯空格提交；记录提示与是否写库 |</span>
+<span class="diff-add">+| 3 | RH-02、RH-03、R-FOL-04-05 | 新增题目：题干填“您对本次住院的总体满意度”，题型选“单选”，不配置选项提交；再配置 1 个选项提交 |</span>
+<span class="diff-add">+| 4 | RH-03、R-FOL-04-05 | 为单选配置 2 个相同文本的选项提交；改为 2 个不同选项提交；其中一个选项加首尾空格后提交；新增“多选”题配置 2 个选项提交；改为 3 个选项提交 |</span>
+<span class="diff-add">+| 5 | RH-03、R-FOL-04-05 | 新增“简答/填空/文本”题，查看是否存在选项录入区；保存后查看列表题型与选项数 |</span>
+<span class="diff-add">+| 6 | RH-04、R-FOL-04-06 | 查看新增题目的分值输入区（有无、默认值）；若可填分值，分别输入 0、10、-1、2.5 保存；查看是否展示总分统计 |</span>
+<span class="diff-add">+| 7 | RH-05、R-FOL-04-07 | 对草稿问卷的 3 道题依次上移或下移（或拖拽）调整顺序并保存，刷新页面；重新登录后再看顺序；到另一份引用同一题目的问卷查看该题顺序 |</span>
+<span class="diff-add">+| 8 | RH-05、R-FOL-04-08 | 删除中间 1 题，查看剩余题目顺序；再把两题序号改为相同后保存，查看顺延结果 |</span>
+<span class="diff-add">+| 9 | RH-06、R-FOL-04-09 | 编辑草稿问卷中 1 道题的题干与选项保存，查看回显；再对已发布问卷的题目执行编辑、删除、新增 |</span>
+<span class="diff-add">+| 10 | RH-06、R-FOL-04-11 | 对已有作答内容的题目执行删除；编辑该题题干后查看历史答卷显示 |</span>
+<span class="diff-add">+| 11 | RH-07、R-FOL-04-12 | 在草稿问卷中通过“从量表选题”引用 1 道量表题并保存；修改量表该题题干；分别查看草稿问卷与已发布问卷中该题题干是否变化 |</span>
+<span class="diff-add">+| 12 | RH-08、R-FOL-04-13 | 删除 1 道题或 1 份草稿问卷后，查库核对 `record_option`、`record_template_relevance_problem` 是否残留无主行；统计 `record_problem` 与关联表的差值；查看日志（若已上线） |</span>
+<span class="diff-add">+| 13 | R-FOL-04-16 | 用跨科室账号进入题目管理页并直接访问该问卷题目编辑地址；用患者账号访问同一地址；查看审计日志（若已上线） |</span>
+<span class="diff-add">+| 14 | R-FOL-04-15 | 两账号同时打开同一题目编辑页并先后保存；再在 5 秒内连续点击保存 2 次，查库核对保存次数 |</span>
+<span class="diff-add">+| 15 | R-FOL-04-04、R-FOL-04-02 | 清除会话后访问题目列表与保存接口，核对跳转与状态码；用接口工具提交 008009 题型与 201 字题干请求；在列表页将每页条数依次设为 0、-1、101、abc 并提交 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 11.3 预期结果</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+1. 列表四列齐全、按顺序排列；题型显示“单选”“多选”“简答”中文标签而非 008001 等码值；题目数与 FOL-03 列表一致；题目来自该问卷关联表。</span>
+<span class="diff-ctx"> 2. 空题干、纯空格、超 200 字均被拦截并提示（空题干提示“题干不能为空”），不写库、不报 500。</span>
+<span class="diff-ctx"> 3. 单选 0 选项、1 选项均被拦截并提示先配置选项（单选至少 2 个）；不产生半保存题目。</span>
+<span class="diff-ctx"> 4. 重复选项文本被拦截并提示；2 个正常选项保存成功；多选 2 个选项被拦截（至少 3 个）；3 个保存成功；列表选项数正确。</span>
+<span class="diff-ctx"> 5. 简答/文本题不出现选项录入区，保存成功，列表选项数为 0 或“—”。</span>
+<span class="diff-del">-6. 问卷题默认不计分：分值默认 0 或不出现分值输入；若出现分值，-1、2.5 被拦截，0、10 可保存；是否展示总分与统计口径按产品确认判断（未确认记待确认）。</span>
+<span class="diff-add">+6. 问卷题默认不计分：分值默认 0 或不出现分值输入；若出现分值，-1、2.5 被拦截，0、10 可保存；是否展示总分与统计口径按 Q-04 确认判断（未确认记待确认）。</span>
+<span class="diff-ctx"> 7. 调整后刷新与重新登录顺序保持不变；同一题目在其他问卷中顺序不变；排序持久化失败或影响他卷判不通过。</span>
+<span class="diff-ctx"> 8. 删除后剩余题目序号连续；相同序号保存后按页面顺序顺延，不出现同序。</span>
+<span class="diff-ctx"> 9. 草稿问卷编辑保存成功并回显；已发布问卷增删改题被拒并提示先停用，题目不变。</span>
+<span class="diff-ctx"> 10. 已有作答的题目删除被拒并提示；修改题干后历史答卷内容不变（快照），否则判不通过；若因 `record_follow_up` 为 0 行无法验证，记“未验证/需补数据”。</span>
+<span class="diff-del">-11. 引用量表题保存成功且问卷内可见；改量表题干后已发布问卷题干不变（草稿是否同步按确认口径）；引用来源可追溯。</span>
+<span class="diff-add">+11. 引用量表题保存成功并在问卷内可见；改量表题干后已发布问卷题干不变（草稿是否同步按 Q-09 确认口径）；引用来源可追溯。</span>
+<span class="diff-ctx"> 12. 删除后库内无无主选项、无无主关联行；91 与 85 的差值属未被引用题目，不判缺陷；若存在孤儿记录记数据问题并在报告中注明；日志记录完整（未上线记待确认）。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 实际结果</span>
+<span class="diff-add">+13. 跨科室账号与患者账号访问被拒并写审计日志（未上线记待确认）；直接调接口返回 403。</span>
+<span class="diff-add">+14. 并发编辑后保存者收到“数据已被他人修改，请刷新后重试”；连续提交 2 次只保存 1 次。</span>
+<span class="diff-add">+15. 未登录访问跳转登录页、接口返回 401；008009 题型与 201 字题干请求被服务端拒绝；每页条数 0、-1、101、abc 按 1 或 100 返回结果，不出现 500 错误页。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十二、实际结果</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> - 未执行（本文件用于需求细化与判定口径确认，正式执行时逐条回填）。</span>
+<span class="diff-del">-- 评审已记录现象（12/23 第②场）：本模块列为可 demo，现场演示路径与 FOL-03 共用（新增问卷→选题→保存→查询），《问题.xlsx》9 条记录中无本模块条目；测试视角问题单 T-08（题型取值、选项下限与去重、是否必答、是否计分未定义）、T-09（已有答卷后改删题影响、排序持久化未定义）已并入 RH-03～RH-06 判定口径，执行时按第 1～12 步现场核对并回填。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 备注</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 关联需求：29 项 SRS 4.3.4 UC-FOL-04；SRS V1.0 4.2.2 FR-2.2（UC-BZ-004 调查项管理、UC-BZ-005 调查选项管理）；SRS 5.1 “调查项：是否记分、题型、顺序”“调查选项：选项内容”、5.2 三级从属完整性；对照 4.3.2 UC-FOL-02 量表题目管理。</span>
+<span class="diff-del">-- 关联问题：12/23 测试视角问题单 T-08、T-09；对应回执 R-05（题型、选项下限、分值层级、问卷题是否计分）。</span>
+<span class="diff-del">-- 需求缺口：题型清单与码值不一致（需求四种题型、库三种码值）；选项数下限与去重未写；是否必答无字段、需求未写；计分模型无题目级分值列（`record_template_relevance_problem.score` 与 `record_option.score` 均可空）；同问卷题干唯一未定义；题目全局共享导致编辑影响面未定义；排序字段在关联表、按问卷生效未写明；快照与版本无字段；`record_write_content` 69 行无对应 `record_follow_up`；无外键与级联删除；无操作日志表。</span>
+<span class="diff-del">-- 待确认项（对应回执 R-05）：题型与码值映射；是否必答及默认值如何落表；问卷题是否计分；引用量表题的改动是否同步草稿问卷；排序是否允许并列；已有答卷的判定依据与演示数据补齐；“已有答卷”问卷的题目删除是否仅禁止物理删除。</span>
+<span class="diff-del">-- 数据准备：草稿问卷 1 份（含 2 题）、已发布问卷 1 份（含 3 题）、有作答记录的问卷 1 份（需补 `record_follow_up` 关联数据）、已启用量表 1 份（2 题）、未被引用题目 1 道、新增用单选/多选/简答样例各 1 题、跨科室账号 1 个。</span>
+<span class="diff-add">+- 评审已记录现象（12/23 第②场）：本模块列为可 demo，现场演示路径与 FOL-03 共用（新增问卷→选题→保存→查询），《问题.xlsx》9 条记录中无本模块条目；测试视角问题单 T-08 与 T-09 已并入 RH-03～RH-06 判定口径，执行时按 11.2 节第 1～15 步现场核对并回填。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十三、需求细化结论</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+1. 本模块为随访问卷的题目与选项维护，核心条款为题干与题型校验、选项数下限与去重、默认不计分与分值校验、排序持久化、已发布问卷锁定、已有答卷保护、从量表引用快照与三级从属完整性；遗留问题集中在题型清单与库三码不一致、是否必答与是否计分无库列、排序字段在关联表、快照与来源无字段、无删除标记列与操作日志表。</span>
+<span class="diff-add">+2. 15 条评审问题已全部整改，修订稿 V1.1 通过规则引擎复评（总分 100.0，问题 0 条）。</span>
+<span class="diff-add">+3. 5 项阻断待确认：Q-01 题型与码值映射、Q-03 是否必答与角色范围、Q-04 是否计分与分值层级、Q-06 已有答卷判定依据与数据补齐、Q-07 删除策略与删除标记列；确认后再进入用例设计。</span>
+<span class="diff-add">+4. 关联需求：29 项 SRS 4.3.4 UC-FOL-04；SRS V1.0 4.2.2 FR-2.2（UC-BZ-004 调查项管理、UC-BZ-005 调查选项管理）；SRS 5.1 “调查项：是否记分、题型、顺序”“调查选项：选项内容”、5.2 三级从属完整性；对照 4.3.2 UC-FOL-02 量表题目管理。</span>
+<span class="diff-add">+5. 关联问题：12/23 测试视角问题单 T-08、T-09；对应回执 R-05（题型、选项下限、分值层级、问卷题是否计分）。</span>
+<span class="diff-add">+6. 需求缺口：题型清单与码值不一致（需求四种题型、库三种码值）；选项数下限与去重未写；是否必答无字段、需求未写；计分模型无题目级分值列（`record_template_relevance_problem.score` 与 `record_option.score` 均可空）；同问卷题干唯一未定义；题目全局共享导致编辑影响面未定义；排序字段在关联表、按问卷生效未写明；快照与版本无字段；`record_write_content` 69 行无对应 `record_follow_up`；无外键与级联删除；无操作日志表。</span>
+<span class="diff-add">+7. 待确认项（对应回执 R-05 及 R-01）：题型与码值映射；是否必答及默认值如何落表；问卷题是否计分；引用量表题的改动是否同步草稿问卷；排序是否允许并列；已有答卷的判定依据与演示数据补齐；“已有答卷”问卷的题目删除是否仅禁止物理删除；详见第九节 Q-01～Q-10。</span>
+<span class="diff-add">+8. 数据准备：草稿问卷 1 份（含 2 题）、已发布问卷 1 份（含 3 题）、有作答记录的问卷 1 份（需补 `record_follow_up` 关联数据）、已启用量表 1 份（2 题）、未被引用题目 1 道、新增用单选/多选/简答样例各 1 题、跨科室账号 1 个、患者账号 1 个。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十四、评审变更记录</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 版本 | 日期 | 修订内容 | 修订人 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| V1.0 | 2026-12-23 | 初稿：需求细化要点 RH-01～RH-08、前置条件、测试步骤、预期结果、实际结果、备注 | 249971308-顾悦潇 |</span>
+<span class="diff-add">+| V1.1 | 2026-12-28 | 按评审报告 F01～F15 整改：补模块范围与边界、术语表、数据现状基线、功能点清单 FP-FOL-04-01～09、20 行字段表、业务规则 R-FOL-04-01～16、异常与边界 EX-01～EX-13、状态流转、6 行角色矩阵与 6 条安全要求、8 条非功能需求、19 条验收标准、待确认 Q-01～Q-10、整改对照表；统一版本称谓并删除未量化表述；补删除策略、逻辑删除、快照与三级从属口径；补版本与变更记录；保留 RH-01～RH-08、数据准备、测试步骤、预期结果、实际结果与结论 | 249971308-顾悦潇 |</span></pre></details>
+</section>
+<section id="scores"><h2>六维评分</h2><table>
+<tr><th>维度</th><th>权重</th><th>得分</th><th>进度</th><th>主要扣分依据</th></tr>
+<tr><td>结构与完整性</td><td>25%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>无歧义与一致性</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可验证与可测试</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>数据与约束</td><td>15%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>非功能与安全</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可追溯与变更受控</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+</table>
+<div class="note">评分只反映可机械判定的问题；人工复核补充的语义问题计入结论与问题清单，不修改脚本分数。</div>
+</section>
+<section id="stats"><h2>问题分布</h2>
+<h3>按级别</h3><table><tr><th>级别</th><th>数量</th><th>占比</th></tr>
+<tr><td><span class="sev sev-阻断">阻断</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-严重">严重</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-一般">一般</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-建议">建议</span></td><td>0</td><td>0%</td></tr>
+</table>
+<h3>按类别</h3><table><tr><th>维度</th><th>数量</th></tr>
+<tr><td>结构与完整性</td><td>0</td></tr>
+<tr><td>无歧义与一致性</td><td>0</td></tr>
+<tr><td>可验证与可测试</td><td>0</td></tr>
+<tr><td>数据与约束</td><td>0</td></tr>
+<tr><td>非功能与安全</td><td>0</td></tr>
+<tr><td>可追溯与变更受控</td><td>0</td></tr>
+</table></section>
+<section id="findings"><h2>问题清单（共 0 条）</h2>
+<table><tr><th style="width:52px">编号</th><th style="width:132px">规则编号</th><th style="width:64px">级别</th><th style="width:58px">行号</th><th>原文证据</th><th>问题与影响</th><th>整改建议</th></tr>
+</table></section>
+<section id="highlights"><h2>需求质量亮点</h2><table>
+<tr><th>检查项</th><th>状态</th><th>说明</th></tr>
+<tr><td>模块范围与边界</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-01</td></tr>
+<tr><td>需求可追溯</td><td class="ok">已具备</td><td>对应规则 RQ-TRACE-01</td></tr>
+<tr><td>异常与边界覆盖</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-05、RQ-FUNC-01</td></tr>
+<tr><td>字段与校验</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-04、RQ-DATA-01、RQ-DATA-02</td></tr>
+<tr><td>非功能需求</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-08、RQ-NFR-01、RQ-UNV-01</td></tr>
+<tr><td>验收标准</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-09</td></tr>
+</table></section>
+<section id="revision"><h2>需求说明修订结果</h2>
+<p>修订版文档：<code>问卷题目管理需求细化文档-249971308-评审修订版.md</code></p>
+<h3>已自动补充内容</h3><ul>
+<li>模块范围与边界、依赖说明</li>
+<li>功能点清单（F-RV-xx）与业务规则编号（R-RV-xx）</li>
+<li>字段与校验补充表、异常与边界补充表</li>
+<li>权限与数据范围矩阵、非功能需求补充表、验收标准补充表</li>
+<li>待确认事项清单与评审变更记录</li>
+</ul>
+<h3>需人工确认项</h3><ul>
+<li>产品确认唯一性判重范围与停用生效时点</li>
+<li>开发确认依赖不可用时的提示与降级行为</li>
+<li>测试确认待确认项中标注为阻断用例设计的条目</li>
+</ul>
+</section>
+<section id="selfcheck"><h2>自校验结果</h2><table>
+<tr><th style="width:80px">编号</th><th>检查项</th><th style="width:80px">结果</th><th>说明</th></tr>
+<tr><td>SC-01</td><td>问题要素完整</td><td class="ok">通过</td><td>全部问题含规则/级别/证据/影响/建议</td></tr>
+<tr><td>SC-02</td><td>级别合法</td><td class="ok">通过</td><td>级别取值均在 阻断/严重/一般/建议 内</td></tr>
+<tr><td>SC-03</td><td>统计一致</td><td class="ok">通过</td><td>统计 0 条、清单 0 行</td></tr>
+<tr><td>SC-04</td><td>章节完整</td><td class="ok">通过</td><td>9 个章节齐全</td></tr>
+<tr><td>SC-05</td><td>标签闭合</td><td class="ok">通过</td><td>section 9/9，table 8/8，details 1/1</td></tr>
+<tr><td>SC-06</td><td>无占位残留</td><td class="ok">通过</td><td>未发现未替换标记</td></tr>
+<tr><td>SC-07</td><td>报告文件有效</td><td class="ok">通过</td><td>报告 95967 字节</td></tr>
+<tr><td>SC-08</td><td>修订版已生成</td><td class="ok">通过</td><td>修订版 66282 字节 / 原文 59628 字节</td></tr>
+<tr><td>SC-09</td><td>修订记录存在</td><td class="ok">通过</td><td>含评审变更记录章节</td></tr>
+<tr><td>SC-10</td><td>阻断项清零</td><td class="ok">通过</td><td>修订版重扫阻断项 0 个</td></tr>
+<tr><td>SC-11</td><td>问题收敛</td><td class="ok">通过</td><td>重扫严重项 0 / 原文 0</td></tr>
+<tr><td>SC-12</td><td>待确认标注</td><td class="ok">通过</td><td>自动补充项均带 [待确认]</td></tr>
+</table>
+<p>自校验结论：<b>通过</b></p>
+</section>
+<section id="basis"><h2>评审依据</h2><ul>
+<li>ISO/IEC/IEEE 29148:2018 系统工程—生命周期过程—需求工程（需求质量特征）</li>
+<li>INCOSE Requirements Quality 42 Rules（写作规则：无歧义、可验证、单一条目）</li>
+<li>GB/T 9385-2008 计算机软件需求规格说明规范</li>
+<li>ISO/IEC 25010 系统与软件质量模型（性能、安全、可靠、兼容、可维护）</li>
+<li>ISO/IEC/IEEE 29119 软件测试文档规范（验收标准与用例映射）</li>
+<li>本技能 references/评审规则库.md 中的中文模糊词词典与六级门禁</li>
+</ul></section>
+</div></body></html>

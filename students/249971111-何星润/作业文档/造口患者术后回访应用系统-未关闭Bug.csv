@@ -1,0 +1,341 @@
+"Bug编号","Bug标题","严重程度","Bug类型","重现步骤","由谁创建","创建日期","修改日期","附件"
+"104	","【随访记录】护士可为未关联患者发布随访，删除接口抛未知异常，无状态流转与导入导出","2(#2)","代码错误(#codeerror)","1. 护士 00000000164（无关联患者）POST /releaseRecord {&quot;templateId&quot;:1771866699482660864,&quot;patientIds&quot;:[155],&quot;releaseTime&quot;:&quot;2026-06-02 10:00:00&quot;} → 返回「发布成功」，记录入库
+2. POST /recordFollowUp/deleteRecord/（recordId 缺失）→ UNKNOWN_ERROR「参数错误：未知异常，请联系客服」；未对有效记录完成删除验证（接口异常）
+3. 控制器无状态变更接口，record_follow_up.status（默认 002001）无流转入口
+4. POST /recordFollowUp/import、/export → 404
+5. 源码 deleteRecord 为物理删除，同时清理 record_write_content 关联作答
+预期：仅可对本人管理的患者发布随访；删除返回明确提示并采用逻辑删除；提供状态流转与导入导出
+实际：越权发布成功，删除异常，能力缺失","何星润","2026-12-29 10:52:21","","",""
+"103	","【随访记录】患者随访状态列表与随访详情接口异常，中文姓名筛选失效","2(#2)","代码错误(#codeerror)","1. POST /recordFollowUp/queryPatientByRecordStatus {&quot;target&quot;:&quot;1&quot;,&quot;currentPage&quot;:1,&quot;pageSize&quot;:10} → UNKNOWN_ERROR「参数错误：未知异常，请联系客服」；target=&quot;2&quot; 同样异常
+2. GET /recordFollowUp/queryRecordById/1（存在记录）→ HTTP 500 空响应；/999999 → 同样 500
+3. POST /recordFollowUp/queryRecord/1 → BUSINESS_ERROR「随访记录id不能为空」（path 变量未被接收）
+4. POST /queryBasicRecordByPage {&quot;patientName&quot;:&quot;患者134&quot;} → totalCount=0，中文姓名条件不生效；status 条件可正常命中
+5. queryFollowUpByPatientId 与 queryFollowUpPatient/{patientId} 可用
+预期：患者随访状态分页、随访详情正常返回；姓名条件可模糊筛选
+实际：两个核心查询接口异常，详情 500，中文筛选失效","何星润","2026-12-29 10:52:19","","",""
+"102	","【随访记录】发放时间格式与全局配置不一致，开始时间未校验且提示文案错位","2(#2)","代码错误(#codeerror)","1. POST /recordFollowUp/releaseRecord {&quot;templateId&quot;:1771866699482660864,&quot;patientIds&quot;:[134],&quot;releaseTime&quot;:&quot;2025-01-01T10:00:00&quot;,&quot;deadline&quot;:&quot;2025-02-01T10:00:00&quot;} → PARAM_FORMAT_ERROR「参数格式错误」
+2. 改为 &quot;2025-01-01 10:00:00&quot; 后返回 BUSINESS_ERROR「活动结束时间不能小于当前时间」（实际被校验的是 deadline，文案却为「活动结束时间」）
+3. 仅传 releaseTime=2020-01-01 10:00:00（早于当天 2 年）→ 返回 SUCCESS「发布成功」，记录入库
+4. deadline 早于 releaseTime → 返回「活动开始时间不能大于结束时间」
+预期：统一日期格式（与 application.yaml 的 yyyy-MM-dd HH:mm:ss 一致或同时兼容 ISO）；开始时间不得早于当天；提示文案应指向随访开始/截止时间
+实际：ISO 格式被拒，开始时间完全未校验，提示文案错位","何星润","2026-12-29 10:52:17","","",""
+"101	","【人工咨询】核心接口不可用：发起咨询未知异常、会话详情 500、患者聊天查询异常","2(#2)","代码错误(#codeerror)","1. POST /chatConsultationRecord/insertChatInfo {&quot;content&quot;:&quot;test&quot;}（护士与管理员 token 均试）→ UNKNOWN_ERROR「参数错误：未知异常，请联系客服」，库中无新增；content=&quot;   &quot; 同样未知异常（@NotBlank 未生效）
+2. GET /chatConsultationRecord/queryById/1（存在记录）与 /999999 均返回 HTTP 500 空响应
+3. POST /chatConsultationRecord/queryChatByNurse {&quot;patientId&quot;:155} → UNKNOWN_ERROR；/queryPatientChat 同样
+4. POST /chatConsultationRecord/getNurseInfo（护士 token）→ BUSINESS_ERROR「您没有访问权限」
+5. /setChatStatus 在代码中已注释，调用 404；/deleteById/1 返回 404
+6. 仅 /getNurseHistoryChat 可用（totalCount=3）
+预期：发起咨询、查看会话、患者信息可正常返回；状态可变更（未回复/已回复）；接口按角色与患者归属鉴权
+实际：多个核心接口 500/未知异常，无状态变更与删除能力，权限逻辑相反（护士无法取患者信息）","何星润","2026-12-29 10:50:26","","",""
+"100	","【公益活动发布】详情接口 500、阅读量接口异常，时间/名额/审核/医院隔离/逻辑删除均未实现","3(#3)","代码错误(#codeerror)","1. GET /activeInfo/selectKnowledgeById/999999 → HTTP 500 空响应；POST /activeInfo/deleteById/999999 → BUSINESS_ERROR「活动不存在」，同类接口提示不一致
+2. POST /activeInfo/updateReadingVolume/{id} → UNKNOWN_ERROR
+3. beginTime=2020-01-01（过去）、endTime 早于 beginTime、personNumber=0/-5 均未被业务拦截
+4. queryByPage 的 hospitalId 为可选条件，服务端未按当前用户所属医院强制过滤
+5. PUT /updateKnowledgeStatus 无审核流转语义，deleteById 为物理删除
+预期：详情与阅读量正常；时间/名额校验、审核流转、医院隔离、逻辑删除均实现
+实际：接口异常与能力缺失并存","何星润","2026-12-29 10:50:24","","",""
+"99	","【公益活动发布】新增活动必然失败（DB_ERROR），publisher 字段未赋值","1(#1)","代码错误(#codeerror)","1. POST /activeInfo/addActive {&quot;title&quot;:&quot;Active103900&quot;,&quot;content&quot;:&quot;auto&quot;,&quot;beginTime&quot;:&quot;2026-12-30&quot;,&quot;endTime&quot;:&quot;2027-01-30&quot;,&quot;personNumber&quot;:50} → DB_ERROR「数据库错误」，库中未新增记录
+2. 表 active_info 中 publisher_id bigint NOT NULL、publisher_name varchar(50) NOT NULL、hospital_id int NOT NULL，AddOrUpdateDto3 仅含可选 hospitalId，服务端未写入发布者信息
+3. 护士 token 调用同样 DB_ERROR
+4. 过去日期、结束早于开始、personNumber=0/-5 也均仅返回 DB_ERROR，无业务提示
+预期：发布成功并记录发布者与所属医院；时间与名额校验给出中文提示
+实际：发布主流程 100% 失败，公益活动无法创建","何星润","2026-12-29 10:50:22","","",""
+"98	","【宣教知识管理】缺删除/状态/详情/导入接口，批量推送接口 HTTP 500，且无角色与创建者校验","2(#2)","代码错误(#codeerror)","1. POST /missionTemplateContent/delete/{id}、/updateStatus 均返回 404，删除与启停能力缺失
+2. GET /missionTemplateContent/putMission {&quot;missionIds&quot;:[1],&quot;patientIds&quot;:[155]} → HTTP 500 空响应；传 {} 同样 500，无进度与失败明细
+3. POST /missionTemplateContent/import → 404
+4. 护士 token 调用 /createMission 与 /updateMission 未被拒绝，接口无角色校验，也无创建者归属校验
+5. 无详情接口，阅读量无统计接口
+预期：提供删除（逻辑删除）、启停、详情、阅读量、导入能力；推送具备异步进度与失败明细；写操作按角色与创建者鉴权
+实际：以上能力缺失，推送接口直接 500","何星润","2026-12-29 10:50:20","","",""
+"97	","【宣教知识管理】新增宣教内容必然失败（DB_ERROR），status/create_user_id 未赋值","1(#1)","代码错误(#codeerror)","1. POST /missionTemplateContent/createMission {&quot;title&quot;:&quot;MS103900&quot;,&quot;type&quot;:&quot;003002&quot;,&quot;content&quot;:&quot;auto content&quot;} → DB_ERROR「数据库错误」，库中记录数仍为 0
+2. 表 mission_template_content 中 status varchar(50) NOT NULL、create_user_id int NOT NULL、update_user_id int NOT NULL，CreateOrUpdateMissionDto 不含这些字段，服务端新增时未赋值
+3. 护士 token 调用同样返回 DB_ERROR
+4. 标题 300 字符、type=999999 亦返回 DB_ERROR，无字段级提示
+预期：新增成功并回写状态、创建人；非法值给出中文提示
+实际：主流程 100% 失败，宣教内容无法创建，模块不可用","何星润","2026-12-29 10:50:13","","",""
+"96	","【宣教知识管理】列表接口在空数据时返回未知异常","3(#3)","代码错误(#codeerror)","1. mission_template_content 表 0 条数据
+2. 管理员 token POST /missionTemplateContent/getListMission {&quot;currentPage&quot;:1,&quot;pageSize&quot;:10} → UNKNOWN_ERROR「参数错误：未知异常，请联系客服」
+3. 追加 type=003002、status 条件同样返回未知异常
+预期：空数据返回空列表（totalCount=0），条件筛选正常
+实际：空结果集时 NPE，列表接口完全不可用","何星润","2026-12-29 10:50:11","","",""
+"95	","【调查问卷】状态模型仅 boolean，草稿/发布/停用、发布前完整性校验与复制能力全部缺失","3(#3)","代码错误(#codeerror)","1. record_template 仅 status tinyint(1)，新建问卷默认 status=1，无「草稿」态
+2. POST /updateTemplateStatus/{id} 仅在 0/1 间切换，无「发布」动作，不校验问卷是否包含至少一道完整题目
+3. 已启用问卷可直接 PUT /updateTemplate 修改内容（无版本隔离），仅限制 type 不可修改
+4. 无问卷复制接口；DELETE 直接物理删除并级联删除题目、选项、关联关系与 record_write_content（患者填写内容）
+5. POST /recordTemplate/import → 404
+预期：草稿/已发布/已停用三态流转、发布前完整性检查、已发布版本隔离、复制问卷、逻辑删除与使用中保护
+实际：以上能力均未实现","何星润","2026-12-29 10:47:37","","",""
+"94	","【调查问卷】新建问卷后详情接口返回「数据同步异常」，缺关联题目抛未知异常","3(#3)","代码错误(#codeerror)","1. POST /addTemplate 正常创建问卷（templateId=2137742058922835968，problemList 含 id=1）
+2. POST /recordTemplate/queryTemplateById/2137742058922835968 → BUSINESS_ERROR「数据同步异常」，详情无法查看
+3. 同一接口查询不存在的 id=1 → 正常返回「该记录模板不存在」
+4. POST /addTemplate 不传 problemList → UNKNOWN_ERROR「参数错误：未知异常，请联系客服」（null.stream() NPE）
+5. POST /addTemplate 标题 300 字符 → DB_ERROR「数据库错误」
+预期：新建问卷可正常查看详情；缺关联题目给出「至少选择一道题目」提示；超长标题给出长度提示
+实际：详情接口报数据同步异常，异常提示与业务语义不符","何星润","2026-12-29 10:47:35","","",""
+"93	","【调查问卷】删除问卷的权限判断逻辑取反：护士可删除他人问卷、管理员无法删除护士问卷","2(#2)","代码错误(#codeerror)","1. 管理员创建问卷 A（create_user_id=1），护士 105 创建问卷 B（create_user_id=105）
+2. 护士 105 调用 DELETE /recordTemplate/deleteTemplate/{A} → 返回「删除成功」，A 被删除（exists=0）
+3. 管理员调用 DELETE /recordTemplate/deleteTemplate/{B} → 返回 BUSINESS_ERROR「当前登录用户无删除该记录的权限」，B 未删除
+4. 源码 RecordTemplateServiceImpl.deleteTemplate 第106-107行：BizAssertUtils.isTrue(userId == createUserId || !&quot;005888&quot;.equals(role), ...)，非管理员恒为 true
+预期：本人可删除自己的问卷、管理员可删除任意问卷、护士不可删除他人问卷
+实际：判断条件取反，权限完全相反","何星润","2026-12-29 10:47:34","","",""
+"92	","【调查问卷】问卷标题无唯一性校验，同名问卷可重复创建","3(#3)","代码错误(#codeerror)","1. POST /recordTemplate/addTemplate {&quot;title&quot;:&quot;QTest103900&quot;,&quot;desc&quot;:&quot;auto&quot;,&quot;type&quot;:&quot;003002&quot;,&quot;problemList&quot;:[{&quot;id&quot;:1,&quot;seat&quot;:1,&quot;score&quot;:1}]} → 返回「成功」，templateId=2137742058922835968
+2. 使用完全相同的标题再次提交 → 再次返回「成功」，templateId=2137742061225508864
+3. 数据库 select count(*) from record_template where title=&#039;QTest103900&#039; → 2
+4. 需求 REQ 要求「有效问卷名称全局唯一，比较前统一去除首尾空格」
+预期：第二次提交被阻止并提示「已存在同名问卷」
+实际：无唯一性校验，可创建任意多份同名问卷","何星润","2026-12-29 10:47:32","","",""
+"91	","【手术信息】模块缺列表/导入/删除/停用接口，未关联护士的患者查询返回 HTTP 500","3(#3)","代码错误(#codeerror)","1. Swagger 中本模块仅 3 个接口：getOperationInfo/{patientId}、inputMedicalInfo、updateMedicalInfo
+2. POST /medicalInformation/list、/import、/remove/1 均返回 404
+3. GET /medicalInformation/getOperationInfo/109（患者未关联护士）→ HTTP 500 空响应；/getOperationInfo/155（已关联护士 105）→ 200 正常返回
+4. 返回字段为平铺结构，无「手术基本资料／治疗与出院」分组，无操作人、操作时间等审计字段
+预期：提供列表、导入、删除（逻辑删除）、停用能力；查询异常给出业务提示
+实际：能力缺失，护士关联缺失时 NPE 直接 500","何星润","2026-12-29 10:45:25","","",""
+"90	","【手术信息】日期入参格式与全局配置不一致，日期逻辑与长度约束缺失","2(#2)","代码错误(#codeerror)","1. application.yaml 配置 jackson date-format: yyyy-MM-dd HH:mm:ss，但接口传 &quot;2025-05-05 10:00:00&quot; 返回 PARAM_FORMAT_ERROR「参数格式错误」，仅接受时间戳（1736470800000）或 ISO 格式
+2. operationTime 传 2030-01-01（未来日期）→ 返回「成功」，数据入库
+3. leaveTime 早于 operationTime、intoTime 晚于 operationTime → 同样返回「成功」
+4. operationName 传 300 字符 → DB_ERROR「数据库错误」
+预期：接受统一的日期格式并给出明确提示；手术日期不晚于当天且不晚于出院日期；超长文本给出长度提示
+实际：格式与全局配置不一致，日期逻辑无任何约束，超长直接抛数据库错误","何星润","2026-12-29 10:45:23","","",""
+"89	","【手术信息】同一患者可重复录入多条手术记录，患者不存在也可写入脏数据","2(#2)","代码错误(#codeerror)","1. 护士 105 对已关联患者 134 连续两次调用 /inputMedicalInfo 相同内容 → 两次均返回「成功」，数据库中 patient_id=134 出现 2 条记录（id=9、id=10）
+2. POST /inputMedicalInfo {&quot;patientId&quot;:999999,...}（患者不存在）→ 返回「成功」，插入 1 条 patient_id=999999 的脏数据（id=14）
+预期：同一患者仅允许一条手术档案（或明确支持多条且有唯一约束）；患者不存在时拒绝并提示
+实际：无唯一约束、无外键校验，重复与脏数据均可写入","何星润","2026-12-29 10:45:21","","",""
+"88	","【手术信息】护士可越权为未关联患者录入手术信息、可修改他人患者记录","2(#2)","代码错误(#codeerror)","1. 护士 00000000105/123456 登录（userId=105，关联患者 134/135/155/161/162）
+2. POST /medicalInformation/inputMedicalInfo {&quot;patientId&quot;:111,...}（患者 111 与该护士无关联）→ 返回「成功」，medical_information 新增 1 条 patient_id=111 记录
+3. POST /medicalInformation/updateMedicalInfo {&quot;id&quot;:2,...}（id=2 属患者 109，非该护士关联患者）→ 返回「成功」，库中 operation_name 被改写为 UpdOther
+4. 对照：本系统仅对「录入时是否为本院护士」做了粗略判断，未校验护士与患者关联关系
+预期：仅可维护与当前护士建立关联的患者手术信息，越权请求返回无权限
+实际：任意患者均可写入与修改","何星润","2026-12-29 10:45:20","","",""
+"87	","【患者管理】缺少批量导入、身份证/住院号唯一性、逻辑删除，删除仅删档案不删账号","3(#3)","代码错误(#codeerror)","1. POST /basePatientInfo/import → 404，无导入接口与模板
+2. 表 base_patient_info 无身份证号、住院号字段，无法实现同院唯一性校验
+3. POST /basePatientInfo/remove/95 返回「删除成功！」，但对应 base_user_info 记录仍在（删除仅作用于档案）
+4. 删除为物理删除（removeById），无 deleted 标记与操作留痕
+5. 重复 userId 保存返回「保存成功」且未提示冲突
+预期：支持模板导入、档案与账号一致性处理、逻辑删除、唯一性冲突提示
+实际：均未实现","何星润","2026-12-29 10:41:46","","",""
+"86	","【患者管理】护士角色可为任意患者建档，缺少权限与患者归属校验","2(#2)","代码错误(#codeerror)","1. 护士 00000000164/123456 登录获取 token（role=005222）
+2. 管理员先创建患者账号 userId=175
+3. 护士 token POST /basePatientInfo/save {&quot;userId&quot;:175,&quot;sex&quot;:false,&quot;age&quot;:&quot;1991-01-01&quot;,&quot;educationType&quot;:&quot;本科&quot;,&quot;insuranceType&quot;:&quot;城镇职工&quot;,&quot;address&quot;:&quot;X&quot;,&quot;residency&quot;:&quot;Y&quot;} → 返回「保存成功！」，库中该 userId 出现 1 条档案
+4. POST /basePatientInfo/queryPatientByPage（护士）→ totalCount=0，说明档案与护士无关联却可写入
+预期：仅可为自己关联的患者建档，越权请求被拒绝
+实际：接口未校验角色与患者归属，任意 userId 均可建档","何星润","2026-12-29 10:41:44","","",""
+"85	","【患者管理】患者档案保存缺少必填与格式校验，错误码混乱","2(#2)","代码错误(#codeerror)","1. POST /basePatientInfo/save {&quot;userId&quot;:174}（仅 userId）→ DB_ERROR「数据库错误」（address/residency 为 NOT NULL 但无业务校验）
+2. 完整合法字段 + age=&quot;1990-03-03T00:00:00&quot; → PARAM_FORMAT_ERROR「参数格式错误」
+3. 完整合法字段 + isEducation=false → code=fail「保存失败！」
+4. 页面以「保存成功」返回时，库中数据实际写入（字段组合差异导致结果不一致）
+预期：逐字段必填提示（性别/年龄/文化程度/医保/地址/居住情况），日期格式明确提示，保存结果稳定
+实际：校验缺失且错误码在 DB_ERROR / PARAM_FORMAT_ERROR / fail 之间跳动，用户无法定位字段","何星润","2026-12-29 10:41:43","","",""
+"84	","【患者管理】患者详情与患者端信息接口返回 HTTP 500，绑定信息姓名缺失","2(#2)","代码错误(#codeerror)","1. GET /basePatientInfo/detail/109（存在患者）→ HTTP 500，响应体为空
+2. GET /basePatientInfo/detail/999999（不存在）→ HTTP 500 空响应
+3. GET /basePatientInfo/getPatientInfoById → HTTP 500
+4. GET /basePatientInfo/getQrCode → HTTP 500（二维码与扫码绑定不可用）
+5. GET /basePatientInfo/getBingDingInfo/109 → success=true，但 patientName=null
+6. POST /basePatientInfo/getLink → UNKNOWN_ERROR「参数错误：未知异常，请联系客服」
+预期：返回患者详情；不存在时提示；绑定信息包含患者姓名；二维码可生成
+实际：多处 NPE 导致 500 空响应，绑定信息字段缺失","何星润","2026-12-29 10:41:41","","",""
+"83	","【患者管理】列表接口 /basePatientInfo/list 返回未知异常，姓名条件筛选失效","3(#3)","代码错误(#codeerror)","1. 管理员 token POST /basePatientInfo/list {&quot;currentPage&quot;:1,&quot;pageSize&quot;:10} → code=UNKNOWN_ERROR「参数错误：未知异常，请联系客服」
+2. POST /basePatientInfo/page {&quot;currentPage&quot;:1,&quot;pageSize&quot;:10,&quot;patientName&quot;:&quot;王霜&quot;} → total=0、data=[]，而库中存在该患者（total 24 条）
+3. 不带条件 /page 可正常返回 24 条
+预期：list 与 page 均可用；姓名支持模糊筛选
+实际：list 抛未捕获异常，patientName 条件未拼入查询","何星润","2026-12-29 10:41:39","","",""
+"82	","【护士管理】护士模块缺少批量导入、逻辑删除与离职状态联动","3(#3)","代码错误(#codeerror)","1. POST /baseNurseInfo/import → 404，无导入接口与模板
+2. /baseNurseInfo/remove/{id} 为物理删除，删除后档案不可查，无操作留痕
+3. 档案表无「离职」状态字段，仅有账号 status 启停，无法实现「离职后不出现在患者端护士选择」
+预期：支持模板导入、逻辑删除、离职状态与患者端选择联动
+实际：三项均未实现","何星润","2026-12-29 10:39:24","","",""
+"81	","【护士管理】护士下拉 ddlist 仅返回 1 名护士（库中 7 名），列表条件查询失效","3(#3)","代码错误(#codeerror)","1. GET /baseNurseInfo/ddlist → data 仅 1 条（id=33，护士105），而 base_nurse_info 共 7 条
+2. POST /baseNurseInfo/page {&quot;name&quot;:&quot;护士164&quot;} → total=0；{&quot;departmentName&quot;:&quot;胃肠外科&quot;} → total=0
+3. POST /baseAdmin/queryNurseList {&quot;name&quot;:&quot;护士163&quot;} → totalCount=0
+预期：下拉返回全部可选护士；姓名/科室条件可正确筛选
+实际：下拉数据缺失、条件筛选恒为空","何星润","2026-12-29 10:39:23","","",""
+"80	","【护士管理】护士角色可新增、删除其他护士档案（写操作缺少角色鉴权）","2(#2)","代码错误(#codeerror)","1. 护士 00000000164 登录获取 token（role=005222）
+2. POST /baseNurseInfo/save 为 userId=173 创建护士档案 → 返回「保存成功！」，新增 id=45
+3. POST /baseNurseInfo/remove/44 → 返回「删除成功！」，删除管理员创建的护士档案
+4. 对照组：/baseAdmin/updateStatusByIds 返回「您没有权限操作」、/baseAdmin/register 返回「您没有权限创建护士账户」，说明仅部分接口做了角色校验
+预期：护士档案的新增与删除仅管理员可执行
+实际：/baseNurseInfo/save 与 /remove 无角色校验","何星润","2026-12-29 10:39:21","","",""
+"79	","【护士管理】护士保存/编辑无服务端字段校验：12 位手机号、不存在的科室均可保存","2(#2)","代码错误(#codeerror)","1. POST /baseNurseInfo/save 传 phoneNumber=131001400029（12 位）→ 返回「保存成功！」
+2. 同一接口传 departmentId=9999（科室不存在）→ 返回「保存成功！」
+3. 仅传 userName/phoneNumber（缺 userId/nurseName/age/sex/position）→ UNKNOWN_ERROR「参数错误：未知异常，请联系客服」
+4. 编辑路径（带 id）同样不校验手机号长度与科室存在性
+预期：DTO 上 @NotNull/@Length 生效并返回逐字段中文提示；校验科室与医院存在且启用
+实际：控制器 save 未加 @Validated，校验注解全部失效，非法数据入库","何星润","2026-12-29 10:39:19","","",""
+"78	","【护士管理】护士详情接口返回 HTTP 500 空响应（存在与不存在 id 均异常）","3(#3)","代码错误(#codeerror)","1. GET /baseNurseInfo/detail/42（护士164 的档案 id）→ HTTP 500，响应体为空
+2. GET /baseNurseInfo/detail/999999 → 同样 HTTP 500 空响应
+预期：返回护士详情；不存在时提示「该护士不存在」
+实际：NPE 未捕获，接口完全不可用","何星润","2026-12-29 10:39:17","","",""
+"77	","【护士管理】护士列表接口 /baseNurseInfo/list 返回未知异常","3(#3)","代码错误(#codeerror)","1. 管理员 token POST /baseNurseInfo/list {&quot;currentPage&quot;:1,&quot;pageSize&quot;:10}
+2. 返回 code=UNKNOWN_ERROR「参数错误：未知异常，请联系客服」
+3. 同参数调用 /baseNurseInfo/page 可正常返回 total=7
+预期：list 与 page 均返回护士列表
+实际：list 接口抛未捕获异常，功能不可用","何星润","2026-12-29 10:39:16","","",""
+"76	","【家属管理】缺少停用状态、批量导入与逻辑删除，删除为物理删除","3(#3)","代码错误(#codeerror)","1. 表 base_dependents_info 仅有 patient_id/name/phone_number/relation 等字段，无 status，模块无启停接口
+2. POST /baseDependentsInfo/import → 404，无导入接口与模板
+3. 源码 BaseDependentsInfoServiceImpl.delete1 调用 baseDependentsInfoDao.deleteById，为物理删除，无 deleted 标记
+预期：支持启用/停用、按模板批量导入、逻辑删除并可追溯
+实际：三项均未实现","何星润","2026-12-29 10:39:14","","",""
+"75	","【家属管理】家属列表条件查询条件未生效（name 过滤返回全量）","3(#3)","代码错误(#codeerror)","1. 数据库中家属仅 1 条（id=3，name=付1）
+2. POST /baseDependentsInfo/page {&quot;currentPage&quot;:1,&quot;pageSize&quot;:10} → 返回 1 条
+3. POST /baseDependentsInfo/page {&quot;currentPage&quot;:1,&quot;pageSize&quot;:10,&quot;name&quot;:&quot;家属&quot;} → 仍返回同 1 条（name=付1，与条件不匹配）
+预期：按姓名条件过滤，无匹配时返回空列表
+实际：QueryDependentByPageDto 的 name/phoneNumber 条件未被拼入查询，筛选恒返回全量","何星润","2026-12-29 10:39:12","","",""
+"74	","【家属管理】删除家属接口对非患者角色返回 HTTP 500 空响应，查询不存在记录无提示","3(#3)","代码错误(#codeerror)","1. 管理员 token 调用 GET /baseDependentsInfo/delete/3 → HTTP 500，响应体为空，家属记录未被删除
+2. 管理员 token 调用 GET /baseDependentsInfo/delete/999999 → 同样 HTTP 500 空响应
+3. GET /baseDependentsInfo/detail/999999 → success=true、data=null，无「该家属不存在」提示
+预期：非患者角色返回「无操作权限」业务错误；不存在记录返回明确提示
+实际：角色校验异常以 500 空响应透出，详情接口对空结果不提示","何星润","2026-12-29 10:39:10","","",""
+"73	","【家属管理】家属维护仅放行患者角色，管理员/护士均被拒；患者自助注册链路被阻断","2(#2)","代码错误(#codeerror)","1. 管理员 15088889999 登录后 POST /baseDependentsInfo/add {&quot;name&quot;:&quot;ByAdmin&quot;,&quot;phoneNumber&quot;:&quot;13100130021&quot;,&quot;relation&quot;:&quot;X&quot;} → BUSINESS_ERROR「你没有权限修改或者新增家属」
+2. 护士 00000000164 登录后同一请求 → 同样提示无权限
+3. 患者自助注册 POST /baseUserInfo/enroll（openid+11 位手机号+hospitalId=1+nurseId=42，其余必填齐全）→ BUSINESS_ERROR「未设置自动发放的问卷」，无法取得患者 token
+4. 结论：后台无任何人可维护家属，患者侧注册又被问卷配置阻断
+预期：医护人员与患者本人在授权范围内均可维护家属；注册前应校验问卷配置并给出可操作提示
+实际：仅硬编码 role=005000 可通过，管理员/护士被拒；注册链路依赖未初始化的自动问卷配置","何星润","2026-12-29 10:39:09","","",""
+"72	","【用户管理】通过用户管理新增的护士账号无法登录（护士档案缺失抛未知异常）","3(#3)","代码错误(#codeerror)","1. POST /baseUserInfo/save {&quot;userName&quot;:&quot;UTemp&quot;,&quot;phoneNumber&quot;:&quot;13100120010&quot;,&quot;role&quot;:&quot;005222&quot;,&quot;hospitalId&quot;:1} → 返回「保存成功！」
+2. 使用默认密码（手机号后 6 位 120010）调用 /baseUserInfo/login → UNKNOWN_ERROR「参数错误：未知异常，请联系客服」
+3. 同角色通过 /baseAdmin/register 注册的护士账号可正常登录
+预期：护士账号必须通过注册接口创建，或在用户管理保存时校验档案依赖并给出明确提示
+实际：可直接创建无 base_nurse_info 档案的护士账号，登录链路 NPE 崩溃","何星润","2026-12-29 10:35:52","","",""
+"71	","【用户管理】登录无失败次数限制与账号锁定策略","3(#3)","代码错误(#codeerror)","1. 使用护士账号 00000000163 连续提交 5 次错误密码 → 均返回 BUSINESS_ERROR「密码错误」
+2. 第 6 次提交正确密码 123456 → 返回 SUCCESS 并下发 token
+预期：连续 5 次失败后锁定 10 分钟并提示剩余锁定时间
+实际：无失败计数、无锁定、无验证码，可无限爆破","何星润","2026-12-29 10:35:50","","",""
+"70	","【用户管理】多处异常未统一处理：未知异常、HTTP 500、编辑无变更提示保存失败","3(#3)","代码错误(#codeerror)","1. POST /baseUserInfo/remove/999999（不存在用户）→ UNKNOWN_ERROR「参数错误：未知异常，请联系客服」
+2. POST /baseUserInfo/save {} → 同样返回 UNKNOWN_ERROR
+3. GET /baseUserInfo/detail/999999 → HTTP 500，响应体为空
+4. 编辑已存在用户但未修改任何字段 → 返回 code=fail「保存失败！」（updateById 影响行数 0 被判定为失败）
+预期：返回业务语义错误码（该用户不存在/参数不能为空）与中文提示，HTTP 状态规范；无变更编辑应返回成功
+实际：NPE 未捕获或影响行数判断错误，错误码与文案误导","何星润","2026-12-29 10:35:48","","",""
+"69	","【用户管理】用户列表条件查询失效：中文条件无结果、状态与手机号条件报参数格式错误","3(#3)","代码错误(#codeerror)","1. POST /baseUserInfo/page {&quot;currentPage&quot;:1,&quot;pageSize&quot;:5,&quot;userName&quot;:&quot;护士164&quot;} → success=true 但 data=[]，而库中存在该用户
+2. {&quot;hospitalName&quot;:&quot;重庆医科大学附属第一医院&quot;} → data=[]
+3. {&quot;status&quot;:false} → code=PARAM_FORMAT_ERROR「参数格式错误」
+4. {&quot;phoneNumber&quot;:&quot;00000000164&quot;} → code=PARAM_FORMAT_ERROR
+预期：支持按姓名（模糊）、手机号、状态、医院筛选并返回正确结果
+实际：中文条件无法命中，status/phoneNumber 未在 UserPageDto 中定义导致参数绑定失败","何星润","2026-12-29 10:35:47","","",""
+"68	","【用户管理】/baseAdmin/queryUserList 结果重复（33 条返回 66 条）且医院名错配","2(#2)","代码错误(#codeerror)","1. 数据库中 base_user_info 共 33 条，hospital_id=1 共 33 条
+2. POST /baseAdmin/queryUserList {&quot;currentPage&quot;:1,&quot;pageSize&quot;:5} → totalCount=66，返回记录中同一 id 出现两次
+3. 首页示例：1:admin:重庆医科大学附属第二人民医院、1:admin:重庆医科大学附属第一医院、105:护士105:第二人民医院、105:护士105:第一人民医院……
+4. 管理员 id=1 实际 hospital_id=1（第一人民医院），却出现第二人民医院的重复行
+预期：分页 total 等于实际用户数，一条用户仅出现一次，医院名为其所属医院
+实际：关联查询笛卡尔积未去重，总数翻倍且医院名错误","何星润","2026-12-29 10:35:45","","",""
+"67	","【用户管理】护士角色可新增用户、删除用户、重置管理员密码（越权）","1(#1)","代码错误(#codeerror)","1. 护士账号 00000000164/123456 登录获取 token（role=005222）
+2. POST /baseUserInfo/save {&quot;userName&quot;:&quot;ByNurse&quot;,&quot;phoneNumber&quot;:&quot;13100120005&quot;,&quot;role&quot;:&quot;005000&quot;,&quot;hospitalId&quot;:1} → 返回「保存成功！」，新增 id=169
+3. POST /baseUserInfo/remove/170 → 返回「删除成功！」，越权删除用户成功
+4. POST /baseAdmin/resetPassword/1 → 返回「成功」，管理员密码被重置为手机号后 6 位，原密码随即失效
+5. 对照组：/baseAdmin/queryUserList、/queryNurseList 对护士返回「您没有权限」，说明仅查询做了角色校验
+预期：用户新增/删除/重置密码仅管理员可用
+实际：写操作全部缺少角色鉴权，护士可接管任意账号","何星润","2026-12-29 10:35:44","","",""
+"66	","【用户管理】写入字典角色码 005333 的用户后，用户列表与详情接口崩溃","2(#2)","代码错误(#codeerror)","1. POST /baseUserInfo/save {&quot;userName&quot;:&quot;Dict&quot;,&quot;phoneNumber&quot;:&quot;13100120003&quot;,&quot;role&quot;:&quot;005333&quot;,&quot;hospitalId&quot;:1} → 返回「保存成功！」
+2. POST /baseUserInfo/page {&quot;currentPage&quot;:1,&quot;pageSize&quot;:5} → code=UNKNOWN_ERROR「参数错误：未知异常，请联系客服」，整个用户列表不可用
+3. GET /baseUserInfo/detail/167 → HTTP 500，响应体为空
+4. 删除该用户后列表恢复正常
+预期：服务端校验角色枚举（005888/005222/005000），非法角色拒绝保存并提示
+实际：任意角色码均可入库，且列表/详情在角色翻译时 NPE，导致功能整体不可用（字典表标注 005333 与代码枚举 005000 不一致）","何星润","2026-12-29 10:35:42","","",""
+"65	","【用户管理】新增/编辑用户缺少必填与格式校验，5 位手机号可建档且默认密码为空","2(#2)","代码错误(#codeerror)","环境：POST http://10.159.4.124:8080/baseUserInfo/save，Header Authorization=管理员token
+1. 提交 {} → code=UNKNOWN_ERROR「参数错误：未知异常，请联系客服」（phoneNumber.substring(5) 触发 StringIndexOutOfBounds）
+2. 提交 {&quot;userName&quot;:&quot;NoRole&quot;,&quot;phoneNumber&quot;:&quot;13100120002&quot;,&quot;hospitalId&quot;:1}（未传 role）→ code=DB_ERROR「数据库错误」
+3. 提交 {&quot;userName&quot;:&quot;Short&quot;,&quot;phoneNumber&quot;:&quot;12345&quot;,&quot;role&quot;:&quot;005000&quot;,&quot;hospitalId&quot;:1} → 返回「保存成功！」，建档成功且默认密码为空串
+4. 编辑接口将手机号改为已存在号码 → DB_ERROR「数据重复」；手机号与名称不变时 → 返回「保存失败！」
+预期：手机号 11 位格式校验、role 必填校验、逐字段中文提示、编辑无变更应返回成功
+实际：无任何服务端校验，非法数据直接入库，异常以未知错误/数据库错误透出","何星润","2026-12-29 10:35:40","","",""
+"64	","【科室管理】保存接口未传 hospitalId 时提示「医院已停用」误导，且缺少停用/启用与批量导入功能","3(#3)","代码错误(#codeerror)","1. POST /medicalDepartment/save {&quot;name&quot;:&quot;SaveT103029&quot;}（不带 hospitalId）→ code=BUSINESS_ERROR「当前用户所在医院已经被停用或不存在」
+2. 同一请求补 {&quot;hospitalId&quot;:1} 后返回「保存成功！」，说明失败原因是参数缺失而非医院停用
+3. 查询 Swagger：科室模块无 status 启停接口、无 import 导入接口，POST /medicalDepartment/import 返回 404
+4. /ddlist/{id} 返回全部科室且无状态字段，无法按启用状态过滤
+预期：save 从 token 上下文取医院；提供启用/停用与按模板批量导入能力
+实际：save 依赖 body 传医院 id 且错误提示误导；停用、导入功能整体缺失","何星润","2026-12-29 10:32:52","","",""
+"63	","【科室管理】科室名称中文条件查询不生效、列表接口 total 恒为 0","3(#3)","代码错误(#codeerror)","1. POST /medicalDepartment/findDepartmentByPage {&quot;currentPage&quot;:1,&quot;pageSize&quot;:10,&quot;name&quot;:&quot;骨科&quot;} → totalCount=0，而库中存在 id=14 名称=骨科
+2. 同一接口 name=&quot;GuKeDup&quot;（英文）→ totalCount=1，可正常命中
+3. POST /medicalDepartment/list → 返回 data 中 3 条记录，但 total 字段恒为 0
+预期：中文名称条件可正常筛选；total 返回总记录数用于分页
+实际：中文条件查询失效（编码/拼接问题），列表 total 未赋值导致前端分页异常","何星润","2026-12-29 10:32:50","","",""
+"62	","【科室管理】编辑科室指派已被占用护士长时抛未知异常（NPE），提示与业务规则不符","3(#3)","代码错误(#codeerror)","1. 新增科室 A（id=16，nurseId=42）
+2. POST /medicalDepartment/updateDepartment {&quot;id&quot;:15,&quot;name&quot;:&quot;DeptT103029B&quot;,&quot;nurseId&quot;:42}
+3. 返回 code=UNKNOWN_ERROR「参数错误：未知异常，请联系客服」
+预期：返回「一个护士长只能担任一个科室的负责人」
+实际：MedicalDepartmentServiceImpl.updateDepartment 第103行误用 byNameAndHospitalId.getId()，名称为空场景下 NPE，业务提示丢失","何星润","2026-12-29 10:32:49","","",""
+"61	","【科室管理】查询/删除不存在的科室返回 HTTP 500 或未知异常，未做友好提示","3(#3)","代码错误(#codeerror)","1. GET /medicalDepartment/detail/999999 → HTTP 500，响应体为空（queryById 对 selectById 结果直接取值触发 NPE）
+2. GET /medicalDepartment/detail/1（已被删除的科室 id）→ 同样 HTTP 500 空响应
+3. POST /medicalDepartment/deleteDepartment/999999 → 返回 code=UNKNOWN_ERROR「参数错误：未知异常，请联系客服」
+4. POST /medicalDepartment/removes 传 [] → code=UNKNOWN_ERROR
+预期：返回「该数据不存在」等业务提示，HTTP 状态符合规范
+实际：NPE 未捕获导致 500 空响应；删除不存在数据抛未知异常","何星润","2026-12-29 10:32:47","","",""
+"60	","【科室管理】护士角色可越权新增、删除科室，未做角色鉴权","2(#2)","代码错误(#codeerror)","1. 使用护士账号 00000000164/123456 登录获取 token（role=005222）
+2. POST /medicalDepartment/addDepartment {&quot;name&quot;:&quot;NurseD103029&quot;} → 返回「新增成功」，数据库新增 id=18，hospitalId=1
+3. POST /medicalDepartment/deleteDepartment/17 → 返回「删除成功」，管理员创建的科室被物理删除
+预期：护士角色仅可查询科室，新增/编辑/删除应返回无权限
+实际：仅校验 token 与医院归属，未校验角色，护士可完成增删改","何星润","2026-12-29 10:32:45","","",""
+"59	","【科室管理】新增/编辑科室缺少必填、长度与特殊字符校验，空名称可入库","2(#2)","代码错误(#codeerror)","环境：POST http://10.159.4.124:8080/medicalDepartment/addDepartment，Header Authorization=管理员token
+1. 提交 {&quot;name&quot;:&quot;&quot;}，返回「新增成功」，空名称科室被写入数据库
+2. 提交 {}（name 缺失），返回 code=DB_ERROR「数据库错误」
+3. 提交 name 为 256/300 字符，返回 DB_ERROR「数据库错误」
+4. 提交 name=&quot;","何星润","2026-12-29 10:32:43","","",""
+"58	","【TC-RV-012】批量导入-正常流程 执行未通过_20261229","3(#3)","代码错误(#codeerror)","前置条件：管理员账号已登录。
+复现步骤：
+1. 查询接口文档，检索医院模块下是否存在导入接口；
+2. 调用 POST /medicalAuthorizedHospital/import 验证；
+3. 在前端「医院管理」页面查找导入入口。
+预期结果：提供批量导入入口与接口，支持模板导入并返回失败行原因。
+实际结果：接口返回 404 Not Found（/medicalAuthorizedHospital/import 不存在），Swagger 医院模块 11 个接口中无导入相关接口，前端页面亦无导入入口，批量导入功能未实现。","何星润","2026-12-29 10:22:22","","",""
+"57	","【TC-RV-008】编辑医院管理记录-正常流程 执行未通过_20261229","4(#4)","代码错误(#codeerror)","前置条件：管理员账号已登录，存在医院记录 id=3。
+复现步骤：
+1. 调用 POST /medicalAuthorizedHospital/updateAuthorizedHospital/3，修改 address 为 AutoAddrEdited；
+2. 观察返回提示。
+预期结果：保存成功且提示「修改成功」。
+实际结果：接口返回 {&quot;success&quot;:true,&quot;code&quot;:&quot;SUCCESS&quot;,&quot;message&quot;:&quot;状态修改成功&quot;}，编辑操作用了状态变更的提示文案，文案与实际操作不符。","何星润","2026-12-29 10:22:21","","",""
+"56	","【TC-RV-005】新增医院管理记录-必填为空 执行未通过_20261229","3(#3)","代码错误(#codeerror)","前置条件：管理员账号已登录。
+复现步骤：
+1. 调用 POST /medicalAuthorizedHospital/save，name、address、phoneNumber 全部传空字符串；
+2. 观察返回的错误码与提示。
+预期结果：返回必填校验失败，逐字段提示缺少的必填项。
+实际结果：接口返回 {&quot;success&quot;:false,&quot;code&quot;:&quot;LOGIN_ERROR&quot;,&quot;message&quot;:&quot;token失效，请重新登录&quot;}，错误码映射为登录失效，用户会被误导去重新登录，实际是参数校验缺失。","何星润","2026-12-29 10:22:19","","",""
+"55	","【TC-RV-006】新增医院管理记录-格式非法或超长 执行未通过_20261229","3(#3)","代码错误(#codeerror)","前置条件：管理员账号已登录。
+复现步骤：
+1. 调用 POST /medicalAuthorizedHospital/save，name 传入 51 个字符（超出 50 上限），其余字段合法；
+2. 观察返回。
+预期结果：长度校验失败，提示「医院名称最多 50 个字符」，不写入数据库。
+实际结果：接口返回 {&quot;success&quot;:false,&quot;code&quot;:&quot;DB_ERROR&quot;,&quot;message&quot;:&quot;数据库错误&quot;}，后端未做长度校验，把数据库异常直接透出给前端。","何星润","2026-12-29 10:22:17","","",""
+"54	","【TC-RV-035】验收-字段校验：联系电话须匹配号段规则 执行未通过_20261229","3(#3)","代码错误(#codeerror)","前置条件：管理员账号已登录。
+复现步骤：
+1. 调用 POST /medicalAuthorizedHospital/save，phoneNumber 传 &quot;12345&quot;（非法号段）、其余字段合法；
+2. 查询列表核对。
+预期结果：电话格式校验失败，提示号段规则，不产生记录。
+实际结果：接口返回 {&quot;success&quot;:true,&quot;code&quot;:&quot;SUCCESS&quot;,&quot;message&quot;:&quot;保存成功！&quot;}，非法电话 12345 的医院记录（AutoPh 开头，id=4）成功入库。","何星润","2026-12-29 10:22:15","","",""
+"53	","【TC-RV-022】异常场景-无权限访问 执行未通过_20261229","2(#2)","代码错误(#codeerror)","前置条件：护士账号 00000000164/123456 已登录并取得 token。
+复现步骤：
+1. 用护士 token 调用 POST /medicalAuthorizedHospital/status/1，对医院 id=1 执行状态切换；
+2. 用管理员账号查询该医院状态。
+预期结果：护士无状态变更权限，请求被拒绝，医院状态不变。
+实际结果：接口返回 {&quot;success&quot;:true,&quot;code&quot;:&quot;SUCCESS&quot;,&quot;message&quot;:&quot;状态修改成功！&quot;}，医院 id=1（重庆医科大学附属第一医院）状态被护士修改，需管理员手工切回。","何星润","2026-12-29 10:22:13","","",""
+"52	","【TC-RV-026】权限-越权访问他人数据被拒绝 执行未通过_20261229","2(#2)","代码错误(#codeerror)","前置条件：系统已部署，管理员账号 15088889999/123456，护士账号 00000000164/123456（role=005222）。
+复现步骤：
+1. 用护士账号登录，取得 token（userId=164）；
+2. 调用 POST /medicalAuthorizedHospital/save 新增医院，请求体含合法医院字段；
+3. 用管理员账号查询列表核对。
+预期结果：护士角色无医院新增权限，请求被拒绝（403 或无权限提示），不产生数据。
+实际结果：接口返回 {&quot;success&quot;:true,&quot;code&quot;:&quot;SUCCESS&quot;,&quot;message&quot;:&quot;保存成功！&quot;}，列表中出现护士新建的医院记录（id=5，NurseTry 开头），越权写入成功。
+补充：同一护士 token 调用管理员接口 /baseAdmin/queryUserList 返回「您没有权限」，说明该接口有校验，但医院写接口未做角色校验。","何星润","2026-12-29 10:22:05","","",""
+"51	","【TC-RV-001】医院管理列表查询-正常流程 执行未通过_20261228","3(#3)","代码错误(#codeerror)","【用例编号】TC-RV-001
+【用例标题】医院管理列表查询-正常流程
+【优先级】P0　【类型】功能
+【追溯需求】F-RV-01
+【前置条件】
+已登录系统，具备「医院管理」相关操作权限
+依赖的基础数据（科室/角色/账号）处于启用状态
+【复现步骤】
+进入「医院管理」页面
+执行「医院管理列表查询」：按条件查询并分页展示列表
+提交并保存
+回到列表核对本次操作结果
+【预期结果】
+「医院管理列表查询」执行成功，界面无报错
+列表或详情中数据与输入一致
+操作日志新增一条对应记录
+【实际结果】
+（未填写）
+","何星润","2026-12-28 11:43:12","","",""
+"1	","使用银行卡支付失败","3(#3)","代码错误(#codeerror)","[步骤]
+
+[结果]
+
+[期望]
+","admin","2026-11-11 19:18:29","2026-11-11 19:32:59","",""
