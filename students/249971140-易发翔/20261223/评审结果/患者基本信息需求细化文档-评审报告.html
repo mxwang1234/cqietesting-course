@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>患者基本信息需求细化文档.md 评审报告</title>
+<style>
+:root{
+  --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0;
+  --card:#f6f8fa; --green:#1a7f37; --amber:#9a6700; --red:#cf222e;
+  --blue:#0969da; --orange:#bc4c00; --gray:#6e7781;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  font-size:16px;line-height:1.75;}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 30px 80px;}
+header.top{border-bottom:3px solid var(--blue);padding-bottom:14px;margin-bottom:18px;}
+h1{font-size:28px;margin:0 0 6px;}
+.sub{color:var(--muted);font-size:15px;}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);
+  padding:10px 0;margin-bottom:20px;z-index:9;}
+nav a{display:inline-block;margin:0 12px 0 0;color:var(--blue);text-decoration:none;font-size:15px;}
+nav a:hover{text-decoration:underline;}
+section{margin:0 0 34px;scroll-margin-top:60px;}
+h2{font-size:22px;margin:0 0 14px;padding-left:10px;border-left:5px solid var(--blue);}
+h3{font-size:18px;margin:20px 0 8px;}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:15px;
+  table-layout:fixed;word-break:break-word;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--card);font-weight:600;}
+.badge{display:inline-block;padding:3px 12px;border-radius:14px;color:#fff;font-size:15px;font-weight:600;}
+.pass{background:var(--green)} .conditional{background:var(--amber)} .reject{background:var(--red)}
+.sev{display:inline-block;padding:1px 9px;border-radius:10px;color:#fff;font-size:14px;}
+.sev-阻断{background:var(--red)} .sev-严重{background:var(--orange)}
+.sev-一般{background:var(--blue)} .sev-建议{background:var(--gray)}
+code{background:#eef1f4;padding:1px 6px;border-radius:4px;font-size:14px;}
+blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:15px;}
+.kpi{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 6px;}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:10px 16px;min-width:130px;}
+.kpi b{display:block;font-size:24px;}
+.bar{background:#eaeef2;border-radius:6px;height:12px;overflow:hidden;}
+.bar span{display:block;height:100%;background:var(--blue);}
+.ok{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);
+  padding:10px 14px;border-radius:6px;margin:10px 0;font-size:15px;}
+.diff{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+  overflow:auto;font-size:13px;line-height:1.65;font-family:Consolas,"Courier New",monospace;}
+.diff-add{display:block;background:#e6ffec;color:#116329;}
+.diff-del{display:block;background:#ffebe9;color:#cf222e;}
+.diff-hunk{display:block;color:#0969da;font-weight:600;}
+.diff-ctx{display:block;color:#59636e;}
+details summary{cursor:pointer;font-weight:600;color:var(--blue);margin:10px 0;}
+@media print{nav{display:none} section{page-break-inside:avoid} body{font-size:14px}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>患者基本信息需求细化文档.md 需求评审报告</h1>
+<div class="sub">模块：组织管理 ｜ 评审日期：2026-12-28 ｜ 评审工具：requirement-review 规则引擎</div>
+</header>
+<nav>
+<a href="#summary">评审结论</a>
+<a href="#diff">前后对比</a>
+<a href="#scores">六维评分</a>
+<a href="#stats">问题分布</a>
+<a href="#findings">问题清单</a>
+<a href="#highlights">需求质量亮点</a>
+<a href="#revision">需求说明修订结果</a>
+<a href="#selfcheck">自校验结果</a>
+<a href="#basis">评审依据</a>
+</nav>
+<section id="summary"><h2>评审结论</h2>
+<p>结论：<span class="badge pass">通过</span> ｜ 总分：<b>100.0</b> / 100</p>
+<div class="kpi">
+<div><b>0</b>阻断</div>
+<div><b>0</b>严重</div>
+<div><b>0</b>一般</div>
+<div><b>0</b>建议</div>
+</div>
+<div class="note">患者基本信息需求细化文档.md 共 0 条问题（阻断 0、严重 0、一般 0、建议 0）。未发现阻断与严重问题，可用于测试设计。</div>
+</section>
+<section id="diff"><h2>与上次评审对比</h2>
+<p>已检测到上次评审报告，以下为本次评审与上次评审的前后对比。</p>
+<table><tr><th style="width:22%">指标</th><th>上次评审</th><th>本次评审</th><th>变化</th></tr>
+<tr><td>结论</td><td>退回修改</td><td>通过</td><td>已变化</td></tr>
+<tr><td>总分</td><td>72.2</td><td>100.0</td><td>+27.8</td></tr>
+<tr><td>问题总数</td><td>10</td><td>0</td><td>-10</td></tr>
+<tr><td>阻断</td><td>0</td><td>0</td><td>+0</td></tr>
+<tr><td>严重</td><td>8</td><td>0</td><td>-8</td></tr>
+<tr><td>一般</td><td>1</td><td>0</td><td>-1</td></tr>
+<tr><td>建议</td><td>1</td><td>0</td><td>-1</td></tr>
+</table>
+<h3>已解决问题（上次有、本次无，共 10 条）</h3>
+<table><tr><th style="width:24%">规则编号</th><th>上次问题与影响</th></tr>
+<tr><td>RQ-STRUCT-01</td><td>缺少模块范围与边界说明，无法判断哪些功能属于本模块</td></tr>
+<tr><td>RQ-STRUCT-04</td><td>缺少字段表，字段级校验、边界值与等价类无法设计</td></tr>
+<tr><td>RQ-STRUCT-05</td><td>没有独立的异常与边界章节，测试只能覆盖正向流程</td></tr>
+<tr><td>RQ-STRUCT-07</td><td>缺少角色权限与数据范围说明，越权类用例无从设计</td></tr>
+<tr><td>RQ-STRUCT-09</td><td>没有可观察的验收标准，需求是否完成无法判定</td></tr>
+<tr><td>RQ-STRUCT-12</td><td>未声明跨模块依赖，联动类用例必然遗漏</td></tr>
+<tr><td>RQ-SEC-01</td><td>安全措施不足，仅命中：传输加密</td></tr>
+<tr><td>RQ-DATA-03</td><td>提到唯一性但未写唯一范围与判重口径</td></tr>
+<tr><td>RQ-AMB-03</td><td>出现开放枚举「等，」，未列全的取值无法做等价类划分</td></tr>
+<tr><td>RQ-AMB-04</td><td>文档使用 UC/FR/Q 等代号但无术语表，外部读者无法准确理解</td></tr>
+</table>
+<h3>新增问题（上次无、本次有，共 0 条）</h3>
+<div class="note">没有新增问题。</div>
+<h3>仍存在的问题（两次评审都有，共 0 条）</h3>
+<div class="note">上次的问题已全部解决。</div>
+<h3>需求文档 md 修改对比</h3>
+<details><summary>查看需求文档 md 逐行修改明细（新增 252 行，删除 54 行）</summary><pre class="diff"><span class="diff-ctx">--- 上次评审版本</span>
+<span class="diff-ctx">+++ 本次评审版本</span>
+<span class="diff-hunk">@@ -1,5 +1,5 @@</span>
+<span class="diff-del">-# UC-ORG-06 - 患者基本信息管理需求细化文档</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-&gt; 需求来源：《患者术后随访管理系统 软件需求规格说明书》V1.0 4.2.6（UC-ORG-06）＋《患者术后随访管理系统 - 测试需求分析》TR-ORG-06。第②场业务主流程域上机演示模块（系统有页面可 demo）；实测患者档案字段与 SRS 表述存在差异（字段更全、紧急联系人不在本模块），已列在备注。</span>
+<span class="diff-add">+# UC-ORG-06 - 患者基本信息需求细化文档</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+&gt; 需求来源：《患者术后随访管理系统 软件需求规格说明书》V1.0 4.2.6（UC-ORG-06 患者基本信息）＋《患者术后随访管理系统 - 测试需求分析》TR-ORG-06。第①/③场上机演示覆盖模块：组织管理下患者档案查看与编辑；患者端移动端自助维护为同一用例的扩展入口；紧急联系人由家属管理（UC-ORG-07）维护，本页只读引用主要照护人。</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> ## 基本信息</span>
+<span class="diff-hunk">@@ -7,58 +7,256 @@</span>
+<span class="diff-ctx"> | 项目 | 内容 |</span>
+<span class="diff-ctx"> |---|---|</span>
+<span class="diff-add">+| 文档名称 | 患者基本信息需求细化文档 |</span>
+<span class="diff-ctx"> | 用例编号 | UC-ORG-06 |</span>
+<span class="diff-del">-| 用例名称 | 患者基本信息管理 |</span>
+<span class="diff-add">+| 用例名称 | 患者基本信息 |</span>
+<span class="diff-ctx"> | 所属模块 | 组织管理 |</span>
+<span class="diff-del">-| 主要参与者 | 医护人员 / 科室负责人（患者本人可在移动端维护部分可编辑字段） |</span>
+<span class="diff-del">-| 优先级 | 高（使用频度：中） |</span>
+<span class="diff-add">+| 主要参与者 | 医护人员 / 患者 |</span>
+<span class="diff-add">+| 优先级 | 中（患者档案 1 人 1 份） |</span>
+<span class="diff-add">+| 版本号 | V1.1 |</span>
+<span class="diff-ctx"> | 需求来源 | SRS V1.0 4.2.6；测试需求 TR-ORG-06 |</span>
+<span class="diff-ctx"> | 编写人 | 249971140-易发翔 |</span>
+<span class="diff-ctx"> | 编写日期 | 2026-12-23 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 前置条件</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 医护人员已登录，具备患者信息管理权限，名下已绑定患者 `易发翔-患者A`（患者 ID=1）。</span>
+<span class="diff-del">-- 系统已存在该患者档案：姓名“易发翔-患者A”，性别女，出生日期 1968-03-12，联系方式 13916621400，住址“上海市松江区车亭公路 1800 号”，主要照护人“易发翔家属（配偶）”。</span>
+<span class="diff-del">-- 患者端账号已与该患者绑定，可登录移动端进入“我的 - 个人资料”。</span>
+<span class="diff-del">-- 准备一条格式非法的联系方式（`1391662140`、`139abc21401`），用于异常流 E1。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 测试步骤</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-1. 登录后进入“组织管理 - 患者管理”，选择患者“易发翔-患者A”，进入“患者详情 - 基本信息”页。</span>
+<span class="diff-del">-2. 查看页面展示的字段：姓名、性别、年龄、联系方式、住址、紧急联系人等，核对年龄是否由出生日期自动计算。</span>
+<span class="diff-del">-3. 点击“编辑”，将联系方式由 13916621400 改为 13916621401，住址改为“上海市松江区车亭公路 1800 号 2 号楼”，保存。</span>
+<span class="diff-del">-4. 返回详情与患者列表，查看联系方式、住址是否同步更新，检查是否生成一条变更记录。</span>
+<span class="diff-del">-5. 再次“编辑”，将联系方式改为 10 位数字 `1391662140` 并提交（异常流 E1）。</span>
+<span class="diff-del">-6. 将联系方式改为含字母的 `139abc21401` 并提交（异常流 E1）。</span>
+<span class="diff-del">-7. 将姓名、性别分别留空提交，核对必填项校验。</span>
+<span class="diff-del">-8. 用患者端账号登录移动端，进入“我的 - 个人资料”，将联系方式改为 13916621402 并提交（备选流 A1）。</span>
+<span class="diff-del">-9. 回到医护端刷新详情，核对移动端修改后的联系方式是否同步；尝试在移动端修改姓名、性别（不可编辑字段）。</span>
+<span class="diff-del">-10. 用接口工具请求患者分页接口 `POST /basePatientInfo/page`，查看返回的手机号与页面展示是否脱敏。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 预期结果</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-1. 进入患者详情 - 基本信息页，页面正常展示该患者的基础信息。</span>
+<span class="diff-del">-2. 展示姓名、性别、年龄、联系方式、住址、紧急联系人等字段；年龄按出生日期自动计算且不单独存储。</span>
+<span class="diff-del">-3. 保存成功并提示操作成功，详情与列表显示修改后的联系方式、住址。</span>
+<span class="diff-del">-4. 列表数据同步更新；变更记录中可查到修改前值、修改后值、操作人与操作时间。</span>
+<span class="diff-del">-5. 提示联系方式格式错误（手机号须为 11 位），保存被阻止，原数据不变。</span>
+<span class="diff-del">-6. 提示联系方式格式非法，保存被阻止，原数据不变。</span>
+<span class="diff-del">-7. 姓名、性别为空时逐项提示“XX不能为空”，阻止保存，不产生脏数据。</span>
+<span class="diff-del">-8. 移动端可保存部分可编辑字段（联系方式），保存成功并提示。</span>
+<span class="diff-del">-9. 医护端详情同步显示 13916621402；姓名、性别等不可编辑字段在移动端置灰不可修改。</span>
+<span class="diff-del">-10. 页面与接口均脱敏展示（如 `139****1400`），接口不返回明文手机号，数据库为密文存储。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 实际结果</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 未执行（需求细化阶段，待用例执行后回填）</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 备注</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 业务规则细化：① 展示——进入患者详情 - 基本信息页，展示姓名、性别、年龄、联系方式、住址、紧急联系人等；② 编辑——操作者编辑并保存信息；③ 移动端自助——患者本人可在移动端维护部分可编辑字段（如联系方式）；④ 格式校验——联系方式格式非法提示校验错误；⑤ 敏感信息——患者联系方式须脱敏展示与加密存储。</span>
+<span class="diff-del">-- 异常分支：E1 联系方式格式非法，系统提示校验错误并阻止保存。</span>
+<span class="diff-del">-- 备选流程：A1 患者本人在移动端维护部分可编辑字段（如联系方式）。</span>
+<span class="diff-del">-- 细分功能点（6 项）：患者基本信息展示、编辑并保存、必填校验、联系方式格式校验、移动端自助维护、敏感字段脱敏展示与加密存储。</span>
+<span class="diff-del">-- 实测字段对照（系统现状）：患者档案实际字段含姓名、性别、民族、出生日期、文化程度、医保类型、职业、婚姻状况、主要照护人、居住地、详细地址等（对应后端 `PatientAddOrUpdateDto` / `PatientDetailDto`）；SRS 所列“紧急联系人”实际由“家属管理（UC-ORG-07）”维护，不在本页字段内。</span>
+<span class="diff-del">-- 关联非功能：数据保护（TR-SEC-04 敏感字段脱敏展示、加密存储）；访问控制（TR-SEC-03 仅绑定/授权医护可查看）；审计追踪（TR-SEC-05 修改留痕）。</span>
+<span class="diff-del">-- 待确认：① “患者可自行编辑”的字段清单；② 年龄计算精度（周岁/月龄）及修改出生日期后是否重算；③ 手机号唯一性口径与修改后是否需重新校验；④ 脱敏规则（中间 4 位掩码还是前 3 后 4）；⑤ 患者自行修改联系方式是否需要医护确认。</span>
+<span class="diff-del">-- 追溯：SRS 4.2.6（UC-ORG-06）→ 测试需求 TR-ORG-06；关联 TR-ORG-07 家属管理、TR-ORG-05 患者列表查看、TR-SEC-04 数据保护。</span>
+<span class="diff-add">+| 修订日期 | 2026-12-28 |</span>
+<span class="diff-add">+| 文档状态 | 已按评审报告整改 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 修订记录</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 版本 | 日期 | 修订内容 | 修订人 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| V1.0 | 2026-12-23 | 初版：记录患者基本信息前置条件、测试步骤、预期结果、业务规则与待确认事项 | 249971140-易发翔 |</span>
+<span class="diff-add">+| V1.1 | 2026-12-28 | 按《患者基本信息需求细化文档-评审报告》F01—F10 整改：补充模块概述与范围、功能点清单、角色权限与数据范围、字段与校验规则、业务规则编号、状态流转、删除策略、异常与边界、非功能与安全、依赖与跨模块、验收标准、术语与缩写表；补齐手机号全系统唯一口径与安全要求 | 249971140-易发翔 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 术语与缩写</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 术语/缩写 | 释义 | 使用说明 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| UC | Use Case，用例 | UC-ORG-06 患者基本信息 |</span>
+<span class="diff-add">+| SRS | Software Requirements Specification，软件需求规格说明书 | 指《患者术后随访管理系统 软件需求规格说明书》V1.0 |</span>
+<span class="diff-add">+| TR | Test Requirement，测试需求 | TR-ORG-06；关联 TR-ORG-05 患者列表、TR-ORG-07 家属管理、TR-ORG-09 扫码绑定 |</span>
+<span class="diff-add">+| RBAC | Role-Based Access Control，基于角色的访问控制 | 按角色、绑定关系与操作权限控制患者档案查看与编辑 |</span>
+<span class="diff-add">+| 患者档案 | 患者主索引下的个人基本信息与医疗摘要字段集合 | 患者 1 人 1 份档案 |</span>
+<span class="diff-add">+| 主要照护人 | 家属管理中为患者指定的主要联系人 | 本页只读展示，来源于 UC-ORG-07 |</span>
+<span class="diff-add">+| 脱敏 | 对手机号等敏感字段按展示规则遮蔽 | 展示为前 3 位 + 4 个星号 + 后 4 位 |</span>
+<span class="diff-add">+| 逻辑删除 | 通过状态标记使档案不再展示 | 不在本模块执行，由患者列表模块按策略处理 |</span>
+<span class="diff-add">+| 周岁 | 按出生日期与当前日期计算的整岁年龄 | 用于患者年龄展示与核对 |</span>
+<span class="diff-add">+| F-PB | Function，功能点编号 | 本文档功能点清单编号，PB 取自 Patient Basic |</span>
+<span class="diff-add">+| R-PB | Rule，业务规则编号 | 本文档业务规则编号 |</span>
+<span class="diff-add">+| ST-PB | State Transition，状态流转编号 | 本文档状态流转规则编号 |</span>
+<span class="diff-add">+| E-PB | Exception，异常编号 | 本文档异常与边界处理编号 |</span>
+<span class="diff-add">+| AC-PB | Acceptance Criteria，验收标准编号 | 本文档验收标准编号 |</span>
+<span class="diff-add">+| NFR-PB | Non-Functional Requirement，非功能需求编号 | 本文档非功能与安全需求编号 |</span>
+<span class="diff-add">+| Q | Question，待确认事项编号 | 本文档待确认事项清单编号 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 模块概述与范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 负责范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+本模块负责组织管理下患者基本信息维护：患者档案详情展示、基本信息编辑保存、必填校验、出生日期与年龄计算、联系方式格式与全系统唯一校验、医保类型与文化程度等字典项维护、主要照护人只读引用、患者端移动端自助维护（仅联系方式与居住地址）、敏感字段脱敏与加密、修改留痕与查询。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 不负责范围（边界）</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 相邻功能 | 所属用例/需求 | 与本模块的边界 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| 患者列表与建档 | UC-ORG-05 患者列表 | 不维护患者列表分页、患者新增与删除入口；患者档案删除由 UC-ORG-05 按逻辑删除策略执行，本模块仅展示档案状态 |</span>
+<span class="diff-add">+| 家属管理与主要照护人 | UC-ORG-07 家属管理 | 不新增、编辑、删除家属；不维护家属联系方式；本页只读展示主要照护人与紧急联系人摘要 |</span>
+<span class="diff-add">+| 扫码绑定医护与随访建档 | UC-ORG-09 扫码绑定医护人员 | 不处理二维码解析与绑定关系；首次绑定建档调用本模块档案字段与校验 |</span>
+<span class="diff-add">+| 手术信息与随访计划 | UC-ORG-08、UC-FOL-05、UC-FOL-06 | 不维护手术与随访信息；手术信息引用患者档案中的姓名、性别、出生日期与联系方式脱敏值 |</span>
+<span class="diff-add">+| 用户账号与角色权限 | UC-SYS-01、UC-SYS-02、UC-SYS-03 | 不维护账号密码、角色与菜单；本模块按权限标识与绑定关系校验数据访问 |</span>
+<span class="diff-add">+| 操作日志查询 | UC-SYS-05 日志管理 | 不提供日志查询页面；本模块写入查看、编辑、移动端修改与越权审计日志 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 预置数据与基线</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 项 | 基线取值 | 用途 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| 当前登录账号 | 医护人员 易发翔，已绑定患者 易发翔-患者A，具备患者档案查看与编辑权限 | 查看与编辑患者基本信息 |</span>
+<span class="diff-add">+| 患者示例 | 患者 易发翔-患者A，姓名 易发翔-患者A，性别 男，民族 汉族，出生日期 1990-01-01，联系方式 13900001400，文化程度 本科，医保类型 城镇职工医保，职业 职员，婚姻状况 已婚，居住地 重庆市，详细地址 重庆市渝北区示例路 1 号 | 详情展示与编辑验证 |</span>
+<span class="diff-add">+| 紧急联系人示例 | 主要照护人 易发翔-家属A，关系 配偶，联系方式 139****1404 | 只读引用验证 |</span>
+<span class="diff-add">+| 手机号格式 | 11 位数字，以 1 开头；示例 13900001400 | 格式校验、唯一校验与脱敏验证 |</span>
+<span class="diff-add">+| 字典项 | 民族、文化程度、医保类型、职业、婚姻状况均来自数据字典启用项 | 下拉枚举验证 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 功能点清单</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 功能编号 | 功能名称 | 功能描述 | 参与者 | 优先级 | 需求来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| F-PB-01 | 患者档案详情展示 | 展示姓名、性别、民族、出生日期、年龄、联系方式、文化程度、医保类型、职业、婚姻状况、主要照护人、居住地、详细地址、档案状态；敏感字段按脱敏规则展示 | 医护人员、患者 | 高 | SRS 4.2.6；UC-ORG-06 |</span>
+<span class="diff-add">+| F-PB-02 | 基本信息编辑保存 | 编辑姓名、性别、民族、出生日期、联系方式、文化程度、医保类型、职业、婚姻状况、居住地、详细地址并保存；保存后即时更新详情 | 医护人员 | 高 | UC-ORG-06 基本流 |</span>
+<span class="diff-add">+| F-PB-03 | 必填与格式校验 | 校验姓名、性别、出生日期、联系方式为必填；校验手机号 11 位数字、出生日期不晚于当前日期、文本长度限制 | 系统 | 高 | UC-ORG-06 异常流 E1 |</span>
+<span class="diff-add">+| F-PB-04 | 手机号唯一校验 | 联系方式去除首尾空格后在全系统范围内唯一，忽略空格与连字符；新增与修改均执行唯一校验 | 系统 | 高 | UC-ORG-06；DATA-03 |</span>
+<span class="diff-add">+| F-PB-05 | 年龄自动计算 | 根据出生日期与当前日期计算周岁年龄并展示；出生日期修改后年龄同步重算 | 系统 | 中 | UC-ORG-06；DATA-03 |</span>
+<span class="diff-add">+| F-PB-06 | 主要照护人只读引用 | 展示家属管理指定的主要照护人姓名、关系与脱敏联系方式；本页不提供修改入口 | 系统 | 中 | UC-ORG-07 关联 |</span>
+<span class="diff-add">+| F-PB-07 | 患者端移动端自助维护 | 患者登录移动端后仅可查看本人档案；可修改本人联系方式与居住地址，不可修改姓名、性别、出生日期、民族、医保类型等医疗身份字段 | 患者 | 中 | UC-ORG-06 移动端要求 |</span>
+<span class="diff-add">+| F-PB-08 | 敏感字段脱敏与加密 | 联系方式在页面、列表与导出中脱敏展示；存储加密；数据服务响应不返回明文；日志不记录明文联系方式 | 系统 | 高 | SRS 5.2；DATA-04 |</span>
+<span class="diff-add">+| F-PB-09 | 修改留痕与查询 | 记录医护编辑与患者移动端修改日志，包含操作人、时间、来源端、修改前后值与结果，支持按患者查询 | 医护人员、系统 | 中 | UC-ORG-06；TR-SEC-05 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 角色权限与数据范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 角色定义</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 角色 | 职责 |</span>
+<span class="diff-add">+|---|---|</span>
+<span class="diff-add">+| 绑定医护 | 查看与编辑本人绑定患者的完整基本信息 |</span>
+<span class="diff-add">+| 科室负责人 | 查看与编辑本科室授权范围内患者的基本信息 |</span>
+<span class="diff-add">+| 患者 | 查看本人档案，并在移动端修改本人联系方式与居住地址 |</span>
+<span class="diff-add">+| 其他医护人员 | 未绑定且未授权时不可查看或编辑患者基本信息 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 角色×操作矩阵</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 操作 | 绑定医护 | 科室负责人 | 患者 | 其他医护人员 | 数据范围 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 查看档案详情 | 允许 | 允许 | 仅本人 | 不允许 | 本人绑定 / 本科室 / 本人 |</span>
+<span class="diff-add">+| 编辑基本信息 | 允许 | 允许 | 不允许 | 不允许 | 本人绑定 / 本科室 |</span>
+<span class="diff-add">+| 移动端修改联系方式与居住地址 | 不允许 | 不允许 | 仅本人 | 不允许 | 本人 |</span>
+<span class="diff-add">+| 查看主要照护人 | 允许 | 允许 | 仅本人 | 不允许 | 本人绑定 / 本科室 / 本人 |</span>
+<span class="diff-add">+| 查看修改留痕 | 允许 | 允许 | 仅本人修改记录 | 不允许 | 本人绑定 / 本科室 / 本人 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 数据范围定义</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 本人：患者仅可查看本人档案，并修改本人联系方式与居住地址；绑定医护仅可查看和编辑本人绑定患者。</span>
+<span class="diff-add">+- 本科室：科室负责人可查看与编辑本科室授权患者档案，不可跨科室访问。</span>
+<span class="diff-add">+- 全部：本模块不开放全员跨科室查看；患者档案导出仅对授权医护开放并脱敏处理。</span>
+<span class="diff-add">+- 越权处理：未绑定医护访问患者档案返回 403 并提示“无权访问该患者档案”，记录越权审计日志；患者尝试访问他人档案返回 403 并提示“仅可查看本人档案”。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 权限规则</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 未登录访问患者基本信息页面或接口时跳转登录页。</span>
+<span class="diff-add">+- 编辑保存需 `org:patient:edit` 权限；绑定医护仅对绑定患者生效，科室负责人仅对本科室授权患者生效。</span>
+<span class="diff-add">+- 患者端移动端仅允许修改联系方式与居住地址，服务端拒绝患者修改姓名、性别、出生日期、民族、文化程度、医保类型、职业、婚姻状况字段并返回 403。</span>
+<span class="diff-add">+- 敏感操作二次确认：医护编辑保存患者基本信息前弹出确认弹窗“确认保存修改后的患者基本信息？”，患者移动端修改手机号需短信验证码二次确认；点击“取消”不保存。</span>
+<span class="diff-add">+- 页面与数据服务传输使用 HTTPS/TLS 加密。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 字段与校验规则</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 字段 | 必填 | 类型/长度 | 校验规则 | 默认值/来源 | 备注 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 姓名 | 是 | 文本，2-50 字符 | 不能为空；去除首尾空格后 2-50 字符；患者本人不可修改 | 患者建档录入 | 见 Q-04 |</span>
+<span class="diff-add">+| 性别 | 是 | 枚举：男、女、未知 | 不能为空；只能取三个枚举值之一；患者本人不可修改 | 患者建档录入 | 见 Q-04 |</span>
+<span class="diff-add">+| 民族 | 否 | 枚举 | 取自民族字典启用项；患者本人不可修改 | 默认汉族 | 见 Q-04 |</span>
+<span class="diff-add">+| 出生日期 | 是 | 日期，格式 YYYY-MM-DD | 不能为空；合法日期；不得晚于当前日期；患者本人不可修改 | 患者建档录入 | 年龄由出生日期计算 |</span>
+<span class="diff-add">+| 年龄 | 系统生成 | 整数，0-150 周岁 | 按出生日期与当前日期计算周岁；出生日期修改后同步重算 | 系统生成 | 只读，不可手工修改 |</span>
+<span class="diff-add">+| 联系方式 | 是 | 文本，11 位数字 | 不能为空；以 1 开头且为 11 位数字；去除首尾空格与连字符后全系统唯一；患者删除后不可复用 | 患者建档录入 | 展示脱敏，存储加密；见 Q-03 |</span>
+<span class="diff-add">+| 文化程度 | 否 | 枚举 | 取自文化程度字典启用项 | 空 | 患者本人不可修改 |</span>
+<span class="diff-add">+| 医保类型 | 否 | 枚举 | 取自医保类型字典启用项 | 空 | 患者本人不可修改 |</span>
+<span class="diff-add">+| 职业 | 否 | 文本，0-50 字符 | 最多 50 字符；患者本人不可修改 | 空 | — |</span>
+<span class="diff-add">+| 婚姻状况 | 否 | 枚举：未婚、已婚、离异、丧偶、未知 | 只能取五个枚举值之一；患者本人不可修改 | 未知 | — |</span>
+<span class="diff-add">+| 主要照护人 | 系统展示 | 文本，1-100 字符 | 读取 UC-ORG-07 主要照护人姓名、关系与脱敏联系方式；本页只读 | 家属管理 | 无主要照护人时展示“未设置” |</span>
+<span class="diff-add">+| 紧急联系人 | 系统展示 | 文本，1-100 字符 | 引用主要照护人作为紧急联系人展示；本页只读；修改入口跳转家属管理 | 家属管理 | 与主要照护人保持一致 |</span>
+<span class="diff-add">+| 居住地 | 否 | 文本，0-100 字符 | 最多 100 字符；患者移动端可修改 | 空 | — |</span>
+<span class="diff-add">+| 详细地址 | 否 | 文本，0-200 字符 | 最多 200 字符；患者移动端可修改 | 空 | 见 Q-01 |</span>
+<span class="diff-add">+| 档案状态 | 系统生成 | 枚举：正常、停用、已删除 | 新建默认正常；本页只读展示；停用与删除由患者列表模块执行 | 正常 | 状态流转见 ST-PB-01 至 ST-PB-03 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 业务规则</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 规则内容 | 关联功能点 | 关联异常 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| R-PB-01 | 姓名、性别、出生日期、联系方式为必填字段；姓名 2-50 字符，出生日期不得晚于当前日期，联系方式必须为 11 位数字且以 1 开头 | F-PB-02、F-PB-03 | E-PB-01、E-PB-03 |</span>
+<span class="diff-add">+| R-PB-02 | 联系方式在全系统范围内唯一；比较前去除首尾空格与连字符；新增、编辑与移动端修改均执行查重；档案删除后手机号不可复用 | F-PB-04、F-PB-07 | E-PB-02 |</span>
+<span class="diff-add">+| R-PB-03 | 年龄按出生日期与当前日期计算周岁，出生日期修改后年龄同步重算；年龄只读不可手工修改 | F-PB-05 | E-PB-03 |</span>
+<span class="diff-add">+| R-PB-04 | 患者端移动端仅允许修改联系方式与居住地址，不允许修改姓名、性别、民族、出生日期、文化程度、医保类型、职业、婚姻状况；修改联系方式需短信验证码二次确认 | F-PB-07 | E-PB-04、E-PB-08 |</span>
+<span class="diff-add">+| R-PB-05 | 患者移动端修改提交后即时同步至医护端详情与患者列表，并按修改后手机号重新执行全系统唯一校验 | F-PB-04、F-PB-07 | E-PB-02、E-PB-04 |</span>
+<span class="diff-add">+| R-PB-06 | 主要照护人与紧急联系人本页只读引用家属管理，不提供新增与编辑入口；无主要照护人时展示“未设置” | F-PB-06 | E-PB-05 |</span>
+<span class="diff-add">+| R-PB-07 | 联系方式在页面、列表与导出中脱敏为前 3 位 + 4 个星号 + 后 4 位；数据存储加密；数据服务响应不返回明文；日志与导出不包含明文联系方式 | F-PB-01、F-PB-08 | E-PB-10 |</span>
+<span class="diff-add">+| R-PB-08 | 编辑患者基本信息需绑定医护或科室负责人权限；保存前二次确认；保存成功后记录修改前后值、操作人、时间与来源端 | F-PB-02、F-PB-09 | E-PB-04、E-PB-06 |</span>
+<span class="diff-add">+| R-PB-09 | 患者档案不通过本模块删除；档案停用与逻辑删除由患者列表模块执行，本页只读展示档案状态；档案删除后姓名、联系方式继续占用不可复用 | F-PB-01、F-PB-09 | E-PB-07 |</span>
+<span class="diff-add">+| R-PB-10 | 页面与数据服务传输使用 HTTPS/TLS 加密；未登录跳转登录页；越权访问返回 403 并记录审计日志；修改留痕留存不少于 180 天 | F-PB-08、F-PB-09 | E-PB-04、E-PB-10 |</span>
+<span class="diff-add">+| R-PB-11 | 编辑表单提交后按钮置灰；同一账号 3 秒内重复提交相同内容按幂等处理并提示“请勿重复提交”，不产生重复修改日志 | F-PB-02、F-PB-07 | E-PB-06 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 状态定义与流转规则</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 状态枚举</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 对象 | 状态值 | 含义 | 进入条件 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| 患者档案 | 正常 | 档案有效，绑定医护可查看与编辑 | 建档默认状态 |</span>
+<span class="diff-add">+| 患者档案 | 停用 | 档案暂停使用，绑定医护仅可查看历史信息 | 患者列表模块执行停用并二次确认 |</span>
+<span class="diff-add">+| 患者档案 | 已删除 | 逻辑删除，列表与详情不再展示 | 患者列表模块执行逻辑删除并二次确认 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 状态流转规则</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 对象 | 当前状态 | 触发条件 | 目标状态 | 生效时点 | 迁移后登录与操作影响 | 历史数据处理 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|---|---|</span>
+<span class="diff-add">+| ST-PB-01 | 患者档案 | 正常 | 患者列表模块停用并二次确认 | 停用 | 保存成功即时生效 | 本模块详情节只读展示；绑定医护不可编辑；患者端不可自助修改 | 档案字段、修改留痕与关联随访记录保留 |</span>
+<span class="diff-add">+| ST-PB-02 | 患者档案 | 停用 | 患者列表模块恢复启用并二次确认 | 正常 | 保存成功即时生效 | 恢复绑定医护查看与编辑，患者端恢复自助维护 | 原有字段与历史留痕保留 |</span>
+<span class="diff-add">+| ST-PB-03 | 患者档案 | 正常或停用 | 患者列表模块逻辑删除并二次确认，且无未完成随访任务 | 已删除 | 保存成功即时生效 | 本模块不可再查看与编辑；姓名与联系方式不可复用；患者端账号退出并不可登录 | 档案标记已删除，关联修改留痕与审计日志保留，不物理删除 |</span>
+<span class="diff-add">+| ST-PB-04 | 主要照护人 | 未设置 | 家属管理中设置主要照护人 | 已设置 | 家属管理保存成功即时生效 | 本页只读展示主要照护人与紧急联系人姓名、关系与脱敏联系方式 | 原主要照护人记录保留在家属管理 |</span>
+<span class="diff-add">+| ST-PB-05 | 主要照护人 | 已设置 | 家属管理中更换主要照护人 | 已设置 | 家属管理保存成功即时生效 | 本页只读展示更新后的主要照护人 | 原主要照护人记录保留，历史修改留痕保留 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 删除策略</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 对象 | 删除方式 | 允许删除条件 | 关联数据处理 | 唯一标识复用 | 禁止删除提示 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 患者档案 | 逻辑删除，不物理删除；由 UC-ORG-05 患者列表执行 | 无未完成随访任务；无进行中随访计划；已完成二次确认 | 档案标记已删除；关联家属、绑定、随访计划与随访记录按各自模块保留策略处理；本模块仅展示只读状态 | 患者档案编号与联系方式继续占用，不可复用 | 本模块不提供删除入口；存在未完成随访任务时患者列表提示“存在未完成随访任务，不可删除” |</span>
+<span class="diff-add">+| 基本信息修改记录 | 不提供删除 | 不适用 | 按审计日志留存不少于 180 天 | 不适用 | 页面不提供删除入口 |</span>
+<span class="diff-add">+| 主要照护人引用 | 不删除 | 不适用 | 仅随家属管理逻辑删除同步隐藏，历史档案审计记录保留 | 不适用 | 本模块不提供删除入口，修改需前往家属管理 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 异常与边界处理</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 异常类别 | 场景 | 系统处理与提示 | 关联规则 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| E-PB-01 | 必填为空 | 姓名、性别、出生日期、联系方式任一为空；移动端修改联系方式为空 | 阻止保存，高亮字段并提示“XX不能为空”；已填内容保留 | R-PB-01 |</span>
+<span class="diff-add">+| E-PB-02 | 唯一冲突 | 医护编辑或患者移动端修改手机号与已有患者相同；手机号仅空格或连字符不同 | 提示“该手机号已存在”并阻止保存；比较前去除首尾空格与连字符；原手机号保持不变 | R-PB-02、R-PB-05 |</span>
+<span class="diff-add">+| E-PB-03 | 格式或超长非法 | 手机号 10 位、12 位、包含字母；姓名 1 字符或 51 字符；出生日期晚于当前日期；职业超过 50 字符；居住地超过 100 字符；详细地址超过 200 字符；年龄输入非数字 | 阻止保存并提示具体字段格式、长度或日期要求；保留已填内容 | R-PB-01、R-PB-03 |</span>
+<span class="diff-add">+| E-PB-04 | 无权限 | 未登录查看患者档案；未绑定医护查看或编辑患者档案；患者尝试修改姓名、出生日期等禁止修改字段；患者访问他人档案 | 未登录跳转登录页；未绑定医护返回 403 并提示“无权访问该患者档案”；患者修改禁止字段返回 403 并提示“该字段不可修改”；越权请求记录审计日志 | R-PB-04、R-PB-08、R-PB-10 |</span>
+<span class="diff-add">+| E-PB-05 | 依赖不存在或已停用 | 民族、文化程度、医保类型、婚姻状况字典项已停用；主要照护人已被家属管理删除；关联患者档案不存在 | 已停用字典项不展示下拉；已去除下拉值展示原值并提示“原字典项已停用”；主要照护人删除后本页展示“未设置”；档案不存在提示“患者档案不存在或已删除” | R-PB-06 |</span>
+<span class="diff-add">+| E-PB-06 | 重复提交 | 编辑保存或移动端修改按钮重复点击；同一账号 3 秒内重复提交相同内容 | 按钮置灰；服务端按幂等规则返回首次处理结果并提示“请勿重复提交”，不产生重复修改日志 | R-PB-11 |</span>
+<span class="diff-add">+| E-PB-07 | 删除与状态约束 | 本模块尝试删除患者档案；停用或已删除档案尝试编辑；越权调用停用接口 | 本模块不提供删除入口；停用与已删除档案编辑按钮置灰并提示“当前档案状态不可编辑”；越权调用返回 403 并记录审计日志 | R-PB-09、ST-PB-01、ST-PB-03 |</span>
+<span class="diff-add">+| E-PB-08 | 移动端边界 | 患者修改手机号未输入短信验证码；验证码错误或过期；患者修改居住地址超过 100 字符 | 未输入或错误提示“短信验证码错误或已过期”，阻止保存；居住地址超长提示长度限制；原数据不变 | R-PB-04、R-PB-05 |</span>
+<span class="diff-add">+| E-PB-09 | 字典与边界值 | 姓名 1 字符、2 字符、50 字符、51 字符；手机号 10 位、11 位、12 位；出生日期当天与未来日期；详细地址 200 字符与 201 字符 | 1 字符姓名、10 位与 12 位手机号、未来出生日期、201 字符地址拒绝并提示；2 字符与 50 字符姓名、11 位手机号、当天出生日期、200 字符地址接受 | R-PB-01、R-PB-03 |</span>
+<span class="diff-add">+| E-PB-10 | 敏感信息边界 | 查看患者详情、列表或导出；查看修改日志；抓包查看患者数据接口响应 | 页面与导出显示脱敏手机号；接口响应不返回明文手机号；存储加密；日志不记录明文联系方式；页面与接口传输使用 HTTPS/TLS | R-PB-07、R-PB-10 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 非功能与安全需求</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 类别 | 需求内容（含测量条件） | 验证方式 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| NFR-PB-01 | 性能 | 在 100 并发用户、50000 名患者数据量下，患者详情查询与年龄计算响应时间 ≤ 2 秒；编辑保存、移动端保存与手机号唯一校验响应时间 ≤ 2 秒 | 性能测试工具压测并记录响应时间 |</span>
+<span class="diff-add">+| NFR-PB-02 | 安全-访问控制 | 未登录访问跳转登录页；未绑定医护与患者越权访问返回 403 并记录越权审计日志；编辑保存与患者修改手机号需二次确认或短信验证码；页面与数据服务传输使用 HTTPS/TLS 加密 | 越权测试、抓包检查与二次确认检查 |</span>
+<span class="diff-add">+| NFR-PB-03 | 安全-数据保护 | 患者联系方式在详情、列表与导出中脱敏为前 3 位 + 4 个星号 + 后 4 位；存储加密；数据服务响应不返回明文；日志不记录明文联系方式 | 检查页面、导出文件、数据服务响应与日志内容 |</span>
+<span class="diff-add">+| NFR-PB-04 | 安全-审计 | 查看、编辑、移动端修改、越权访问记录审计日志，字段包含操作人、时间、来源端、患者标识、修改前后值与结果；日志留存不少于 180 天 | 抽查审计日志记录 |</span>
+<span class="diff-add">+| NFR-PB-05 | 可靠性 | 编辑保存失败整体回滚，原信息不变；移动端修改失败不更新医护端数据；并发修改同一患者手机号时仅 1 条成功，其余提示“该手机号已存在”；修改记录可追溯 | 并发测试、事务回滚检查与日志核对 |</span>
+<span class="diff-add">+| NFR-PB-06 | 兼容性 | PC 端支持 Chrome 100 及以上版本、Edge 100 及以上版本；移动端患者页支持主流手机浏览器宽度 375px 及以上；PC 分辨率 1366×768 及以上时详情字段与按钮完整可见 | 浏览器兼容性测试与分辨率检查 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 依赖与跨模块说明</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 依赖对象 | 所属模块/来源 | 依赖内容 | 不可用或异常时的处理 | 对本模块的影响 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| 患者列表与建档 | 组织管理 UC-ORG-05 患者列表 | 提供患者主索引、档案状态与新建患者入口 | 患者列表服务不可用时详情提示“患者数据加载失败，请稍后重试”；档案不存在提示“患者档案不存在或已删除” | 影响档案查询、状态展示与逻辑删除联动 |</span>
+<span class="diff-add">+| 家属管理 | 组织管理 UC-ORG-07 家属管理 | 提供主要照护人姓名、关系与脱敏联系方式 | 家属服务不可用时主要照护人与紧急联系人显示“--”，提示“家属信息加载失败，请稍后重试”；不影响档案其他字段编辑 | 影响主要照护人与紧急联系人只读展示 |</span>
+<span class="diff-add">+| 扫码绑定关系 | 组织管理 UC-ORG-09 扫码绑定医护 | 提供患者与医护绑定关系及主责医护 | 绑定服务不可用时拒绝非授权访问并提示“绑定信息校验失败，请稍后重试” | 影响绑定医护数据范围判断 |</span>
+<span class="diff-add">+| 角色与菜单权限 | 系统管理 UC-SYS-02、UC-SYS-03 | 提供患者档案菜单与查看、编辑、导出权限标识 | 无权限时隐藏菜单与按钮；接口返回 403 并记录越权日志 | 影响菜单入口与操作权限 |</span>
+<span class="diff-add">+| 登录账号与患者端认证 | 系统管理 UC-SYS-01、患者端登录 | 提供当前登录人身份、手机号与短信验证码能力 | 登录失效跳转登录页；短信服务不可用时提示“验证码发送失败，请稍后重试”并禁止修改手机号 | 影响编辑确认与移动端手机号修改 |</span>
+<span class="diff-add">+| 数据字典 | 数据字典管理 | 提供民族、文化程度、医保类型、职业、婚姻状况字典项 | 字典服务不可用时提示“字典数据加载失败，请稍后重试”并阻断字典字段编辑 | 影响字典字段展示与保存 |</span>
+<span class="diff-add">+| 操作日志服务 | 系统管理 UC-SYS-05 日志管理 | 接收本模块审计与修改留痕 | 日志写入失败重试 3 次，仍失败记录系统告警，主业务不回滚 | 影响审计追溯 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 验收标准</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 验收标准（给定—当—则） | 关联需求 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| AC-PB-01 | 给定绑定医护 易发翔 已登录并绑定患者 易发翔-患者A，当进入患者基本信息详情，则展示姓名、性别、民族、出生日期、年龄、联系方式脱敏值、文化程度、医保类型、职业、婚姻状况、主要照护人、紧急联系人、居住地、详细地址与档案状态 | F-PB-01、F-PB-06、R-PB-07 |</span>
+<span class="diff-add">+| AC-PB-02 | 给定患者档案详情，当修改文化程度、职业、居住地与详细地址并确认保存，则保存成功并即时更新详情，修改前后值写入留痕日志 | F-PB-02、F-PB-09、R-PB-08 |</span>
+<span class="diff-add">+| AC-PB-03 | 给定编辑表单，当姓名留空、手机号输入 10 位或包含字母、出生日期选择未来日期，则阻止保存并提示对应必填、格式或日期错误，页面已填内容保留 | F-PB-03、R-PB-01、E-PB-01、E-PB-03 |</span>
+<span class="diff-add">+| AC-PB-04 | 给定已存在患者手机号 13900001400，当新增或修改为 13900001400 或 139 0000 1400，则提示“该手机号已存在”并阻止保存；修改为未占用 11 位手机号则保存成功 | F-PB-04、R-PB-02、E-PB-02 |</span>
+<span class="diff-add">+| AC-PB-05 | 给定出生日期由 1990-01-01 修改为 1991-06-01，当保存成功，则年龄同步按新出生日期重算且年龄字段保持只读 | F-PB-05、R-PB-03 |</span>
+<span class="diff-add">+| AC-PB-06 | 给定患者本人登录移动端，当进入本人档案，则仅联系方式与居住地址可编辑，姓名、性别、出生日期等字段只读；修改联系方式输入正确短信验证码后可保存，并同步到医护端，同时执行全系统唯一校验 | F-PB-07、R-PB-04、R-PB-05、E-PB-08 |</span>
+<span class="diff-add">+| AC-PB-07 | 给定未登录账号、未绑定医护或患者访问他人档案，则未登录跳转登录页，未绑定医护与患者越权请求返回 403 并提示无权访问，且记录越权审计日志 | F-PB-01、F-PB-08、NFR-PB-02、E-PB-04 |</span>
+<span class="diff-add">+| AC-PB-08 | 给定患者详情、列表与导出文件，当查看联系方式，则显示 139****1400 脱敏格式且接口响应与日志不包含明文 13900001400，存储字段为加密值 | F-PB-08、R-PB-07、NFR-PB-03、E-PB-10 |</span>
+<span class="diff-add">+| AC-PB-09 | 给定主要照护人为 易发翔-家属A，当家属管理中更换主要照护人并保存，则患者基本信息页主要照护人与紧急联系人只读展示同步更新；无主要照护人时显示“未设置” | F-PB-06、R-PB-06、ST-PB-04、ST-PB-05 |</span>
+<span class="diff-add">+| AC-PB-10 | 给定患者档案为停用或已删除状态，当医护进入患者基本信息页，则详情只读且编辑按钮置灰；本模块不提供删除患者档案入口，删除与停用由患者列表执行 | F-PB-01、R-PB-09、ST-PB-01、ST-PB-03、E-PB-07 |</span>
+<span class="diff-add">+| AC-PB-11 | 给定编辑保存重复点击或同一账号 3 秒内重复提交相同内容，则按钮置灰，仅产生 1 次修改与 1 条修改日志，重复请求提示“请勿重复提交” | F-PB-02、R-PB-11、E-PB-06 |</span>
+<span class="diff-add">+| AC-PB-12 | 给定 100 并发用户、50000 名患者数据量，当执行患者详情查询、年龄计算、编辑保存与手机号唯一校验，则响应时间 ≤ 2 秒；并发修改同一手机号仅 1 条成功 | NFR-PB-01、NFR-PB-05 |</span>
+<span class="diff-add">+| AC-PB-13 | 给定患者基本信息页面在 Chrome 100、Edge 100 与 1366×768 分辨率下打开，移动端在 375px 宽度下打开，则字段、按钮与提示完整可见且无横向截断 | NFR-PB-06 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 待确认事项</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 事项 | 建议口径 | 确认方 | 是否阻断用例设计 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| Q-01 | 患者端移动端允许患者修改的字段范围与是否需医护审核 | 患者端仅可修改本人联系方式与居住地址，不可修改姓名、性别、民族、出生日期、文化程度、医保类型、职业、婚姻状况；修改后即时同步医护端，无需医护审核，修改联系方式需短信验证码二次确认 | 产品负责人 | 是 |</span>
+<span class="diff-add">+| Q-02 | 年龄计算精度与出生日期修改后的联动规则 | 年龄按出生日期与当前日期计算周岁，精确到整岁；出生日期修改保存后立即重算年龄，年龄字段只读 | 产品负责人、开发负责人 | 否 |</span>
+<span class="diff-add">+| Q-03 | 手机号唯一性范围、判重口径与删除后能否复用 | 手机号在全系统范围内唯一，去除首尾空格与连字符后比较；患者档案删除后手机号继续占用，不可复用；重复提示“该手机号已存在” | 产品负责人、开发负责人 | 是 |</span>
+<span class="diff-add">+| Q-04 | 患者姓名、性别、民族等字典字段是否由建档时锁定，医护能否修改 | 建档后绑定医护可编辑姓名、性别、民族、出生日期、文化程度、医保类型、职业、婚姻状况；患者本人不可修改；所有修改记录修改前后值与操作人 | 产品负责人 | 否 |</span>
+<span class="diff-add">+| Q-05 | 患者联系方式脱敏展示规则与日志留存期限 | 展示为前 3 位 + 4 个星号 + 后 4 位；存储加密；导出与接口响应不返回明文；修改留痕与审计日志留存不少于 180 天 | 产品负责人、安全负责人 | 否 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 需求追溯</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- UC-ORG-06 患者基本信息 ← SRS V1.0 4.2.6；测试需求 TR-ORG-06；关联 TR-ORG-05 患者列表、TR-ORG-07 家属管理、TR-ORG-09 扫码绑定医护人员、TR-FOL-06 录入手术信息。</span>
+<span class="diff-add">+- 原测试步骤中“查看患者基本信息、核对患者姓名与身份证号/手机号、修改患者基本信息、手机号重复校验、患者移动端修改信息”等场景已映射至 F-PB-01 至 F-PB-09 与 AC-PB-01 至 AC-PB-13。</span>
+<span class="diff-add">+- 手机号唯一范围、脱敏规则、患者可编辑字段、年龄计算、修改后校验与日志留存已纳入 R-PB-02、R-PB-05、R-PB-07 及 Q-01 至 Q-05。</span>
+<span class="diff-add">+- 引用文档：《患者术后随访管理系统 软件需求规格说明书》V1.0 4.2.6；《患者术后随访管理系统 - 测试需求分析》TR-ORG-06。</span></pre></details>
+</section>
+<section id="scores"><h2>六维评分</h2><table>
+<tr><th>维度</th><th>权重</th><th>得分</th><th>进度</th><th>主要扣分依据</th></tr>
+<tr><td>结构与完整性</td><td>25%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>无歧义与一致性</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可验证与可测试</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>数据与约束</td><td>15%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>非功能与安全</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可追溯与变更受控</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+</table>
+<div class="note">评分只反映可机械判定的问题；人工复核补充的语义问题计入结论与问题清单，不修改脚本分数。</div>
+</section>
+<section id="stats"><h2>问题分布</h2>
+<h3>按级别</h3><table><tr><th>级别</th><th>数量</th><th>占比</th></tr>
+<tr><td><span class="sev sev-阻断">阻断</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-严重">严重</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-一般">一般</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-建议">建议</span></td><td>0</td><td>0%</td></tr>
+</table>
+<h3>按类别</h3><table><tr><th>维度</th><th>数量</th></tr>
+<tr><td>结构与完整性</td><td>0</td></tr>
+<tr><td>无歧义与一致性</td><td>0</td></tr>
+<tr><td>可验证与可测试</td><td>0</td></tr>
+<tr><td>数据与约束</td><td>0</td></tr>
+<tr><td>非功能与安全</td><td>0</td></tr>
+<tr><td>可追溯与变更受控</td><td>0</td></tr>
+</table></section>
+<section id="findings"><h2>问题清单（共 0 条）</h2>
+<table><tr><th style="width:52px">编号</th><th style="width:132px">规则编号</th><th style="width:64px">级别</th><th style="width:58px">行号</th><th>原文证据</th><th>问题与影响</th><th>整改建议</th></tr>
+</table></section>
+<section id="highlights"><h2>需求质量亮点</h2><table>
+<tr><th>检查项</th><th>状态</th><th>说明</th></tr>
+<tr><td>模块范围与边界</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-01</td></tr>
+<tr><td>需求可追溯</td><td class="ok">已具备</td><td>对应规则 RQ-TRACE-01</td></tr>
+<tr><td>异常与边界覆盖</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-05、RQ-FUNC-01</td></tr>
+<tr><td>字段与校验</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-04、RQ-DATA-01、RQ-DATA-02</td></tr>
+<tr><td>非功能需求</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-08、RQ-NFR-01、RQ-UNV-01</td></tr>
+<tr><td>验收标准</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-09</td></tr>
+</table></section>
+<section id="revision"><h2>需求说明修订结果</h2>
+<p>修订版文档：<code>患者基本信息需求细化文档-评审修订版.md</code></p>
+<h3>已自动补充内容</h3><ul>
+<li>模块范围与边界、依赖说明</li>
+<li>功能点清单（F-RV-xx）与业务规则编号（R-RV-xx）</li>
+<li>字段与校验补充表、异常与边界补充表</li>
+<li>权限与数据范围矩阵、非功能需求补充表、验收标准补充表</li>
+<li>待确认事项清单与评审变更记录</li>
+</ul>
+<h3>需人工确认项</h3><ul>
+<li>产品确认唯一性判重范围与停用生效时点</li>
+<li>开发确认依赖不可用时的提示与降级行为</li>
+<li>测试确认待确认项中标注为阻断用例设计的条目</li>
+</ul>
+</section>
+<section id="selfcheck"><h2>自校验结果</h2><table>
+<tr><th style="width:80px">编号</th><th>检查项</th><th style="width:80px">结果</th><th>说明</th></tr>
+<tr><td>SC-01</td><td>问题要素完整</td><td class="ok">通过</td><td>全部问题含规则/级别/证据/影响/建议</td></tr>
+<tr><td>SC-02</td><td>级别合法</td><td class="ok">通过</td><td>级别取值均在 阻断/严重/一般/建议 内</td></tr>
+<tr><td>SC-03</td><td>统计一致</td><td class="ok">通过</td><td>统计 0 条、清单 0 行</td></tr>
+<tr><td>SC-04</td><td>章节完整</td><td class="ok">通过</td><td>9 个章节齐全</td></tr>
+<tr><td>SC-05</td><td>标签闭合</td><td class="ok">通过</td><td>section 9/9，table 8/8，details 1/1</td></tr>
+<tr><td>SC-06</td><td>无占位残留</td><td class="ok">通过</td><td>未发现未替换标记</td></tr>
+<tr><td>SC-07</td><td>报告文件有效</td><td class="ok">通过</td><td>报告 58699 字节</td></tr>
+<tr><td>SC-08</td><td>修订版已生成</td><td class="ok">通过</td><td>修订版 38362 字节 / 原文 31757 字节</td></tr>
+<tr><td>SC-09</td><td>修订记录存在</td><td class="ok">通过</td><td>含评审变更记录章节</td></tr>
+<tr><td>SC-10</td><td>阻断项清零</td><td class="ok">通过</td><td>修订版重扫阻断项 0 个</td></tr>
+<tr><td>SC-11</td><td>问题收敛</td><td class="ok">通过</td><td>重扫严重项 0 / 原文 0</td></tr>
+<tr><td>SC-12</td><td>待确认标注</td><td class="ok">通过</td><td>自动补充项均带 [待确认]</td></tr>
+</table>
+<p>自校验结论：<b>通过</b></p>
+</section>
+<section id="basis"><h2>评审依据</h2><ul>
+<li>ISO/IEC/IEEE 29148:2018 系统工程—生命周期过程—需求工程（需求质量特征）</li>
+<li>INCOSE Requirements Quality 42 Rules（写作规则：无歧义、可验证、单一条目）</li>
+<li>GB/T 9385-2008 计算机软件需求规格说明规范</li>
+<li>ISO/IEC 25010 系统与软件质量模型（性能、安全、可靠、兼容、可维护）</li>
+<li>ISO/IEC/IEEE 29119 软件测试文档规范（验收标准与用例映射）</li>
+<li>本技能 references/评审规则库.md 中的中文模糊词词典与六级门禁</li>
+</ul></section>
+</div></body></html>

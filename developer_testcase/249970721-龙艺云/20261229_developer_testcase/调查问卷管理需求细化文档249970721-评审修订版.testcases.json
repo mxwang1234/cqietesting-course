@@ -1,0 +1,728 @@
+{
+  "meta": {
+    "project": "患者术后随访管理系统（造口患者术后回访应用系统）",
+    "module": "调查问卷管理",
+    "source": "调查问卷管理需求细化文档249970721-评审修订版.md",
+    "generatedAt": "2026-12-29",
+    "generator": "testcase-generation",
+    "count": 24,
+    "testset": "20261229",
+    "executionMethod": "接口层实测（网页后端同一套接口）"
+  },
+  "cases": [
+    {
+      "id": "TC-QUES-001",
+      "title": "问卷列表查询成功",
+      "module": "调查问卷管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordTemplate/queryTemplate，入参 {\"currentPage\": 1, \"pageSize\": 20}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且返回分页问卷（total≥7）"
+      ],
+      "trace": "F-QUES-01",
+      "status": "通过",
+      "actual": "POST /recordTemplate/queryTemplate {\"currentPage\": 1, \"pageSize\": 20} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=8，返回8条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:19:56",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "bfbd5a949dcd2dd6d88f822683471a5b"
+    },
+    {
+      "id": "TC-QUES-002",
+      "title": "按问卷名称“量表”筛选返回匹配",
+      "module": "调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordTemplate/queryTemplate，入参 {\"currentPage\": 1, \"pageSize\": 20, \"title\": \"量表\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "返回标题均含“量表”"
+      ],
+      "trace": "F-QUES-01",
+      "status": "通过",
+      "actual": "POST /recordTemplate/queryTemplate {\"currentPage\": 1, \"pageSize\": 20, \"title\": \"量表\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=5，返回5条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:19:59",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "e74c91ff1cb4e96d3e5b2f121c81e7a1"
+    },
+    {
+      "id": "TC-QUES-003",
+      "title": "按问卷类型 003001 筛选结果一致",
+      "module": "调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordTemplate/queryTemplate，入参 {\"currentPage\": 1, \"pageSize\": 50, \"type\": \"003001\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "返回记录类型均为 003001"
+      ],
+      "trace": "F-QUES-01",
+      "status": "通过",
+      "actual": "POST /recordTemplate/queryTemplate {\"currentPage\": 1, \"pageSize\": 50, \"type\": \"003001\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=7，返回7条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:20:01",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "fe159a4280e3623218e2d524ea8360ff"
+    },
+    {
+      "id": "TC-QUES-004",
+      "title": "按不存在问卷名称筛选返回 0 条",
+      "module": "调查问卷管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordTemplate/queryTemplate，入参 {\"currentPage\": 1, \"pageSize\": 20, \"title\": \"ZZTEST29无此问卷\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且结果为空"
+      ],
+      "trace": "F-QUES-01",
+      "status": "通过",
+      "actual": "POST /recordTemplate/queryTemplate {\"currentPage\": 1, \"pageSize\": 20, \"title\": \"ZZTEST29无此问卷\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:20:03",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "c6cd1238707f4070349d48c68b911c78"
+    },
+    {
+      "id": "TC-QUES-005",
+      "title": "问卷名称查询 % 应按字面匹配返回 0 条",
+      "module": "调查问卷管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordTemplate/queryTemplate，入参 {\"currentPage\": 1, \"pageSize\": 50, \"title\": \"%\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=true 且 total=0"
+      ],
+      "trace": "AC-QUES-06/R-QUES-06",
+      "status": "未通过",
+      "actual": "POST /recordTemplate/queryTemplate {\"currentPage\": 1, \"pageSize\": 50, \"title\": \"%\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=8，返回8条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:20:05",
+      "bugId": "82",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "5e4307cc8609895a4091a93697994425"
+    },
+    {
+      "id": "TC-QUES-006",
+      "title": "查看问卷详情成功返回标题与题目列表",
+      "module": "调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordTemplate/queryTemplateById/2137719733280178176，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "详情返回标题与题目列表"
+      ],
+      "trace": "F-QUES-03",
+      "status": "通过",
+      "actual": "POST /recordTemplate/queryTemplateById/2137719733280178176  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:20:07",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "8eee16cb2a69e44527a2bb17df801bca"
+    },
+    {
+      "id": "TC-QUES-007",
+      "title": "基线 7 条问卷逐个查看详情均应成功",
+      "module": "调查问卷管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "基线问卷共 7 条"
+      ],
+      "steps": [
+        "遍历基线问卷 id 调用详情接口",
+        "统计成功/失败条数"
+      ],
+      "expected": [
+        "7 条全部成功"
+      ],
+      "trace": "F-QUES-03",
+      "status": "未通过",
+      "actual": "基线问卷详情：共 7 条，成功 3 条，失败 4 条；失败：1771866699482660864(数据同步异常)、1810250708025475072(数据同步异常)、1905085146785251328(数据同步异常)、1905137081819201536(数据同步异常)",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:20:24",
+      "bugId": "83",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "6036468db53e63fc58c3dd41ad3ef1af"
+    },
+    {
+      "id": "TC-QUES-008",
+      "title": "新增合法问卷成功",
+      "module": "调查问卷管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordTemplate/addTemplate，入参 {\"title\": \"ZZTEST29问卷T3\", \"type\": \"003002\", \"desc\": \"ZZTEST29描述\", \"problemList\": [{\"id\": \"2137720362…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功且生成问卷 id"
+      ],
+      "trace": "F-QUES-02/AC-QUES-01",
+      "status": "通过",
+      "actual": "POST /recordTemplate/addTemplate {\"title\": \"ZZTEST29问卷T3\", \"type\": \"003002\", \"desc\": \"ZZTEST29描述\", \"problemList\": [{\"id\": \"2137720362778099712\", \"seat\": 1, \"score\": 10}, {\"id\": \"21377… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0；问卷 id=2137720397410467840",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:20:34",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "9af679f7fde83aca41fee416882e71f5"
+    },
+    {
+      "id": "TC-QUES-009",
+      "title": "新增问卷必填为空应逐项提示",
+      "module": "调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordTemplate/addTemplate，入参 {}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示名称/类型/描述必填"
+      ],
+      "trace": "AC-QUES-02/R-QUES-01",
+      "status": "通过",
+      "actual": "POST /recordTemplate/addTemplate {} → HTTP 200, success=False, code=INVALID_PARAM, message=「问卷标题不能为空,问卷类型不能为空,问卷描述不能为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:20:36",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "c3074fe6498f6de7a0bf5c18eb138b03"
+    },
+    {
+      "id": "TC-QUES-010",
+      "title": "未选择任何题目的问卷应拦截",
+      "module": "调查问卷管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordTemplate/addTemplate，入参 {\"title\": \"ZZTEST29无题问卷\", \"desc\": \"ZZTEST29描述\", \"type\": \"003002\", \"nurseId\": 1, \"problemList\": []}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示至少选择一道题"
+      ],
+      "trace": "AC-QUES-05/R-QUES-04",
+      "status": "通过",
+      "actual": "POST /recordTemplate/addTemplate {\"title\": \"ZZTEST29无题问卷\", \"desc\": \"ZZTEST29描述\", \"type\": \"003002\", \"nurseId\": 1, \"problemList\": []} → HTTP 200, success=False, code=INVALID_PARAM, message=「请选择至少一个问题」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:20:38",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "2d2d36d2c99afd64f7c0c95b6ab008ac"
+    },
+    {
+      "id": "TC-QUES-011",
+      "title": "问卷标题重复应阻止并提示已存在",
+      "module": "调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordTemplate/addTemplate，入参 {\"title\": \"ZZTEST29基础问卷\", \"desc\": \"ZZTEST29描述\", \"type\": \"003002\", \"nurseId\": 1, \"problemList\": [{\"id…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示问卷名称已存在"
+      ],
+      "trace": "R-QUES-01",
+      "status": "未通过",
+      "actual": "POST /recordTemplate/addTemplate {\"title\": \"ZZTEST29基础问卷\", \"desc\": \"ZZTEST29描述\", \"type\": \"003002\", \"nurseId\": 1, \"problemList\": [{\"id\": \"2137720362778099712\", \"seat\": 1, \"score\": 10}]… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:20:40",
+      "bugId": "84",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "323c5b4f001971484b9863c335cc761d"
+    },
+    {
+      "id": "TC-QUES-012",
+      "title": "问卷类型非法值 999 应拒绝",
+      "module": "调查问卷管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordTemplate/addTemplate，入参 {\"title\": \"ZZTEST29非法类型问卷\", \"desc\": \"ZZTEST29描述\", \"type\": \"999\", \"nurseId\": 1, \"problemList\": [{\"id\"…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示类型非法"
+      ],
+      "trace": "R-QUES-02",
+      "status": "未通过",
+      "actual": "POST /recordTemplate/addTemplate {\"title\": \"ZZTEST29非法类型问卷\", \"desc\": \"ZZTEST29描述\", \"type\": \"999\", \"nurseId\": 1, \"problemList\": [{\"id\": \"2137720362778099712\", \"seat\": 1, \"score\": 10}]} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:20:42",
+      "bugId": "85",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "0bead1970b661ff98cd8f622c6c27f52"
+    },
+    {
+      "id": "TC-QUES-013",
+      "title": "问卷描述超过 500 字符应拒绝",
+      "module": "调查问卷管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordTemplate/addTemplate，入参 {\"title\": \"ZZTEST29超长描述问卷\", \"desc\": \"描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示描述超长"
+      ],
+      "trace": "R-QUES-03",
+      "status": "未通过",
+      "actual": "POST /recordTemplate/addTemplate {\"title\": \"ZZTEST29超长描述问卷\", \"desc\": \"描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描… → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:20:44",
+      "bugId": "86",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "3a3033baaa3760652a761767eb885b5f"
+    },
+    {
+      "id": "TC-QUES-014",
+      "title": "问卷题目分值 101 应拒绝",
+      "module": "调查问卷管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordTemplate/addTemplate，入参 {\"title\": \"ZZTEST29分值越界101\", \"desc\": \"ZZTEST29描述\", \"type\": \"003002\", \"nurseId\": 1, \"problemList\": [{…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示输入不正确"
+      ],
+      "trace": "AC-QUES-03/R-QUES-05",
+      "status": "未通过",
+      "actual": "POST /recordTemplate/addTemplate {\"title\": \"ZZTEST29分值越界101\", \"desc\": \"ZZTEST29描述\", \"type\": \"003002\", \"nurseId\": 1, \"problemList\": [{\"id\": \"2137720362778099712\", \"seat\": 1, \"score\": 1… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:20:46",
+      "bugId": "87",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "d9827003a6f2f88e1efbdfc196c8fba9"
+    },
+    {
+      "id": "TC-QUES-015",
+      "title": "问卷题目分值 -5 应拒绝",
+      "module": "调查问卷管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordTemplate/addTemplate，入参 {\"title\": \"ZZTEST29分值负数\", \"desc\": \"ZZTEST29描述\", \"type\": \"003002\", \"nurseId\": 1, \"problemList\": [{\"id…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示输入不正确"
+      ],
+      "trace": "AC-QUES-03/R-QUES-05",
+      "status": "未通过",
+      "actual": "POST /recordTemplate/addTemplate {\"title\": \"ZZTEST29分值负数\", \"desc\": \"ZZTEST29描述\", \"type\": \"003002\", \"nurseId\": 1, \"problemList\": [{\"id\": \"2137720362778099712\", \"seat\": 1, \"score\": -5}]… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:20:48",
+      "bugId": "88",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "58789ff62adcf6bc7e2d22e768bc4591"
+    },
+    {
+      "id": "TC-QUES-016",
+      "title": "修改问卷名称与描述成功并回显",
+      "module": "调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 PUT /recordTemplate/updateTemplate，入参 {\"id\": \"2137720397410467840\", \"title\": \"ZZTEST29问卷T3改\", \"desc\": \"ZZTEST29描述改\", \"type\": \"003002\", \"pr…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功且详情标题更新"
+      ],
+      "trace": "F-QUES-04",
+      "status": "通过",
+      "actual": "PUT /recordTemplate/updateTemplate {\"id\": \"2137720397410467840\", \"title\": \"ZZTEST29问卷T3改\", \"desc\": \"ZZTEST29描述改\", \"type\": \"003002\", \"problemList\": [{\"id\": \"2137720362778099712\", \"seat\":… → HTTP 200, success=True, code=SUCCESS, message=「修改成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:20:53",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "32a0da7c1ae5b8c8631968644beb9393"
+    },
+    {
+      "id": "TC-QUES-017",
+      "title": "修改问卷类型应被拒绝",
+      "module": "调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 PUT /recordTemplate/updateTemplate，入参 {\"id\": \"2137720397410467840\", \"title\": \"ZZTEST29问卷T3改\", \"desc\": \"ZZTEST29描述改\", \"type\": \"003001\", \"pr…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示问卷类型不能修改"
+      ],
+      "trace": "AC-QUES-04/R-QUES-02",
+      "status": "通过",
+      "actual": "PUT /recordTemplate/updateTemplate {\"id\": \"2137720397410467840\", \"title\": \"ZZTEST29问卷T3改\", \"desc\": \"ZZTEST29描述改\", \"type\": \"003001\", \"problemList\": [{\"id\": \"2137720362778099712\", \"seat\":… → HTTP 200, success=False, code=BUSINESS_ERROR, message=「问卷类型不能修改」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:20:55",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "97dc1c7f63511e0ce5a9903e3167af81"
+    },
+    {
+      "id": "TC-QUES-018",
+      "title": "删除临时问卷成功并不可再查到",
+      "module": "调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 DELETE /recordTemplate/deleteTemplate/2137720397410467840，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "删除成功且详情查询失败"
+      ],
+      "trace": "F-QUES-05",
+      "status": "通过",
+      "actual": "DELETE /recordTemplate/deleteTemplate/2137720397410467840  → HTTP 200, success=True, code=SUCCESS, message=「删除成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:20:59",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "fd94e94f8ac52055faee7b599f084cba"
+    },
+    {
+      "id": "TC-QUES-019",
+      "title": "删除问卷后公共题库题目仍应存在",
+      "module": "调查问卷管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "临时问卷已删除，其引用题目 qp1=2137720362778099712 仍应保留"
+      ],
+      "steps": [
+        "删除临时问卷",
+        "POST /recordProblem/queryDetailProblem/{qp1} 查询题目"
+      ],
+      "expected": [
+        "题目仍可查询到"
+      ],
+      "trace": "R-QUES-09/AC-QUES-06",
+      "status": "未通过",
+      "actual": "删除问卷后查询题目 2137720362778099712 → HTTP 200, success=False, code=BUSINESS_ERROR, message=「该问题不存在」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:01",
+      "bugId": "89",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "ceb840b2d89bf1f31f4360a58194b591"
+    },
+    {
+      "id": "TC-QUES-020",
+      "title": "被随访计划引用的问卷删除应被禁止",
+      "module": "调查问卷管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 DELETE /recordTemplate/deleteTemplate/2137720536690720768，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示被引用禁止删除"
+      ],
+      "trace": "AC-QUES-05/R-QUES-08",
+      "status": "未通过",
+      "actual": "DELETE /recordTemplate/deleteTemplate/2137720536690720768  → HTTP 200, success=True, code=SUCCESS, message=「删除成功」，total=0；发布随访=True",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:11",
+      "bugId": "90",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "6ee59f8ce548fa80d2b73347ad75a363"
+    },
+    {
+      "id": "TC-QUES-021",
+      "title": "删除不存在问卷应失败提示",
+      "module": "调查问卷管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 DELETE /recordTemplate/deleteTemplate/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示问卷不存在"
+      ],
+      "trace": "F-QUES-05",
+      "status": "通过",
+      "actual": "DELETE /recordTemplate/deleteTemplate/999999  → HTTP 200, success=False, code=BUSINESS_ERROR, message=「该随访问卷不存在」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:13",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "0cdf76a04608848b416377122b2f0310"
+    },
+    {
+      "id": "TC-QUES-022",
+      "title": "问卷分页查询空请求体应提示参数缺失",
+      "module": "调查问卷管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordTemplate/queryTemplate，入参 {}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示分页参数"
+      ],
+      "trace": "R-QUES-07",
+      "status": "通过",
+      "actual": "POST /recordTemplate/queryTemplate {} → HTTP 200, success=False, code=INVALID_PARAM, message=「当前页不能为空,分页大小不能为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:15",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "144bd418babf4c680d02d980a42e6862"
+    },
+    {
+      "id": "TC-QUES-023",
+      "title": "问卷分页 pageSize=-1 应拒绝",
+      "module": "调查问卷管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordTemplate/queryTemplate，入参 {\"currentPage\": 1, \"pageSize\": -1}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示分页非法"
+      ],
+      "trace": "R-QUES-07",
+      "status": "未通过",
+      "actual": "POST /recordTemplate/queryTemplate {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回12条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:17",
+      "bugId": "91",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "9a569cd48bc1613d0f09c276975d71e2"
+    },
+    {
+      "id": "TC-QUES-024",
+      "title": "未登录访问问卷列表被拦截",
+      "module": "调查问卷管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "不携带 Authorization 头"
+      ],
+      "steps": [
+        "调用 POST /recordTemplate/queryTemplate，入参 {\"currentPage\": 1, \"pageSize\": 10}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且 token 为空/未登录提示"
+      ],
+      "trace": "F-QUES-06",
+      "status": "通过",
+      "actual": "POST /recordTemplate/queryTemplate {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=False, code=LOGIN_ERROR, message=「token为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:19",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "9fd4d77e50c3b527e347c93fa3a69399"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 24 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 24 个 / 标题 24 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值：P0/P1/P2"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值：功能/异常/权限/边界"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "执行前状态均为未执行；本文件已按 2026-12-29 实测回写为通过/未通过"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "覆盖功能点：F-QUES-01, F-QUES-02, F-QUES-03, F-QUES-04, F-QUES-05, F-QUES-06"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "覆盖规则/验收：AC-QUES-01, AC-QUES-02, AC-QUES-03, AC-QUES-04, AC-QUES-05, AC-QUES-06, R-QUES-01, R-QUES-02, R-QUES"
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家属管理需求细化文档.md 评审报告</title>
+<style>
+:root{
+  --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0;
+  --card:#f6f8fa; --green:#1a7f37; --amber:#9a6700; --red:#cf222e;
+  --blue:#0969da; --orange:#bc4c00; --gray:#6e7781;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  font-size:16px;line-height:1.75;}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 30px 80px;}
+header.top{border-bottom:3px solid var(--blue);padding-bottom:14px;margin-bottom:18px;}
+h1{font-size:28px;margin:0 0 6px;}
+.sub{color:var(--muted);font-size:15px;}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);
+  padding:10px 0;margin-bottom:20px;z-index:9;}
+nav a{display:inline-block;margin:0 12px 0 0;color:var(--blue);text-decoration:none;font-size:15px;}
+nav a:hover{text-decoration:underline;}
+section{margin:0 0 34px;scroll-margin-top:60px;}
+h2{font-size:22px;margin:0 0 14px;padding-left:10px;border-left:5px solid var(--blue);}
+h3{font-size:18px;margin:20px 0 8px;}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:15px;
+  table-layout:fixed;word-break:break-word;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--card);font-weight:600;}
+.badge{display:inline-block;padding:3px 12px;border-radius:14px;color:#fff;font-size:15px;font-weight:600;}
+.pass{background:var(--green)} .conditional{background:var(--amber)} .reject{background:var(--red)}
+.sev{display:inline-block;padding:1px 9px;border-radius:10px;color:#fff;font-size:14px;}
+.sev-阻断{background:var(--red)} .sev-严重{background:var(--orange)}
+.sev-一般{background:var(--blue)} .sev-建议{background:var(--gray)}
+code{background:#eef1f4;padding:1px 6px;border-radius:4px;font-size:14px;}
+blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:15px;}
+.kpi{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 6px;}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:10px 16px;min-width:130px;}
+.kpi b{display:block;font-size:24px;}
+.bar{background:#eaeef2;border-radius:6px;height:12px;overflow:hidden;}
+.bar span{display:block;height:100%;background:var(--blue);}
+.ok{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);
+  padding:10px 14px;border-radius:6px;margin:10px 0;font-size:15px;}
+.diff{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+  overflow:auto;font-size:13px;line-height:1.65;font-family:Consolas,"Courier New",monospace;}
+.diff-add{display:block;background:#e6ffec;color:#116329;}
+.diff-del{display:block;background:#ffebe9;color:#cf222e;}
+.diff-hunk{display:block;color:#0969da;font-weight:600;}
+.diff-ctx{display:block;color:#59636e;}
+details summary{cursor:pointer;font-weight:600;color:var(--blue);margin:10px 0;}
+@media print{nav{display:none} section{page-break-inside:avoid} body{font-size:14px}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>家属管理需求细化文档.md 需求评审报告</h1>
+<div class="sub">模块：组织管理—患者管理 ｜ 评审日期：2026-12-28 ｜ 评审工具：requirement-review 规则引擎</div>
+</header>
+<nav>
+<a href="#summary">评审结论</a>
+<a href="#diff">前后对比</a>
+<a href="#scores">六维评分</a>
+<a href="#stats">问题分布</a>
+<a href="#findings">问题清单</a>
+<a href="#highlights">需求质量亮点</a>
+<a href="#revision">需求说明修订结果</a>
+<a href="#selfcheck">自校验结果</a>
+<a href="#basis">评审依据</a>
+</nav>
+<section id="summary"><h2>评审结论</h2>
+<p>结论：<span class="badge pass">通过</span> ｜ 总分：<b>100.0</b> / 100</p>
+<div class="kpi">
+<div><b>0</b>阻断</div>
+<div><b>0</b>严重</div>
+<div><b>0</b>一般</div>
+<div><b>0</b>建议</div>
+</div>
+<div class="note">家属管理需求细化文档.md 共 0 条问题（阻断 0、严重 0、一般 0、建议 0）。未发现阻断与严重问题，可用于测试设计。</div>
+</section>
+<section id="diff"><h2>与上次评审对比</h2>
+<p>已检测到上次评审报告，以下为本次评审与上次评审的前后对比。</p>
+<table><tr><th style="width:22%">指标</th><th>上次评审</th><th>本次评审</th><th>变化</th></tr>
+<tr><td>结论</td><td>退回修改</td><td>通过</td><td>已变化</td></tr>
+<tr><td>总分</td><td>73.8</td><td>100.0</td><td>+26.2</td></tr>
+<tr><td>问题总数</td><td>10</td><td>0</td><td>-10</td></tr>
+<tr><td>阻断</td><td>0</td><td>0</td><td>+0</td></tr>
+<tr><td>严重</td><td>7</td><td>0</td><td>-7</td></tr>
+<tr><td>一般</td><td>1</td><td>0</td><td>-1</td></tr>
+<tr><td>建议</td><td>2</td><td>0</td><td>-2</td></tr>
+</table>
+<h3>已解决问题（上次有、本次无，共 10 条）</h3>
+<table><tr><th style="width:24%">规则编号</th><th>上次问题与影响</th></tr>
+<tr><td>RQ-STRUCT-01</td><td>缺少模块范围与边界说明，无法判断哪些功能属于本模块</td></tr>
+<tr><td>RQ-STRUCT-04</td><td>缺少字段表，字段级校验、边界值与等价类无法设计</td></tr>
+<tr><td>RQ-STRUCT-05</td><td>没有独立的异常与边界章节，测试只能覆盖正向流程</td></tr>
+<tr><td>RQ-STRUCT-06</td><td>业务规则未编号，规则无法被用例与缺陷引用</td></tr>
+<tr><td>RQ-STRUCT-07</td><td>缺少角色权限与数据范围说明，越权类用例无从设计</td></tr>
+<tr><td>RQ-STRUCT-09</td><td>没有可观察的验收标准，需求是否完成无法判定</td></tr>
+<tr><td>RQ-STRUCT-12</td><td>未声明跨模块依赖，联动类用例必然遗漏</td></tr>
+<tr><td>RQ-TRACE-02</td><td>未声明评审依据与引用文档，结论无法回溯</td></tr>
+<tr><td>RQ-STRUCT-10</td><td>版本与变更信息不完整，缺少：版本、变更记录</td></tr>
+<tr><td>RQ-AMB-04</td><td>文档使用 UC/FR/Q 等代号但无术语表，外部读者无法准确理解</td></tr>
+</table>
+<h3>新增问题（上次无、本次有，共 0 条）</h3>
+<div class="note">没有新增问题。</div>
+<h3>仍存在的问题（两次评审都有，共 0 条）</h3>
+<div class="note">上次的问题已全部解决。</div>
+<h3>需求文档 md 修改对比</h3>
+<details><summary>查看需求文档 md 逐行修改明细（新增 193 行，删除 51 行）</summary><pre class="diff"><span class="diff-ctx">--- 上次评审版本</span>
+<span class="diff-ctx">+++ 本次评审版本</span>
+<span class="diff-hunk">@@ -1,58 +1,200 @@</span>
+<span class="diff-del">-# UC-ORG-07 - 家属管理</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 基本信息</span>
+<span class="diff-add">+# 家属管理需求细化文档</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> | 项目 | 内容 |</span>
+<span class="diff-ctx"> |---|---|</span>
+<span class="diff-del">-| 用例编号 | UC-ORG-07 |</span>
+<span class="diff-del">-| 用例名称 | 家属管理 |</span>
+<span class="diff-add">+| 项目 | 患者术后随访管理系统 |</span>
+<span class="diff-add">+| 需求编号 | UC-ORG-07 |</span>
+<span class="diff-add">+| 需求名称 | 家属管理 |</span>
+<span class="diff-ctx"> | 所属模块 | 组织管理—患者管理 |</span>
+<span class="diff-del">-| 主要参与者 | 医护人员 / 患者（SRS）；产品介绍以护士为主，管理者只读 |</span>
+<span class="diff-ctx"> | 优先级 | 中 |</span>
+<span class="diff-ctx"> | 编写人 | 249971134-吴子安 |</span>
+<span class="diff-ctx"> | 编写日期 | 2026-12-23 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 前置条件</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 医护人员已登录系统，存在与本人有效绑定/在管患者；另准备未绑定该医护的患者数据用于越权校验。</span>
+<span class="diff-del">-- 已存在同一患者的多名家属数据；准备同一患者重复家属（同姓名+同手机号）、不同患者共用家属手机号、格式错误手机号、超长姓名等测试数据。</span>
+<span class="diff-del">-- 若按 SRS/ORG-06 口径实现“主要照护人”，需预置主要照护人记录并与患者档案护理人/关系核对；若页面仅有四字段，记录 GAP-03。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 测试步骤</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-1. 进入“组织管理—家属管理”，查看查询区（患者名称、家属名称，模糊查询）、搜索/重置、列表列（患者姓名、家属姓名、手机号、与患者关系、操作）及默认按新增时间倒序、分页。</span>
+<span class="diff-del">-2. 点击“新增”，分别不选患者、家属姓名为空/纯空格、手机号为空/格式错误、未选关系提交，核对“请选择患者”“请输入家属姓名”“手机号码格式如 13800000000”“请选择与患者关系”等提示。</span>
+<span class="diff-del">-3. 填写合法信息（选择本护士在管患者、家属姓名、11 位手机号、关系）保存，核对“新增成功”、列表首行出现、详情只读展示四个字段。</span>
+<span class="diff-del">-4. 同一患者下重复添加相同“家属姓名+手机号”，核对拦截提示（E1）；在不同患者下登记同一家属手机号（如子女同时照护两位老人），核对是否允许共用。</span>
+<span class="diff-del">-5. 选择关系“本人”时，核对手机号是否要求与患者手机号一致、是否会与患者手机号全局唯一规则冲突；选择配偶/父母/子女/保姆/其他时核对关系取值与展示。</span>
+<span class="diff-del">-6. 修改家属记录，核对表单回填原值，修改手机号或关系保存后提示“修改成功”且列表即时更新；核对编辑时手机号回显与脱敏规则。</span>
+<span class="diff-del">-7. 删除家属：点击“删除”核对二次确认文案“是否确认删除家属编号为 X 的数据项”，点取消不删除，点确定提示“删除成功”并刷新列表。</span>
+<span class="diff-del">-8. 按 SRS/ORG-06 口径核对“是否主要照护人”设置入口：同一患者仅允许 1 名主要照护人，新设置时旧记录自动取消；患者档案中护理人/与患者关系同步更新；删除或取消主要照护人后患者档案显示“未设置”；若系统无此字段/入口，记为现状差异。</span>
+<span class="diff-del">-9. 权限与安全：使用其他护士账号访问未绑定患者的家属列表/详情/修改/删除接口；核对仅本护士在管患者可见可维护（管理者只读）；检查手机号是否脱敏展示、删除/修改是否留痕。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 预期结果</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-1. 查询区支持患者名称、家属名称模糊查询，重置清空条件；列表四个字段及关系展示正确，默认新增时间倒序、分页正常。</span>
+<span class="diff-del">-2. 四个字段全部必填；手机号须为 11 位合法号码；缺失或非法时给出明确中文提示并阻止保存。</span>
+<span class="diff-del">-3. 合法家属保存成功，列表与详情一致；详情只读。</span>
+<span class="diff-del">-4. 同一患者下“家属姓名+手机号”重复被拦截并提示（E1）；不同患者共用同一家属手机号按确认口径执行（建议允许）。</span>
+<span class="diff-del">-5. 关系取值来自统一枚举；选择“本人”时手机号校验规则与患者手机号唯一规则不冲突（具体规则需确认）。</span>
+<span class="diff-del">-6. 修改回填正确，保存后列表即时更新并提示“修改成功”；手机号按脱敏口径展示/回显。</span>
+<span class="diff-del">-7. 删除有二次确认，取消不产生变化，确认后删除成功且刷新列表；删除主要照护人时同步处理患者档案护理人/关系。</span>
+<span class="diff-del">-8. 若实现主要照护人：同一患者仅 1 名，切换自动取消旧记录，与患者档案护理人/关系保持同步；无主要照护人显示“未设置”。未实现则记录 GAP-03 与待确认。</span>
+<span class="diff-del">-9. 非本护士在管患者的数据不可见、不可维护，越权接口返回 403；手机号脱敏展示；操作日志可追溯。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 实际结果</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 未执行</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 备注</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 异常分支：E1 同一患者家属重复添加；未选患者/关系；手机号格式非法；跨护士访问未绑定患者；删除二次确认取消；无主要照护人或主要照护人切换；接口异常时提示“操作失败，请联系管理员”，技术详情只记服务端日志。</span>
+<span class="diff-del">-- 业务规则：家属挂靠患者，一名患者可登记多名家属；家属不设账号、不能登录，本期仅作为联系方式/照护关系存在；产品介绍当前为四字段（患者、家属姓名、家属手机号、与患者关系）且全部必填，关系六值（本人/父母/配偶/子女/保姆/其他）；同一患者下家属姓名+手机号不可重复；患者手机号在患者/家属/用户三类主体中全局唯一，家属手机号仅在患者档案建档时作为患者手机号受全局唯一约束，家属表内建议仅在同一患者下查重；SRS/ORG-06 要求设置主要照护人且同一患者仅 1 名，并与患者档案护理人/关系同步；删除产品现状为物理删除，规划为逻辑删除；手机号产品现状明文展示，规划脱敏。</span>
+<span class="diff-del">-- 字段：患者（必选，当前护士可见在管患者）、家属姓名（必填，长度待统一）、家属手机号（必填，11 位手机号）、与患者关系（必填，枚举待统一）、是否主要照护人（SRS/ORG-06 有，产品介绍无，待确认）、创建/修改审计字段。</span>
+<span class="diff-del">-- 现状差异（GAP）：① 家属管理缺“是否主要照护人”字段（GAP-03），与 ORG-06 新建患者自动生成主要照护人、患者档案只读同步的口径冲突；② 关系枚举两套：产品介绍为本人/父母/配偶/子女/保姆/其他，患者管理/ORG-06 为配偶/子女/父母/兄弟姐妹/其他；③ 产品介绍删除为物理删除，无回收/留痕；④ 手机号明文展示，未脱敏；⑤ 主要联系人优先级仅靠关系推断，无显式主联系人开关；⑥ 未明确手机号是否加密存储。</span>
+<span class="diff-del">-- 待确认：本期是否增加“是否主要照护人”字段及唯一约束，并与患者档案双向同步；关系枚举统一取值与码值（是否保留“本人/保姆/其他”）；家属姓名长度上限（≤30 还是 ≤50）；删除采用物理删除还是逻辑删除；手机号列表/详情是否脱敏、编辑回显是否掩码；患者本人是否可维护家属（SRS 参与者含患者）；“本人”关系与患者手机号全局唯一是否冲突；不同患者共用同一家属手机号是否允许及索引设计。</span>
+<span class="diff-del">-- 开发实现约束：若实现主要照护人，需在新增/修改/删除家属时与患者档案护理人/关系同事务更新，并加“同一患者仅一条主要照护人”约束；家属手机号查重范围需明确到 SQL/索引层，避免与患者手机号三表唯一冲突；编辑页手机号回显不能把掩码当明文保存；删除主要照护人需先校验或联动处理患者档案。</span>
+<span class="diff-del">-- 关联需求：UC-ORG-07 家属管理（SRS 4.2.7）；《家属管理产品介绍+249971111》；《患者管理模块-需求文档》FR-07、FLD-D、BR-11～BR-13、GAP-03；UC-ORG-06 患者基本信息管理。</span>
+<span class="diff-del">-- 说明：按 12/22 需求细化文档模板结构编写，用于 12/23 第②场业务主流程域。</span>
+<span class="diff-add">+| 当前版本 | V1.1 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 版本与变更记录</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 版本 | 日期 | 编写人 | 变更记录 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| V1.0 | 2026-12-23 | 249971134-吴子安 | 初稿 |</span>
+<span class="diff-add">+| V1.1 | 2026-12-28 | 249971134-吴子安 | 按评审报告整改：补齐模块范围、术语、功能点、字段表、业务规则编号、异常与边界、权限矩阵、非功能需求、依赖说明、验收标准与待确认清单 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 一、模块概述与范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.1 业务定位</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+维护患者在管医护名下的家属联系人与照护关系信息，作为患者档案护理人、主要照护人及随访联系的辅助数据来源。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.2 本模块负责</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 家属列表查询、按患者名称与家属名称模糊检索、重置与分页。</span>
+<span class="diff-add">+- 家属新增、编辑、详情查看与删除。</span>
+<span class="diff-add">+- 主要照护人设置及与患者档案护理人、与患者关系的同步。</span>
+<span class="diff-add">+- 家属手机号脱敏展示、加密存储与操作留痕。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.3 本模块不负责</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 患者档案的新建、编辑与状态管理（由患者基本信息管理模块负责）。</span>
+<span class="diff-add">+- 用户账号、登录认证与角色权限配置（由用户管理与公共权限模块负责）。</span>
+<span class="diff-add">+- 家属账号开通与登录（家属不设账号，不能登录）。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.4 依据与引用</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 《患者术后随访管理系统需求规格说明书》4.2.7。</span>
+<span class="diff-add">+- UC-ORG-07 家属管理。</span>
+<span class="diff-add">+- 《家属管理产品介绍+249971111》。</span>
+<span class="diff-add">+- 《患者管理模块-需求文档》FR-07、FLD-D、BR-11～BR-13、GAP-03。</span>
+<span class="diff-add">+- UC-ORG-06 患者基本信息管理。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.5 已知现状偏差（待修复）</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- GAP-03：家属管理缺少「是否主要照护人」字段，与 UC-ORG-06 新建患者自动生成主要照护人、患者档案只读同步的口径冲突。</span>
+<span class="diff-add">+- 关系枚举存在两套口径：产品介绍为本人、父母、配偶、子女、保姆、其他，患者管理口径为配偶、子女、父母、兄弟姐妹、其他。</span>
+<span class="diff-add">+- 产品介绍删除为物理删除，无回收与留痕。</span>
+<span class="diff-add">+- 手机号明文展示，未脱敏，未明确是否加密存储。</span>
+<span class="diff-add">+- 主要联系人优先级仅靠关系推断，无显式主要照护人开关。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 二、术语与缩写</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 缩写/术语 | 含义 |</span>
+<span class="diff-add">+|---|---|</span>
+<span class="diff-add">+| UC | 用例（Use Case）编号，如 UC-ORG-07 表示组织管理模块的家属管理用例 |</span>
+<span class="diff-add">+| FR | 功能需求编号 |</span>
+<span class="diff-add">+| TS | 测试需求编号 |</span>
+<span class="diff-add">+| GAP | 现状差距编号，如 GAP-03 表示主要照护人字段缺失 |</span>
+<span class="diff-add">+| R-FAM-xx | 本文档业务规则编号 |</span>
+<span class="diff-add">+| AC-FAM-xx | 本文档验收标准编号 |</span>
+<span class="diff-add">+| E-xx | 异常场景编号 |</span>
+<span class="diff-add">+| Q-xx | 待确认事项编号 |</span>
+<span class="diff-add">+| 主要照护人 | 同一患者唯一指定的主要照护家属，与患者档案护理人及与患者关系保持同步 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 三、功能点清单</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 功能编号 | 功能名称 | 功能描述 | 参与者 | 优先级 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| FR-FAM-01 | 家属列表查询 | 按患者名称、家属名称模糊查询并重置条件，展示患者姓名、家属姓名、手机号、与患者关系、操作，默认按新增时间倒序分页 | 医护人员 | 高 | UC-ORG-07 |</span>
+<span class="diff-add">+| FR-FAM-02 | 新增家属 | 选择在管患者，录入家属姓名、手机号、与患者关系，校验必填、格式与同患者重复后保存 | 医护人员 | 高 | UC-ORG-07 |</span>
+<span class="diff-add">+| FR-FAM-03 | 编辑家属 | 回填原值，修改家属姓名、手机号、与患者关系并保存 | 医护人员 | 中 | UC-ORG-07 |</span>
+<span class="diff-add">+| FR-FAM-04 | 删除家属 | 二次确认后按删除策略处理，并同步主要照护人相关患者档案字段 | 医护人员 | 中 | UC-ORG-07 |</span>
+<span class="diff-add">+| FR-FAM-05 | 主要照护人设置 | 同一患者仅允许 1 名主要照护人，切换时自动取消旧记录并同步患者档案 | 医护人员 | 中 | SRS 4.2.7、ORG-06 |</span>
+<span class="diff-add">+| FR-FAM-06 | 查看家属详情 | 只读展示患者、家属姓名、手机号、与患者关系四个字段 | 医护人员 | 中 | UC-ORG-07 |</span>
+<span class="diff-add">+| FR-FAM-07 | 权限与操作留痕 | 仅本护士在管患者家属可见可维护，管理者只读，越权拒绝并记录日志 | 系统管理员 | 高 | UC-ORG-07 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 四、字段与校验</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 字段 | 必填 | 类型/长度 | 校验规则/格式 | 默认值 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 家属 ID | —（系统生成） | 整数 | 全局唯一，不可修改 | 系统生成 | 系统生成 |</span>
+<span class="diff-add">+| 患者 | 是 | 下拉单选 | 仅可选当前登录医护在管患者，未绑定患者不可选 | 无 | 患者档案 |</span>
+<span class="diff-add">+| 家属姓名 | 是 | 文本，≤30 字符（上限待确认 Q-01） | 非空，首尾去空格，纯空格视为空 | 无 | 用户录入 |</span>
+<span class="diff-add">+| 家属手机号 | 是 | 文本，11 位 | 11 位数字，合法手机号；列表脱敏展示，存储加密；同一患者下与家属姓名组合唯一 | 无 | 用户录入 |</span>
+<span class="diff-add">+| 与患者关系 | 是 | 枚举 | 仅限本人、父母、配偶、子女、保姆、其他六个取值，其余为非法输入（最终枚举待确认 Q-02） | 无 | 用户录入 |</span>
+<span class="diff-add">+| 是否主要照护人 | 否（SRS 要求，产品介绍无） | 布尔 | 同一患者仅 1 名主要照护人；是否本期实现待确认 Q-03 | 否 | 用户录入、系统同步 |</span>
+<span class="diff-add">+| 创建时间 | —（系统生成） | 日期时间，YYYY-MM-DD HH:mm:ss | 保存时自动生成，列表默认按此倒序排列 | 保存时生成 | 系统生成 |</span>
+<span class="diff-add">+| 更新人 | —（系统生成） | 文本 | 记录最近修改操作人，不可手工修改 | 保存时生成 | 系统生成 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 五、业务规则</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 规则编号 | 规则名称 | 规则内容 | 关联功能 | 关联异常 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| R-FAM-01 | 家属归属 | 家属挂靠患者，一名患者可登记多名家属；家属不设账号，不能登录，仅作为联系方式与照护关系存在 | FR-FAM-02、FR-FAM-05 | E-05 |</span>
+<span class="diff-add">+| R-FAM-02 | 必填校验 | 患者、家属姓名、家属手机号、与患者关系四项必填；纯空格视为空；缺失时逐字段提示并阻止保存 | FR-FAM-02、FR-FAM-03 | E-01 |</span>
+<span class="diff-add">+| R-FAM-03 | 手机号校验与查重 | 家属手机号须为 11 位合法手机号；同一患者下「家属姓名+手机号」不可重复；不同患者共用同一家属手机号默认允许，按 Q-05 确认；患者手机号在患者、家属、用户三类主体中全局唯一 | FR-FAM-02、FR-FAM-03 | E-02、E-03 |</span>
+<span class="diff-add">+| R-FAM-04 | 关系枚举 | 与患者关系仅限本人、父母、配偶、子女、保姆、其他六个取值，其余为非法输入；选择本人时手机号校验与患者手机号唯一规则按 Q-06 口径处理 | FR-FAM-02、FR-FAM-03 | E-03 |</span>
+<span class="diff-add">+| R-FAM-05 | 主要照护人 | 同一患者仅允许 1 名主要照护人；设置新主要照护人时旧记录自动取消；患者档案中的护理人与与患者关系同步更新；删除或取消主要照护人后患者档案显示「未设置」；是否实现按 Q-03 口径执行 | FR-FAM-05、FR-FAM-04 | E-05 |</span>
+<span class="diff-add">+| R-FAM-06 | 删除规则 | 删除采用逻辑删除，不做物理删除；删除前弹出二次确认，文案为「是否确认删除家属编号为 X 的数据项」；取消不产生变化，确认后提示「删除成功」并刷新列表；删除后同一患者下该姓名与手机号组合可再次登记 | FR-FAM-04 | E-06、E-07 |</span>
+<span class="diff-add">+| R-FAM-07 | 编辑规则 | 编辑回填原值；保存提示「修改成功」并即时更新列表；编辑时保留自身记录不判重；手机号按脱敏口径回显，掩码不得当作明文回写 | FR-FAM-03 | E-02、E-03 |</span>
+<span class="diff-add">+| R-FAM-08 | 查询与列表 | 支持按患者名称、家属名称模糊查询；重置清空条件并回到第 1 页；默认按新增时间倒序；分页总数准确；列表展示患者姓名、家属姓名、脱敏手机号、与患者关系、操作 | FR-FAM-01 | E-01、E-04 |</span>
+<span class="diff-add">+| R-FAM-09 | 权限与数据范围 | 仅本护士在管患者的家属可见可维护；管理者只读；未绑定患者数据不可见、不可维护；越权接口返回 403 并记录日志；患者本人权限按 Q-07 口径执行 | FR-FAM-07 | E-04 |</span>
+<span class="diff-add">+| R-FAM-10 | 安全与留痕 | 手机号在列表与详情脱敏展示（保留前 3 位与后 4 位），存储加密；修改、删除、主要照护人变更记录操作人、时间、对象与结果，日志留存 ≥180 天 | FR-FAM-07 | E-04 |</span>
+<span class="diff-add">+| R-FAM-11 | 异常提示 | 接口异常时提示「操作失败，请联系管理员」，技术详情只记录服务端日志 | FR-FAM-01、FR-FAM-02、FR-FAM-03、FR-FAM-04 | E-08 |</span>
+<span class="diff-add">+| R-FAM-12 | 重复提交 | 连续点击保存或确认按钮按幂等键防重，返回首次处理结果 | FR-FAM-02、FR-FAM-03、FR-FAM-04 | E-06 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 5.1 状态流转</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+家属记录本身不设启用、停用状态。主要照护人字段仅有「是」「否」两态：将某条家属记录设为「是」时，同一患者原「是」记录同步变更为「否」，患者档案护理人与与患者关系同步更新；删除该记录或将其改为「否」后，患者档案对应字段显示「未设置」。状态变化与删除均写入操作日志。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 六、异常与边界</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 异常类别 | 触发条件 | 系统处理 | 提示文案 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| E-01 | 必填为空 | 未选择患者、家属姓名为空或纯空格、手机号为空、未选择与患者关系 | 阻止保存并逐字段提示 | 「请选择患者」 |</span>
+<span class="diff-add">+| E-02 | 唯一冲突 | 同一患者下已存在相同家属姓名与手机号的记录 | 阻止保存并提示重复 | 「该患者下已存在相同家属信息」 |</span>
+<span class="diff-add">+| E-03 | 格式或超长非法 | 手机号不是 11 位合法号码、家属姓名超长、与患者关系取值不在枚举内 | 阻止保存并提示合法格式与取值 | 「手机号码格式如 13800000000」 |</span>
+<span class="diff-add">+| E-04 | 无权限 | 未登录、其他护士访问未绑定患者家属、患者或跨科室账号越权访问 | 拒绝请求并记录越权日志 | 「无操作权限」 |</span>
+<span class="diff-add">+| E-05 | 依赖不存在或已停用 | 所选患者不存在、已删除或与当前护士无绑定关系 | 禁止选择并阻止保存 | 「所选患者不存在或未绑定」 |</span>
+<span class="diff-add">+| E-06 | 重复提交 | 连续点击保存、删除或确认按钮 | 按幂等键防重，返回首次处理结果 | 「请勿重复提交」 |</span>
+<span class="diff-add">+| E-07 | 记录不存在 | 编辑、删除传入不存在的家属编号 | 返回明确业务提示 | 「该家属记录不存在」 |</span>
+<span class="diff-add">+| E-08 | 接口异常 | 后端服务不可用或超时 | 前端提示操作失败，服务端记录技术日志 | 「操作失败，请联系管理员」 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 七、角色权限与数据范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 操作 | 医护人员（在管） | 科室负责人（管理者） | 患者 | 未登录用户 | 数据范围 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 查看家属列表 | 允许 | 只读 | 仅查看本人及家属 | 拒绝 | 医护人员为在管患者；管理者为本科室只读；患者为本人 |</span>
+<span class="diff-add">+| 新增家属 | 允许 | 拒绝 | 拒绝 | 拒绝 | 仅限本护士在管患者 |</span>
+<span class="diff-add">+| 编辑家属 | 允许 | 拒绝 | 拒绝 | 拒绝 | 仅限本护士在管患者 |</span>
+<span class="diff-add">+| 删除家属 | 允许 | 拒绝 | 拒绝 | 拒绝 | 仅限本护士在管患者 |</span>
+<span class="diff-add">+| 设置主要照护人 | 允许 | 拒绝 | 拒绝 | 拒绝 | 仅限本护士在管患者 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 八、非功能需求</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.1 性能</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 家属列表查询：100 并发、10 万条家属数据量下，响应时间 ≤2 秒。</span>
+<span class="diff-add">+- 新增或编辑保存：100 并发下，响应时间 ≤1 秒。</span>
+<span class="diff-add">+- 主要照护人切换与患者档案同步：100 并发下，响应时间 ≤1 秒。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.2 安全</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 未登录访问跳转登录页，登录会话超时时间为 30 分钟。</span>
+<span class="diff-add">+- 越权访问未绑定患者家属数据一律拒绝并记录审计日志。</span>
+<span class="diff-add">+- 删除家属、切换主要照护人两类敏感操作须二次确认。</span>
+<span class="diff-add">+- 全站使用 HTTPS 与 TLS 1.2 及以上版本加密传输。</span>
+<span class="diff-add">+- 家属手机号在列表与详情脱敏展示（保留前 3 位与后 4 位），存储加密，日志与导出均脱敏。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.3 可靠性与可用性</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 系统可用性 ≥99.9%；数据每日备份 1 次，故障恢复时间 ≤30 分钟；主要照护人与患者档案同步失败时整笔事务回滚。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.4 兼容性</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 支持 Chrome、Edge 浏览器最近 2 个大版本，页面最小分辨率 1366×768。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.5 可维护性与审计</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 家属新增、编辑、删除、主要照护人变更全部写入审计日志，日志保留 ≥180 天，可按操作人、操作时间、操作对象检索。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 九、依赖与关联模块</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 依赖对象 | 提供方 | 用途 | 依赖不可用时的处理 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| 登录账号与角色权限 | 公共权限模块 | 校验登录态、角色与数据范围 | 未登录跳转登录页；权限数据不可用时拒绝写操作并提示 |</span>
+<span class="diff-add">+| 患者档案与绑定关系 | 患者基本信息管理模块（UC-ORG-06） | 提供在管患者下拉、手机号全局唯一校验、患者档案护理人同步 | 患者数据不可用时禁止新增与编辑并提示 |</span>
+<span class="diff-add">+| 主要照护人同步 | 患者基本信息管理模块（UC-ORG-06） | 将主要照护人写入患者档案护理人与与患者关系字段 | 同步失败时整笔事务回滚并提示重试 |</span>
+<span class="diff-add">+| 操作日志服务 | 公共日志模块 | 记录新增、编辑、删除、主要照护人变更日志 | 日志写入失败时记录告警并提示 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十、验收标准</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 验收标准（给定—当—则） | 关联功能与规则 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| AC-FAM-01 | 给定合法患者、家属姓名、11 位手机号与关系，当提交新增，则提示「新增成功」且列表首行显示该记录 | FR-FAM-02；R-FAM-02 |</span>
+<span class="diff-add">+| AC-FAM-02 | 给定未选患者、家属姓名为空或未选关系，当提交，则阻止保存并逐项提示对应文案 | FR-FAM-02；R-FAM-02 |</span>
+<span class="diff-add">+| AC-FAM-03 | 给定同一患者下已存在相同家属姓名与手机号，当再次提交，则拦截并提示重复 | FR-FAM-02；R-FAM-03 |</span>
+<span class="diff-add">+| AC-FAM-04 | 给定编辑家属修改手机号或关系，当保存，则提示「修改成功」且列表即时更新 | FR-FAM-03；R-FAM-07 |</span>
+<span class="diff-add">+| AC-FAM-05 | 给定家属记录，当点击删除并取消，则数据不变；当确认删除，则提示「删除成功」并刷新列表 | FR-FAM-04；R-FAM-06 |</span>
+<span class="diff-add">+| AC-FAM-06 | 给定同一患者已有一名主要照护人，当设置新主要照护人，则旧记录自动取消且患者档案护理人与关系同步更新 | FR-FAM-05；R-FAM-05 |</span>
+<span class="diff-add">+| AC-FAM-07 | 给定另一名护士账号，当访问未绑定患者的家属详情、修改或删除接口，则返回 403 并记录越权日志 | FR-FAM-07；R-FAM-09 |</span>
+<span class="diff-add">+| AC-FAM-08 | 给定家属列表查询，当输入患者名称或家属名称，则返回匹配记录；当点击重置，则清空条件并回到第 1 页 | FR-FAM-01；R-FAM-08 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十一、待确认事项</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 待确认事项 | 建议口径 | 确认方 | 是否阻断用例设计 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| Q-01 | 家属姓名长度上限 | 建议不超过 30 字符 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-02 | 关系枚举统一取值与码值 | 统一为本人、父母、配偶、子女、保姆、其他六项 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-03 | 本期是否增加是否主要照护人字段及唯一约束，并与患者档案双向同步 | 本期增加，同一患者仅 1 名主要照护人，与患者档案护理人及关系同事务同步 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-04 | 删除采用物理删除还是逻辑删除 | 采用逻辑删除，保留历史数据与操作留痕 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-05 | 不同患者共用同一家属手机号是否允许 | 允许，仅在患者建档作为患者手机号时受全局唯一约束 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-06 | 「本人」关系与患者手机号全局唯一是否冲突 | 选择本人时校验手机号与患者手机号一致，不触发重复拦截 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-07 | 患者本人是否可维护家属 | 患者仅可查看本人及家属信息，不可新增、修改、删除 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-08 | 手机号列表与详情脱敏及编辑回显规则 | 列表与详情展示前 3 位与后 4 位，编辑回显掩码，未修改手机号时不覆盖原值 | 产品 | 否 |</span></pre></details>
+</section>
+<section id="scores"><h2>六维评分</h2><table>
+<tr><th>维度</th><th>权重</th><th>得分</th><th>进度</th><th>主要扣分依据</th></tr>
+<tr><td>结构与完整性</td><td>25%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>无歧义与一致性</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可验证与可测试</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>数据与约束</td><td>15%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>非功能与安全</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可追溯与变更受控</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+</table>
+<div class="note">评分只反映可机械判定的问题；人工复核补充的语义问题计入结论与问题清单，不修改脚本分数。</div>
+</section>
+<section id="stats"><h2>问题分布</h2>
+<h3>按级别</h3><table><tr><th>级别</th><th>数量</th><th>占比</th></tr>
+<tr><td><span class="sev sev-阻断">阻断</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-严重">严重</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-一般">一般</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-建议">建议</span></td><td>0</td><td>0%</td></tr>
+</table>
+<h3>按类别</h3><table><tr><th>维度</th><th>数量</th></tr>
+<tr><td>结构与完整性</td><td>0</td></tr>
+<tr><td>无歧义与一致性</td><td>0</td></tr>
+<tr><td>可验证与可测试</td><td>0</td></tr>
+<tr><td>数据与约束</td><td>0</td></tr>
+<tr><td>非功能与安全</td><td>0</td></tr>
+<tr><td>可追溯与变更受控</td><td>0</td></tr>
+</table></section>
+<section id="findings"><h2>问题清单（共 0 条）</h2>
+<table><tr><th style="width:52px">编号</th><th style="width:132px">规则编号</th><th style="width:64px">级别</th><th style="width:58px">行号</th><th>原文证据</th><th>问题与影响</th><th>整改建议</th></tr>
+</table></section>
+<section id="highlights"><h2>需求质量亮点</h2><table>
+<tr><th>检查项</th><th>状态</th><th>说明</th></tr>
+<tr><td>模块范围与边界</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-01</td></tr>
+<tr><td>需求可追溯</td><td class="ok">已具备</td><td>对应规则 RQ-TRACE-01</td></tr>
+<tr><td>异常与边界覆盖</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-05、RQ-FUNC-01</td></tr>
+<tr><td>字段与校验</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-04、RQ-DATA-01、RQ-DATA-02</td></tr>
+<tr><td>非功能需求</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-08、RQ-NFR-01、RQ-UNV-01</td></tr>
+<tr><td>验收标准</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-09</td></tr>
+</table></section>
+<section id="revision"><h2>需求说明修订结果</h2>
+<p>修订版文档：<code>家属管理需求细化文档-评审修订版.md</code></p>
+<h3>已自动补充内容</h3><ul>
+<li>模块范围与边界、依赖说明</li>
+<li>功能点清单（F-RV-xx）与业务规则编号（R-RV-xx）</li>
+<li>字段与校验补充表、异常与边界补充表</li>
+<li>权限与数据范围矩阵、非功能需求补充表、验收标准补充表</li>
+<li>待确认事项清单与评审变更记录</li>
+</ul>
+<h3>需人工确认项</h3><ul>
+<li>产品确认唯一性判重范围与停用生效时点</li>
+<li>开发确认依赖不可用时的提示与降级行为</li>
+<li>测试确认待确认项中标注为阻断用例设计的条目</li>
+</ul>
+</section>
+<section id="selfcheck"><h2>自校验结果</h2><table>
+<tr><th style="width:80px">编号</th><th>检查项</th><th style="width:80px">结果</th><th>说明</th></tr>
+<tr><td>SC-01</td><td>问题要素完整</td><td class="ok">通过</td><td>全部问题含规则/级别/证据/影响/建议</td></tr>
+<tr><td>SC-02</td><td>级别合法</td><td class="ok">通过</td><td>级别取值均在 阻断/严重/一般/建议 内</td></tr>
+<tr><td>SC-03</td><td>统计一致</td><td class="ok">通过</td><td>统计 0 条、清单 0 行</td></tr>
+<tr><td>SC-04</td><td>章节完整</td><td class="ok">通过</td><td>9 个章节齐全</td></tr>
+<tr><td>SC-05</td><td>标签闭合</td><td class="ok">通过</td><td>section 9/9，table 8/8，details 1/1</td></tr>
+<tr><td>SC-06</td><td>无占位残留</td><td class="ok">通过</td><td>未发现未替换标记</td></tr>
+<tr><td>SC-07</td><td>报告文件有效</td><td class="ok">通过</td><td>报告 43086 字节</td></tr>
+<tr><td>SC-08</td><td>修订版已生成</td><td class="ok">通过</td><td>修订版 22863 字节 / 原文 16213 字节</td></tr>
+<tr><td>SC-09</td><td>修订记录存在</td><td class="ok">通过</td><td>含评审变更记录章节</td></tr>
+<tr><td>SC-10</td><td>阻断项清零</td><td class="ok">通过</td><td>修订版重扫阻断项 0 个</td></tr>
+<tr><td>SC-11</td><td>问题收敛</td><td class="ok">通过</td><td>重扫严重项 0 / 原文 0</td></tr>
+<tr><td>SC-12</td><td>待确认标注</td><td class="ok">通过</td><td>自动补充项均带 [待确认]</td></tr>
+</table>
+<p>自校验结论：<b>通过</b></p>
+</section>
+<section id="basis"><h2>评审依据</h2><ul>
+<li>ISO/IEC/IEEE 29148:2018 系统工程—生命周期过程—需求工程（需求质量特征）</li>
+<li>INCOSE Requirements Quality 42 Rules（写作规则：无歧义、可验证、单一条目）</li>
+<li>GB/T 9385-2008 计算机软件需求规格说明规范</li>
+<li>ISO/IEC 25010 系统与软件质量模型（性能、安全、可靠、兼容、可维护）</li>
+<li>ISO/IEC/IEEE 29119 软件测试文档规范（验收标准与用例映射）</li>
+<li>本技能 references/评审规则库.md 中的中文模糊词词典与六级门禁</li>
+</ul></section>
+</div></body></html>

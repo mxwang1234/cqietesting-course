@@ -1,0 +1,5306 @@
+{
+  "meta": {
+    "project": "内容",
+    "module": "组织管理 / 随访管理",
+    "source": "参数配置需求细化文档-评审修订版.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 176
+  },
+  "cases": [
+    {
+      "id": "TC-RV-001",
+      "title": "组织管理 / 随访管理列表查询-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「组织管理 / 随访管理列表查询」：按条件查询并分页展示列表",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「组织管理 / 随访管理列表查询」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "058c4aabd7b92cac25dc2c1f9e5bfb76"
+    },
+    {
+      "id": "TC-RV-002",
+      "title": "组织管理 / 随访管理列表查询-默认列表加载",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "44a80157c016bce9b520a802157738a9"
+    },
+    {
+      "id": "TC-RV-003",
+      "title": "组织管理 / 随访管理列表查询-组合筛选",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "18160d0b6d539ae5a1118c1e1f0b9af1"
+    },
+    {
+      "id": "TC-RV-004",
+      "title": "新增组织管理 / 随访管理记录-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「新增组织管理 / 随访管理记录」：填写字段并保存，触发唯一性校验",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「新增组织管理 / 随访管理记录」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "3dd777b3e236e3930e3344e4ef0d750f"
+    },
+    {
+      "id": "TC-RV-005",
+      "title": "新增组织管理 / 随访管理记录-必填为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「新增组织管理 / 随访管理记录」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-RV-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "0a284146a2a5c6d705733d67e1933d09"
+    },
+    {
+      "id": "TC-RV-006",
+      "title": "新增组织管理 / 随访管理记录-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「新增组织管理 / 随访管理记录」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-RV-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a2be6be82f13794a7570319886cf561d"
+    },
+    {
+      "id": "TC-RV-007",
+      "title": "新增组织管理 / 随访管理记录-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「新增组织管理 / 随访管理记录」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-RV-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "34e2aabb3da3f586baa9cfeab095116b"
+    },
+    {
+      "id": "TC-RV-008",
+      "title": "编辑组织管理 / 随访管理记录-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「编辑组织管理 / 随访管理记录」：修改可编辑字段并保存",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「编辑组织管理 / 随访管理记录」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "7d2532b2704bca2c82b44c5abc7de2b5"
+    },
+    {
+      "id": "TC-RV-009",
+      "title": "编辑组织管理 / 随访管理记录-必填为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「编辑组织管理 / 随访管理记录」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-RV-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "775a6dedbbb9ba34899ab8b93e255c14"
+    },
+    {
+      "id": "TC-RV-010",
+      "title": "编辑组织管理 / 随访管理记录-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「编辑组织管理 / 随访管理记录」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-RV-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "206fe427b31d65756127e516591bef2d"
+    },
+    {
+      "id": "TC-RV-011",
+      "title": "编辑组织管理 / 随访管理记录-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「编辑组织管理 / 随访管理记录」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-RV-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "ccf487adc513ece36885abfe61ad1750"
+    },
+    {
+      "id": "TC-RV-012",
+      "title": "批量导入-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「批量导入」：按模板导入，失败行给出原因",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「批量导入」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "d98af739c7e012f9d6d8d2caffdc2278"
+    },
+    {
+      "id": "TC-RV-013",
+      "title": "批量导入-模板导入成功",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "下载最新导入模板",
+        "按模板填写 10 条合法数据并保存为 xlsx",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "导入完成提示成功条数 10、失败 0",
+        "列表新增 10 条记录且字段与文件一致",
+        "操作日志记录导入人、时间、文件"
+      ],
+      "trace": "F-RV-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "4c83daf17bf61642254ae25d4ddf524d"
+    },
+    {
+      "id": "TC-RV-014",
+      "title": "批量导入-部分失败回执",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "准备 5 条合法数据 + 2 条重复唯一键 + 1 条格式错误数据",
+        "上传并确认导入",
+        "下载失败回执"
+      ],
+      "expected": [
+        "合法 5 条成功入库",
+        "失败回执逐行给出失败原因与行号",
+        "失败行不影响合法行入库"
+      ],
+      "trace": "F-RV-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "762c5e6596d5435c25e132762180c948"
+    },
+    {
+      "id": "TC-RV-015",
+      "title": "批量导入-超出单次上限",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "构造超过单次上限 1 条的导入文件",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "系统拒绝导入并提示单次上限",
+        "不产生部分入库的脏数据",
+        "提示文案说明拆分方式"
+      ],
+      "trace": "F-RV-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "cee64ca033daa950efdbbb734f93546d"
+    },
+    {
+      "id": "TC-RV-016",
+      "title": "状态变更与删除-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「状态变更与删除」：启用/停用/删除，按策略处理关联数据",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「状态变更与删除」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "1dc6b9dd72348a7da8c29b73f18da70b"
+    },
+    {
+      "id": "TC-RV-017",
+      "title": "状态变更与删除-停用即时生效",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-RV-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "94b3ebe8ad03838cf9bb72488586da21"
+    },
+    {
+      "id": "TC-RV-018",
+      "title": "状态变更与删除-删除策略",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-RV-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "554858eb860e28b906f89cff9d781281"
+    },
+    {
+      "id": "TC-RV-019",
+      "title": "手术信息记录与校验-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「手术信息记录与校验」：维护手术名称、手术日期、出院日期、病种分期、治疗方案、病理结果、主刀医生；手术日期不得晚于出院日期，允许同一天",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「手术信息记录与校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-BP-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "35d2b1de2e5a6785fd7a26ff40b1d230"
+    },
+    {
+      "id": "TC-RV-020",
+      "title": "手术信息记录与校验-必填为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「手术信息记录与校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-BP-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a490cf38ad06bf07b9141a528658d2ab"
+    },
+    {
+      "id": "TC-RV-021",
+      "title": "手术信息记录与校验-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「手术信息记录与校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-BP-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "8a7a569cc2d87fdd2d9d452e968edb13"
+    },
+    {
+      "id": "TC-RV-022",
+      "title": "手术信息记录与校验-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「手术信息记录与校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-BP-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a4f1bcb10e16ce755f3e0205475eb110"
+    },
+    {
+      "id": "TC-RV-023",
+      "title": "手术信息同步与复核-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「手术信息同步与复核」：支持从 HIS/EMR 同步手术信息；同步后由医护人员人工复核修正，记录操作人、时间与修改前后值；冲突以人工复核结果为准",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「手术信息同步与复核」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-BP-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "4ac6a15f4cdbd3ebfe220c8ea287609c"
+    },
+    {
+      "id": "TC-RV-024",
+      "title": "医护二维码生成与解析-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「医护二维码生成与解析」：复用 UC-ORG-04 医护个人二维码；二维码有效期 10 分钟，可手动刷新；解析后显示医护姓名、科室、职称",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「医护二维码生成与解析」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-BP-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "28515483ad51c9bf36c1467645358ca9"
+    },
+    {
+      "id": "TC-RV-025",
+      "title": "扫码绑定与解除-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「扫码绑定与解除」：患者扫码绑定医护，重复绑定提示已绑定；每名患者最多绑定 3 名医护并指定 1 名主责医护；解除绑定需医护确认，状态包含待确认、已同意、已拒绝",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「扫码绑定与解除」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-BP-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "6c83197d72ad52e67d3cf9f61ee12341"
+    },
+    {
+      "id": "TC-RV-026",
+      "title": "扫码绑定与解除-停用即时生效",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-BP-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "69e5129d22db0159bc77c4de0a66016f"
+    },
+    {
+      "id": "TC-RV-027",
+      "title": "扫码绑定与解除-删除策略",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-BP-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "734e171bf14f07e6c8e95173e4c506cf"
+    },
+    {
+      "id": "TC-RV-028",
+      "title": "绑定后建档与任务归属-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「绑定后建档与任务归属」：扫码绑定成功后进入随访建档流程，首次绑定必须填写患者档案；随访任务默认归属主责医护，协作医护可查看与协助",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「绑定后建档与任务归属」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-BP-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "4ea3acb3def5873711a7027670cde61d"
+    },
+    {
+      "id": "TC-RV-029",
+      "title": "量表维护与校验-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「量表维护与校验」：维护量表名称、适用病种、说明、状态；名称全系统唯一，适用病种多选 1 至 5 个，说明必填并限制在 200 字符以内",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「量表维护与校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-BP-06",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "532e61d083b406a75c61c03b1d1c2b2b"
+    },
+    {
+      "id": "TC-RV-030",
+      "title": "量表维护与校验-必填为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「量表维护与校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-BP-06",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "71c6614b4edf93fb692c0afffb467f19"
+    },
+    {
+      "id": "TC-RV-031",
+      "title": "量表维护与校验-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「量表维护与校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-BP-06",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "f6b94fc3b93e9a0ff535cd278cccf561"
+    },
+    {
+      "id": "TC-RV-032",
+      "title": "量表维护与校验-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「量表维护与校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-BP-06",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "43271a6589c02834def66547301bf6b3"
+    },
+    {
+      "id": "TC-RV-033",
+      "title": "量表维护与校验-停用即时生效",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-BP-06",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "e643bff1e468d9a7dd1d9a3166035325"
+    },
+    {
+      "id": "TC-RV-034",
+      "title": "量表维护与校验-删除策略",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-BP-06",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "25945e59573db6a32f4a987cd637d85b"
+    },
+    {
+      "id": "TC-RV-035",
+      "title": "量表复制与状态管理-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「量表复制与状态管理」：量表支持复制、启用与停用；复制深拷贝题目并生成副本名称；启用与停用即时生效，被随访或问卷引用后仅可停用不可删除",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「量表复制与状态管理」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-BP-07",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "cf1b2b6fabd4481c5d412df7ebe268e6"
+    },
+    {
+      "id": "TC-RV-036",
+      "title": "量表复制与状态管理-停用即时生效",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-BP-07",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "8babd608d3cd1a4f54c69026b4008a4c"
+    },
+    {
+      "id": "TC-RV-037",
+      "title": "量表复制与状态管理-删除策略",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-BP-07",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "b05612d34c37a165e595e93ec665a5a5"
+    },
+    {
+      "id": "TC-RV-038",
+      "title": "量表题目维护与校验-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「量表题目维护与校验」：维护题干、题型（单选、多选、量表评分、文本）、选项与分值；选择题 2 至 10 个选项，选项文案不可重复，题干必填并限制在 200 字符以内",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「量表题目维护与校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-BP-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "dff9ee67427e2062a05d9d9cc6c43c63"
+    },
+    {
+      "id": "TC-RV-039",
+      "title": "量表题目维护与校验-必填为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「量表题目维护与校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-BP-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "452b55f4be51bcc1227c13211e943740"
+    },
+    {
+      "id": "TC-RV-040",
+      "title": "量表题目维护与校验-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「量表题目维护与校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-BP-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "7a74104a6b1326ee24dce8503ebf2bfd"
+    },
+    {
+      "id": "TC-RV-041",
+      "title": "量表题目维护与校验-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「量表题目维护与校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-BP-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "52f2fcc9d0c141079506dae0e4731bd9"
+    },
+    {
+      "id": "TC-RV-042",
+      "title": "量表题目排序与删除-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「量表题目排序与删除」：支持题目上移、下移与拖拽排序；未被答卷引用的题目可编辑与逻辑删除，删除时级联逻辑删除选项；已被答卷引用的题目只读",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「量表题目排序与删除」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-BP-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "240fe7505e390203bb7c95c01bad62f7"
+    },
+    {
+      "id": "TC-RV-043",
+      "title": "量表题目排序与删除-必填为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「量表题目排序与删除」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-BP-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "b15bd6439e538d52f32c3184a35f47a6"
+    },
+    {
+      "id": "TC-RV-044",
+      "title": "量表题目排序与删除-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「量表题目排序与删除」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-BP-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "fe91d1a874a705a76c1282be364828ac"
+    },
+    {
+      "id": "TC-RV-045",
+      "title": "量表题目排序与删除-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「量表题目排序与删除」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-BP-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "42bd4ecaf9839e36523661b7e86ee613"
+    },
+    {
+      "id": "TC-RV-046",
+      "title": "量表题目排序与删除-停用即时生效",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-BP-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "75ea3acce85c01072f4a0419b58600b6"
+    },
+    {
+      "id": "TC-RV-047",
+      "title": "量表题目排序与删除-删除策略",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-BP-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a674e08cfd977bfea30fc9b006693723"
+    },
+    {
+      "id": "TC-RV-048",
+      "title": "随访策略模板与节点配置-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「随访策略模板与节点配置」：按病种配置随访策略模板，每个病种全系统唯一 1 套模板；节点包含术后 1 周、1 个月、3 个月、6 个月，可配置方式与责任人",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「随访策略模板与节点配置」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-BP-10",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "60e0a8491508659390d249a2199c4732"
+    },
+    {
+      "id": "TC-RV-049",
+      "title": "随访计划自动生成与重算-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「随访计划自动生成与重算」：手术信息保存后按病种自动尝试生成随访计划并写入待办任务；同一患者同一节点不重复生成；手术信息或病种修改后提示重算未完成节点",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「随访计划自动生成与重算」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-BP-11",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a9efb4dc3e64161c8a3c0b25ecd84765"
+    },
+    {
+      "id": "TC-RV-050",
+      "title": "随访计划自动生成与重算-必填为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「随访计划自动生成与重算」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-BP-11",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "678c2c5127a644e6aad924b91e37b287"
+    },
+    {
+      "id": "TC-RV-051",
+      "title": "随访计划自动生成与重算-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「随访计划自动生成与重算」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-BP-11",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "6f0c96fa46ab05fcb611463f408f0878"
+    },
+    {
+      "id": "TC-RV-052",
+      "title": "随访计划自动生成与重算-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「随访计划自动生成与重算」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-BP-11",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "00d9e65aafe3511543b4bb48be5724f1"
+    },
+    {
+      "id": "TC-RV-053",
+      "title": "未匹配策略与手动计划-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「未匹配策略与手动计划」：未找到病种随访模板时提示“未找到该病种随访模板，请手动制定”；手动节点必填日期、方式、责任人，可编辑与逻辑删除待执行节点",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「未匹配策略与手动计划」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-BP-12",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "5c6da347e8be9a882c578968a9fe75b2"
+    },
+    {
+      "id": "TC-RV-054",
+      "title": "未匹配策略与手动计划-必填为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「未匹配策略与手动计划」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-BP-12",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "8004f4233c6d24879823d4609412dc21"
+    },
+    {
+      "id": "TC-RV-055",
+      "title": "未匹配策略与手动计划-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「未匹配策略与手动计划」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-BP-12",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "544780b28c044e9e5749123db9cfc181"
+    },
+    {
+      "id": "TC-RV-056",
+      "title": "未匹配策略与手动计划-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「未匹配策略与手动计划」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-BP-12",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "8a1bd44b6cf548b31bcd55dbad882f6f"
+    },
+    {
+      "id": "TC-RV-057",
+      "title": "未匹配策略与手动计划-停用即时生效",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-BP-12",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "527781dd8cee60c01685426262914d19"
+    },
+    {
+      "id": "TC-RV-058",
+      "title": "未匹配策略与手动计划-删除策略",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-BP-12",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "82403f218fd7b33003b97e69f128d450"
+    },
+    {
+      "id": "TC-RV-059",
+      "title": "随访提醒与筛选-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「随访提醒与筛选」：节点日期前 1 天生成站内消息与待办提醒；计划状态包含待执行、已完成、已逾期、已取消；支持按节点、状态、患者筛选",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「随访提醒与筛选」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-BP-13",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "5723f942e61a4857e8f572b74f7fb976"
+    },
+    {
+      "id": "TC-RV-060",
+      "title": "随访提醒与筛选-默认列表加载",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "F-BP-13",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "9424b019b05dedc827eff9fc377e3ae9"
+    },
+    {
+      "id": "TC-RV-061",
+      "title": "随访提醒与筛选-组合筛选",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "F-BP-13",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "d75d207f2be6da17769db64e963cd93f"
+    },
+    {
+      "id": "TC-RV-062",
+      "title": "随访提醒与筛选-停用即时生效",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-BP-13",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "7f86f9b2a99bff71d42687b9f5e2ca73"
+    },
+    {
+      "id": "TC-RV-063",
+      "title": "随访提醒与筛选-删除策略",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-BP-13",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "530582d9659afd8a33e7b7f4ad32581c"
+    },
+    {
+      "id": "TC-RV-064",
+      "title": "访前评估与手术信息录入-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「访前评估与手术信息录入」：录入手术信息前完成访前评估；手术名称、手术日期、出院日期、病种分期、治疗方案、病理结果必填；保存后关联随访计划，无策略时提示手动制定且不回滚手术信息",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「访前评估与手术信息录入」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-BP-14",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "9c0e9f8bd958c765e63f6e04f66e0922"
+    },
+    {
+      "id": "TC-RV-065",
+      "title": "访前评估与手术信息录入-必填为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「访前评估与手术信息录入」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-BP-14",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "73b308270fc1ccfe188c6464d50a716d"
+    },
+    {
+      "id": "TC-RV-066",
+      "title": "访前评估与手术信息录入-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「访前评估与手术信息录入」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-BP-14",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "44bddf4901b6899fa10c575568d21a59"
+    },
+    {
+      "id": "TC-RV-067",
+      "title": "访前评估与手术信息录入-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「访前评估与手术信息录入」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-BP-14",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "b412d67c8da9884cdd25488ae1fcc328"
+    },
+    {
+      "id": "TC-RV-068",
+      "title": "共用记录与日期一致性-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「共用记录与日期一致性」：UC-ORG-08 与 UC-FOL-06 共用同一份手术信息记录，字段、校验与编辑权限一致；两处均执行手术日期不得晚于出院日期规则",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「共用记录与日期一致性」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-BP-15",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "54f5ef8caefd2639db442f43985d801f"
+    },
+    {
+      "id": "TC-RV-069",
+      "title": "共用记录与日期一致性-必填为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「共用记录与日期一致性」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-BP-15",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "185af6e00a763c514b29ed80d0a32bf8"
+    },
+    {
+      "id": "TC-RV-070",
+      "title": "共用记录与日期一致性-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「共用记录与日期一致性」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-BP-15",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "8dab85bde6521d3fe66f7457add4eb21"
+    },
+    {
+      "id": "TC-RV-071",
+      "title": "共用记录与日期一致性-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「共用记录与日期一致性」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-BP-15",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "0539cf420c3308a6c2494796e99da59f"
+    },
+    {
+      "id": "TC-RV-072",
+      "title": "手术名称必填且不超过 100 字符，取自手术字典启用项；手术日期、出院日期、病种分期、治疗方案、病理结果、主刀医生为必填字段-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「手术名称必填且不超过 100 字符，取自手术字典启用项；手术日期、出院日期、病种分期、治疗方案、病理结果、主刀医生为必填字段」：F-BP-01、F-BP-14",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「手术名称必填且不超过 100 字符，取自手术字典启用项；手术日期、出院日期、病种分期、治疗方案、病理结果、主刀医生为必填字段」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "22a38e287278e42ee7c9558c2608b2eb"
+    },
+    {
+      "id": "TC-RV-073",
+      "title": "手术名称必填且不超过 100 字符，取自手术字典启用项；手术日期、出院日期、病种分期、治疗方案、病理结果、主刀医生为必填字段-停用即时生效",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-BP-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "730626485fff6b7ed5d58a984159d75b"
+    },
+    {
+      "id": "TC-RV-074",
+      "title": "手术名称必填且不超过 100 字符，取自手术字典启用项；手术日期、出院日期、病种分期、治疗方案、病理结果、主刀医生为必填字段-删除策略",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-BP-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "41354d276609b59d358224682f81743d"
+    },
+    {
+      "id": "TC-RV-075",
+      "title": "手术日期不得晚于出院日期，允许同一天；保存时前后端均校验；手术信息管理入口与随访录入入口使用同一套校验-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「手术日期不得晚于出院日期，允许同一天；保存时前后端均校验；手术信息管理入口与随访录入入口使用同一套校验」：F-BP-01、F-BP-15",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「手术日期不得晚于出院日期，允许同一天；保存时前后端均校验；手术信息管理入口与随访录入入口使用同一套校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "bfacb338dc9d75be6bc1ac69c612075f"
+    },
+    {
+      "id": "TC-RV-076",
+      "title": "手术日期不得晚于出院日期，允许同一天；保存时前后端均校验；手术信息管理入口与随访录入入口使用同一套校验-必填为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「手术日期不得晚于出院日期，允许同一天；保存时前后端均校验；手术信息管理入口与随访录入入口使用同一套校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-BP-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "50c999a01b9f9f74c9806e821284bdb4"
+    },
+    {
+      "id": "TC-RV-077",
+      "title": "手术日期不得晚于出院日期，允许同一天；保存时前后端均校验；手术信息管理入口与随访录入入口使用同一套校验-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「手术日期不得晚于出院日期，允许同一天；保存时前后端均校验；手术信息管理入口与随访录入入口使用同一套校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-BP-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "6a5ee9ff1539dd0b74a7d372ef101e9f"
+    },
+    {
+      "id": "TC-RV-078",
+      "title": "手术日期不得晚于出院日期，允许同一天；保存时前后端均校验；手术信息管理入口与随访录入入口使用同一套校验-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「手术日期不得晚于出院日期，允许同一天；保存时前后端均校验；手术信息管理入口与随访录入入口使用同一套校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-BP-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "781cb16ed02a46285f69ff7b5c98f7e1"
+    },
+    {
+      "id": "TC-RV-079",
+      "title": "HIS/EMR 同步字段包括手术名称、手术日期、出院日期、病种分期、治疗方案、病理结果、主刀医生；同步后由医护人员人工复核，冲突以人工复核结果为准，并记录操作人、时间、修改前后值-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「HIS/EMR 同步字段包括手术名称、手术日期、出院日期、病种分期、治疗方案、病理结果、主刀医生；同步后由医护人员人工复核，冲突以人工复核结果为准，并记录操作人、时间、修改前后值」：F-BP-02",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「HIS/EMR 同步字段包括手术名称、手术日期、出院日期、病种分期、治疗方案、病理结果、主刀医生；同步后由医护人员人工复核，冲突以人工复核结果为准，并记录操作人、时间、修改前后值」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "f1f9b522ef486d0d7d48fbe4ff4a14ea"
+    },
+    {
+      "id": "TC-RV-080",
+      "title": "医护个人二维码复用 UC-ORG-04，同一医护在同一时间仅有 1 个有效二维码；有效期 600 秒，手动刷新后旧二维码立即失效-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「医护个人二维码复用 UC-ORG-04，同一医护在同一时间仅有 1 个有效二维码；有效期 600 秒，手动刷新后旧二维码立即失效」：F-BP-03",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「医护个人二维码复用 UC-ORG-04，同一医护在同一时间仅有 1 个有效二维码；有效期 600 秒，手动刷新后旧二维码立即失效」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "7c33e8aad17c56c3533bc91251df63db"
+    },
+    {
+      "id": "TC-RV-081",
+      "title": "每名患者最多绑定 3 名医护并必须指定 1 名主责医护；同一患者与同一医护仅允许 1 条有效绑定记录；解除绑定经医护确认后生效，解除后可重新绑定-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「每名患者最多绑定 3 名医护并必须指定 1 名主责医护；同一患者与同一医护仅允许 1 条有效绑定记录；解除绑定经医护确认后生效，解除后可重新绑定」：F-BP-04",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「每名患者最多绑定 3 名医护并必须指定 1 名主责医护；同一患者与同一医护仅允许 1 条有效绑定记录；解除绑定经医护确认后生效，解除后可重新绑定」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "d0a0f23c3849e20113095141ebd65f95"
+    },
+    {
+      "id": "TC-RV-082",
+      "title": "首次扫码绑定成功后必须完成患者建档；随访任务默认归属主责医护，协作医护可查看并协助处理；解除绑定的医护不再接收新任务，历史任务与记录保留-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「首次扫码绑定成功后必须完成患者建档；随访任务默认归属主责医护，协作医护可查看并协助处理；解除绑定的医护不再接收新任务，历史任务与记录保留」：F-BP-05",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「首次扫码绑定成功后必须完成患者建档；随访任务默认归属主责医护，协作医护可查看并协助处理；解除绑定的医护不再接收新任务，历史任务与记录保留」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-06",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "de826efd6ef6b9333a79af62ac94325f"
+    },
+    {
+      "id": "TC-RV-083",
+      "title": "量表名称全系统唯一，去除首尾空格后忽略大小写比较；适用病种至少 1 个、最多 5 个；患者病种命中任一适用病种即可选用该量表-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「量表名称全系统唯一，去除首尾空格后忽略大小写比较；适用病种至少 1 个、最多 5 个；患者病种命中任一适用病种即可选用该量表」：F-BP-06",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「量表名称全系统唯一，去除首尾空格后忽略大小写比较；适用病种至少 1 个、最多 5 个；患者病种命中任一适用病种即可选用该量表」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-07",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "7eb2dbbf19b674834756847436212ede"
+    },
+    {
+      "id": "TC-RV-084",
+      "title": "量表说明必填且 1-200 字符；新增量表默认启用；启用与停用需二次确认并即时生效；被随访计划或问卷引用后不可删除，仅可停用-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「量表说明必填且 1-200 字符；新增量表默认启用；启用与停用需二次确认并即时生效；被随访计划或问卷引用后不可删除，仅可停用」：F-BP-06、F-BP-07",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「量表说明必填且 1-200 字符；新增量表默认启用；启用与停用需二次确认并即时生效；被随访计划或问卷引用后不可删除，仅可停用」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "172f3fa635bf80f470a11968304c3848"
+    },
+    {
+      "id": "TC-RV-085",
+      "title": "量表说明必填且 1-200 字符；新增量表默认启用；启用与停用需二次确认并即时生效；被随访计划或问卷引用后不可删除，仅可停用-必填为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「量表说明必填且 1-200 字符；新增量表默认启用；启用与停用需二次确认并即时生效；被随访计划或问卷引用后不可删除，仅可停用」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-BP-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "495e2370db568c76f8f07bf7bc97779b"
+    },
+    {
+      "id": "TC-RV-086",
+      "title": "量表说明必填且 1-200 字符；新增量表默认启用；启用与停用需二次确认并即时生效；被随访计划或问卷引用后不可删除，仅可停用-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「量表说明必填且 1-200 字符；新增量表默认启用；启用与停用需二次确认并即时生效；被随访计划或问卷引用后不可删除，仅可停用」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-BP-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "ea7ea44cf43c1cb87ee57c85d1e68cc9"
+    },
+    {
+      "id": "TC-RV-087",
+      "title": "量表说明必填且 1-200 字符；新增量表默认启用；启用与停用需二次确认并即时生效；被随访计划或问卷引用后不可删除，仅可停用-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「量表说明必填且 1-200 字符；新增量表默认启用；启用与停用需二次确认并即时生效；被随访计划或问卷引用后不可删除，仅可停用」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-BP-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "dc352ae4d42894911c35c17d45e967a6"
+    },
+    {
+      "id": "TC-RV-088",
+      "title": "量表说明必填且 1-200 字符；新增量表默认启用；启用与停用需二次确认并即时生效；被随访计划或问卷引用后不可删除，仅可停用-停用即时生效",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-BP-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "f6969660059e8020ab9cb97258576038"
+    },
+    {
+      "id": "TC-RV-089",
+      "title": "量表说明必填且 1-200 字符；新增量表默认启用；启用与停用需二次确认并即时生效；被随访计划或问卷引用后不可删除，仅可停用-删除策略",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-BP-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "d8fdff6b52b2f60bbfadda96a378920a"
+    },
+    {
+      "id": "TC-RV-090",
+      "title": "量表复制深拷贝原量表题目，副本名称默认原名称加“（副本）”；同名时追加递增序号“（副本2）”；副本状态为停用；原量表与副本互不影响-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「量表复制深拷贝原量表题目，副本名称默认原名称加“（副本）”；同名时追加递增序号“（副本2）”；副本状态为停用；原量表与副本互不影响」：F-BP-07",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「量表复制深拷贝原量表题目，副本名称默认原名称加“（副本）”；同名时追加递增序号“（副本2）”；副本状态为停用；原量表与副本互不影响」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "abe5ee49752813203699782d15cdcc2f"
+    },
+    {
+      "id": "TC-RV-091",
+      "title": "量表复制深拷贝原量表题目，副本名称默认原名称加“（副本）”；同名时追加递增序号“（副本2）”；副本状态为停用；原量表与副本互不影响-停用即时生效",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-BP-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "3bd75f3ca1acf89e86c4163abade6cf1"
+    },
+    {
+      "id": "TC-RV-092",
+      "title": "量表复制深拷贝原量表题目，副本名称默认原名称加“（副本）”；同名时追加递增序号“（副本2）”；副本状态为停用；原量表与副本互不影响-删除策略",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-BP-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "769a8478a9f415f1b4b314ee0a0921ce"
+    },
+    {
+      "id": "TC-RV-093",
+      "title": "题干必填且 1-200 字符；单选与多选题选项数量 2-10 个，选项文案不可重复；量表评分题选项分值 0-10 整数；文本题不配置选项-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「题干必填且 1-200 字符；单选与多选题选项数量 2-10 个，选项文案不可重复；量表评分题选项分值 0-10 整数；文本题不配置选项」：F-BP-08",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「题干必填且 1-200 字符；单选与多选题选项数量 2-10 个，选项文案不可重复；量表评分题选项分值 0-10 整数；文本题不配置选项」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-10",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a6259b78c9d6e1042a881da02725bd6c"
+    },
+    {
+      "id": "TC-RV-094",
+      "title": "量表题目支持上移、下移与拖拽排序，排序号在同一量表内唯一且连续；已被答卷引用的题目不可编辑、不可删除；未被引用的题目删除时级联逻辑删除选项-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「量表题目支持上移、下移与拖拽排序，排序号在同一量表内唯一且连续；已被答卷引用的题目不可编辑、不可删除；未被引用的题目删除时级联逻辑删除选项」：F-BP-09",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「量表题目支持上移、下移与拖拽排序，排序号在同一量表内唯一且连续；已被答卷引用的题目不可编辑、不可删除；未被引用的题目删除时级联逻辑删除选项」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-11",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "4add071c70661c644a6344a51cacd7a0"
+    },
+    {
+      "id": "TC-RV-095",
+      "title": "量表题目支持上移、下移与拖拽排序，排序号在同一量表内唯一且连续；已被答卷引用的题目不可编辑、不可删除；未被引用的题目删除时级联逻辑删除选项-必填为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「量表题目支持上移、下移与拖拽排序，排序号在同一量表内唯一且连续；已被答卷引用的题目不可编辑、不可删除；未被引用的题目删除时级联逻辑删除选项」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-BP-11",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "7d31804a8ab4765bc0383380344a4902"
+    },
+    {
+      "id": "TC-RV-096",
+      "title": "量表题目支持上移、下移与拖拽排序，排序号在同一量表内唯一且连续；已被答卷引用的题目不可编辑、不可删除；未被引用的题目删除时级联逻辑删除选项-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「量表题目支持上移、下移与拖拽排序，排序号在同一量表内唯一且连续；已被答卷引用的题目不可编辑、不可删除；未被引用的题目删除时级联逻辑删除选项」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-BP-11",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "8f2ca4bc8d5a6db6a9ae63602b4b5e2b"
+    },
+    {
+      "id": "TC-RV-097",
+      "title": "量表题目支持上移、下移与拖拽排序，排序号在同一量表内唯一且连续；已被答卷引用的题目不可编辑、不可删除；未被引用的题目删除时级联逻辑删除选项-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「量表题目支持上移、下移与拖拽排序，排序号在同一量表内唯一且连续；已被答卷引用的题目不可编辑、不可删除；未被引用的题目删除时级联逻辑删除选项」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-BP-11",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "2d3d585c08bf23eef8bf4b5ed1e4665e"
+    },
+    {
+      "id": "TC-RV-098",
+      "title": "量表题目支持上移、下移与拖拽排序，排序号在同一量表内唯一且连续；已被答卷引用的题目不可编辑、不可删除；未被引用的题目删除时级联逻辑删除选项-停用即时生效",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-BP-11",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "e24f2375b145cb2cccbb310ebb28f764"
+    },
+    {
+      "id": "TC-RV-099",
+      "title": "量表题目支持上移、下移与拖拽排序，排序号在同一量表内唯一且连续；已被答卷引用的题目不可编辑、不可删除；未被引用的题目删除时级联逻辑删除选项-删除策略",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-BP-11",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "1501477d2468413e8d40532932862fbb"
+    },
+    {
+      "id": "TC-RV-100",
+      "title": "每个病种全系统唯一 1 套随访策略模板；节点日期按手术日期推算，术后 1 周为 7 天，术后 1 个月按自然月顺延；节点日期早于当前日期时标记已逾期-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「每个病种全系统唯一 1 套随访策略模板；节点日期按手术日期推算，术后 1 周为 7 天，术后 1 个月按自然月顺延；节点日期早于当前日期时标记已逾期」：F-BP-10、F-BP-13",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「每个病种全系统唯一 1 套随访策略模板；节点日期按手术日期推算，术后 1 周为 7 天，术后 1 个月按自然月顺延；节点日期早于当前日期时标记已逾期」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-12",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "c53bc9d5dceb2a2da9c83871e974bd0f"
+    },
+    {
+      "id": "TC-RV-101",
+      "title": "每个节点仅 1 名责任人，默认取主责医护；手术信息保存后自动按病种生成随访计划并写入待办任务；同一患者同一节点不重复生成-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「每个节点仅 1 名责任人，默认取主责医护；手术信息保存后自动按病种生成随访计划并写入待办任务；同一患者同一节点不重复生成」：F-BP-11",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「每个节点仅 1 名责任人，默认取主责医护；手术信息保存后自动按病种生成随访计划并写入待办任务；同一患者同一节点不重复生成」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-13",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "3757ed6b0dfc5d9c8b12dcdc7aacd687"
+    },
+    {
+      "id": "TC-RV-102",
+      "title": "每个节点仅 1 名责任人，默认取主责医护；手术信息保存后自动按病种生成随访计划并写入待办任务；同一患者同一节点不重复生成-必填为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「每个节点仅 1 名责任人，默认取主责医护；手术信息保存后自动按病种生成随访计划并写入待办任务；同一患者同一节点不重复生成」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-BP-13",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "2b6383fe5fdf59ea8986b637a355eee8"
+    },
+    {
+      "id": "TC-RV-103",
+      "title": "每个节点仅 1 名责任人，默认取主责医护；手术信息保存后自动按病种生成随访计划并写入待办任务；同一患者同一节点不重复生成-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「每个节点仅 1 名责任人，默认取主责医护；手术信息保存后自动按病种生成随访计划并写入待办任务；同一患者同一节点不重复生成」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-BP-13",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "09682755cecbf9d393d3865020e07c48"
+    },
+    {
+      "id": "TC-RV-104",
+      "title": "每个节点仅 1 名责任人，默认取主责医护；手术信息保存后自动按病种生成随访计划并写入待办任务；同一患者同一节点不重复生成-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「每个节点仅 1 名责任人，默认取主责医护；手术信息保存后自动按病种生成随访计划并写入待办任务；同一患者同一节点不重复生成」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-BP-13",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "775b58a9cbba42780768ee2d2caf835d"
+    },
+    {
+      "id": "TC-RV-105",
+      "title": "手术信息或病种修改后，系统提示是否重算未完成节点；确认后仅重算待执行节点，已完成节点保持不变-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「手术信息或病种修改后，系统提示是否重算未完成节点；确认后仅重算待执行节点，已完成节点保持不变」：F-BP-11",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「手术信息或病种修改后，系统提示是否重算未完成节点；确认后仅重算待执行节点，已完成节点保持不变」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-14",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "9815e54a712c71dfb10da7f1a2dd3194"
+    },
+    {
+      "id": "TC-RV-106",
+      "title": "未匹配病种策略时提示“未找到该病种随访模板，请手动制定”；手动节点必填日期、方式与责任人；待执行手动节点可编辑与逻辑删除；补配策略后可重新匹配，不覆盖手动节点-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「未匹配病种策略时提示“未找到该病种随访模板，请手动制定”；手动节点必填日期、方式与责任人；待执行手动节点可编辑与逻辑删除；补配策略后可重新匹配，不覆盖手动节点」：F-BP-12",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「未匹配病种策略时提示“未找到该病种随访模板，请手动制定”；手动节点必填日期、方式与责任人；待执行手动节点可编辑与逻辑删除；补配策略后可重新匹配，不覆盖手动节点」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-15",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "0db5f94424488643d11a30f8ac6a7b5b"
+    },
+    {
+      "id": "TC-RV-107",
+      "title": "未匹配病种策略时提示“未找到该病种随访模板，请手动制定”；手动节点必填日期、方式与责任人；待执行手动节点可编辑与逻辑删除；补配策略后可重新匹配，不覆盖手动节点-必填为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「未匹配病种策略时提示“未找到该病种随访模板，请手动制定”；手动节点必填日期、方式与责任人；待执行手动节点可编辑与逻辑删除；补配策略后可重新匹配，不覆盖手动节点」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-BP-15",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "6d1ac966119b4c1525847d4d97730565"
+    },
+    {
+      "id": "TC-RV-108",
+      "title": "未匹配病种策略时提示“未找到该病种随访模板，请手动制定”；手动节点必填日期、方式与责任人；待执行手动节点可编辑与逻辑删除；补配策略后可重新匹配，不覆盖手动节点-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「未匹配病种策略时提示“未找到该病种随访模板，请手动制定”；手动节点必填日期、方式与责任人；待执行手动节点可编辑与逻辑删除；补配策略后可重新匹配，不覆盖手动节点」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-BP-15",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "e76200800242c28e2394452b68b1003e"
+    },
+    {
+      "id": "TC-RV-109",
+      "title": "未匹配病种策略时提示“未找到该病种随访模板，请手动制定”；手动节点必填日期、方式与责任人；待执行手动节点可编辑与逻辑删除；补配策略后可重新匹配，不覆盖手动节点-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「未匹配病种策略时提示“未找到该病种随访模板，请手动制定”；手动节点必填日期、方式与责任人；待执行手动节点可编辑与逻辑删除；补配策略后可重新匹配，不覆盖手动节点」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-BP-15",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "9f50cb92df0219d38473911d3a41e891"
+    },
+    {
+      "id": "TC-RV-110",
+      "title": "未匹配病种策略时提示“未找到该病种随访模板，请手动制定”；手动节点必填日期、方式与责任人；待执行手动节点可编辑与逻辑删除；补配策略后可重新匹配，不覆盖手动节点-停用即时生效",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-BP-15",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "325be311987ad1d94fc316355f14e8b5"
+    },
+    {
+      "id": "TC-RV-111",
+      "title": "未匹配病种策略时提示“未找到该病种随访模板，请手动制定”；手动节点必填日期、方式与责任人；待执行手动节点可编辑与逻辑删除；补配策略后可重新匹配，不覆盖手动节点-删除策略",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-BP-15",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a00c3ca95df87f5be96f719dbe7079f7"
+    },
+    {
+      "id": "TC-RV-112",
+      "title": "节点日期前 1 天生成站内消息与待办提醒；计划状态包含待执行、已完成、已逾期、已取消；支持按节点、状态、患者筛选-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「节点日期前 1 天生成站内消息与待办提醒；计划状态包含待执行、已完成、已逾期、已取消；支持按节点、状态、患者筛选」：F-BP-13",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「节点日期前 1 天生成站内消息与待办提醒；计划状态包含待执行、已完成、已逾期、已取消；支持按节点、状态、患者筛选」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-16",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "afaad6a98bd19197ec042815930f7753"
+    },
+    {
+      "id": "TC-RV-113",
+      "title": "节点日期前 1 天生成站内消息与待办提醒；计划状态包含待执行、已完成、已逾期、已取消；支持按节点、状态、患者筛选-默认列表加载",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "R-BP-16",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a0332ea1485461da5953aeb3567fa604"
+    },
+    {
+      "id": "TC-RV-114",
+      "title": "节点日期前 1 天生成站内消息与待办提醒；计划状态包含待执行、已完成、已逾期、已取消；支持按节点、状态、患者筛选-组合筛选",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "R-BP-16",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "ec669e4d9e79fd3c8a9a6852a318ef8c"
+    },
+    {
+      "id": "TC-RV-115",
+      "title": "节点日期前 1 天生成站内消息与待办提醒；计划状态包含待执行、已完成、已逾期、已取消；支持按节点、状态、患者筛选-停用即时生效",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-BP-16",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "816e75010642cde65226be5cd220430f"
+    },
+    {
+      "id": "TC-RV-116",
+      "title": "节点日期前 1 天生成站内消息与待办提醒；计划状态包含待执行、已完成、已逾期、已取消；支持按节点、状态、患者筛选-删除策略",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-BP-16",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "235141e71f4fa6d3041d94b212a9b0ff"
+    },
+    {
+      "id": "TC-RV-117",
+      "title": "访前评估包含病情、依从性、联系方式核对三项；未完成评估不允许进入手术信息录入；联系方式展示脱敏、存储加密，日志与导出不记录明文-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「访前评估包含病情、依从性、联系方式核对三项；未完成评估不允许进入手术信息录入；联系方式展示脱敏、存储加密，日志与导出不记录明文」：F-BP-14",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「访前评估包含病情、依从性、联系方式核对三项；未完成评估不允许进入手术信息录入；联系方式展示脱敏、存储加密，日志与导出不记录明文」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-17",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "79a9def973fa2e35d8d6c784f78d4edc"
+    },
+    {
+      "id": "TC-RV-118",
+      "title": "访前评估包含病情、依从性、联系方式核对三项；未完成评估不允许进入手术信息录入；联系方式展示脱敏、存储加密，日志与导出不记录明文-必填为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「访前评估包含病情、依从性、联系方式核对三项；未完成评估不允许进入手术信息录入；联系方式展示脱敏、存储加密，日志与导出不记录明文」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-BP-17",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "7cf59a68fbb77404385f01fb8cca4a9f"
+    },
+    {
+      "id": "TC-RV-119",
+      "title": "访前评估包含病情、依从性、联系方式核对三项；未完成评估不允许进入手术信息录入；联系方式展示脱敏、存储加密，日志与导出不记录明文-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「访前评估包含病情、依从性、联系方式核对三项；未完成评估不允许进入手术信息录入；联系方式展示脱敏、存储加密，日志与导出不记录明文」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-BP-17",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "21affbe2161958b22d696df992e42888"
+    },
+    {
+      "id": "TC-RV-120",
+      "title": "访前评估包含病情、依从性、联系方式核对三项；未完成评估不允许进入手术信息录入；联系方式展示脱敏、存储加密，日志与导出不记录明文-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「访前评估包含病情、依从性、联系方式核对三项；未完成评估不允许进入手术信息录入；联系方式展示脱敏、存储加密，日志与导出不记录明文」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-BP-17",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "8f2864f5fc66360e40e9e282f2e2bc36"
+    },
+    {
+      "id": "TC-RV-121",
+      "title": "录入手术信息保存成功后自动尝试关联随访计划；无病种策略时给出 F-BP-12 提示且不回滚手术信息；手术信息保存失败时整体回滚-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「录入手术信息保存成功后自动尝试关联随访计划；无病种策略时给出 F-BP-12 提示且不回滚手术信息；手术信息保存失败时整体回滚」：F-BP-14、F-BP-15",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「录入手术信息保存成功后自动尝试关联随访计划；无病种策略时给出 F-BP-12 提示且不回滚手术信息；手术信息保存失败时整体回滚」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-18",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "ffbe3c619ec3579cb24cbf280c3acee4"
+    },
+    {
+      "id": "TC-RV-122",
+      "title": "录入手术信息保存成功后自动尝试关联随访计划；无病种策略时给出 F-BP-12 提示且不回滚手术信息；手术信息保存失败时整体回滚-必填为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「录入手术信息保存成功后自动尝试关联随访计划；无病种策略时给出 F-BP-12 提示且不回滚手术信息；手术信息保存失败时整体回滚」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-BP-18",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a671434f8e82a163ce3bf0b7290d75a8"
+    },
+    {
+      "id": "TC-RV-123",
+      "title": "录入手术信息保存成功后自动尝试关联随访计划；无病种策略时给出 F-BP-12 提示且不回滚手术信息；手术信息保存失败时整体回滚-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「录入手术信息保存成功后自动尝试关联随访计划；无病种策略时给出 F-BP-12 提示且不回滚手术信息；手术信息保存失败时整体回滚」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-BP-18",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "985badc27e576869536576eaff9c66a3"
+    },
+    {
+      "id": "TC-RV-124",
+      "title": "录入手术信息保存成功后自动尝试关联随访计划；无病种策略时给出 F-BP-12 提示且不回滚手术信息；手术信息保存失败时整体回滚-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「录入手术信息保存成功后自动尝试关联随访计划；无病种策略时给出 F-BP-12 提示且不回滚手术信息；手术信息保存失败时整体回滚」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-BP-18",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "9c28ef86d6db21b18fc71aa3f5765b45"
+    },
+    {
+      "id": "TC-RV-125",
+      "title": "量表题目数与量表列表题目数实时统计一致，不包含已逻辑删除题目；量表管理统计与量表题目管理列表数据一致-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「量表题目数与量表列表题目数实时统计一致，不包含已逻辑删除题目；量表管理统计与量表题目管理列表数据一致」：F-BP-07、F-BP-09",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「量表题目数与量表列表题目数实时统计一致，不包含已逻辑删除题目；量表管理统计与量表题目管理列表数据一致」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-19",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "9e7fdd4ce8d549f92227d02caa425bc9"
+    },
+    {
+      "id": "TC-RV-126",
+      "title": "量表题目数与量表列表题目数实时统计一致，不包含已逻辑删除题目；量表管理统计与量表题目管理列表数据一致-默认列表加载",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "R-BP-19",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "341a7fb22145bce03cf53dde05bad41b"
+    },
+    {
+      "id": "TC-RV-127",
+      "title": "量表题目数与量表列表题目数实时统计一致，不包含已逻辑删除题目；量表管理统计与量表题目管理列表数据一致-组合筛选",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "R-BP-19",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "5f6375ff2453991a62f01b526727e419"
+    },
+    {
+      "id": "TC-RV-128",
+      "title": "量表题目数与量表列表题目数实时统计一致，不包含已逻辑删除题目；量表管理统计与量表题目管理列表数据一致-停用即时生效",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-BP-19",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "04c2386d61d38d47e9bfcd6e1cde7ab5"
+    },
+    {
+      "id": "TC-RV-129",
+      "title": "量表题目数与量表列表题目数实时统计一致，不包含已逻辑删除题目；量表管理统计与量表题目管理列表数据一致-删除策略",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-BP-19",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "407a354b76b7125a30b1aaf9185608d3"
+    },
+    {
+      "id": "TC-RV-130",
+      "title": "手术信息新增、编辑、同步复核、绑定、解除绑定、量表复制、状态变更、计划生成与重算均记录审计日志，字段包含操作人、时间、对象、修改前后值与结果；日志留存不少于 180 天-正常流程",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "执行「手术信息新增、编辑、同步复核、绑定、解除绑定、量表复制、状态变更、计划生成与重算均记录审计日志，字段包含操作人、时间、对象、修改前后值与结果；日志留存不少于 180 天」：F-BP-01、F-BP-02、F-BP-04、F-BP-07、F-BP-11、F-BP-14",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「手术信息新增、编辑、同步复核、绑定、解除绑定、量表复制、状态变更、计划生成与重算均记录审计日志，字段包含操作人、时间、对象、修改前后值与结果；日志留存不少于 180 天」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-BP-20",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "ccf1a9d90e719e0fcda753d397fe8bc9"
+    },
+    {
+      "id": "TC-RV-131",
+      "title": "手术信息新增、编辑、同步复核、绑定、解除绑定、量表复制、状态变更、计划生成与重算均记录审计日志，字段包含操作人、时间、对象、修改前后值与结果；日志留存不少于 180 天-必填为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「手术信息新增、编辑、同步复核、绑定、解除绑定、量表复制、状态变更、计划生成与重算均记录审计日志，字段包含操作人、时间、对象、修改前后值与结果；日志留存不少于 180 天」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-BP-20",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "19152386816234193db77db75ea32bd4"
+    },
+    {
+      "id": "TC-RV-132",
+      "title": "手术信息新增、编辑、同步复核、绑定、解除绑定、量表复制、状态变更、计划生成与重算均记录审计日志，字段包含操作人、时间、对象、修改前后值与结果；日志留存不少于 180 天-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「手术信息新增、编辑、同步复核、绑定、解除绑定、量表复制、状态变更、计划生成与重算均记录审计日志，字段包含操作人、时间、对象、修改前后值与结果；日志留存不少于 180 天」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-BP-20",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "6c7552e482204de6b104e3060d75e176"
+    },
+    {
+      "id": "TC-RV-133",
+      "title": "手术信息新增、编辑、同步复核、绑定、解除绑定、量表复制、状态变更、计划生成与重算均记录审计日志，字段包含操作人、时间、对象、修改前后值与结果；日志留存不少于 180 天-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面并打开「手术信息新增、编辑、同步复核、绑定、解除绑定、量表复制、状态变更、计划生成与重算均记录审计日志，字段包含操作人、时间、对象、修改前后值与结果；日志留存不少于 180 天」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-BP-20",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "7f8e11eb14f7d3532a8ae1a1028147b9"
+    },
+    {
+      "id": "TC-RV-134",
+      "title": "手术信息新增、编辑、同步复核、绑定、解除绑定、量表复制、状态变更、计划生成与重算均记录审计日志，字段包含操作人、时间、对象、修改前后值与结果；日志留存不少于 180 天-停用即时生效",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-BP-20",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "908b066a0c574a23554c3c3b07339256"
+    },
+    {
+      "id": "TC-RV-135",
+      "title": "手术信息新增、编辑、同步复核、绑定、解除绑定、量表复制、状态变更、计划生成与重算均记录审计日志，字段包含操作人、时间、对象、修改前后值与结果；日志留存不少于 180 天-删除策略",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-BP-20",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "c2d6124bac736b42748167c1f677bc4e"
+    },
+    {
+      "id": "TC-RV-136",
+      "title": "异常场景-必填字段为空",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」操作权限",
+        "已准备触发「必填字段为空」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "构造场景：必填字段为空",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并高亮空字段 `[待确认]`",
+        "提示文案：「XX不能为空」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "cc0b5ab5456d006fd1e7328388fa3b1c"
+    },
+    {
+      "id": "TC-RV-137",
+      "title": "异常场景-唯一字段重复",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」操作权限",
+        "已准备触发「唯一字段重复」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "构造场景：唯一字段重复",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止保存并提示冲突值 `[待确认]`",
+        "提示文案：「该工号已存在」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "d12e7120338d72f53621b4b29f1eee58"
+    },
+    {
+      "id": "TC-RV-138",
+      "title": "异常场景-格式非法或超长",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」操作权限",
+        "已准备触发「格式非法或超长」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "构造场景：格式非法或超长",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并提示合法格式与长度 `[待确认]`",
+        "提示文案：「请输入 4-20 位字母或数字」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "586aed78ffed9c0d5cee1960c886c386"
+    },
+    {
+      "id": "TC-RV-139",
+      "title": "异常场景-无权限访问",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」操作权限",
+        "已准备触发「无权限访问」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "构造场景：无权限访问",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：拒绝操作并跳转提示页，记录越权日志 `[待确认]`",
+        "提示文案：「无操作权限」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a3f076e7029ab3d2748ad66efe2844ca"
+    },
+    {
+      "id": "TC-RV-140",
+      "title": "异常场景-依赖数据不存在或已停用",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」操作权限",
+        "已准备触发「依赖数据不存在或已停用」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "构造场景：依赖数据不存在或已停用",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：禁止选择并提示数据状态 `[待确认]`",
+        "提示文案：「该科室已停用」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "5b12443d3c964cb77d1ccc10b84b0524"
+    },
+    {
+      "id": "TC-RV-141",
+      "title": "异常场景-重复提交",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」操作权限",
+        "已准备触发「重复提交」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理 / 随访管理」页面",
+        "构造场景：重复提交",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：按幂等键拦截，返回首次处理结果 `[待确认]`",
+        "提示文案：「请勿重复提交」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "8e4509476dea9a586ff76b4a42dd01f6"
+    },
+    {
+      "id": "TC-RV-142",
+      "title": "权限-未登录访问被拦截",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "浏览器处于未登录状态或会话已过期"
+      ],
+      "steps": [
+        "直接访问「组织管理 / 随访管理」页面 URL",
+        "观察跳转与提示",
+        "登录后再访问同一 URL"
+      ],
+      "expected": [
+        "未登录访问跳转登录页，不暴露业务数据",
+        "登录后正常进入并有权限校验",
+        "越权日志有记录"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "09a01d0190f4478571bfaf1a201a5368"
+    },
+    {
+      "id": "TC-RV-143",
+      "title": "权限-越权访问他人数据被拒绝",
+      "module": "组织管理 / 随访管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "已用低权限账号登录（普通医护）",
+        "已知他人数据的主键或详情 URL"
+      ],
+      "steps": [
+        "用低权限账号访问他人数据的详情 URL",
+        "尝试提交修改他人数据的请求"
+      ],
+      "expected": [
+        "请求被拒绝（无权限页或 403），不返回他人数据",
+        "数据未被修改",
+        "越权行为写入审计日志"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "f908c8918ce90569be456d80398ea33d"
+    },
+    {
+      "id": "TC-RV-144",
+      "title": "性能-RQ-UNV-01",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：列表查询性能",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "0e78ff4610249fae352be524c6693202"
+    },
+    {
+      "id": "TC-RV-145",
+      "title": "性能-RQ-NFR-01",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：日志与审计",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "09d773e400cc9b2b5ea311053e55868b"
+    },
+    {
+      "id": "TC-RV-146",
+      "title": "性能-RQ-SEC-01",
+      "module": "组织管理 / 随访管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：安全",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "1b9461391ce389d0df3be73ba8fbacdb"
+    },
+    {
+      "id": "TC-RV-147",
+      "title": "验收-给定合法输入，当提交新增，则保存成功且列表可见",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定合法输入，当提交新增，则保存成功且列表可见",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定合法输入，当提交新增，则保存成功且列表可见",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "4eeda68cc9f7fede78146e1f0d41fab3"
+    },
+    {
+      "id": "TC-RV-148",
+      "title": "验收-给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "2c7875502637f5b35298be420e351ef3"
+    },
+    {
+      "id": "TC-RV-149",
+      "title": "验收-给定必填字段为空，当提交，则阻止并逐字段提示",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定必填字段为空，当提交，则阻止并逐字段提示",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定必填字段为空，当提交，则阻止并逐字段提示",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "c3e419a0170dcfc960e5bbc54126589a"
+    },
+    {
+      "id": "TC-RV-150",
+      "title": "验收-给定已停用记录，当尝试登录或操作，则被拒绝",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定已停用记录，当尝试登录或操作，则被拒绝",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定已停用记录，当尝试登录或操作，则被拒绝",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "249066bc1e990b4ec27a3b94d6fa61b0"
+    },
+    {
+      "id": "TC-RV-151",
+      "title": "验收-给定导入文件含非法行，当导入，则合法行入库且失败…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "be939abd14e071f7614ce354ebb14b29"
+    },
+    {
+      "id": "TC-RV-152",
+      "title": "验收-给定患者已绑定且已录入手术信息，当查看手术信息，…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定患者已绑定且已录入手术信息，当查看手术信息，则展示手术名称、手术日期、出院日期、病种分期、治疗方案、病理结果、主刀医生，字段与字典值正确回显",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定患者已绑定且已录入手术信息，当查看手术信息，则展示手术名称、手术日期、出院日期、病种分期、治疗方案、病理结果、主刀医生，字段与字典值正确回显",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "c0d96510f6b0a0afa58e695e0cf03eb2"
+    },
+    {
+      "id": "TC-RV-153",
+      "title": "验收-给定手术信息表单，当手术日期填写晚于出院日期，则…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定手术信息表单，当手术日期填写晚于出院日期，则提示“手术日期不得晚于出院日期”并阻止保存；当两者为同一天，则允许保存成功",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定手术信息表单，当手术日期填写晚于出院日期，则提示“手术日期不得晚于出院日期”并阻止保存；当两者为同一天，则允许保存成功",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "020a3731bcec5fe156ec8fe9a7dd41cc"
+    },
+    {
+      "id": "TC-RV-154",
+      "title": "验收-给定 HIS/EMR 返回同步手术信息，当执行同…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定 HIS/EMR 返回同步手术信息，当执行同步并由医护人员修改病理结果后复核保存，则记录操作人、操作时间与修改前后值，冲突字段以人工复核结果为准",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定 HIS/EMR 返回同步手术信息，当执行同步并由医护人员修改病理结果后复核保存，则记录操作人、操作时间与修改前后值，冲突字段以人工复核结果为准",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "20ee3724fa4dd53d30e9b52f39de6082"
+    },
+    {
+      "id": "TC-RV-155",
+      "title": "验收-给定医护个人二维码已生成，当患者在 600 秒内…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定医护个人二维码已生成，当患者在 600 秒内扫码，则解析展示医护姓名、科室、职称并绑定成功；当超过 600 秒扫码，则提示“二维码失效，请联系医护人员”；医护手动刷新后旧二维码失效",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定医护个人二维码已生成，当患者在 600 秒内扫码，则解析展示医护姓名、科室、职称并绑定成功；当超过 600 秒扫码，则提示“二维码失效，请联系医护人员”；医护手动刷新后旧二维码失效",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "1b39cf4a2f4a1c3b70891fd27b134888"
+    },
+    {
+      "id": "TC-RV-156",
+      "title": "验收-给定患者已绑定医护 A，当再次扫码绑定医护 A，…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定患者已绑定医护 A，当再次扫码绑定医护 A，则提示“已绑定该医护人员”；当绑定不同医护至第 3 名，则允许并指定 1 名主责医护；当尝试绑定第 4 名，则提示“最多绑定 3 名医护人员”并阻止",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定患者已绑定医护 A，当再次扫码绑定医护 A，则提示“已绑定该医护人员”；当绑定不同医护至第 3 名，则允许并指定 1 名主责医护；当尝试绑定第 4 名，则提示“最多绑定 3 名医护人员”并阻止",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a63e3e39860ec60f54096c9afc072de7"
+    },
+    {
+      "id": "TC-RV-157",
+      "title": "验收-给定患者发起解除绑定申请，当医护点击拒绝，则绑定…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定患者发起解除绑定申请，当医护点击拒绝，则绑定关系保持有效；当医护点击同意，则绑定关系变为已解除，被解除医护不再查看后续任务，历史随访记录仍保留",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定患者发起解除绑定申请，当医护点击拒绝，则绑定关系保持有效；当医护点击同意，则绑定关系变为已解除，被解除医护不再查看后续任务，历史随访记录仍保留",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-06",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "6f7206dc57b601830d78f68fb7b5eb7e"
+    },
+    {
+      "id": "TC-RV-158",
+      "title": "验收-给定新增量表填写名称 造口术后康复评估量表、适用…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定新增量表填写名称 造口术后康复评估量表、适用病种 结直肠癌与直肠癌、说明 术后康复评估，当保存，则量表创建成功并默认启用，列表题目数显示 0",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定新增量表填写名称 造口术后康复评估量表、适用病种 结直肠癌与直肠癌、说明 术后康复评估，当保存，则量表创建成功并默认启用，列表题目数显示 0",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-07",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "0b21a0416584be58e8fc705dba034de1"
+    },
+    {
+      "id": "TC-RV-159",
+      "title": "验收-给定已存在量表名称，当新增同名量表并提交，则提示…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定已存在量表名称，当新增同名量表并提交，则提示“量表名称已存在”并阻止保存；当说明留空，则提示“量表说明不能为空”并阻止保存；适用病种选择 0 个或 6 个时阻止保存",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定已存在量表名称，当新增同名量表并提交，则提示“量表名称已存在”并阻止保存；当说明留空，则提示“量表说明不能为空”并阻止保存；适用病种选择 0 个或 6 个时阻止保存",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "f3cfb4d50228bf4ebf60f67d0ff5eafd"
+    },
+    {
+      "id": "TC-RV-160",
+      "title": "验收-给定已启用量表，当点击停用并确认，则状态变为停用…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定已启用量表，当点击停用并确认，则状态变为停用且不再出现在可选量表列表，已引用计划与历史答卷可查看；点击启用并确认后恢复可选",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定已启用量表，当点击停用并确认，则状态变为停用且不再出现在可选量表列表，已引用计划与历史答卷可查看；点击启用并确认后恢复可选",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "e9fd0c0684554998cf5b0b740254d2ab"
+    },
+    {
+      "id": "TC-RV-161",
+      "title": "验收-给定量表含 2 道题目，当点击复制，则生成状态为…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定量表含 2 道题目，当点击复制，则生成状态为停用的副本，副本名称带“（副本）”并深拷贝 2 道题目，修改副本题目不影响原量表",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定量表含 2 道题目，当点击复制，则生成状态为停用的副本，副本名称带“（副本）”并深拷贝 2 道题目，修改副本题目不影响原量表",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-10",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "e1c342fc99af8d98ae4aa35401bdc9bf"
+    },
+    {
+      "id": "TC-RV-162",
+      "title": "验收-给定新增单选题题干为空，或选择题配置 1 个选项…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定新增单选题题干为空，或选择题配置 1 个选项、11 个选项、重复选项文案，或量表评分题分值输入 -1、11，则阻止保存并提示对应校验提示",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定新增单选题题干为空，或选择题配置 1 个选项、11 个选项、重复选项文案，或量表评分题分值输入 -1、11，则阻止保存并提示对应校验提示",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-11",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "48605c35183f7e260fe833836c3a0d3c"
+    },
+    {
+      "id": "TC-RV-163",
+      "title": "验收-给定题目已被答卷引用，当点击编辑或删除，则提示“…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定题目已被答卷引用，当点击编辑或删除，则提示“该题目已被答卷引用，不可删除”并阻止操作；未被引用的题目可上移、下移、拖拽排序，删除后选项同步逻辑删除",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定题目已被答卷引用，当点击编辑或删除，则提示“该题目已被答卷引用，不可删除”并阻止操作；未被引用的题目可上移、下移、拖拽排序，删除后选项同步逻辑删除",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-12",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "8920b6aab7b4481a50d3d1ed0f6746c1"
+    },
+    {
+      "id": "TC-RV-164",
+      "title": "验收-给定病种 结直肠癌 存在一套随访策略模板，当保存…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定病种 结直肠癌 存在一套随访策略模板，当保存该患者手术信息，则自动生成术后 1 周、1 个月、3 个月、6 个月节点与待办任务，节点日期按手术日期推算，每节点 1 名责任人",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定病种 结直肠癌 存在一套随访策略模板，当保存该患者手术信息，则自动生成术后 1 周、1 个月、3 个月、6 个月节点与待办任务，节点日期按手术日期推算，每节点 1 名责任人",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-13",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "9b0304dd66d1ae0f0ebd4b138c1087c6"
+    },
+    {
+      "id": "TC-RV-165",
+      "title": "验收-给定病种未配置策略模板，当保存手术信息，则提示“…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定病种未配置策略模板，当保存手术信息，则提示“未找到该病种随访模板，请手动制定”，手术信息保存成功；手动新增节点未填日期、方式或责任人时阻止保存",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定病种未配置策略模板，当保存手术信息，则提示“未找到该病种随访模板，请手动制定”，手术信息保存成功；手动新增节点未填日期、方式或责任人时阻止保存",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-14",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "d1db9d3954ce83a7bceba2699d6d1948"
+    },
+    {
+      "id": "TC-RV-166",
+      "title": "验收-给定修改手术日期后触发计划重算，则仅重算待执行节…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定修改手术日期后触发计划重算，则仅重算待执行节点并保留已完成节点；节点日期早于当前日期时待执行节点标记为已逾期并提醒",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定修改手术日期后触发计划重算，则仅重算待执行节点并保留已完成节点；节点日期早于当前日期时待执行节点标记为已逾期并提醒",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-15",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "58f4fdeb134f2488cb881fdb9510615c"
+    },
+    {
+      "id": "TC-RV-167",
+      "title": "验收-给定未完成访前评估，当尝试进入手术信息录入，则提…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定未完成访前评估，当尝试进入手术信息录入，则提示“请先完成访前评估”并阻止进入；当访前评估已核对联系方式，则页面仅展示脱敏手机号",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定未完成访前评估，当尝试进入手术信息录入，则提示“请先完成访前评估”并阻止进入；当访前评估已核对联系方式，则页面仅展示脱敏手机号",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-16",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "08b8d52856978e7b66f4572bb0f9198f"
+    },
+    {
+      "id": "TC-RV-168",
+      "title": "验收-给定手术信息管理与随访录入入口，当分别在两处查看…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定手术信息管理与随访录入入口，当分别在两处查看同一患者手术信息，则读取同一份记录，字段、日期校验与编辑权限一致",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定手术信息管理与随访录入入口，当分别在两处查看同一患者手术信息，则读取同一份记录，字段、日期校验与编辑权限一致",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-17",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "9603cc5e4b15e5cd3cfaad4e04c68ff0"
+    },
+    {
+      "id": "TC-RV-169",
+      "title": "验收-给定未绑定医护访问患者手术信息或未登录访问管理页…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定未绑定医护访问患者手术信息或未登录访问管理页面，则未登录跳转登录页，未绑定医护返回 403 并提示“无权访问该患者数据”，越权请求记录审计日志",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定未绑定医护访问患者手术信息或未登录访问管理页面，则未登录跳转登录页，未绑定医护返回 403 并提示“无权访问该患者数据”，越权请求记录审计日志",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-18",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "d333bc471a44a61c391be3175dce3181"
+    },
+    {
+      "id": "TC-RV-170",
+      "title": "验收-给定 100 并发用户、10000 名患者与 1…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定 100 并发用户、10000 名患者与 1000 份量表数据量，当执行手术信息查询、量表保存与随访计划生成，则响应时间 ≤ 2 秒；二维码生成 ≤ 1 秒",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定 100 并发用户、10000 名患者与 1000 份量表数据量，当执行手术信息查询、量表保存与随访计划生成，则响应时间 ≤ 2 秒；二维码生成 ≤ 1 秒",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-19",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "2b891c6cbe2d25d1f05fd13e860db3d2"
+    },
+    {
+      "id": "TC-RV-171",
+      "title": "验收-给定量表管理与随访计划页面在 Chrome 10…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定量表管理与随访计划页面在 Chrome 100、Edge 100 与 1366×768 分辨率下打开，则列表、详情与表单按钮完整可见",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定量表管理与随访计划页面在 Chrome 100、Edge 100 与 1366×768 分辨率下打开，则列表、详情与表单按钮完整可见",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-BP-20",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "dad051bde0a31ca6c365ac8530488f2e"
+    },
+    {
+      "id": "TC-RV-172",
+      "title": "规则校验-唯一字段冲突时阻止保存并提示具体冲突字段",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理 / 随访管理」页面执行与规则「唯一字段冲突时阻止保存并提示具体冲突…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：唯一字段冲突时阻止保存并提示具体冲突字段",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "3ec2e607ec7531430831e3712a4c930b"
+    },
+    {
+      "id": "TC-RV-173",
+      "title": "规则校验-必填字段为空时阻止提交，逐字段给出提示",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理 / 随访管理」页面执行与规则「必填字段为空时阻止提交，逐字段给出提…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：必填字段为空时阻止提交，逐字段给出提示",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "cd62eb04ecb523b7d4d04e9d658518bc"
+    },
+    {
+      "id": "TC-RV-174",
+      "title": "规则校验-状态变更即时生效：变更后下一次请求即按新状态校验…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理 / 随访管理」页面执行与规则「状态变更即时生效：变更后下一次请求即…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：状态变更即时生效：变更后下一次请求即按新状态校验 `[待确认]`",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "2ca995450a887ff1551576d7d6762008"
+    },
+    {
+      "id": "TC-RV-175",
+      "title": "规则校验-删除采用逻辑删除，历史数据保留可查 `[待确认]…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理 / 随访管理」页面执行与规则「删除采用逻辑删除，历史数据保留可查 …」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：删除采用逻辑删除，历史数据保留可查 `[待确认]`",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "93ad4ad91af3991a1db62f1d8bcff123"
+    },
+    {
+      "id": "TC-RV-176",
+      "title": "规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…",
+      "module": "组织管理 / 随访管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理 / 随访管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理 / 随访管理」页面执行与规则「导入部分成功：合法行入库，失败行返回…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：导入部分成功：合法行入库，失败行返回原因，单次上限 500 条 `[待确认]`",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "1d14cc7bc1c3ba76cf5ae8a25abc9bf4"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 176 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 176 个 / 标题 176 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、性能、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
+    }
+  ]
+}

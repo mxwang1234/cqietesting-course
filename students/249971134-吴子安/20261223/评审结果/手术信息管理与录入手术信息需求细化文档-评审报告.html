@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手术信息管理与录入手术信息需求细化文档.md 评审报告</title>
+<style>
+:root{
+  --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0;
+  --card:#f6f8fa; --green:#1a7f37; --amber:#9a6700; --red:#cf222e;
+  --blue:#0969da; --orange:#bc4c00; --gray:#6e7781;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  font-size:16px;line-height:1.75;}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 30px 80px;}
+header.top{border-bottom:3px solid var(--blue);padding-bottom:14px;margin-bottom:18px;}
+h1{font-size:28px;margin:0 0 6px;}
+.sub{color:var(--muted);font-size:15px;}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);
+  padding:10px 0;margin-bottom:20px;z-index:9;}
+nav a{display:inline-block;margin:0 12px 0 0;color:var(--blue);text-decoration:none;font-size:15px;}
+nav a:hover{text-decoration:underline;}
+section{margin:0 0 34px;scroll-margin-top:60px;}
+h2{font-size:22px;margin:0 0 14px;padding-left:10px;border-left:5px solid var(--blue);}
+h3{font-size:18px;margin:20px 0 8px;}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:15px;
+  table-layout:fixed;word-break:break-word;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--card);font-weight:600;}
+.badge{display:inline-block;padding:3px 12px;border-radius:14px;color:#fff;font-size:15px;font-weight:600;}
+.pass{background:var(--green)} .conditional{background:var(--amber)} .reject{background:var(--red)}
+.sev{display:inline-block;padding:1px 9px;border-radius:10px;color:#fff;font-size:14px;}
+.sev-阻断{background:var(--red)} .sev-严重{background:var(--orange)}
+.sev-一般{background:var(--blue)} .sev-建议{background:var(--gray)}
+code{background:#eef1f4;padding:1px 6px;border-radius:4px;font-size:14px;}
+blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:15px;}
+.kpi{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 6px;}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:10px 16px;min-width:130px;}
+.kpi b{display:block;font-size:24px;}
+.bar{background:#eaeef2;border-radius:6px;height:12px;overflow:hidden;}
+.bar span{display:block;height:100%;background:var(--blue);}
+.ok{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);
+  padding:10px 14px;border-radius:6px;margin:10px 0;font-size:15px;}
+.diff{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+  overflow:auto;font-size:13px;line-height:1.65;font-family:Consolas,"Courier New",monospace;}
+.diff-add{display:block;background:#e6ffec;color:#116329;}
+.diff-del{display:block;background:#ffebe9;color:#cf222e;}
+.diff-hunk{display:block;color:#0969da;font-weight:600;}
+.diff-ctx{display:block;color:#59636e;}
+details summary{cursor:pointer;font-weight:600;color:var(--blue);margin:10px 0;}
+@media print{nav{display:none} section{page-break-inside:avoid} body{font-size:14px}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>手术信息管理与录入手术信息需求细化文档.md 需求评审报告</h1>
+<div class="sub">模块：组织管理—患者管理 / 随访管理—执行随访 ｜ 评审日期：2026-12-28 ｜ 评审工具：requirement-review 规则引擎</div>
+</header>
+<nav>
+<a href="#summary">评审结论</a>
+<a href="#diff">前后对比</a>
+<a href="#scores">六维评分</a>
+<a href="#stats">问题分布</a>
+<a href="#findings">问题清单</a>
+<a href="#highlights">需求质量亮点</a>
+<a href="#revision">需求说明修订结果</a>
+<a href="#selfcheck">自校验结果</a>
+<a href="#basis">评审依据</a>
+</nav>
+<section id="summary"><h2>评审结论</h2>
+<p>结论：<span class="badge pass">通过</span> ｜ 总分：<b>100.0</b> / 100</p>
+<div class="kpi">
+<div><b>0</b>阻断</div>
+<div><b>0</b>严重</div>
+<div><b>0</b>一般</div>
+<div><b>0</b>建议</div>
+</div>
+<div class="note">手术信息管理与录入手术信息需求细化文档.md 共 0 条问题（阻断 0、严重 0、一般 0、建议 0）。未发现阻断与严重问题，可用于测试设计。</div>
+</section>
+<section id="diff"><h2>与上次评审对比</h2>
+<p>已检测到上次评审报告，以下为本次评审与上次评审的前后对比。</p>
+<table><tr><th style="width:22%">指标</th><th>上次评审</th><th>本次评审</th><th>变化</th></tr>
+<tr><td>结论</td><td>退回修改</td><td>通过</td><td>已变化</td></tr>
+<tr><td>总分</td><td>68.0</td><td>100.0</td><td>+32.0</td></tr>
+<tr><td>问题总数</td><td>12</td><td>0</td><td>-12</td></tr>
+<tr><td>阻断</td><td>0</td><td>0</td><td>+0</td></tr>
+<tr><td>严重</td><td>9</td><td>0</td><td>-9</td></tr>
+<tr><td>一般</td><td>1</td><td>0</td><td>-1</td></tr>
+<tr><td>建议</td><td>2</td><td>0</td><td>-2</td></tr>
+</table>
+<h3>已解决问题（上次有、本次无，共 12 条）</h3>
+<table><tr><th style="width:24%">规则编号</th><th>上次问题与影响</th></tr>
+<tr><td>RQ-STRUCT-01</td><td>缺少模块范围与边界说明，无法判断哪些功能属于本模块</td></tr>
+<tr><td>RQ-STRUCT-04</td><td>缺少字段表，字段级校验、边界值与等价类无法设计</td></tr>
+<tr><td>RQ-STRUCT-05</td><td>没有独立的异常与边界章节，测试只能覆盖正向流程</td></tr>
+<tr><td>RQ-STRUCT-06</td><td>业务规则未编号，规则无法被用例与缺陷引用</td></tr>
+<tr><td>RQ-STRUCT-07</td><td>缺少角色权限与数据范围说明，越权类用例无从设计</td></tr>
+<tr><td>RQ-STRUCT-09</td><td>没有可观察的验收标准，需求是否完成无法判定</td></tr>
+<tr><td>RQ-STRUCT-12</td><td>未声明跨模块依赖，联动类用例必然遗漏</td></tr>
+<tr><td>RQ-UNV-01</td><td>提到性能但没有任何数字指标，性能测试无法设计</td></tr>
+<tr><td>RQ-DATA-03</td><td>提到唯一性但未写唯一范围与判重口径</td></tr>
+<tr><td>RQ-AMB-03</td><td>出现开放枚举「等，」，未列全的取值无法做等价类划分</td></tr>
+<tr><td>RQ-STRUCT-10</td><td>版本与变更信息不完整，缺少：版本、变更记录</td></tr>
+<tr><td>RQ-AMB-04</td><td>文档使用 UC/FR/Q 等代号但无术语表，外部读者无法准确理解</td></tr>
+</table>
+<h3>新增问题（上次无、本次有，共 0 条）</h3>
+<div class="note">没有新增问题。</div>
+<h3>仍存在的问题（两次评审都有，共 0 条）</h3>
+<div class="note">上次的问题已全部解决。</div>
+<h3>需求文档 md 修改对比</h3>
+<details><summary>查看需求文档 md 逐行修改明细（新增 214 行，删除 60 行）</summary><pre class="diff"><span class="diff-ctx">--- 上次评审版本</span>
+<span class="diff-ctx">+++ 本次评审版本</span>
+<span class="diff-hunk">@@ -1,67 +1,221 @@</span>
+<span class="diff-del">-# UC-ORG-08 / UC-FOL-06 - 手术信息管理与录入手术信息</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 基本信息</span>
+<span class="diff-add">+# 手术信息管理与录入手术信息需求细化文档</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> | 项目 | 内容 |</span>
+<span class="diff-ctx"> |---|---|</span>
+<span class="diff-del">-| 用例编号 | UC-ORG-08 手术信息管理、UC-FOL-06 录入手术信息 |</span>
+<span class="diff-del">-| 用例名称 | 手术信息管理与录入手术信息 |</span>
+<span class="diff-add">+| 项目 | 患者术后随访管理系统 |</span>
+<span class="diff-add">+| 需求编号 | UC-ORG-08、UC-FOL-06 |</span>
+<span class="diff-add">+| 需求名称 | 手术信息管理与录入手术信息 |</span>
+<span class="diff-ctx"> | 所属模块 | 组织管理—患者管理 / 随访管理—执行随访 |</span>
+<span class="diff-del">-| 主要参与者 | 医护人员 |</span>
+<span class="diff-ctx"> | 优先级 | 高 |</span>
+<span class="diff-ctx"> | 编写人 | 249971134-吴子安 |</span>
+<span class="diff-ctx"> | 编写日期 | 2026-12-23 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 前置条件</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 医护人员已登录并具备相应权限；目标患者已与当前医护建立有效绑定关系。</span>
+<span class="diff-del">-- ORG-08：医护人员已定位到指定患者，可从患者档案维度查看/维护手术与诊疗信息。</span>
+<span class="diff-del">-- FOL-06：患者已绑定，且医护人员已完成访前评估（病情、依从性、联系方式核对）。</span>
+<span class="diff-del">-- 已准备手术名称、手术日期、病种分期、主刀/主治医生、治疗方案、出院日期、病理结果、入院时间、手术类型、造口类型/部位等合法测试数据，以及必填缺失、日期倒挂、非法字典值、接口同步数据与多次手术记录等异常数据。</span>
+<span class="diff-del">-- 本模块当前无独立部署页面（灰色模块），按 SRS 4.2.8、4.3.6 及《手术信息管理与录入手术信息-产品评审讲解材料》评审；ORG-08 与 FOL-06 是否同一数据源为本场核心待确认项。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 测试步骤</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-1. （ORG-08）定位指定患者，进入患者—手术信息页/调用查询接口查看已有手术信息；未录入时核对提示“手术信息尚未录入”。</span>
+<span class="diff-del">-2. （ORG-08/FOL-06）核对表单字段：手术名称、手术日期、病种分期、主刀/主治医生、治疗方案、出院日期、病理结果；对照参考实现核对诊断类型、手术类型、造口类型/部位、入院时间等字段取舍，并核对关联患者由定位患者/随访任务带入且不可手工修改。</span>
+<span class="diff-del">-3. （FOL-06）前置校验：分别使用未绑定患者、未完成访前评估的账号进入“录入手术信息”页面/调用接口，核对拦截提示；完成访前评估后核对可正常进入。</span>
+<span class="diff-del">-4. （ORG-08/FOL-06）必填校验：逐一置空手术名称、手术日期、病种分期、出院日期等字段提交；重点核对 FOL-06 关键字段缺失（如手术日期，E1）提示必填校验并阻止保存；核对 ORG-08 与 FOL-06 必填清单是否一致。</span>
+<span class="diff-del">-5. （ORG-08/FOL-06）日期校验：测试 `yyyy-MM-dd` 格式、非法日期、未来日期；构造手术日期晚于出院日期（E1）、入院日期晚于手术日期、出院日期早于手术日期，核对拦截提示及“入院≤手术≤出院”日期链是否生效。</span>
+<span class="diff-del">-6. （ORG-08/FOL-06）字典校验：提交非法病种分期、诊断类型、手术类型、造口类型/部位编码，核对后端拦截并提示具体字段错误；核对病种字典 01/03/04 缺失及医保字典 016 重复 code 03 对录入的影响。</span>
+<span class="diff-del">-7. （FOL-06）接口同步（A1）：触发接口同步手术信息，核对回填内容、来源标记、人工复核与修正；模拟接口字段缺失、接口数据与人工录入不一致、同步失败，核对处理与留痕。</span>
+<span class="diff-del">-8. （ORG-08）录入合法数据提交，核对保存成功、记录按患者关联展示、同一患者可留存多次手术/住院记录及查询取最新一条的规则（参考实现按创建时间倒序取最新）。</span>
+<span class="diff-del">-9. （FOL-06）填写合法信息提交，核对保存成功、提示符合预期，并核对是否/如何关联随访计划（自动按病种生成计划还是仅建立引用）；模拟关联失败，核对回滚或补偿重试。</span>
+<span class="diff-del">-10. （ORG-08/FOL-06）修改与重复录入：按记录 ID 回填并修改，核对修改校验（参考实现修改时出院时间、入院时间、手术名称、主治医生一并必填）、变更前后值留痕；连续提交/网络重试核对幂等，不产生重复手术记录。</span>
+<span class="diff-del">-11. （数据一致性与联动）核对 FOL-06 保存后 ORG-08 可查、ORG-08 修改后 FOL-06 可见（或按评审确定的主从方向一致）；核对手术信息可被 UC-FOL-05 随访计划、UC-FOL-07 出院宣教、UC-FOL-08 随访记录和康复指导引用。</span>
+<span class="diff-del">-12. （权限与安全）使用患者、非医护角色、跨患者/跨科室账号调用查询、录入、修改接口，核对拒绝并返回 403；检查敏感医疗信息加密存储、脱敏展示、关键操作日志不可篡改且留存≥180 天。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 预期结果</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-1. 可按患者查看已有手术信息，未录入时提示“手术信息尚未录入”。</span>
+<span class="diff-del">-2. 关联患者自动带入不可改；手术名称、手术日期、病种分期、出院日期等字段展示与必填性符合统一口径；治疗方案、病理结果、主治/主刀医生按确认清单纳入。</span>
+<span class="diff-del">-3. FOL-06 未绑定或未完成访前评估时无法进入/提交，并明确提示缺失的前置条件；满足条件后可正常录入。</span>
+<span class="diff-del">-4. 必填缺失给出字段级提示并阻止保存；FOL-06 关键字段缺失（如手术日期）触发 E1 必填校验。</span>
+<span class="diff-del">-5. 日期格式、范围与日期链校验生效；手术日期晚于出院日期被拦截并提示逻辑错误（E1），其他日期倒挂同样被拦截。</span>
+<span class="diff-del">-6. 非法字典编码被后端拦截并提示具体字段；合法字典值保存并展示中文。</span>
+<span class="diff-del">-7. 接口同步数据可回填、人工复核修正并保留来源与复核痕迹；同步失败/冲突有明确提示与处理。</span>
+<span class="diff-del">-8. ORG-08 合法手术信息保存成功，按患者关联；多次手术记录可留存，列表排序与最新记录取用规则符合确认口径。</span>
+<span class="diff-del">-9. FOL-06 合法信息保存成功，可作为随访计划与康复指导依据；保存后关联随访计划的结果符合评审结论，失败可重试且不产生脏数据。</span>
+<span class="diff-del">-10. 修改回填正确、修改校验生效、变更前后值可追溯；重复提交不产生重复记录；ORG-08 与 FOL-06 数据一致，无重复录入矛盾。</span>
+<span class="diff-del">-11. 手术信息可被随访计划、出院宣教、随访记录正确引用；出院宣教前置“手术信息已录入，即将或已经出院”可满足。</span>
+<span class="diff-del">-12. 非医护/越权操作被拒绝；敏感信息加密/脱敏，操作日志完整且留存≥180 天。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 实际结果</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 未执行</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 备注</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 异常分支：E1 手术日期晚于出院日期（ORG-08）/关键字段缺失如手术日期（FOL-06）；未绑定或未完成访前评估；必填缺失；日期格式非法或倒挂；非法字典值（“传入的 XX 错误”）；记录不存在（“手术信息尚未录入”）；接口同步失败/字段缺失/冲突；关联随访计划失败；重复提交/并发；无权限/越权。</span>
+<span class="diff-del">-- 业务规则（ORG-08）：手术信息以患者 ID 为核心关联，一条记录归属具体患者；完整记录并维护患者本次手术与诊疗信息，供随访计划、出院宣教和随访记录引用；支持 HIS/EMR 接口同步（A1），同步数据须人工复核修正，不直接作为最终档案；时间顺序应为入院时间≤手术日期≤出院日期；参考实现同一患者可有多条手术/住院记录，按创建时间倒序取最新一条；仅医护人员可录入与维护；患者医疗隐私信息加密存储、脱敏展示、操作留痕。</span>
+<span class="diff-del">-- 业务规则（FOL-06）：前置条件为患者已绑定、医护人员完成访前评估（病情、依从性、联系方式核对）；录入手术名称、日期、病种分期、治疗方案、出院日期、病理结果等；提交后系统保存并关联随访计划；支持接口同步后人工复核修正（A1）；录入结果作为随访计划制定与康复指导依据，是随访执行链路入口；与 FOL-07 衔接，向 FOL-05/08/10 传递病种与手术信息；仅医护人员操作，医疗隐私加密/脱敏/留痕。</span>
+<span class="diff-del">-- 字段：SRS ORG-08 列出手术名称、手术日期、病种分期、主刀医生、治疗方案、出院日期、病理结果；SRS FOL-06 列出手术名称、日期、病种分期、治疗方案、出院日期、病理结果；参考实现字段为患者 ID、诊断类型、手术类型、造口类型、手术时间、入院时间、出院时间、手术名称、主治医生，且录入时诊断类型/手术类型/造口类型/手术时间必填，修改时出院时间/入院时间/手术名称/主治医生一并必填；《患者管理模块-需求文档》FLD-M 另含责任护士、手术类型、造口性质、造口部位、病种分期、治疗方案、病理结果。三套字段/必填口径需评审统一，不可直接混用。</span>
+<span class="diff-del">-- 现状差异（GAP）：① 系统当前无独立手术信息/录入手术信息页面（GAP-10 灰色模块，按文档评审）；② 参考实现缺病种分期、治疗方案、病理结果（GAP-07）；③ 参考实现未强校验“入院≤手术≤出院”，仅 SRS 明确 E1；④ 主刀医生与主治医生称谓不统一；⑤ 病种字典 01/03/04 未登记，医保字典 016 存在重复 code 03；⑥ ORG-08 与 FOL-06 名称相近、字段高度重叠但所属域/前置/后置不同，存在重复录入与双数据源不一致风险；⑦ 访前评估无系统留痕载体，无法可靠判断“已完成评估”；⑧ SRS 与参考实现必填清单不一致。</span>
+<span class="diff-del">-- 待确认（本场核心）：① ORG-08 与 FOL-06 是否同一份手术数据源/同一张表，以哪一方为准，FOL-06 保存是否回写档案，如何避免重复录入与数据不一致；② 统一字段清单及必填性（治疗方案/病理结果/主刀或主治医生/责任护士/入院时间/手术术式/造口类型）；③ 同一患者多次手术/住院的记录留存、查询与取用规则，随访计划引用哪一条；④ 日期链与日期格式/时区口径；⑤ HIS/EMR 同步字段范围、来源标记、人工复核状态、接口与人工冲突以谁为准及留痕；⑥ 访前评估记录形式与未完成评估的拦截方式；⑦ FOL-06 保存后“关联随访计划”是自动按病种生成计划还是仅建立引用，及与 UC-FOL-05 的边界、关联失败是否回滚。</span>
+<span class="diff-del">-- 开发实现约束：优先让 ORG-08 与 FOL-06 共用手术信息实体与服务，统一字段、校验和权限，避免两套 DTO 双写；若确需分开，须定义主从关系、同步方向与冲突解决；日期链与字典校验统一放服务端并覆盖新增/修改；访前评估需有状态字段/记录表并在接口层拦截；手术信息与随访计划/待办关联需同事务或可靠补偿；接口同步需带来源、复核状态、原值与修正值；多次记录查询明确排序键并建索引；重复提交需幂等键或唯一约束。</span>
+<span class="diff-del">-- 关联需求：UC-ORG-08 手术信息管理（SRS 4.2.8）；UC-FOL-06 录入手术信息（SRS 4.3.6）；《手术信息管理与录入手术信息-产品评审讲解材料》第二～四章；《患者管理模块-需求文档》FR-08、FLD-M、BR-14～BR-17；UC-FOL-05 随访计划管理、UC-FOL-07 出院宣教、UC-FOL-08 随访记录。</span>
+<span class="diff-del">-- 说明：按 5 份 Word 需求文档中的《手术信息管理与录入手术信息-产品评审讲解材料》合并为一份需求细化文档，按 12/22 模板结构编写，用于 12/23 第②场业务主流程域。</span>
+<span class="diff-add">+| 当前版本 | V1.1 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 版本与变更记录</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 版本 | 日期 | 编写人 | 变更记录 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| V1.0 | 2026-12-23 | 249971134-吴子安 | 初稿 |</span>
+<span class="diff-add">+| V1.1 | 2026-12-28 | 249971134-吴子安 | 按评审报告整改：补齐模块范围、术语、功能点、字段表、业务规则编号、异常与边界、权限矩阵、非功能需求、依赖说明、验收标准与待确认清单 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 一、模块概述与范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.1 业务定位</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+记录并维护患者手术与诊疗信息，为随访计划制定、出院宣教、随访记录与康复指导提供病种与手术依据，是随访执行链路的数据入口之一。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.2 本模块负责</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 按患者查看已有手术信息与未录入提示。</span>
+<span class="diff-add">+- 手术信息新增、修改与按患者关联留存。</span>
+<span class="diff-add">+- 录入手术信息（FOL-06）的前置条件校验、保存与随访计划关联。</span>
+<span class="diff-add">+- HIS/EMR 接口同步数据的回填、人工复核与修正。</span>
+<span class="diff-add">+- 手术信息日期链校验、字典校验、权限控制与操作留痕。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.3 本模块不负责</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 患者基础档案与绑定关系维护（由患者基本信息管理与绑定模块负责）。</span>
+<span class="diff-add">+- 访前评估的具体业务填写（由随访执行模块负责，本模块只校验完成状态）。</span>
+<span class="diff-add">+- 随访计划、出院宣教与随访记录的详细管理（由 UC-FOL-05、UC-FOL-07、UC-FOL-08 负责）。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.4 依据与引用</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 《患者术后随访管理系统需求规格说明书》4.2.8、4.3.6。</span>
+<span class="diff-add">+- UC-ORG-08 手术信息管理、UC-FOL-06 录入手术信息。</span>
+<span class="diff-add">+- 《手术信息管理与录入手术信息-产品评审讲解材料》第二～四章。</span>
+<span class="diff-add">+- 《患者管理模块-需求文档》FR-08、FLD-M、BR-14～BR-17。</span>
+<span class="diff-add">+- UC-FOL-05 随访计划管理、UC-FOL-07 出院宣教、UC-FOL-08 随访记录。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.5 已知现状偏差（待修复）</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- GAP-10：系统当前无独立手术信息与录入手术信息页面，按文档评审。</span>
+<span class="diff-add">+- GAP-07：参考实现缺少病种分期、治疗方案、病理结果三项字段。</span>
+<span class="diff-add">+- 参考实现未强校验「入院时间≤手术日期≤出院日期」，仅 SRS 明确 E1。</span>
+<span class="diff-add">+- 主刀医生与主治医生称谓不统一。</span>
+<span class="diff-add">+- 病种字典 01、03、04 未登记，医保字典 016 存在重复 code 03。</span>
+<span class="diff-add">+- ORG-08 与 FOL-06 字段高度重叠，存在重复录入与双数据源不一致风险。</span>
+<span class="diff-add">+- 访前评估无系统留痕载体，无法可靠判断是否已完成评估。</span>
+<span class="diff-add">+- SRS 与参考实现必填清单不一致。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 二、术语与缩写</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 缩写/术语 | 含义 |</span>
+<span class="diff-add">+|---|---|</span>
+<span class="diff-add">+| UC | 用例（Use Case）编号，如 UC-ORG-08 表示手术信息管理用例 |</span>
+<span class="diff-add">+| FR | 功能需求编号 |</span>
+<span class="diff-add">+| GAP | 现状差距编号 |</span>
+<span class="diff-add">+| HIS / EMR | 医院信息系统 / 电子病历系统，手术信息接口同步来源 |</span>
+<span class="diff-add">+| E1 | 异常流编号，指手术日期晚于出院日期或 FOL-06 关键字段缺失 |</span>
+<span class="diff-add">+| R-SURG-xx | 本文档业务规则编号 |</span>
+<span class="diff-add">+| AC-SURG-xx | 本文档验收标准编号 |</span>
+<span class="diff-add">+| E-xx | 异常场景编号 |</span>
+<span class="diff-add">+| Q-xx | 待确认事项编号 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 三、功能点清单</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 功能编号 | 功能名称 | 功能描述 | 参与者 | 优先级 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| FR-SURG-01 | 按患者查询手术信息 | 从患者档案或随访任务定位患者，展示已有手术信息；未录入时提示「手术信息尚未录入」 | 医护人员 | 高 | UC-ORG-08 |</span>
+<span class="diff-add">+| FR-SURG-02 | 录入与保存手术信息 | 填写或接口回填手术名称、日期、病种分期、医生、治疗方案、出院日期、病理结果等字段，校验后保存 | 医护人员 | 高 | UC-ORG-08、UC-FOL-06 |</span>
+<span class="diff-add">+| FR-SURG-03 | 前置条件校验 | FOL-06 校验患者已绑定且访前评估已完成，不满足时禁止进入与提交 | 医护人员 | 高 | UC-FOL-06 |</span>
+<span class="diff-add">+| FR-SURG-04 | 修改手术信息 | 按记录 ID 回填，修改字段并记录变更前后值 | 医护人员 | 中 | UC-ORG-08、UC-FOL-06 |</span>
+<span class="diff-add">+| FR-SURG-05 | 接口同步与复核 | HIS/EMR 接口同步手术信息，标注来源并人工复核修正后方可作为最终档案 | 医护人员 | 中 | SRS A1 |</span>
+<span class="diff-add">+| FR-SURG-06 | 关联随访计划 | FOL-06 保存成功后建立随访计划引用关系，失败时回滚并提示重试 | 医护人员 | 中 | UC-FOL-06 |</span>
+<span class="diff-add">+| FR-SURG-07 | 权限与审计 | 仅医护人员可操作，拒绝越权请求，敏感医疗信息加密脱敏并留痕 | 系统管理员 | 高 | UC-ORG-08 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 四、字段与校验</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 字段 | 必填 | 类型/长度 | 校验规则/格式 | 默认值 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 手术记录 ID | —（系统生成） | 整数 | 全局唯一，不可修改 | 系统生成 | 系统生成 |</span>
+<span class="diff-add">+| 患者 ID | 是（自动带出） | 整数 | 由定位患者或随访任务带入，不可手工修改 | 无 | 患者档案 |</span>
+<span class="diff-add">+| 手术名称 | 是 | 文本，≤100 字符（上限待确认 Q-02） | 非空，首尾去空格，超长拦截 | 无 | 用户录入、接口同步 |</span>
+<span class="diff-add">+| 手术日期 | 是 | 日期，YYYY-MM-DD | 合法日期，不得晚于出院日期且不得早于入院时间，不得晚于当天 | 无 | 用户录入、接口同步 |</span>
+<span class="diff-add">+| 入院时间 | 条件必填 | 日期时间，YYYY-MM-DD HH:mm | 录入时选填，修改时必填；不得晚于手术日期 | 空 | 用户录入、接口同步 |</span>
+<span class="diff-add">+| 出院日期 | 非修改必填 | 日期，YYYY-MM-DD | 新增必填，修改必填；不得早于手术日期 | 无 | 用户录入、接口同步 |</span>
+<span class="diff-add">+| 病种分期 | 是 | 字典下拉 | 仅限有效病种分期编码，非法输入拦截 | 无 | 字典数据 |</span>
+<span class="diff-add">+| 诊断类型 | 条件必填 | 字典下拉 | 参考实现录入时必填，最终必填口径待确认 Q-02 | 无 | 字典数据 |</span>
+<span class="diff-add">+| 手术类型 | 条件必填 | 字典下拉 | 参考实现录入时必填，最终必填口径待确认 Q-02 | 无 | 字典数据 |</span>
+<span class="diff-add">+| 造口类型 | 条件必填 | 字典下拉 | 参考实现录入时必填，无造口患者可选「无造口」 | 无 | 字典数据 |</span>
+<span class="diff-add">+| 造口部位 | 选填 | 字典下拉 | 有造口时必填，无造口时不适用 | 空 | 字典数据 |</span>
+<span class="diff-add">+| 主刀医生 | 是 | 文本，≤30 字符 | 非空，统一使用主刀医生称谓 | 无 | 用户录入、接口同步 |</span>
+<span class="diff-add">+| 主治医生 | 条件必填 | 文本，≤30 字符 | 参考实现修改时必填，与主刀医生统一口径待确认 Q-02 | 空 | 用户录入、接口同步 |</span>
+<span class="diff-add">+| 治疗方案 | 是（待确认 Q-02） | 文本，≤500 字符 | 非空，超长拦截 | 无 | 用户录入、接口同步 |</span>
+<span class="diff-add">+| 病理结果 | 选填（待确认 Q-02） | 文本，≤500 字符 | 长度不超过 500 字符 | 空 | 用户录入、接口同步 |</span>
+<span class="diff-add">+| 责任护士 | 选填（待确认 Q-02） | 下拉单选 | 取自患者有效绑定护士 | 当前登录医护 | 绑定关系 |</span>
+<span class="diff-add">+| 数据来源 | —（系统维护） | 枚举 | 仅限人工录入、接口同步两个取值 | 人工录入 | 系统写入 |</span>
+<span class="diff-add">+| 复核状态 | —（系统维护） | 枚举 | 仅限待复核、已复核两个取值；人工录入默认为已复核，接口同步为待复核 | 已复核 | 系统写入 |</span>
+<span class="diff-add">+| 创建时间 | —（系统生成） | 日期时间，YYYY-MM-DD HH:mm:ss | 保存时自动生成，列表默认按此倒序取最新一条 | 保存时生成 | 系统生成 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 五、业务规则</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 规则编号 | 规则名称 | 规则内容 | 关联功能 | 关联异常 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| R-SURG-01 | 统一数据源 | ORG-08 与 FOL-06 共用同一手术信息实体与服务，以患者 ID 为核心关联，一条记录归属一名患者；FOL-06 保存后回写手术档案，ORG-08 立即可查；主从方向按 Q-01 口径确认 | FR-SURG-01、FR-SURG-02、FR-SURG-06 | E-08 |</span>
+<span class="diff-add">+| R-SURG-02 | 字段与必填统一 | 三套字段口径按 Q-02 统一后执行，主刀医生与主治医生称谓统一；字段必填性与格式按字段表校验；SRS 与参考实现不一致处不得混用 | FR-SURG-02、FR-SURG-04 | E-01 |</span>
+<span class="diff-add">+| R-SURG-03 | 前置条件 | FOL-06 要求患者已绑定且当前医护已完成访前评估（病情、依从性、联系方式核对）；未绑定或未完成评估时禁止进入与提交，并明确提示缺失的前置条件；访前评估以系统记录的状态字段为准 | FR-SURG-03 | E-05 |</span>
+<span class="diff-add">+| R-SURG-04 | 日期链校验 | 时间顺序须满足入院时间≤手术日期≤出院日期；手术日期晚于出院日期按 E1 拦截并提示逻辑错误；非法日期、未来日期拦截；日期格式统一为 YYYY-MM-DD，时区为东八区 | FR-SURG-02、FR-SURG-04 | E-03、E-07 |</span>
+<span class="diff-add">+| R-SURG-05 | 字典校验 | 病种分期、诊断类型、手术类型、造口类型、造口部位仅限有效字典编码，非法编码由后端拦截并提示具体字段错误；上线前补齐病种 01、03、04 并清理医保 016 重复 code 03 | FR-SURG-02、FR-SURG-04 | E-03 |</span>
+<span class="diff-add">+| R-SURG-06 | 多次记录与取用 | 同一患者可留存多条手术或住院记录；列表按创建时间倒序排列，查询取最新一条；随访计划引用最新一条或指定记录按 Q-03 口径执行 | FR-SURG-01、FR-SURG-06 | — |</span>
+<span class="diff-add">+| R-SURG-07 | 接口同步与复核 | 支持 HIS/EMR 接口同步（A1）；同步数据带来源标记并置为待复核，须人工复核修正后方可作为最终档案；接口字段缺失、与人工录入冲突、同步失败时给出明确提示并留痕，冲突以人工复核值或 Q-05 口径为准 | FR-SURG-05 | E-09 |</span>
+<span class="diff-add">+| R-SURG-08 | 关联随访计划 | FOL-06 保存成功后关联随访计划；按 Q-07 口径默认仅建立引用关系，不自动生成计划；关联失败时整笔事务回滚并支持重试，不产生脏数据 | FR-SURG-06 | E-10 |</span>
+<span class="diff-add">+| R-SURG-09 | 修改、删除与重复提交 | 按记录 ID 回填修改；修改时出院日期、入院时间、手术名称、主治医生四项必填；记录变更前后值；手术信息删除采用逻辑删除，不做物理删除，删除后手术记录 ID 不复用，关联随访计划保留历史引用；连续提交与网络重试按幂等键防重，不产生重复手术记录 | FR-SURG-02、FR-SURG-04 | E-02、E-06 |</span>
+<span class="diff-add">+| R-SURG-10 | 权限与安全 | 仅医护人员可查询、录入与修改；患者、非医护角色、跨患者或跨科室账号访问一律拒绝并返回 403；敏感医疗信息加密存储、脱敏展示；操作日志不可篡改且留存 ≥180 天 | FR-SURG-07 | E-04 |</span>
+<span class="diff-add">+| R-SURG-11 | 异常提示 | 记录不存在时提示「手术信息尚未录入」；接口异常返回明确中文提示，不暴露底层异常信息 | FR-SURG-01、FR-SURG-02 | E-08 |</span>
+<span class="diff-add">+| R-SURG-12 | 现状修复 | 建设独立手术信息与录入手术信息页面；补齐病种分期、治疗方案、病理结果字段；强校验日期链；统一主刀医生称谓；清理字典重复与缺失编码；增加访前评估状态记录 | FR-SURG-01、FR-SURG-02、FR-SURG-03 | E-01、E-03 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 5.1 状态流转</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+手术信息不设启用与停用状态。复核状态仅有「待复核」「已复核」两态：人工录入记录保存后即为已复核；HIS/EMR 接口同步记录进入待复核，人工复核修正并保存后转为已复核，修正前后值与复核人写入操作日志。已复核记录被修改后记录变更前后值并保留原记录历史。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 六、异常与边界</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 异常类别 | 触发条件 | 系统处理 | 提示文案 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| E-01 | 必填为空 | 手术名称、手术日期、病种分期、出院日期等必填字段空缺或仅含空格；FOL-06 关键字段手术日期缺失（E1） | 阻止保存并逐字段提示 | 「手术名称不能为空」 |</span>
+<span class="diff-add">+| E-02 | 唯一冲突 | 同一幂等键重复提交导致重复手术记录冲突 | 阻止重复写入，返回首次处理结果 | 「请勿重复提交」 |</span>
+<span class="diff-add">+| E-03 | 格式或超长非法 | 日期格式错误、未来日期、字段超长、非法字典编码 | 阻止保存并提示合法格式与取值 | 「手术日期格式应为 YYYY-MM-DD」 |</span>
+<span class="diff-add">+| E-04 | 无权限 | 患者、非医护角色、跨患者或跨科室账号访问或修改 | 拒绝请求并记录越权日志 | 「无操作权限」 |</span>
+<span class="diff-add">+| E-05 | 依赖不存在或已停用 | 患者不存在、已停用或已删除；患者未绑定当前医护；访前评估未完成；责任护士已停用 | 禁止进入或阻止保存并提示缺失条件 | 「患者未绑定或访前评估未完成」 |</span>
+<span class="diff-add">+| E-06 | 重复提交 | 连续点击保存或网络重试重复提交 | 按幂等键防重，仅生成一条记录 | 「请勿重复提交」 |</span>
+<span class="diff-add">+| E-07 | 日期链倒挂 | 手术日期晚于出院日期、入院时间晚于手术日期、出院日期早于手术日期 | 阻止保存并提示日期逻辑错误（E1） | 「手术日期不能晚于出院日期」 |</span>
+<span class="diff-add">+| E-08 | 记录不存在 | 按患者或记录 ID 查询不到手术信息 | 返回明确业务提示 | 「手术信息尚未录入」 |</span>
+<span class="diff-add">+| E-09 | 接口同步异常 | HIS/EMR 接口字段缺失、返回数据与人工录入冲突、同步失败 | 保留原档案，标注异常并记录同步日志，支持重试 | 「接口同步失败，请稍后重试」 |</span>
+<span class="diff-add">+| E-10 | 关联随访计划失败 | 保存后建立随访计划引用失败 | 整笔事务回滚或补偿重试，不产生脏数据 | 「关联随访计划失败，请重试」 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 七、角色权限与数据范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 操作 | 医护人员（绑定） | 科室负责人 | 患者 | 非医护或未登录 | 数据范围 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 查询手术信息 | 允许 | 本科室只读 | 拒绝 | 拒绝 | 医护人员为绑定患者；科室负责人为本科室 |</span>
+<span class="diff-add">+| 录入手术信息 | 允许 | 拒绝 | 拒绝 | 拒绝 | 仅限绑定患者 |</span>
+<span class="diff-add">+| 修改手术信息 | 允许 | 拒绝 | 拒绝 | 拒绝 | 仅限绑定患者 |</span>
+<span class="diff-add">+| 接口同步与复核 | 允许 | 拒绝 | 拒绝 | 拒绝 | 仅限绑定患者 |</span>
+<span class="diff-add">+| 关联随访计划 | 允许 | 拒绝 | 拒绝 | 拒绝 | 仅限绑定患者 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 八、非功能需求</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.1 性能</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 手术信息查询：100 并发、10 万条手术记录数据量下，响应时间 ≤2 秒。</span>
+<span class="diff-add">+- 保存或修改手术信息：100 并发下，响应时间 ≤1 秒。</span>
+<span class="diff-add">+- HIS/EMR 接口同步：单次 100 条记录同步耗时 ≤30 秒。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.2 安全</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 未登录访问跳转登录页，登录会话超时时间为 30 分钟。</span>
+<span class="diff-add">+- 越权访问患者手术信息一律拒绝并记录审计日志。</span>
+<span class="diff-add">+- 修改、删除及复核确认类敏感操作须二次确认。</span>
+<span class="diff-add">+- 全站使用 HTTPS 与 TLS 1.2 及以上版本加密传输。</span>
+<span class="diff-add">+- 手术与诊疗信息加密存储，页面按角色脱敏展示，日志与导出均脱敏。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.3 可靠性与可用性</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 系统可用性 ≥99.9%；数据每日备份 1 次，故障恢复时间 ≤30 分钟；手术信息与随访计划关联失败时整笔事务回滚。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.4 兼容性</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 支持 Chrome、Edge 浏览器最近 2 个大版本，页面最小分辨率 1366×768。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.5 可维护性与审计</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 新增、修改、接口同步、人工复核、关联随访计划均写入审计日志，留存 ≥180 天，日志不可篡改，可按操作人、患者、时间检索。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 九、依赖与关联模块</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 依赖对象 | 提供方 | 用途 | 依赖不可用时的处理 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| 登录账号与角色权限 | 公共权限模块 | 校验登录态、医护角色与数据范围 | 未登录跳转登录页；权限数据不可用时拒绝写操作并提示 |</span>
+<span class="diff-add">+| 患者档案与绑定关系 | 患者基本信息管理模块（UC-ORG-06） | 定位患者、校验绑定关系、带入患者 ID | 患者不存在或未绑定时禁止录入并提示 |</span>
+<span class="diff-add">+| 访前评估记录 | 随访执行模块 | 判断 FOL-06 前置条件是否完成 | 评估状态不可用时按未完成处理，禁止提交 |</span>
+<span class="diff-add">+| 病种与手术字典 | 系统字典 | 提供病种分期、诊断类型、手术类型、造口类型、造口部位选项 | 字典不可用时禁止保存并提示 |</span>
+<span class="diff-add">+| HIS/EMR 接口 | 院内信息系统 | 同步手术与诊疗信息 | 接口不可用时提示同步失败并保留人工录入通道 |</span>
+<span class="diff-add">+| 随访计划管理 | 随访管理模块（UC-FOL-05） | FOL-06 保存后建立随访计划引用 | 关联失败时回滚并提示重试 |</span>
+<span class="diff-add">+| 操作日志服务 | 公共日志模块 | 保存手术信息操作审计日志 | 日志写入失败时记录告警并提示 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十、验收标准</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 验收标准（给定—当—则） | 关联功能与规则 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| AC-SURG-01 | 给定未录入手术信息的绑定患者，当进入手术信息页，则提示「手术信息尚未录入」 | FR-SURG-01；R-SURG-11 |</span>
+<span class="diff-add">+| AC-SURG-02 | 给定合法手术信息，当提交保存，则保存成功、按患者关联展示且可在 ORG-08 查询到同一记录 | FR-SURG-02；R-SURG-01 |</span>
+<span class="diff-add">+| AC-SURG-03 | 给定未绑定患者或未完成访前评估的账号，当进入录入手术信息页面，则被拦截并提示前置条件缺失 | FR-SURG-03；R-SURG-03 |</span>
+<span class="diff-add">+| AC-SURG-04 | 给定手术日期空缺或手术日期晚于出院日期，当提交，则阻止保存并提示必填或日期逻辑错误 | FR-SURG-02；R-SURG-04 |</span>
+<span class="diff-add">+| AC-SURG-05 | 给定入院时间晚于手术日期或出院日期早于手术日期，当提交，则阻止保存并提示日期链校验失败 | FR-SURG-02；R-SURG-04 |</span>
+<span class="diff-add">+| AC-SURG-06 | 给定非法病种分期或造口类型编码，当提交，则后端拦截并提示具体字段错误 | FR-SURG-02；R-SURG-05 |</span>
+<span class="diff-add">+| AC-SURG-07 | 给定 HIS/EMR 同步数据，当同步成功，则记录标记接口来源并进入待复核，人工复核修正后转为已复核 | FR-SURG-05；R-SURG-07 |</span>
+<span class="diff-add">+| AC-SURG-08 | 给定同一患者两条手术记录，当查询手术信息，则按创建时间倒序展示并取最新一条供随访计划引用 | FR-SURG-01、FR-SURG-06；R-SURG-06 |</span>
+<span class="diff-add">+| AC-SURG-09 | 给定连续提交两次相同手术信息，当保存，则仅生成一条记录；给定关联随访计划失败，则事务回滚且提示重试 | FR-SURG-02、FR-SURG-06；R-SURG-08、R-SURG-09 |</span>
+<span class="diff-add">+| AC-SURG-10 | 给定患者或跨科室账号，当访问手术信息接口，则请求被拒绝并记录越权日志 | FR-SURG-07；R-SURG-10 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十一、待确认事项</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 待确认事项 | 建议口径 | 确认方 | 是否阻断用例设计 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| Q-01 | ORG-08 与 FOL-06 是否同一份手术数据源及主从关系 | 共用同一手术信息实体，FOL-06 保存回写手术档案，ORG-08 可查 | 产品、开发 | 是 |</span>
+<span class="diff-add">+| Q-02 | 统一字段清单及必填性 | 以 SRS ORG-08 字段为基础，纳入诊断类型、手术类型、造口类型、入院时间，主刀医生统一称谓 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-03 | 同一患者多次手术记录留存、查询与取用规则 | 保留全部记录，按创建时间倒序取最新一条供随访计划引用 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-04 | 日期链与日期格式、时区口径 | 格式 YYYY-MM-DD，东八区，入院时间≤手术日期≤出院日期 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-05 | HIS/EMR 同步字段范围、来源标记、复核状态与冲突口径 | 同步数据标待复核，人工修正后生效，冲突以人工复核值为准 | 产品、开发 | 否 |</span>
+<span class="diff-add">+| Q-06 | 访前评估记录形式与拦截方式 | 增加访前评估状态字段，未完成评估禁止提交 FOL-06 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-07 | FOL-06 保存后关联随访计划方式与失败处理 | 仅建立引用关系，不自动生成计划；关联失败整笔回滚并提示重试 | 产品 | 否 |</span></pre></details>
+</section>
+<section id="scores"><h2>六维评分</h2><table>
+<tr><th>维度</th><th>权重</th><th>得分</th><th>进度</th><th>主要扣分依据</th></tr>
+<tr><td>结构与完整性</td><td>25%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>无歧义与一致性</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可验证与可测试</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>数据与约束</td><td>15%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>非功能与安全</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可追溯与变更受控</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+</table>
+<div class="note">评分只反映可机械判定的问题；人工复核补充的语义问题计入结论与问题清单，不修改脚本分数。</div>
+</section>
+<section id="stats"><h2>问题分布</h2>
+<h3>按级别</h3><table><tr><th>级别</th><th>数量</th><th>占比</th></tr>
+<tr><td><span class="sev sev-阻断">阻断</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-严重">严重</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-一般">一般</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-建议">建议</span></td><td>0</td><td>0%</td></tr>
+</table>
+<h3>按类别</h3><table><tr><th>维度</th><th>数量</th></tr>
+<tr><td>结构与完整性</td><td>0</td></tr>
+<tr><td>无歧义与一致性</td><td>0</td></tr>
+<tr><td>可验证与可测试</td><td>0</td></tr>
+<tr><td>数据与约束</td><td>0</td></tr>
+<tr><td>非功能与安全</td><td>0</td></tr>
+<tr><td>可追溯与变更受控</td><td>0</td></tr>
+</table></section>
+<section id="findings"><h2>问题清单（共 0 条）</h2>
+<table><tr><th style="width:52px">编号</th><th style="width:132px">规则编号</th><th style="width:64px">级别</th><th style="width:58px">行号</th><th>原文证据</th><th>问题与影响</th><th>整改建议</th></tr>
+</table></section>
+<section id="highlights"><h2>需求质量亮点</h2><table>
+<tr><th>检查项</th><th>状态</th><th>说明</th></tr>
+<tr><td>模块范围与边界</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-01</td></tr>
+<tr><td>需求可追溯</td><td class="ok">已具备</td><td>对应规则 RQ-TRACE-01</td></tr>
+<tr><td>异常与边界覆盖</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-05、RQ-FUNC-01</td></tr>
+<tr><td>字段与校验</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-04、RQ-DATA-01、RQ-DATA-02</td></tr>
+<tr><td>非功能需求</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-08、RQ-NFR-01、RQ-UNV-01</td></tr>
+<tr><td>验收标准</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-09</td></tr>
+</table></section>
+<section id="revision"><h2>需求说明修订结果</h2>
+<p>修订版文档：<code>手术信息管理与录入手术信息需求细化文档-评审修订版.md</code></p>
+<h3>已自动补充内容</h3><ul>
+<li>模块范围与边界、依赖说明</li>
+<li>功能点清单（F-RV-xx）与业务规则编号（R-RV-xx）</li>
+<li>字段与校验补充表、异常与边界补充表</li>
+<li>权限与数据范围矩阵、非功能需求补充表、验收标准补充表</li>
+<li>待确认事项清单与评审变更记录</li>
+</ul>
+<h3>需人工确认项</h3><ul>
+<li>产品确认唯一性判重范围与停用生效时点</li>
+<li>开发确认依赖不可用时的提示与降级行为</li>
+<li>测试确认待确认项中标注为阻断用例设计的条目</li>
+</ul>
+</section>
+<section id="selfcheck"><h2>自校验结果</h2><table>
+<tr><th style="width:80px">编号</th><th>检查项</th><th style="width:80px">结果</th><th>说明</th></tr>
+<tr><td>SC-01</td><td>问题要素完整</td><td class="ok">通过</td><td>全部问题含规则/级别/证据/影响/建议</td></tr>
+<tr><td>SC-02</td><td>级别合法</td><td class="ok">通过</td><td>级别取值均在 阻断/严重/一般/建议 内</td></tr>
+<tr><td>SC-03</td><td>统计一致</td><td class="ok">通过</td><td>统计 0 条、清单 0 行</td></tr>
+<tr><td>SC-04</td><td>章节完整</td><td class="ok">通过</td><td>9 个章节齐全</td></tr>
+<tr><td>SC-05</td><td>标签闭合</td><td class="ok">通过</td><td>section 9/9，table 8/8，details 1/1</td></tr>
+<tr><td>SC-06</td><td>无占位残留</td><td class="ok">通过</td><td>未发现未替换标记</td></tr>
+<tr><td>SC-07</td><td>报告文件有效</td><td class="ok">通过</td><td>报告 51322 字节</td></tr>
+<tr><td>SC-08</td><td>修订版已生成</td><td class="ok">通过</td><td>修订版 26600 字节 / 原文 19665 字节</td></tr>
+<tr><td>SC-09</td><td>修订记录存在</td><td class="ok">通过</td><td>含评审变更记录章节</td></tr>
+<tr><td>SC-10</td><td>阻断项清零</td><td class="ok">通过</td><td>修订版重扫阻断项 0 个</td></tr>
+<tr><td>SC-11</td><td>问题收敛</td><td class="ok">通过</td><td>重扫严重项 0 / 原文 0</td></tr>
+<tr><td>SC-12</td><td>待确认标注</td><td class="ok">通过</td><td>自动补充项均带 [待确认]</td></tr>
+</table>
+<p>自校验结论：<b>通过</b></p>
+</section>
+<section id="basis"><h2>评审依据</h2><ul>
+<li>ISO/IEC/IEEE 29148:2018 系统工程—生命周期过程—需求工程（需求质量特征）</li>
+<li>INCOSE Requirements Quality 42 Rules（写作规则：无歧义、可验证、单一条目）</li>
+<li>GB/T 9385-2008 计算机软件需求规格说明规范</li>
+<li>ISO/IEC 25010 系统与软件质量模型（性能、安全、可靠、兼容、可维护）</li>
+<li>ISO/IEC/IEEE 29119 软件测试文档规范（验收标准与用例映射）</li>
+<li>本技能 references/评审规则库.md 中的中文模糊词词典与六级门禁</li>
+</ul></section>
+</div></body></html>
