@@ -55,7 +55,7 @@
 ## 已知限制（请如实告知学生）
 
 - 密码明文保存在 IDE 配置目录 `cqie-testcase-zentao.xml`，仅适用于教学与内网环境
-- 适配 `since-build 212`（PyCharm 2021.2.x）；更高版本需调整 `plugin.xml` 的 `until-build` 后重编
+- 适配 `since-build 212`、`until-build="999.*"`：兼容 PyCharm 2021.2.x 及之后所有版本（含 2024+ / 2026.3 的 263.*）。注意 `until-build="*"` 在 2021.2 平台会被解析成 `88.SNAPSHOT` 判为不兼容，`212.*` 又会挡住新版本，故用 `999.*` 作为上限占位；`ContentFactory` 已做新旧版本反射兼容（新平台用 `getInstance()`，旧平台回退 `SERVICE.getInstance()`）
 - 已验证：Java 编译通过、jar 内含 `META-INF/plugin.xml` 与全部 class、JSON 读写回环正确；**未在 IDE 内做人工点击验证**，首次使用请按住上面的步骤逐条试
 - 插件只回写用例模型内字段，自定义扩展字段会原样保留但不显示
 

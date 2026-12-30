@@ -1,0 +1,1152 @@
+{
+ "generatedAt": "2026-12-29 09:47",
+ "totals": {
+  "cases": 326,
+  "passed": 196,
+  "failed": 130,
+  "skipped": 0,
+  "todo": 0,
+  "executed": 326
+ },
+ "perModule": [
+  {
+   "module": "用户模块",
+   "cases": 27,
+   "passed": 16,
+   "failed": 11
+  },
+  {
+   "module": "医院管理",
+   "cases": 22,
+   "passed": 11,
+   "failed": 11
+  },
+  {
+   "module": "科室管理",
+   "cases": 19,
+   "passed": 12,
+   "failed": 7
+  },
+  {
+   "module": "医护基本信息",
+   "cases": 23,
+   "passed": 12,
+   "failed": 11
+  },
+  {
+   "module": "患者列表",
+   "cases": 18,
+   "passed": 7,
+   "failed": 11
+  },
+  {
+   "module": "参数配置",
+   "cases": 25,
+   "passed": 14,
+   "failed": 11
+  },
+  {
+   "module": "患者基本信息",
+   "cases": 17,
+   "passed": 7,
+   "failed": 10
+  },
+  {
+   "module": "家属管理",
+   "cases": 20,
+   "passed": 13,
+   "failed": 7
+  },
+  {
+   "module": "调查问卷管理",
+   "cases": 24,
+   "passed": 14,
+   "failed": 10
+  },
+  {
+   "module": "问卷题目",
+   "cases": 22,
+   "passed": 17,
+   "failed": 5
+  },
+  {
+   "module": "录入手术信息",
+   "cases": 17,
+   "passed": 15,
+   "failed": 2
+  },
+  {
+   "module": "手术信息管理",
+   "cases": 13,
+   "passed": 10,
+   "failed": 3
+  },
+  {
+   "module": "随访记录",
+   "cases": 19,
+   "passed": 16,
+   "failed": 3
+  },
+  {
+   "module": "宣教知识管理",
+   "cases": 22,
+   "passed": 13,
+   "failed": 9
+  },
+  {
+   "module": "公益活动发布",
+   "cases": 22,
+   "passed": 10,
+   "failed": 12
+  },
+  {
+   "module": "人工咨询",
+   "cases": 16,
+   "passed": 9,
+   "failed": 7
+  }
+ ],
+ "failures": [
+  {
+   "module": "用户模块",
+   "id": "TC-SYS-006",
+   "priority": "P1",
+   "title": "不存在用户详情返回明确“用户不存在”提示",
+   "trace": "F-SYS-06",
+   "actual": "GET /baseUserInfo/detail/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」"
+  },
+  {
+   "module": "用户模块",
+   "id": "TC-SYS-008",
+   "priority": "P0",
+   "title": "新建账号使用手机号后六位默认密码可登录",
+   "trace": "F-SYS-02",
+   "actual": "POST /baseUserInfo/login {\"phoneNumber\": \"13800139011\", \"password\": \"***\", \"loginType\": \"010002\"} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」；token=无"
+  },
+  {
+   "module": "用户模块",
+   "id": "TC-SYS-010",
+   "priority": "P0",
+   "title": "新增用户必填为空时逐字段提示",
+   "trace": "AC-SYS-03/R-SYS-01",
+   "actual": "POST /baseUserInfo/save {} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」"
+  },
+  {
+   "module": "用户模块",
+   "id": "TC-SYS-011",
+   "priority": "P1",
+   "title": "新增用户用户名重复（admin）应阻止并提示已存在",
+   "trace": "R-SYS-02/AC-SYS-02",
+   "actual": "POST /baseUserInfo/save {\"userName\": \"admin\", \"phoneNumber\": \"13800139012\", \"hospitalId\": 1, \"role\": \"005888\", \"status\": true} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0；已清理重复创建记录：['231']"
+  },
+  {
+   "module": "用户模块",
+   "id": "TC-SYS-013",
+   "priority": "P1",
+   "title": "新增用户手机号非 11 位合法号码应拒绝",
+   "trace": "R-SYS-03",
+   "actual": "POST /baseUserInfo/save {\"userName\": \"zztest29_sys03\", \"phoneNumber\": \"12345\", \"hospitalId\": 1, \"role\": \"005888\", \"status\": true} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "用户模块",
+   "id": "TC-SYS-014",
+   "priority": "P1",
+   "title": "新增用户所属医院不存在应拒绝",
+   "trace": "R-SYS-04",
+   "actual": "POST /baseUserInfo/save {\"userName\": \"zztest29_sys04\", \"phoneNumber\": \"13800139014\", \"hospitalId\": 999999, \"role\": \"005888\", \"status\": true} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "用户模块",
+   "id": "TC-SYS-015",
+   "priority": "P1",
+   "title": "新增用户角色不在字典 005 范围内应拒绝",
+   "trace": "R-SYS-05",
+   "actual": "POST /baseUserInfo/save {\"userName\": \"zztest29_sys05\", \"phoneNumber\": \"13800139015\", \"hospitalId\": 1, \"role\": \"999999\", \"status\": true} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "用户模块",
+   "id": "TC-SYS-017",
+   "priority": "P1",
+   "title": "修改用户仅传 id 缺必填字段应拒绝并提示",
+   "trace": "R-SYS-01/AC-SYS-03",
+   "actual": "POST /baseUserInfo/save {\"id\": \"230\"} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "用户模块",
+   "id": "TC-SYS-022",
+   "priority": "P2",
+   "title": "删除不存在用户应返回明确失败提示",
+   "trace": "F-SYS-05",
+   "actual": "POST /baseUserInfo/remove/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」"
+  },
+  {
+   "module": "用户模块",
+   "id": "TC-SYS-024",
+   "priority": "P2",
+   "title": "用户分页 pageSize=-1 应拒绝",
+   "trace": "F-SYS-01",
+   "actual": "POST /baseUserInfo/page {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」"
+  },
+  {
+   "module": "用户模块",
+   "id": "TC-SYS-027",
+   "priority": "P0",
+   "title": "护士令牌越权访问用户管理列表应被拒绝",
+   "trace": "权限矩阵-F-SYS-01",
+   "actual": "POST /baseUserInfo/page {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」"
+  },
+  {
+   "module": "医院管理",
+   "id": "TC-HOSP-005",
+   "priority": "P1",
+   "title": "不存在医院详情明确提示医院不存在",
+   "trace": "F-HOSP-04",
+   "actual": "GET /medicalAuthorizedHospital/detail/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」"
+  },
+  {
+   "module": "医院管理",
+   "id": "TC-HOSP-008",
+   "priority": "P0",
+   "title": "新增医院必填为空应逐字段提示",
+   "trace": "AC-HOSP-03/R-HOSP-01",
+   "actual": "POST /medicalAuthorizedHospital/save {} → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」"
+  },
+  {
+   "module": "医院管理",
+   "id": "TC-HOSP-010",
+   "priority": "P1",
+   "title": "医院编码重复应阻止并提示已存在",
+   "trace": "R-HOSP-03/AC-HOSP-02",
+   "actual": "POST /medicalAuthorizedHospital/save {\"name\": \"ZZTEST29医院B\", \"code\": \"ZZTEST29-001\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-12345678\", \"authorizedPerson\": \"admin\", \"authorizedBeginT… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "医院管理",
+   "id": "TC-HOSP-011",
+   "priority": "P1",
+   "title": "授权结束日期早于开始日期应拒绝保存",
+   "trace": "R-HOSP-04/AC-HOSP-04",
+   "actual": "POST /medicalAuthorizedHospital/save {\"name\": \"ZZTEST29医院C\", \"code\": \"ZZTEST29-003\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-12345678\", \"authorizedPerson\": \"admin\", \"authorizedBeginT… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "医院管理",
+   "id": "TC-HOSP-012",
+   "priority": "P1",
+   "title": "预约链接非 http/https 应拒绝",
+   "trace": "R-HOSP-06",
+   "actual": "POST /medicalAuthorizedHospital/save {\"name\": \"ZZTEST29医院D\", \"code\": \"ZZTEST29-004\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-12345678\", \"authorizedPerson\": \"admin\", \"authorizedBeginT… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "医院管理",
+   "id": "TC-HOSP-013",
+   "priority": "P2",
+   "title": "排序值为负数应拒绝",
+   "trace": "R-HOSP-05",
+   "actual": "POST /medicalAuthorizedHospital/save {\"name\": \"ZZTEST29医院S\", \"code\": \"ZZTEST29-005\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-12345678\", \"authorizedPerson\": \"admin\", \"authorizedBeginT… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "医院管理",
+   "id": "TC-HOSP-014",
+   "priority": "P2",
+   "title": "医院名称超过 100 字符应拒绝",
+   "trace": "R-HOSP-07",
+   "actual": "POST /medicalAuthorizedHospital/save {\"name\": \"ZZTEST29长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长\", \"code\": \"ZZTEST29-006\", \"add… → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」"
+  },
+  {
+   "module": "医院管理",
+   "id": "TC-HOSP-015",
+   "priority": "P1",
+   "title": "上级医院不存在应拒绝保存",
+   "trace": "R-HOSP-09/AC-HOSP-06",
+   "actual": "POST /medicalAuthorizedHospital/save {\"name\": \"ZZTEST29医院P\", \"code\": \"ZZTEST29-008\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-12345678\", \"authorizedPerson\": \"admin\", \"authorizedBeginT… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "医院管理",
+   "id": "TC-HOSP-017",
+   "priority": "P0",
+   "title": "删除存在关联科室的医院应被禁止",
+   "trace": "R-HOSP-11/AC-HOSP-05",
+   "actual": "POST /medicalAuthorizedHospital/remove/18  → HTTP 200, success=True, code=SUCCESS, message=「删除成功！」，total=0；关联科室id=32"
+  },
+  {
+   "module": "医院管理",
+   "id": "TC-HOSP-019",
+   "priority": "P2",
+   "title": "删除不存在医院返回失败提示",
+   "trace": "F-HOSP-05",
+   "actual": "POST /medicalAuthorizedHospital/remove/999999  → HTTP 200, success=False, code=fail, message=「删除失败！」，total=0"
+  },
+  {
+   "module": "医院管理",
+   "id": "TC-HOSP-022",
+   "priority": "P2",
+   "title": "医院列表 pageSize=-1 应拒绝",
+   "trace": "F-HOSP-01",
+   "actual": "POST /medicalAuthorizedHospital/list {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=7，返回7条"
+  },
+  {
+   "module": "科室管理",
+   "id": "TC-DEPT-005",
+   "priority": "P1",
+   "title": "不存在科室详情明确提示科室不存在",
+   "trace": "F-DEPT-04",
+   "actual": "GET /medicalDepartment/detail/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」"
+  },
+  {
+   "module": "科室管理",
+   "id": "TC-DEPT-009",
+   "priority": "P1",
+   "title": "科室名称为空应阻止并提示",
+   "trace": "R-DEPT-01/AC-DEPT-03",
+   "actual": "POST /medicalDepartment/save {\"hospitalId\": 1} → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」"
+  },
+  {
+   "module": "科室管理",
+   "id": "TC-DEPT-010",
+   "priority": "P1",
+   "title": "科室名称纯空格应拒绝",
+   "trace": "R-DEPT-04",
+   "actual": "POST /medicalDepartment/save {\"hospitalId\": 1, \"name\": \"   \"} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "科室管理",
+   "id": "TC-DEPT-011",
+   "priority": "P2",
+   "title": "科室名称含脚本标签应拒绝",
+   "trace": "R-DEPT-04",
+   "actual": "POST /medicalDepartment/save {\"hospitalId\": 1, \"name\": \"<script>alert(1)</script>\"} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "科室管理",
+   "id": "TC-DEPT-014",
+   "priority": "P1",
+   "title": "修改科室缺少名称应拒绝",
+   "trace": "R-DEPT-01",
+   "actual": "POST /medicalDepartment/updateDepartment {\"id\": 33, \"hospitalId\": 1} → HTTP 200, success=True, code=SUCCESS, message=「修改成功」，total=0"
+  },
+  {
+   "module": "科室管理",
+   "id": "TC-DEPT-017",
+   "priority": "P2",
+   "title": "删除不存在科室返回失败提示",
+   "trace": "F-DEPT-05",
+   "actual": "POST /medicalDepartment/deleteDepartment/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」"
+  },
+  {
+   "module": "科室管理",
+   "id": "TC-DEPT-019",
+   "priority": "P2",
+   "title": "科室列表 pageSize=-1 应拒绝",
+   "trace": "F-DEPT-01",
+   "actual": "POST /medicalDepartment/page {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=8，返回8条"
+  },
+  {
+   "module": "医护基本信息",
+   "id": "TC-NURSE-005",
+   "priority": "P1",
+   "title": "不存在护士详情明确提示护士不存在",
+   "trace": "F-NURSE-02",
+   "actual": "GET /baseNurseInfo/detail/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」"
+  },
+  {
+   "module": "医护基本信息",
+   "id": "TC-NURSE-008",
+   "priority": "P1",
+   "title": "新增护士必填为空应逐字段提示",
+   "trace": "R-NURSE-01/AC-NURSE-03",
+   "actual": "POST /baseNurseInfo/save {} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」"
+  },
+  {
+   "module": "医护基本信息",
+   "id": "TC-NURSE-009",
+   "priority": "P1",
+   "title": "护士手机号非 11 位合法号码应拒绝",
+   "trace": "R-NURSE-02",
+   "actual": "POST /baseNurseInfo/save {\"userId\": \"215\", \"nurseName\": \"ZZTEST29护士3\", \"age\": \"1995-05-01\", \"sex\": false, \"departmentId\": 31, \"position\": \"Nurse\", \"userName\": \"zztest29_nurse3… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "医护基本信息",
+   "id": "TC-NURSE-010",
+   "priority": "P1",
+   "title": "护士手机号重复应阻止并提示已存在",
+   "trace": "R-NURSE-02/AC-NURSE-02",
+   "actual": "POST /baseNurseInfo/save {\"userId\": \"216\", \"nurseName\": \"ZZTEST29护士4\", \"age\": \"1995-05-01\", \"sex\": false, \"departmentId\": 31, \"position\": \"Nurse\", \"userName\": \"zztest29_nurse4… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "医护基本信息",
+   "id": "TC-NURSE-011",
+   "priority": "P1",
+   "title": "护士用户名重复应阻止并提示用户名已存在",
+   "trace": "R-NURSE-03",
+   "actual": "POST /baseNurseInfo/save {\"userId\": \"216\", \"nurseName\": \"ZZTEST29护士4\", \"age\": \"1995-05-01\", \"sex\": false, \"departmentId\": 31, \"position\": \"Nurse\", \"userName\": \"zztest29_nurse\"… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "医护基本信息",
+   "id": "TC-NURSE-012",
+   "priority": "P2",
+   "title": "护士出生日期晚于当前日期应拒绝",
+   "trace": "R-NURSE-04",
+   "actual": "POST /baseNurseInfo/save {\"userId\": \"216\", \"nurseName\": \"ZZTEST29护士4\", \"age\": \"2099-01-01\", \"sex\": false, \"departmentId\": 31, \"position\": \"Nurse\", \"userName\": \"zztest29_nurse4… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "医护基本信息",
+   "id": "TC-NURSE-014",
+   "priority": "P1",
+   "title": "修改护士档案仅传 id 缺必填应逐字段提示",
+   "trace": "R-NURSE-01",
+   "actual": "POST /baseNurseInfo/save {\"id\": 55} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」"
+  },
+  {
+   "module": "医护基本信息",
+   "id": "TC-NURSE-017",
+   "priority": "P1",
+   "title": "停用后护士原登录令牌应立即失效",
+   "trace": "R-NURSE-07",
+   "actual": "POST /baseNurseInfo/page {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=5，返回5条"
+  },
+  {
+   "module": "医护基本信息",
+   "id": "TC-NURSE-019",
+   "priority": "P2",
+   "title": "护士所属科室不存在应拒绝",
+   "trace": "R-NURSE-05",
+   "actual": "POST /baseNurseInfo/save {\"userId\": \"216\", \"nurseName\": \"ZZTEST29护士4\", \"age\": \"1995-05-01\", \"sex\": false, \"departmentId\": 999999, \"position\": \"Nurse\", \"userName\": \"zztest29_nu… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "医护基本信息",
+   "id": "TC-NURSE-021",
+   "priority": "P2",
+   "title": "删除不存在护士返回明确失败提示",
+   "trace": "F-NURSE-06",
+   "actual": "POST /baseNurseInfo/remove/999999  → HTTP 200, success=False, code=fail, message=「删除失败！」，total=0"
+  },
+  {
+   "module": "医护基本信息",
+   "id": "TC-NURSE-023",
+   "priority": "P2",
+   "title": "护士列表 pageSize=-1 应拒绝",
+   "trace": "F-NURSE-01",
+   "actual": "POST /baseNurseInfo/page {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=4，返回4条"
+  },
+  {
+   "module": "患者列表",
+   "id": "TC-PATL-005",
+   "priority": "P1",
+   "title": "不存在患者详情明确提示患者不存在",
+   "trace": "F-PATL-04",
+   "actual": "GET /basePatientInfo/detail/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」"
+  },
+  {
+   "module": "患者列表",
+   "id": "TC-PATL-006",
+   "priority": "P1",
+   "title": "新增患者档案必填为空应逐字段提示",
+   "trace": "AC-PATL-03/R-PATL-01",
+   "actual": "POST /basePatientInfo/save {} → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」"
+  },
+  {
+   "module": "患者列表",
+   "id": "TC-PATL-007",
+   "priority": "P0",
+   "title": "同一患者账号重复建档应提示“该患者已建档”并阻止",
+   "trace": "AC-PATL-02/R-PATL-02/R-PATL-03",
+   "actual": "POST /basePatientInfo/save {\"userId\": \"207\", \"sex\": true, \"age\": \"1990-01-01\", \"educationType\": \"01\", \"insuranceType\": \"01\", \"isEducation\": false, \"ethnicGroup\": \"1\", \"address\":… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "患者列表",
+   "id": "TC-PATL-008",
+   "priority": "P1",
+   "title": "出生日期晚于当前日期应拒绝",
+   "trace": "R-PATL-03/AC-PATL-04",
+   "actual": "POST /basePatientInfo/save {\"userId\": \"217\", \"sex\": true, \"age\": \"2099-01-01\", \"educationType\": \"01\", \"insuranceType\": \"01\", \"isEducation\": false, \"ethnicGroup\": \"1\", \"address\":… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "患者列表",
+   "id": "TC-PATL-010",
+   "priority": "P1",
+   "title": "修改患者档案仅传 id 缺必填应逐字段提示",
+   "trace": "R-PATL-01",
+   "actual": "POST /basePatientInfo/save {\"id\": \"109\"} → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」"
+  },
+  {
+   "module": "患者列表",
+   "id": "TC-PATL-011",
+   "priority": "P0",
+   "title": "删除存在随访记录的患者应被禁止",
+   "trace": "AC-PATL-06/R-PATL-08",
+   "actual": "POST /basePatientInfo/remove/111  → HTTP 200, success=True, code=SUCCESS, message=「删除成功！」，total=0；随访发布=True 患者档案id=111"
+  },
+  {
+   "module": "患者列表",
+   "id": "TC-PATL-013",
+   "priority": "P2",
+   "title": "删除不存在患者返回失败提示",
+   "trace": "F-PATL-05",
+   "actual": "POST /basePatientInfo/remove/999999  → HTTP 200, success=False, code=fail, message=「删除失败！」，total=0"
+  },
+  {
+   "module": "患者列表",
+   "id": "TC-PATL-015",
+   "priority": "P2",
+   "title": "患者列表 pageSize=-1 应拒绝",
+   "trace": "F-PATL-01",
+   "actual": "POST /basePatientInfo/page {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=2，返回2条"
+  },
+  {
+   "module": "患者列表",
+   "id": "TC-PATL-016",
+   "priority": "P2",
+   "title": "患者姓名查询 % 应按字面匹配返回 0 条",
+   "trace": "F-PATL-01",
+   "actual": "POST /basePatientInfo/page {\"currentPage\": 1, \"pageSize\": 50, \"patientName\": \"%\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=2，返回2条"
+  },
+  {
+   "module": "患者列表",
+   "id": "TC-PATL-017",
+   "priority": "P0",
+   "title": "护士访问患者列表仅返回负责/绑定患者",
+   "trace": "R-PATL-09/AC-PATL-05",
+   "actual": "POST /basePatientInfo/page {\"currentPage\": 1, \"pageSize\": 50} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=3，返回3条；返回id=['109', '110', '113']"
+  },
+  {
+   "module": "患者列表",
+   "id": "TC-PATL-018",
+   "priority": "P1",
+   "title": "患者详情手机号应按角色脱敏展示",
+   "trace": "R-PATL-10",
+   "actual": "GET /basePatientInfo/detail/207  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0；返回手机号=13800139002"
+  },
+  {
+   "module": "参数配置",
+   "id": "TC-PARAM-005",
+   "priority": "P1",
+   "title": "问卷名称查询 % 应按字面匹配返回 0 条",
+   "trace": "R-PARAM-06",
+   "actual": "POST /recordTemplate/queryTemplate {\"currentPage\": 1, \"pageSize\": 50, \"title\": \"%\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=8，返回8条"
+  },
+  {
+   "module": "参数配置",
+   "id": "TC-PARAM-006",
+   "priority": "P2",
+   "title": "问卷名称查询 trim 首尾空格后匹配",
+   "trace": "R-PARAM-06",
+   "actual": "POST /recordTemplate/queryTemplate {\"currentPage\": 1, \"pageSize\": 20, \"title\": \" 量表 \"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0；无空格 total=5"
+  },
+  {
+   "module": "参数配置",
+   "id": "TC-PARAM-008",
+   "priority": "P0",
+   "title": "基线 7 条问卷逐个查看详情均应成功",
+   "trace": "F-PARAM-03/F-PARAM-01",
+   "actual": "逐个查询基线问卷详情：共 7 条，成功 3 条，失败 4 条；失败明细：1771866699482660864(数据同步异常)、1810250708025475072(数据同步异常)、1905085146785251328(数据同步异常)、1905137081819201536(数据同步异常)"
+  },
+  {
+   "module": "参数配置",
+   "id": "TC-PARAM-012",
+   "priority": "P1",
+   "title": "问卷名称重复应阻止并提示已存在",
+   "trace": "R-PARAM-01",
+   "actual": "POST /recordTemplate/addTemplate {\"title\": \"ZZTEST29基础问卷\", \"desc\": \"ZZTEST29描述\", \"type\": \"003002\", \"nurseId\": 1, \"problemList\": [{\"id\": \"2137724513675247616\", \"seat\": 1, \"score\": 10}]… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0"
+  },
+  {
+   "module": "参数配置",
+   "id": "TC-PARAM-013",
+   "priority": "P2",
+   "title": "问卷类型非法值 999 应拒绝",
+   "trace": "R-PARAM-02",
+   "actual": "POST /recordTemplate/addTemplate {\"title\": \"ZZTEST29非法类型问卷\", \"desc\": \"ZZTEST29描述\", \"type\": \"999\", \"nurseId\": 1, \"problemList\": [{\"id\": \"2137724513675247616\", \"seat\": 1, \"score\": 10}]} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0"
+  },
+  {
+   "module": "参数配置",
+   "id": "TC-PARAM-014",
+   "priority": "P2",
+   "title": "问卷描述超过 500 字符应拒绝",
+   "trace": "R-PARAM-03",
+   "actual": "POST /recordTemplate/addTemplate {\"title\": \"ZZTEST29超长描述问卷\", \"desc\": \"描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描… → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」"
+  },
+  {
+   "module": "参数配置",
+   "id": "TC-PARAM-015",
+   "priority": "P1",
+   "title": "题目分值 101 超出 0-100 应拒绝",
+   "trace": "AC-PARAM-03/R-PARAM-05",
+   "actual": "POST /recordTemplate/addTemplate {\"title\": \"ZZTEST29分值越界101\", \"desc\": \"ZZTEST29描述\", \"type\": \"003002\", \"nurseId\": 1, \"problemList\": [{\"id\": \"2137724513675247616\", \"seat\": 1, \"score\": 1… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0"
+  },
+  {
+   "module": "参数配置",
+   "id": "TC-PARAM-016",
+   "priority": "P1",
+   "title": "题目分值 -5 应拒绝",
+   "trace": "AC-PARAM-03/R-PARAM-05",
+   "actual": "POST /recordTemplate/addTemplate {\"title\": \"ZZTEST29分值负数\", \"desc\": \"ZZTEST29描述\", \"type\": \"003002\", \"nurseId\": 1, \"problemList\": [{\"id\": \"2137724513675247616\", \"seat\": 1, \"score\": -5}]… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0"
+  },
+  {
+   "module": "参数配置",
+   "id": "TC-PARAM-020",
+   "priority": "P0",
+   "title": "删除问卷后其关联的题目仍应存在",
+   "trace": "R-PARAM-05/AC-PARAM-06",
+   "actual": "删除问卷后查询题目 2137724513675247616 → HTTP 200, success=False, code=BUSINESS_ERROR, message=「该问题不存在」"
+  },
+  {
+   "module": "参数配置",
+   "id": "TC-PARAM-021",
+   "priority": "P0",
+   "title": "被随访记录引用的问卷删除应被禁止",
+   "trace": "R-PARAM-08/AC-QUES-05",
+   "actual": "DELETE /recordTemplate/deleteTemplate/2137724687969550336  → HTTP 200, success=True, code=SUCCESS, message=「删除成功」，total=0；发布随访=True 问卷id=2137724687969550336"
+  },
+  {
+   "module": "参数配置",
+   "id": "TC-PARAM-024",
+   "priority": "P2",
+   "title": "问卷列表 pageSize=-1 应拒绝",
+   "trace": "R-PARAM-07",
+   "actual": "POST /recordTemplate/queryTemplate {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回12条"
+  },
+  {
+   "module": "患者基本信息",
+   "id": "TC-PATI-005",
+   "priority": "P1",
+   "title": "不存在患者档案详情应明确提示患者不存在",
+   "trace": "F-PATI-04",
+   "actual": "GET /basePatientInfo/detail/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」"
+  },
+  {
+   "module": "患者基本信息",
+   "id": "TC-PATI-006",
+   "priority": "P1",
+   "title": "新增患者档案必填为空应逐字段提示",
+   "trace": "AC-PATI-03/R-PATI-01",
+   "actual": "POST /basePatientInfo/save {} → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」"
+  },
+  {
+   "module": "患者基本信息",
+   "id": "TC-PATI-007",
+   "priority": "P0",
+   "title": "同一账号重复建档应提示“该患者已建档”并阻止",
+   "trace": "AC-PATI-02/R-PATI-02/R-PATI-03",
+   "actual": "POST /basePatientInfo/save {\"userId\": \"192\", \"sex\": true, \"age\": \"1990-01-01\", \"educationType\": \"01\", \"insuranceType\": \"01\", \"isEducation\": false, \"ethnicGroup\": \"1\", \"address\":… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "患者基本信息",
+   "id": "TC-PATI-008",
+   "priority": "P1",
+   "title": "出生日期晚于当前日期应拒绝保存",
+   "trace": "R-PATI-04/AC-PATI-04",
+   "actual": "POST /basePatientInfo/save {\"userId\": \"193\", \"sex\": true, \"age\": \"2099-01-01\", \"educationType\": \"01\", \"insuranceType\": \"01\", \"isEducation\": false, \"ethnicGroup\": \"1\", \"address\":… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0"
+  },
+  {
+   "module": "患者基本信息",
+   "id": "TC-PATI-010",
+   "priority": "P1",
+   "title": "修改患者档案仅传 id 缺必填应逐字段提示",
+   "trace": "R-PATI-01",
+   "actual": "POST /basePatientInfo/save {\"id\": \"100\"} → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」"
+  },
+  {
+   "module": "患者基本信息",
+   "id": "TC-PATI-011",
+   "priority": "P0",
+   "title": "删除存在随访记录的患者档案应被禁止",
+   "trace": "AC-PATI-05/R-PATI-09",
+   "actual": "POST /basePatientInfo/remove/102  → HTTP 200, success=True, code=SUCCESS, message=「删除成功！」，total=0；随访发布=True 档案id=102"
+  },
+  {
+   "module": "患者基本信息",
+   "id": "TC-PATI-013",
+   "priority": "P2",
+   "title": "删除不存在患者档案返回失败提示",
+   "trace": "F-PATI-05",
+   "actual": "POST /basePatientInfo/remove/999999  → HTTP 200, success=False, code=fail, message=「删除失败！」，total=0"
+  },
+  {
+   "module": "患者基本信息",
+   "id": "TC-PATI-015",
+   "priority": "P2",
+   "title": "患者档案 pageSize=-1 应拒绝",
+   "trace": "F-PATI-01",
+   "actual": "POST /basePatientInfo/page {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=2，返回2条"
+  },
+  {
+   "module": "患者基本信息",
+   "id": "TC-PATI-016",
+   "priority": "P0",
+   "title": "护士仅能查询绑定/负责的患者档案",
+   "trace": "R-PATI-10/AC-PATI-06",
+   "actual": "POST /basePatientInfo/page {\"currentPage\": 1, \"pageSize\": 50} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=3，返回3条；返回记录id=['100', '101', '104']"
+  },
+  {
+   "module": "患者基本信息",
+   "id": "TC-PATI-017",
+   "priority": "P2",
+   "title": "患者姓名查询 % 应按字面匹配返回 0 条",
+   "trace": "F-PATI-01",
+   "actual": "POST /basePatientInfo/page {\"currentPage\": 1, \"pageSize\": 50, \"patientName\": \"%\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=3，返回3条"
+  },
+  {
+   "module": "家属管理",
+   "id": "TC-FAM-003",
+   "priority": "P1",
+   "title": "按不存在家属姓名筛选返回 0 条",
+   "trace": "F-FAM-01",
+   "actual": "POST /baseDependentsInfo/page {\"currentPage\": 1, \"pageSize\": 10, \"name\": \"ZZTEST29不存在家属\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条"
+  },
+  {
+   "module": "家属管理",
+   "id": "TC-FAM-004",
+   "priority": "P0",
+   "title": "管理员按需求（管理员、护士可维护）新增家属应成功",
+   "trace": "F-FAM-02",
+   "actual": "POST /baseDependentsInfo/add {\"name\": \"ZZTEST29家属A\", \"phoneNumber\": \"13800139041\", \"relation\": \"配偶\"} → HTTP 200, success=False, code=BUSINESS_ERROR, message=「你没有权限修改或者新增家属」"
+  },
+  {
+   "module": "家属管理",
+   "id": "TC-FAM-010",
+   "priority": "P2",
+   "title": "与患者关系不在枚举范围内应拒绝",
+   "trace": "R-FAM-05",
+   "actual": "POST /baseDependentsInfo/add {\"name\": \"ZZTEST29家属D\", \"phoneNumber\": \"13800139042\", \"relation\": \"邻居\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0"
+  },
+  {
+   "module": "家属管理",
+   "id": "TC-FAM-014",
+   "priority": "P2",
+   "title": "修改不存在家属应提示家属不存在",
+   "trace": "R-FAM-08",
+   "actual": "POST /baseDependentsInfo/add {\"id\": 999999} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0"
+  },
+  {
+   "module": "家属管理",
+   "id": "TC-FAM-016",
+   "priority": "P1",
+   "title": "不存在家属详情应提示“家属不存在”",
+   "trace": "AC-FAM-05/R-FAM-08",
+   "actual": "GET /baseDependentsInfo/detail/999999  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0"
+  },
+  {
+   "module": "家属管理",
+   "id": "TC-FAM-018",
+   "priority": "P2",
+   "title": "删除不存在家属应提示“家属不存在”",
+   "trace": "R-FAM-08",
+   "actual": "GET /baseDependentsInfo/delete/999999  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0"
+  },
+  {
+   "module": "家属管理",
+   "id": "TC-FAM-020",
+   "priority": "P2",
+   "title": "家属列表 pageSize=-1 应拒绝",
+   "trace": "F-FAM-01",
+   "actual": "POST /baseDependentsInfo/page {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=3，返回3条"
+  },
+  {
+   "module": "调查问卷管理",
+   "id": "TC-QUES-005",
+   "priority": "P1",
+   "title": "问卷名称查询 % 应按字面匹配返回 0 条",
+   "trace": "AC-QUES-06/R-QUES-06",
+   "actual": "POST /recordTemplate/queryTemplate {\"currentPage\": 1, \"pageSize\": 50, \"title\": \"%\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=8，返回8条"
+  },
+  {
+   "module": "调查问卷管理",
+   "id": "TC-QUES-007",
+   "priority": "P0",
+   "title": "基线 7 条问卷逐个查看详情均应成功",
+   "trace": "F-QUES-03",
+   "actual": "基线问卷详情：共 7 条，成功 3 条，失败 4 条；失败：1771866699482660864(数据同步异常)、1810250708025475072(数据同步异常)、1905085146785251328(数据同步异常)、1905137081819201536(数据同步异常)"
+  },
+  {
+   "module": "调查问卷管理",
+   "id": "TC-QUES-011",
+   "priority": "P1",
+   "title": "问卷标题重复应阻止并提示已存在",
+   "trace": "R-QUES-01",
+   "actual": "POST /recordTemplate/addTemplate {\"title\": \"ZZTEST29基础问卷\", \"desc\": \"ZZTEST29描述\", \"type\": \"003002\", \"nurseId\": 1, \"problemList\": [{\"id\": \"2137720362778099712\", \"seat\": 1, \"score\": 10}]… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0"
+  },
+  {
+   "module": "调查问卷管理",
+   "id": "TC-QUES-012",
+   "priority": "P2",
+   "title": "问卷类型非法值 999 应拒绝",
+   "trace": "R-QUES-02",
+   "actual": "POST /recordTemplate/addTemplate {\"title\": \"ZZTEST29非法类型问卷\", \"desc\": \"ZZTEST29描述\", \"type\": \"999\", \"nurseId\": 1, \"problemList\": [{\"id\": \"2137720362778099712\", \"seat\": 1, \"score\": 10}]} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0"
+  },
+  {
+   "module": "调查问卷管理",
+   "id": "TC-QUES-013",
+   "priority": "P2",
+   "title": "问卷描述超过 500 字符应拒绝",
+   "trace": "R-QUES-03",
+   "actual": "POST /recordTemplate/addTemplate {\"title\": \"ZZTEST29超长描述问卷\", \"desc\": \"描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描… → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」"
+  },
+  {
+   "module": "调查问卷管理",
+   "id": "TC-QUES-014",
+   "priority": "P1",
+   "title": "问卷题目分值 101 应拒绝",
+   "trace": "AC-QUES-03/R-QUES-05",
+   "actual": "POST /recordTemplate/addTemplate {\"title\": \"ZZTEST29分值越界101\", \"desc\": \"ZZTEST29描述\", \"type\": \"003002\", \"nurseId\": 1, \"problemList\": [{\"id\": \"2137720362778099712\", \"seat\": 1, \"score\": 1… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0"
+  },
+  {
+   "module": "调查问卷管理",
+   "id": "TC-QUES-015",
+   "priority": "P1",
+   "title": "问卷题目分值 -5 应拒绝",
+   "trace": "AC-QUES-03/R-QUES-05",
+   "actual": "POST /recordTemplate/addTemplate {\"title\": \"ZZTEST29分值负数\", \"desc\": \"ZZTEST29描述\", \"type\": \"003002\", \"nurseId\": 1, \"problemList\": [{\"id\": \"2137720362778099712\", \"seat\": 1, \"score\": -5}]… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0"
+  },
+  {
+   "module": "调查问卷管理",
+   "id": "TC-QUES-019",
+   "priority": "P0",
+   "title": "删除问卷后公共题库题目仍应存在",
+   "trace": "R-QUES-09/AC-QUES-06",
+   "actual": "删除问卷后查询题目 2137720362778099712 → HTTP 200, success=False, code=BUSINESS_ERROR, message=「该问题不存在」"
+  },
+  {
+   "module": "调查问卷管理",
+   "id": "TC-QUES-020",
+   "priority": "P0",
+   "title": "被随访计划引用的问卷删除应被禁止",
+   "trace": "AC-QUES-05/R-QUES-08",
+   "actual": "DELETE /recordTemplate/deleteTemplate/2137720536690720768  → HTTP 200, success=True, code=SUCCESS, message=「删除成功」，total=0；发布随访=True"
+  },
+  {
+   "module": "调查问卷管理",
+   "id": "TC-QUES-023",
+   "priority": "P2",
+   "title": "问卷分页 pageSize=-1 应拒绝",
+   "trace": "R-QUES-07",
+   "actual": "POST /recordTemplate/queryTemplate {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回12条"
+  },
+  {
+   "module": "问卷题目",
+   "id": "TC-PROB-009",
+   "priority": "P1",
+   "title": "单选题仅 1 个选项应拒绝",
+   "trace": "AC-PROB-03/R-PROB-03",
+   "actual": "POST /recordProblem/addProblem {\"description\": \"ZZTEST29单选项不足\", \"questionType\": \"008001\", \"list\": [{\"description\": \"选项A\", \"optionOrder\": 1, \"score\": 1}]} → HTTP 200, success=True, code=SUCCESS, message=「创建成功」，total=0"
+  },
+  {
+   "module": "问卷题目",
+   "id": "TC-PROB-010",
+   "priority": "P1",
+   "title": "单选题 0 个选项应拒绝",
+   "trace": "R-PROB-03",
+   "actual": "POST /recordProblem/addProblem {\"description\": \"ZZTEST29单选题无选项\", \"questionType\": \"008001\", \"list\": []} → HTTP 200, success=True, code=SUCCESS, message=「创建成功」，total=0"
+  },
+  {
+   "module": "问卷题目",
+   "id": "TC-PROB-012",
+   "priority": "P1",
+   "title": "非法题型 999 应拒绝",
+   "trace": "R-PROB-02",
+   "actual": "POST /recordProblem/addProblem {\"description\": \"ZZTEST29非法题型\", \"questionType\": \"999\", \"list\": [{\"description\": \"选项A\", \"optionOrder\": 1, \"score\": 1}, {\"description\": \"选项B\", \"optionOr… → HTTP 200, success=True, code=SUCCESS, message=「创建成功」，total=0"
+  },
+  {
+   "module": "问卷题目",
+   "id": "TC-PROB-017",
+   "priority": "P2",
+   "title": "修改不存在题目应提示当前问题不存在",
+   "trace": "R-PROB-08",
+   "actual": "POST /recordProblem/updateProblem {\"id\": 999999} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」"
+  },
+  {
+   "module": "问卷题目",
+   "id": "TC-PROB-021",
+   "priority": "P2",
+   "title": "题库分页 pageSize=-1 应拒绝",
+   "trace": "R-PROB-07",
+   "actual": "POST /recordProblem/queryBaseProblemByPage {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回96条"
+  },
+  {
+   "module": "录入手术信息",
+   "id": "TC-OPIN-010",
+   "priority": "P1",
+   "title": "患者不存在应提示患者不存在",
+   "trace": "R-OPIN-05",
+   "actual": "POST /medicalInformation/inputMedicalInfo {\"patientId\": 999999, \"operationTime\": \"2026-12-20\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"ostomyType\": \"01\", \"operationName\": \"ZZTEST29手术录入… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0"
+  },
+  {
+   "module": "录入手术信息",
+   "id": "TC-OPIN-014",
+   "priority": "P1",
+   "title": "手术日期晚于当前日期应拒绝",
+   "trace": "R-OPIN-03",
+   "actual": "POST /medicalInformation/inputMedicalInfo {\"patientId\": \"197\", \"operationTime\": \"2099-01-01\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"ostomyType\": \"01\", \"operationName\": \"ZZTEST29手术录入\"… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0"
+  },
+  {
+   "module": "手术信息管理",
+   "id": "TC-OPM-007",
+   "priority": "P1",
+   "title": "修改不存在手术信息应提示手术信息不存在",
+   "trace": "R-OPM-07",
+   "actual": "POST /medicalInformation/updateMedicalInfo {\"id\": 999999, \"operationName\": \"ZZTEST29基础手术改\", \"attendingDoctor\": \"ZZTEST医生\", \"operationTime\": \"2026-12-20 00:00:00\", \"intoTime\": \"2026-12-18 00:00:… → HTTP 200, success=False, code=BUSINESS_ERROR, message=「手术信息获取错误」"
+  },
+  {
+   "module": "手术信息管理",
+   "id": "TC-OPM-008",
+   "priority": "P1",
+   "title": "入出院日期倒置（入院晚于出院）应拒绝",
+   "trace": "R-OPM-03",
+   "actual": "POST /medicalInformation/updateMedicalInfo {\"id\": 14, \"operationName\": \"ZZTEST29基础手术改\", \"attendingDoctor\": \"ZZTEST医生\", \"operationTime\": \"2026-12-20 00:00:00\", \"intoTime\": \"2026-12-27 00:00:00\",… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0"
+  },
+  {
+   "module": "手术信息管理",
+   "id": "TC-OPM-009",
+   "priority": "P1",
+   "title": "手术时间晚于当前时间应拒绝",
+   "trace": "R-OPM-03",
+   "actual": "POST /medicalInformation/updateMedicalInfo {\"id\": 14, \"operationName\": \"ZZTEST29基础手术改\", \"attendingDoctor\": \"ZZTEST医生\", \"operationTime\": \"2099-01-01 00:00:00\", \"intoTime\": \"2026-12-18 00:00:00\",… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0"
+  },
+  {
+   "module": "随访记录",
+   "id": "TC-FOL-011",
+   "priority": "P1",
+   "title": "同一患者同一问卷同一时段重复发布应幂等/拒绝",
+   "trace": "R-FOL-04",
+   "actual": "重复提交 → HTTP 200, success=True, code=SUCCESS, message=「发布成功」，total=0；重复前记录数=1，重复后记录数=2"
+  },
+  {
+   "module": "随访记录",
+   "id": "TC-FOL-016",
+   "priority": "P2",
+   "title": "随访列表 pageSize=-1 应拒绝",
+   "trace": "R-FOL-07",
+   "actual": "POST /recordFollowUp/queryBasicRecordByPage {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回4条"
+  },
+  {
+   "module": "随访记录",
+   "id": "TC-FOL-019",
+   "priority": "P2",
+   "title": "查询不存在患者的随访信息应明确提示",
+   "trace": "F-FOL-01/F-FOL-03",
+   "actual": "POST /recordFollowUp/queryFollowUpPatient/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」"
+  },
+  {
+   "module": "宣教知识管理",
+   "id": "TC-KNO-003",
+   "priority": "P1",
+   "title": "标题查询 % 应按字面匹配返回 0 条",
+   "trace": "AC-KNO-06/R-KNO-09",
+   "actual": "POST /knowledgePush/queryByPage {\"currentPage\": 1, \"pageSize\": 20, \"title\": \"%\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=4，返回4条"
+  },
+  {
+   "module": "宣教知识管理",
+   "id": "TC-KNO-007",
+   "priority": "P1",
+   "title": "新增知识缺少封面应拒绝",
+   "trace": "R-KNO-03",
+   "actual": "POST /knowledgePush/addKnowledge {\"title\": \"ZZTEST29无封面知识\", \"reading\": 0, \"attention\": 0, \"content\": \"<p>无封面</p>\"} → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0"
+  },
+  {
+   "module": "宣教知识管理",
+   "id": "TC-KNO-009",
+   "priority": "P2",
+   "title": "标题超过 100 字符应拒绝",
+   "trace": "R-KNO-02",
+   "actual": "POST /knowledgePush/addKnowledge {\"title\": \"ZZTEST29长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长\", \"fileurl\": \"upload… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0"
+  },
+  {
+   "module": "宣教知识管理",
+   "id": "TC-KNO-010",
+   "priority": "P1",
+   "title": "阅读量为负数应拒绝",
+   "trace": "R-KNO-04",
+   "actual": "POST /knowledgePush/addKnowledge {\"title\": \"ZZTEST29负阅读量\", \"fileurl\": \"upload/zztest.png\", \"reading\": -1, \"attention\": 0, \"content\": \"<p>x</p>\"} → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0"
+  },
+  {
+   "module": "宣教知识管理",
+   "id": "TC-KNO-011",
+   "priority": "P2",
+   "title": "关注度为负数应拒绝",
+   "trace": "R-KNO-04",
+   "actual": "POST /knowledgePush/addKnowledge {\"title\": \"ZZTEST29负关注度\", \"fileurl\": \"upload/zztest.png\", \"reading\": 0, \"attention\": -1, \"content\": \"<p>x</p>\"} → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0"
+  },
+  {
+   "module": "宣教知识管理",
+   "id": "TC-KNO-014",
+   "priority": "P1",
+   "title": "已审核通过记录再次审核应拒绝",
+   "trace": "AC-KNO-05/R-KNO-05",
+   "actual": "PUT /knowledgePush/updateKnowledgeStatus {\"id\": 20, \"status\": \"000002\"} → HTTP 200, success=True, code=SUCCESS, message=「状态修改成功」，total=0"
+  },
+  {
+   "module": "宣教知识管理",
+   "id": "TC-KNO-015",
+   "priority": "P2",
+   "title": "审核状态非法值 000009 应拒绝",
+   "trace": "R-KNO-05",
+   "actual": "PUT /knowledgePush/updateKnowledgeStatus {\"id\": 20, \"status\": \"000009\"} → HTTP 200, success=True, code=SUCCESS, message=「状态修改成功」，total=0"
+  },
+  {
+   "module": "宣教知识管理",
+   "id": "TC-KNO-020",
+   "priority": "P2",
+   "title": "删除不存在知识应返回失败提示",
+   "trace": "R-KNO-08",
+   "actual": "DELETE /knowledgePush/deleteKnowledgeById/999999  → HTTP 200, success=True, code=SUCCESS, message=「删除成功」，total=0"
+  },
+  {
+   "module": "宣教知识管理",
+   "id": "TC-KNO-021",
+   "priority": "P2",
+   "title": "知识列表 pageSize=-1 应拒绝",
+   "trace": "R-KNO-10",
+   "actual": "POST /knowledgePush/queryByPage {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回8条"
+  },
+  {
+   "module": "公益活动发布",
+   "id": "TC-ACT-003",
+   "priority": "P1",
+   "title": "活动标题查询 % 应按字面匹配返回 0 条",
+   "trace": "R-ACT-11",
+   "actual": "POST /activeInfo/queryByPage {\"currentPage\": 1, \"pageSize\": 20, \"title\": \"%\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条"
+  },
+  {
+   "module": "公益活动发布",
+   "id": "TC-ACT-004",
+   "priority": "P1",
+   "title": "按时间范围 2024-07-01 至 2024-07-31 查询返回基线活动 1 条",
+   "trace": "AC-ACT-04/R-ACT-09",
+   "actual": "POST /activeInfo/queryByPage {\"currentPage\": 1, \"pageSize\": 20, \"beginTime\": \"2024-07-01 00:00:00\", \"endTime\": \"2024-07-31 23:59:59\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0"
+  },
+  {
+   "module": "公益活动发布",
+   "id": "TC-ACT-007",
+   "priority": "P1",
+   "title": "活动结束日期早于开始日期应拒绝",
+   "trace": "AC-ACT-03/R-ACT-02",
+   "actual": "POST /activeInfo/addActive {\"title\": \"ZZTEST29活动倒置\", \"fileurl\": \"upload/zztest.png\", \"hospitalId\": 1, \"beginTime\": \"2026-12-30 00:00:00\", \"endTime\": \"2026-12-29 00:00:00\", \"pers… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0"
+  },
+  {
+   "module": "公益活动发布",
+   "id": "TC-ACT-008",
+   "priority": "P1",
+   "title": "活动参与人数为 0 应拒绝",
+   "trace": "R-ACT-04",
+   "actual": "POST /activeInfo/addActive {\"title\": \"ZZTEST29活动人数0\", \"fileurl\": \"upload/zztest.png\", \"hospitalId\": 1, \"beginTime\": \"2026-12-30 00:00:00\", \"endTime\": \"2027-01-05 00:00:00\", \"per… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0"
+  },
+  {
+   "module": "公益活动发布",
+   "id": "TC-ACT-009",
+   "priority": "P2",
+   "title": "活动参与人数为负数应拒绝",
+   "trace": "R-ACT-04",
+   "actual": "POST /activeInfo/addActive {\"title\": \"ZZTEST29活动人数负\", \"fileurl\": \"upload/zztest.png\", \"hospitalId\": 1, \"beginTime\": \"2026-12-30 00:00:00\", \"endTime\": \"2027-01-05 00:00:00\", \"per… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0"
+  },
+  {
+   "module": "公益活动发布",
+   "id": "TC-ACT-010",
+   "priority": "P2",
+   "title": "活动标题超过 100 字符应拒绝",
+   "trace": "R-ACT-07",
+   "actual": "POST /activeInfo/addActive {\"title\": \"ZZTEST29长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长\", \"fileurl\": \"upload… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0"
+  },
+  {
+   "module": "公益活动发布",
+   "id": "TC-ACT-011",
+   "priority": "P2",
+   "title": "活动所属医院不存在应拒绝",
+   "trace": "R-ACT-05",
+   "actual": "POST /activeInfo/addActive {\"title\": \"ZZTEST29活动医院不存在\", \"fileurl\": \"upload/zztest.png\", \"hospitalId\": 999999, \"beginTime\": \"2026-12-30 00:00:00\", \"endTime\": \"2027-01-05 00:00:00… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0"
+  },
+  {
+   "module": "公益活动发布",
+   "id": "TC-ACT-013",
+   "priority": "P1",
+   "title": "不存在活动详情应提示活动不存在",
+   "trace": "AC-ACT-06/R-ACT-10",
+   "actual": "GET /activeInfo/selectKnowledgeById/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」"
+  },
+  {
+   "module": "公益活动发布",
+   "id": "TC-ACT-015",
+   "priority": "P1",
+   "title": "已审核通过活动再次审核应拒绝",
+   "trace": "R-ACT-08",
+   "actual": "PUT /activeInfo/updateKnowledgeStatus {\"id\": 17, \"status\": \"000002\"} → HTTP 200, success=True, code=SUCCESS, message=「状态修改成功」，total=0"
+  },
+  {
+   "module": "公益活动发布",
+   "id": "TC-ACT-016",
+   "priority": "P2",
+   "title": "活动审核状态非法值 000009 应拒绝",
+   "trace": "R-ACT-08",
+   "actual": "PUT /activeInfo/updateKnowledgeStatus {\"id\": 17, \"status\": \"000009\"} → HTTP 200, success=True, code=SUCCESS, message=「状态修改成功」，total=0"
+  },
+  {
+   "module": "公益活动发布",
+   "id": "TC-ACT-018",
+   "priority": "P2",
+   "title": "更新活动阅读量接口调用成功",
+   "trace": "F-ACT-07",
+   "actual": "POST /activeInfo/updateReadingVolume/17  → HTTP 404, success=False, code=, message=「」"
+  },
+  {
+   "module": "公益活动发布",
+   "id": "TC-ACT-021",
+   "priority": "P2",
+   "title": "活动列表 pageSize=-1 应拒绝",
+   "trace": "R-ACT-11",
+   "actual": "POST /activeInfo/queryByPage {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回5条"
+  },
+  {
+   "module": "人工咨询",
+   "id": "TC-CHAT-002",
+   "priority": "P1",
+   "title": "留言列表空请求体应提示当前页/分页不能为空",
+   "trace": "AC-CHAT-02/R-CHAT-01",
+   "actual": "POST /chatConsultationRecord/getNurseHistoryChat {} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」"
+  },
+  {
+   "module": "人工咨询",
+   "id": "TC-CHAT-003",
+   "priority": "P2",
+   "title": "留言列表 pageSize=-1 应拒绝",
+   "trace": "R-CHAT-01",
+   "actual": "POST /chatConsultationRecord/getNurseHistoryChat {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回1条"
+  },
+  {
+   "module": "人工咨询",
+   "id": "TC-CHAT-005",
+   "priority": "P1",
+   "title": "queryChatByNurse 缺 patientId 应提示参数缺失",
+   "trace": "AC-CHAT-03/R-CHAT-02",
+   "actual": "POST /chatConsultationRecord/queryChatByNurse {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条"
+  },
+  {
+   "module": "人工咨询",
+   "id": "TC-CHAT-006",
+   "priority": "P2",
+   "title": "查询不存在患者的聊天应返回空列表或患者不存在提示",
+   "trace": "R-CHAT-02",
+   "actual": "POST /chatConsultationRecord/queryChatByNurse {\"currentPage\": 1, \"pageSize\": 10, \"patientId\": 999999} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条"
+  },
+  {
+   "module": "人工咨询",
+   "id": "TC-CHAT-012",
+   "priority": "P1",
+   "title": "回复内容为空应拒绝",
+   "trace": "R-CHAT-03",
+   "actual": "POST /chatConsultationRecord/insertChatInfo {\"id\": 26, \"content\": \"\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0"
+  },
+  {
+   "module": "人工咨询",
+   "id": "TC-CHAT-013",
+   "priority": "P1",
+   "title": "无会话上下文写入留言应返回明确参数提示",
+   "trace": "AC-CHAT-06/F-CHAT-06",
+   "actual": "POST /chatConsultationRecord/insertChatInfo {\"content\": \"ZZTEST29无上下文\"} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」"
+  },
+  {
+   "module": "人工咨询",
+   "id": "TC-CHAT-014",
+   "priority": "P1",
+   "title": "护士获取护士信息接口调用成功",
+   "trace": "F-CHAT-07",
+   "actual": "POST /chatConsultationRecord/getNurseInfo {} → HTTP 200, success=False, code=BUSINESS_ERROR, message=「您没有访问权限」"
+  }
+ ],
+ "detailReport": "测试执行结果-249970721-龙艺云.html"
+}

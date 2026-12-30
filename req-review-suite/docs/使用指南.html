@@ -115,7 +115,7 @@
   <tr><th style="width:22%">需要</th><th style="width:34%">版本</th><th>检查命令（在 PowerShell 里执行）</th></tr>
   <tr><td>Python</td><td>3.8 及以上，只用标准库</td><td><code>python --version</code></td></tr>
   <tr><td>JDK</td><td>11 及以上（只用于重新构建插件；直接用现成 jar 可不装）</td><td><code>javac -version</code></td></tr>
-  <tr><td>PyCharm</td><td>2021.2.x（插件按 since-build 212 编译）</td><td>直接打开 IDE</td></tr>
+  <tr><td>PyCharm</td><td>2021.2 及以上均可（插件 since-build 212、until-build 999.*，新版 263.* 也能装）</td><td>直接打开 IDE</td></tr>
 </table>
 <div class="note">
 打开终端后，先进入套件目录（路径都相对仓库根目录 <code>test-case-pj</code>），后面命令都从<strong>这个目录</strong>执行：
@@ -677,7 +677,7 @@ start "" "docs\需求评审到用例执行.html"</code></pre>
   <tr><td>构建插件报「找不到 javac」</td><td>设置环境变量 <code>JDK_HOME</code> 指向 JDK 安装目录</td></tr>
   <tr><td>构建插件报「找不到 PyCharm lib」</td><td>设置 <code>PYCHARM_LIB</code> 指向 PyCharm 安装目录的 <code>lib</code></td></tr>
   <tr><td>插件 jar 要不要解压</td><td>不要解压。直接 <code>Install Plugin from Disk…</code> 选 <code>pycharm-testcase-runner.jar</code>；解压后反而装不上</td></tr>
-  <tr><td>插件装不上 / 提示不兼容</td><td>插件按 PyCharm 2021.2.x（since-build 212）编译；其他版本改 <code>plugin.xml</code> 的 <code>until-build</code> 后重编</td></tr>
+  <tr><td>插件装不上 / 提示不兼容</td><td>请使用 1.1.1 版 jar（<code>plugin.xml</code> 中 <code>since-build="212" until-build="999.*"</code>，兼容 2021.2 到 263.* 及以后所有版本）；先在插件列表卸载旧版，再 <code>Install Plugin from Disk…</code> 选新版 jar 重启</td></tr>
   <tr><td>工具窗口里不能标记</td><td>打开的是 <code>.testcases.md</code> 且同目录没有同名 <code>.testcases.json</code>（只读兜底）；重新生成用例或改开 <code>.testcases.json</code></td></tr>
   <tr><td>提交禅道失败</td><td>先点「测试连接」：401 查账号密码，404 查地址与产品ID，超时查网络/防火墙</td></tr>
 </table>

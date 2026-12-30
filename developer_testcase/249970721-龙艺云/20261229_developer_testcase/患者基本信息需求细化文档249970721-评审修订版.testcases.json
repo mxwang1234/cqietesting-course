@@ -1,0 +1,540 @@
+{
+  "meta": {
+    "project": "患者术后随访管理系统（造口患者术后回访应用系统）",
+    "module": "患者基本信息",
+    "source": "患者基本信息需求细化文档249970721-评审修订版.md",
+    "generatedAt": "2026-12-29",
+    "generator": "testcase-generation",
+    "count": 17,
+    "testset": "20261229",
+    "executionMethod": "接口层实测（网页后端同一套接口）"
+  },
+  "cases": [
+    {
+      "id": "TC-PATI-001",
+      "title": "患者档案列表查询成功",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /basePatientInfo/page，入参 {\"currentPage\": 1, \"pageSize\": 10}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且 total≥1"
+      ],
+      "trace": "F-PATI-01",
+      "status": "通过",
+      "actual": "POST /basePatientInfo/page {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:18:07",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "128f5a3596754ec66df8c8c5541c299b"
+    },
+    {
+      "id": "TC-PATI-002",
+      "title": "按病患姓名筛选档案返回匹配记录",
+      "module": "患者基本信息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /basePatientInfo/page，入参 {\"currentPage\": 1, \"pageSize\": 10, \"patientName\": \"zztest29_pat\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "筛选结果包含测试患者"
+      ],
+      "trace": "F-PATI-01",
+      "status": "通过",
+      "actual": "POST /basePatientInfo/page {\"currentPage\": 1, \"pageSize\": 10, \"patientName\": \"zztest29_pat\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:18:09",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "ea6d0e7555b13747402c7db4124823e7"
+    },
+    {
+      "id": "TC-PATI-003",
+      "title": "按不存在病患姓名筛选返回 0 条",
+      "module": "患者基本信息",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /basePatientInfo/page，入参 {\"currentPage\": 1, \"pageSize\": 10, \"patientName\": \"ZZTEST29无此患者\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且结果为空"
+      ],
+      "trace": "F-PATI-01",
+      "status": "通过",
+      "actual": "POST /basePatientInfo/page {\"currentPage\": 1, \"pageSize\": 10, \"patientName\": \"ZZTEST29无此患者\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:18:11",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "a044c9dfb08d04240444e4d0d66fed70"
+    },
+    {
+      "id": "TC-PATI-004",
+      "title": "查看患者档案详情返回账号/手机号/医院等字段",
+      "module": "患者基本信息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 GET /basePatientInfo/detail/192，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "返回 userId、手机号、就医医院等字段且与建档一致"
+      ],
+      "trace": "F-PATI-04",
+      "status": "通过",
+      "actual": "GET /basePatientInfo/detail/192  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:18:13",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "c2a0882181072c80a1fc25a1a9dc5a11"
+    },
+    {
+      "id": "TC-PATI-005",
+      "title": "不存在患者档案详情应明确提示患者不存在",
+      "module": "患者基本信息",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 GET /basePatientInfo/detail/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示患者不存在"
+      ],
+      "trace": "F-PATI-04",
+      "status": "未通过",
+      "actual": "GET /basePatientInfo/detail/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:18:15",
+      "bugId": "65",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "c7044669ba6405f89919e9a8d095b898"
+    },
+    {
+      "id": "TC-PATI-006",
+      "title": "新增患者档案必填为空应逐字段提示",
+      "module": "患者基本信息",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /basePatientInfo/save，入参 {}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并逐字段提示必填项"
+      ],
+      "trace": "AC-PATI-03/R-PATI-01",
+      "status": "未通过",
+      "actual": "POST /basePatientInfo/save {} → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:18:17",
+      "bugId": "66",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "f1f45dd82ef7dc950438dd6821bcb295"
+    },
+    {
+      "id": "TC-PATI-007",
+      "title": "同一账号重复建档应提示“该患者已建档”并阻止",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /basePatientInfo/save，入参 {\"userId\": \"192\", \"sex\": true, \"age\": \"1990-01-01\", \"educationType\": \"01\", \"insuranceType\": \"01\", \"i…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示该患者已建档"
+      ],
+      "trace": "AC-PATI-02/R-PATI-02/R-PATI-03",
+      "status": "未通过",
+      "actual": "POST /basePatientInfo/save {\"userId\": \"192\", \"sex\": true, \"age\": \"1990-01-01\", \"educationType\": \"01\", \"insuranceType\": \"01\", \"isEducation\": false, \"ethnicGroup\": \"1\", \"address\":… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:18:19",
+      "bugId": "67",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "d6e6efbb9e7c1b1e90b3eddeb075084e"
+    },
+    {
+      "id": "TC-PATI-008",
+      "title": "出生日期晚于当前日期应拒绝保存",
+      "module": "患者基本信息",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /basePatientInfo/save，入参 {\"userId\": \"193\", \"sex\": true, \"age\": \"2099-01-01\", \"educationType\": \"01\", \"insuranceType\": \"01\", \"i…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示出生日期不得晚于当前日期"
+      ],
+      "trace": "R-PATI-04/AC-PATI-04",
+      "status": "未通过",
+      "actual": "POST /basePatientInfo/save {\"userId\": \"193\", \"sex\": true, \"age\": \"2099-01-01\", \"educationType\": \"01\", \"insuranceType\": \"01\", \"isEducation\": false, \"ethnicGroup\": \"1\", \"address\":… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:18:29",
+      "bugId": "68",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "5b530810cf44856f4c4b8fefc6be1982"
+    },
+    {
+      "id": "TC-PATI-009",
+      "title": "修改患者档案地址/医保类型成功并回显",
+      "module": "患者基本信息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /basePatientInfo/save，入参 {\"userId\": \"192\", \"sex\": true, \"age\": \"1992-02-02\", \"educationType\": \"01\", \"insuranceType\": \"02\", \"i…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功且详情显示新地址"
+      ],
+      "trace": "F-PATI-03",
+      "status": "通过",
+      "actual": "POST /basePatientInfo/save {\"userId\": \"192\", \"sex\": true, \"age\": \"1992-02-02\", \"educationType\": \"01\", \"insuranceType\": \"02\", \"isEducation\": false, \"ethnicGroup\": \"1\", \"address\":… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:18:34",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "35fca32e28bcc9941a124e98b65d4b39"
+    },
+    {
+      "id": "TC-PATI-010",
+      "title": "修改患者档案仅传 id 缺必填应逐字段提示",
+      "module": "患者基本信息",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /basePatientInfo/save，入参 {\"id\": \"100\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示必填字段"
+      ],
+      "trace": "R-PATI-01",
+      "status": "未通过",
+      "actual": "POST /basePatientInfo/save {\"id\": \"100\"} → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:18:36",
+      "bugId": "69",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "1e56ee3c0edd47e41d57e08b0e154583"
+    },
+    {
+      "id": "TC-PATI-011",
+      "title": "删除存在随访记录的患者档案应被禁止",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /basePatientInfo/remove/102，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示存在随访记录/仅允许停用"
+      ],
+      "trace": "AC-PATI-05/R-PATI-09",
+      "status": "未通过",
+      "actual": "POST /basePatientInfo/remove/102  → HTTP 200, success=True, code=SUCCESS, message=「删除成功！」，total=0；随访发布=True 档案id=102",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:18:48",
+      "bugId": "70",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "0512cfaabe6c5438c4c6f336ae7f9206"
+    },
+    {
+      "id": "TC-PATI-012",
+      "title": "删除无关联的临时患者档案成功",
+      "module": "患者基本信息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "临时患者档案 id=103 无随访/手术关联"
+      ],
+      "steps": [
+        "POST /basePatientInfo/remove/{id}",
+        "复查详情不再返回"
+      ],
+      "expected": [
+        "删除成功且详情查不到"
+      ],
+      "trace": "F-PATI-05",
+      "status": "通过",
+      "actual": "POST /basePatientInfo/remove/103 → HTTP 200, success=True, code=SUCCESS, message=「删除成功！」，total=0；复查详情 success=False",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:19:01",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "a90742f6e1fc560c8d5acb000dd5d13e"
+    },
+    {
+      "id": "TC-PATI-013",
+      "title": "删除不存在患者档案返回失败提示",
+      "module": "患者基本信息",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /basePatientInfo/remove/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示患者不存在"
+      ],
+      "trace": "F-PATI-05",
+      "status": "未通过",
+      "actual": "POST /basePatientInfo/remove/999999  → HTTP 200, success=False, code=fail, message=「删除失败！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:19:03",
+      "bugId": "71",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "389d6b01683c543aacb0169444e535c0"
+    },
+    {
+      "id": "TC-PATI-014",
+      "title": "未登录访问患者档案列表被拦截",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "不携带 Authorization 头"
+      ],
+      "steps": [
+        "调用 POST /basePatientInfo/page，入参 {\"currentPage\": 1, \"pageSize\": 10}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且 token 为空/未登录提示"
+      ],
+      "trace": "F-PATI-01",
+      "status": "通过",
+      "actual": "POST /basePatientInfo/page {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=False, code=LOGIN_ERROR, message=「token为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:19:05",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "87f44d64329981b384785947b72008b0"
+    },
+    {
+      "id": "TC-PATI-015",
+      "title": "患者档案 pageSize=-1 应拒绝",
+      "module": "患者基本信息",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /basePatientInfo/page，入参 {\"currentPage\": 1, \"pageSize\": -1}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示分页非法"
+      ],
+      "trace": "F-PATI-01",
+      "status": "未通过",
+      "actual": "POST /basePatientInfo/page {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=2，返回2条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:19:07",
+      "bugId": "72",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "616305695d1b3d12b0f9ab5c9a3697e9"
+    },
+    {
+      "id": "TC-PATI-016",
+      "title": "护士仅能查询绑定/负责的患者档案",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "护士账号已登录，绑定患者 id=192"
+      ],
+      "steps": [
+        "调用 POST /basePatientInfo/page，入参 {\"currentPage\": 1, \"pageSize\": 50}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "返回绑定患者、不含未绑定患者"
+      ],
+      "trace": "R-PATI-10/AC-PATI-06",
+      "status": "未通过",
+      "actual": "POST /basePatientInfo/page {\"currentPage\": 1, \"pageSize\": 50} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=3，返回3条；返回记录id=['100', '101', '104']",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:19:17",
+      "bugId": "73",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "55fd0cc82e67b98914fad1ac1d9d64fb"
+    },
+    {
+      "id": "TC-PATI-017",
+      "title": "患者姓名查询 % 应按字面匹配返回 0 条",
+      "module": "患者基本信息",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /basePatientInfo/page，入参 {\"currentPage\": 1, \"pageSize\": 50, \"patientName\": \"%\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=true 且 total=0"
+      ],
+      "trace": "F-PATI-01",
+      "status": "未通过",
+      "actual": "POST /basePatientInfo/page {\"currentPage\": 1, \"pageSize\": 50, \"patientName\": \"%\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=3，返回3条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:19:19",
+      "bugId": "74",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "2119557637be02db29c0efc53f01364d"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 17 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 17 个 / 标题 17 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值：P0/P1/P2"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值：功能/异常/权限/边界"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "执行前状态均为未执行；本文件已按 2026-12-29 实测回写为通过/未通过"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "覆盖功能点：F-PATI-01, F-PATI-03, F-PATI-04, F-PATI-05"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "覆盖规则/验收：AC-PATI-02, AC-PATI-03, AC-PATI-04, AC-PATI-05, AC-PATI-06, R-PATI-01, R-PATI-02, R-PATI-03, R-PATI-"
+    }
+  ]
+}

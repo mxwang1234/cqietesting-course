@@ -1,0 +1,622 @@
+{
+  "meta": {
+    "project": "患者术后随访管理系统（造口患者术后回访应用系统）",
+    "module": "家属管理",
+    "source": "家属管理需求细化文档249970721-评审修订版.md",
+    "generatedAt": "2026-12-29",
+    "generator": "testcase-generation",
+    "count": 20,
+    "testset": "20261229",
+    "executionMethod": "接口层实测（网页后端同一套接口）"
+  },
+  "cases": [
+    {
+      "id": "TC-FAM-001",
+      "title": "家属列表基线查询成功",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseDependentsInfo/page，入参 {\"currentPage\": 1, \"pageSize\": 10}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功，返回基线家属记录（total≥1）"
+      ],
+      "trace": "F-FAM-01",
+      "status": "通过",
+      "actual": "POST /baseDependentsInfo/page {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:42:39",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "7a36e2f02b4d62b69b3f02e7bc046959"
+    },
+    {
+      "id": "TC-FAM-002",
+      "title": "按家属姓名筛选返回目标记录",
+      "module": "家属管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseDependentsInfo/page，入参 {\"currentPage\": 1, \"pageSize\": 10, \"name\": \"付1\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "筛选结果包含基线家属 id=3"
+      ],
+      "trace": "F-FAM-01",
+      "status": "通过",
+      "actual": "POST /baseDependentsInfo/page {\"currentPage\": 1, \"pageSize\": 10, \"name\": \"付1\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:42:41",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "b936654472a5827406215b4458169ce5"
+    },
+    {
+      "id": "TC-FAM-003",
+      "title": "按不存在家属姓名筛选返回 0 条",
+      "module": "家属管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseDependentsInfo/page，入参 {\"currentPage\": 1, \"pageSize\": 10, \"name\": \"ZZTEST29不存在家属\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且列表为空"
+      ],
+      "trace": "F-FAM-01",
+      "status": "未通过",
+      "actual": "POST /baseDependentsInfo/page {\"currentPage\": 1, \"pageSize\": 10, \"name\": \"ZZTEST29不存在家属\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:42:43",
+      "bugId": "75",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "5152f6a37e33bf0b47696bc14df88797"
+    },
+    {
+      "id": "TC-FAM-004",
+      "title": "管理员按需求（管理员、护士可维护）新增家属应成功",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "管理员账号已登录；需求 F-FAM-02 允许管理员、护士维护家属"
+      ],
+      "steps": [
+        "调用 POST /baseDependentsInfo/add，入参 {\"name\": \"ZZTEST29家属A\", \"phoneNumber\": \"13800139041\", \"relation\": \"配偶\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "管理员调用新增家属接口应成功保存"
+      ],
+      "trace": "F-FAM-02",
+      "status": "未通过",
+      "actual": "POST /baseDependentsInfo/add {\"name\": \"ZZTEST29家属A\", \"phoneNumber\": \"13800139041\", \"relation\": \"配偶\"} → HTTP 200, success=False, code=BUSINESS_ERROR, message=「你没有权限修改或者新增家属」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:42:45",
+      "bugId": "76",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "d57474c80d13e7842b5db162a819d570"
+    },
+    {
+      "id": "TC-FAM-005",
+      "title": "患者为本人新增合法家属成功并可查询",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "患者账号已登录（测试患者 userId=222，openid 登录态）"
+      ],
+      "steps": [
+        "调用 POST /baseDependentsInfo/add，入参 {\"name\": \"ZZTEST29家属A\", \"phoneNumber\": \"13800139041\", \"relation\": \"配偶\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功且按姓名可查到新增家属"
+      ],
+      "trace": "F-FAM-02/AC-FAM-01",
+      "status": "通过",
+      "actual": "POST /baseDependentsInfo/add {\"name\": \"ZZTEST29家属A\", \"phoneNumber\": \"13800139041\", \"relation\": \"配偶\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0；家属 id=1000000",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:42:50",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "93615873940bcb1c810ab212f2b843ed"
+    },
+    {
+      "id": "TC-FAM-006",
+      "title": "按患者名称筛选可查到该患者家属",
+      "module": "家属管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseDependentsInfo/page，入参 {\"currentPage\": 1, \"pageSize\": 20, \"patientName\": \"zztest29_pat\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "结果包含新增家属 id=1000000"
+      ],
+      "trace": "F-FAM-01",
+      "status": "通过",
+      "actual": "POST /baseDependentsInfo/page {\"currentPage\": 1, \"pageSize\": 20, \"patientName\": \"zztest29_pat\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=2，返回2条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:42:52",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "67e430a2631bbfac5fe33bbb711c18a0"
+    },
+    {
+      "id": "TC-FAM-007",
+      "title": "同一患者下家属手机号重复应阻止并提示",
+      "module": "家属管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "患者账号已登录（测试患者 userId=222，openid 登录态）"
+      ],
+      "steps": [
+        "调用 POST /baseDependentsInfo/add，入参 {\"name\": \"ZZTEST29家属B\", \"phoneNumber\": \"13800139041\", \"relation\": \"子女\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示手机号重复/已存在"
+      ],
+      "trace": "R-FAM-02/AC-FAM-02",
+      "status": "通过",
+      "actual": "POST /baseDependentsInfo/add {\"name\": \"ZZTEST29家属B\", \"phoneNumber\": \"13800139041\", \"relation\": \"子女\"} → HTTP 200, success=False, code=BUSINESS_ERROR, message=「手机号重复」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:42:54",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "8483488b40135fb154713411d9560783"
+    },
+    {
+      "id": "TC-FAM-008",
+      "title": "家属手机号非 11 位合法号码应拒绝",
+      "module": "家属管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "患者账号已登录（测试患者 userId=222，openid 登录态）"
+      ],
+      "steps": [
+        "调用 POST /baseDependentsInfo/add，入参 {\"name\": \"ZZTEST29家属C\", \"phoneNumber\": \"12345\", \"relation\": \"子女\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示手机号长度/格式错误"
+      ],
+      "trace": "R-FAM-02",
+      "status": "通过",
+      "actual": "POST /baseDependentsInfo/add {\"name\": \"ZZTEST29家属C\", \"phoneNumber\": \"12345\", \"relation\": \"子女\"} → HTTP 200, success=False, code=INVALID_PARAM, message=「长度需要在11和11之间」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:42:56",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "babc20207186ff76b8996251d7f516ae"
+    },
+    {
+      "id": "TC-FAM-009",
+      "title": "新增家属必填为空应逐字段提示",
+      "module": "家属管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "患者账号已登录（测试患者 userId=222，openid 登录态）"
+      ],
+      "steps": [
+        "调用 POST /baseDependentsInfo/add，入参 {}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示手机号/名称必填"
+      ],
+      "trace": "AC-FAM-03/R-FAM-01",
+      "status": "通过",
+      "actual": "POST /baseDependentsInfo/add {} → HTTP 200, success=False, code=INVALID_PARAM, message=「手机号不能为空,名称不能为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:42:58",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "6cc45df78c671e24f4d82d44f121db86"
+    },
+    {
+      "id": "TC-FAM-010",
+      "title": "与患者关系不在枚举范围内应拒绝",
+      "module": "家属管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "患者账号已登录（测试患者 userId=222，openid 登录态）"
+      ],
+      "steps": [
+        "调用 POST /baseDependentsInfo/add，入参 {\"name\": \"ZZTEST29家属D\", \"phoneNumber\": \"13800139042\", \"relation\": \"邻居\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示关系取值非法"
+      ],
+      "trace": "R-FAM-05",
+      "status": "未通过",
+      "actual": "POST /baseDependentsInfo/add {\"name\": \"ZZTEST29家属D\", \"phoneNumber\": \"13800139042\", \"relation\": \"邻居\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:43:00",
+      "bugId": "77",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "d5d6e8d93b78812cabc8badbeddc816e"
+    },
+    {
+      "id": "TC-FAM-011",
+      "title": "同一患者可新增第二个不同手机号家属",
+      "module": "家属管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "患者账号已登录（测试患者 userId=222，openid 登录态）"
+      ],
+      "steps": [
+        "调用 POST /baseDependentsInfo/add，入参 {\"name\": \"ZZTEST29家属E\", \"phoneNumber\": \"13800139043\", \"relation\": \"子女\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功且可查到第二条家属记录"
+      ],
+      "trace": "F-FAM-03/R-FAM-03/AC-FAM-04",
+      "status": "通过",
+      "actual": "POST /baseDependentsInfo/add {\"name\": \"ZZTEST29家属E\", \"phoneNumber\": \"13800139043\", \"relation\": \"子女\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0；第二条家属 id=1000002",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:43:04",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "76c903c4692bb9f18419f2ccc2582c39"
+    },
+    {
+      "id": "TC-FAM-012",
+      "title": "家属姓名纯空格应拒绝",
+      "module": "家属管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "患者账号已登录（测试患者 userId=222，openid 登录态）"
+      ],
+      "steps": [
+        "调用 POST /baseDependentsInfo/add，入参 {\"name\": \"   \", \"phoneNumber\": \"13800139044\", \"relation\": \"其他\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示姓名不能为空"
+      ],
+      "trace": "R-FAM-05",
+      "status": "通过",
+      "actual": "POST /baseDependentsInfo/add {\"name\": \"   \", \"phoneNumber\": \"13800139044\", \"relation\": \"其他\"} → HTTP 200, success=False, code=INVALID_PARAM, message=「名称不能为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:43:06",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "a399abe867215e94e925a675dbb5071c"
+    },
+    {
+      "id": "TC-FAM-013",
+      "title": "修改家属姓名/手机号/关系成功并回显",
+      "module": "家属管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "患者账号已登录（测试患者 userId=222，openid 登录态）"
+      ],
+      "steps": [
+        "调用 POST /baseDependentsInfo/add，入参 {\"id\": 1000000, \"name\": \"ZZTEST29家属A改\", \"phoneNumber\": \"13800139045\", \"relation\": \"父母\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功且详情显示新姓名"
+      ],
+      "trace": "F-FAM-03",
+      "status": "通过",
+      "actual": "POST /baseDependentsInfo/add {\"id\": 1000000, \"name\": \"ZZTEST29家属A改\", \"phoneNumber\": \"13800139045\", \"relation\": \"父母\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:43:10",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "1e1e70d889befa3c0d3a51089a509f1f"
+    },
+    {
+      "id": "TC-FAM-014",
+      "title": "修改不存在家属应提示家属不存在",
+      "module": "家属管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "患者账号已登录（测试患者 userId=222，openid 登录态）"
+      ],
+      "steps": [
+        "调用 POST /baseDependentsInfo/add，入参 {\"id\": 999999}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示家属不存在"
+      ],
+      "trace": "R-FAM-08",
+      "status": "未通过",
+      "actual": "POST /baseDependentsInfo/add {\"id\": 999999} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:43:12",
+      "bugId": "78",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "50864d85e752326ce4200dee7326bd2c"
+    },
+    {
+      "id": "TC-FAM-015",
+      "title": "查看家属详情返回姓名/手机号/关系/关联患者",
+      "module": "家属管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 GET /baseDependentsInfo/detail/1000000，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "返回家属详情且手机号一致"
+      ],
+      "trace": "F-FAM-04",
+      "status": "通过",
+      "actual": "GET /baseDependentsInfo/detail/1000000  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:43:14",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "5158236f1ae815d6f3e3ec8136d8bd28"
+    },
+    {
+      "id": "TC-FAM-016",
+      "title": "不存在家属详情应提示“家属不存在”",
+      "module": "家属管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员已登录"
+      ],
+      "steps": [
+        "调用 GET /baseDependentsInfo/detail/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示家属不存在，不得返回成功空数据"
+      ],
+      "trace": "AC-FAM-05/R-FAM-08",
+      "status": "未通过",
+      "actual": "GET /baseDependentsInfo/detail/999999  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:43:16",
+      "bugId": "79",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "df23ab15c98a34bd83e70abfafa7b667"
+    },
+    {
+      "id": "TC-FAM-017",
+      "title": "删除临时家属成功并从列表移除",
+      "module": "家属管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "患者账号已登录（测试患者 userId=222，openid 登录态）"
+      ],
+      "steps": [
+        "调用 GET /baseDependentsInfo/delete/1000002，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "删除成功且列表中不再出现该家属"
+      ],
+      "trace": "F-FAM-05",
+      "status": "通过",
+      "actual": "GET /baseDependentsInfo/delete/1000002  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0；删除后列表仍含该id=False",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:43:21",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "0f561aa78af7d3097b7a963cb88cc703"
+    },
+    {
+      "id": "TC-FAM-018",
+      "title": "删除不存在家属应提示“家属不存在”",
+      "module": "家属管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "患者账号已登录（测试患者 userId=222，openid 登录态）"
+      ],
+      "steps": [
+        "调用 GET /baseDependentsInfo/delete/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示家属不存在"
+      ],
+      "trace": "R-FAM-08",
+      "status": "未通过",
+      "actual": "GET /baseDependentsInfo/delete/999999  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:43:23",
+      "bugId": "80",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "297c49ad40a41c884085157b7cac1156"
+    },
+    {
+      "id": "TC-FAM-019",
+      "title": "未登录访问家属列表被拦截",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "不携带 Authorization 头"
+      ],
+      "steps": [
+        "调用 POST /baseDependentsInfo/page，入参 {\"currentPage\": 1, \"pageSize\": 10}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且 token 为空/未登录提示"
+      ],
+      "trace": "F-FAM-01",
+      "status": "通过",
+      "actual": "POST /baseDependentsInfo/page {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=False, code=LOGIN_ERROR, message=「token为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:43:25",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "845fd552e5ddfe5f0bc7f3a97fc9782c"
+    },
+    {
+      "id": "TC-FAM-020",
+      "title": "家属列表 pageSize=-1 应拒绝",
+      "module": "家属管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseDependentsInfo/page，入参 {\"currentPage\": 1, \"pageSize\": -1}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示分页非法"
+      ],
+      "trace": "F-FAM-01",
+      "status": "未通过",
+      "actual": "POST /baseDependentsInfo/page {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=3，返回3条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:43:27",
+      "bugId": "81",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "531181873aba36562a5f5712bf857f3c"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 20 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 20 个 / 标题 20 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值：P0/P1/P2"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值：功能/异常/权限/边界"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "执行前状态均为未执行；本文件已按 2026-12-29 实测回写为通过/未通过"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "覆盖功能点：F-FAM-01, F-FAM-02, F-FAM-03, F-FAM-04, F-FAM-05"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "覆盖规则/验收：AC-FAM-01, AC-FAM-02, AC-FAM-03, AC-FAM-04, AC-FAM-05, R-FAM-01, R-FAM-02, R-FAM-03, R-FAM-05, R-FAM"
+    }
+  ]
+}

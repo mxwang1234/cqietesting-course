@@ -1,0 +1,540 @@
+{
+  "meta": {
+    "project": "患者术后随访管理系统（造口患者术后回访应用系统）",
+    "module": "录入手术信息",
+    "source": "录入手术信息需求细化文档249970721-评审修订版.md",
+    "generatedAt": "2026-12-29",
+    "generator": "testcase-generation",
+    "count": 17,
+    "testset": "20261229",
+    "executionMethod": "接口层实测（网页后端同一套接口）"
+  },
+  "cases": [
+    {
+      "id": "TC-OPIN-001",
+      "title": "护士录入合法手术信息成功",
+      "module": "录入手术信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "护士账号已登录，测试患者 userId=197 存在"
+      ],
+      "steps": [
+        "调用 POST /medicalInformation/inputMedicalInfo，入参 {\"patientId\": \"197\", \"operationTime\": \"2026-12-20\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "录入成功 success=true"
+      ],
+      "trace": "F-OPIN-01/AC-OPIN-01",
+      "status": "通过",
+      "actual": "POST /medicalInformation/inputMedicalInfo {\"patientId\": \"197\", \"operationTime\": \"2026-12-20\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"ostomyType\": \"01\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:32",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "1224da45cf1139ca57fd277fe6d6da09"
+    },
+    {
+      "id": "TC-OPIN-002",
+      "title": "录入成功后按患者查询可回显手术信息",
+      "module": "录入手术信息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "护士账号已登录，患者 197 已录入手术"
+      ],
+      "steps": [
+        "GET /medicalInformation/getOperationInfo/{patientId}",
+        "核对 operationName 与录入一致"
+      ],
+      "expected": [
+        "查询成功并返回刚录入的手术名称"
+      ],
+      "trace": "R-OPIN-08/F-OPIN-02",
+      "status": "通过",
+      "actual": "GET /medicalInformation/getOperationInfo/197 → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0；operationName=ZZTEST29手术录入",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:34",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "73be58071d9160ab8d9d6d0b46ffa833"
+    },
+    {
+      "id": "TC-OPIN-003",
+      "title": "空请求体返回 5 项必填提示",
+      "module": "录入手术信息",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 POST /medicalInformation/inputMedicalInfo，入参 {}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示 患者id/手术时间/手术类型/诊断类型/造口类型 不能为空"
+      ],
+      "trace": "AC-OPIN-02/R-OPIN-01",
+      "status": "通过",
+      "actual": "POST /medicalInformation/inputMedicalInfo {} → HTTP 200, success=False, code=INVALID_PARAM, message=「患者id不能为空,手术时间不能为空,手术类型不能为空,诊断类型不能为空,造口类型不能为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:36",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "2dda39d0368d297013801ac652bc0bb4"
+    },
+    {
+      "id": "TC-OPIN-004",
+      "title": "缺少患者 ID 应返回字段级必填提示",
+      "module": "录入手术信息",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 POST /medicalInformation/inputMedicalInfo，入参 {\"operationTime\": \"2026-12-20\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"ostomyType\": \"01\", \"…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示患者id不能为空"
+      ],
+      "trace": "R-OPIN-01",
+      "status": "通过",
+      "actual": "POST /medicalInformation/inputMedicalInfo {\"operationTime\": \"2026-12-20\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"ostomyType\": \"01\", \"operationName\": \"ZZTEST29手术录入\", \"attendingDoctor\":… → HTTP 200, success=False, code=INVALID_PARAM, message=「患者id不能为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:38",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "f52f1370732469fd660d2bb9c09bd983"
+    },
+    {
+      "id": "TC-OPIN-005",
+      "title": "手术时间带时分秒应返回参数格式错误",
+      "module": "录入手术信息",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 POST /medicalInformation/inputMedicalInfo，入参 {\"patientId\": \"197\", \"operationTime\": \"2026-12-20 10:00:00\", \"operationType\": \"01\", \"diagnosticType\"…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示参数格式错误"
+      ],
+      "trace": "AC-OPIN-03/R-OPIN-02",
+      "status": "通过",
+      "actual": "POST /medicalInformation/inputMedicalInfo {\"patientId\": \"197\", \"operationTime\": \"2026-12-20 10:00:00\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"ostomyType\": \"01\", \"operationName\": \"ZZTE… → HTTP 200, success=False, code=PARAM_FORMAT_ERROR, message=「参数格式错误」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:40",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "d99291bca5321f99d4a07a5ffcaf760c"
+    },
+    {
+      "id": "TC-OPIN-006",
+      "title": "手术时间非日期串应返回参数格式错误",
+      "module": "录入手术信息",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 POST /medicalInformation/inputMedicalInfo，入参 {\"patientId\": \"197\", \"operationTime\": \"abc\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"ostomyT…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示参数格式错误"
+      ],
+      "trace": "R-OPIN-02",
+      "status": "通过",
+      "actual": "POST /medicalInformation/inputMedicalInfo {\"patientId\": \"197\", \"operationTime\": \"abc\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"ostomyType\": \"01\", \"operationName\": \"ZZTEST29手术录入\", \"atte… → HTTP 200, success=False, code=PARAM_FORMAT_ERROR, message=「参数格式错误」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:43",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "d0ba8298f303d8eb8b8f71e8b6e82990"
+    },
+    {
+      "id": "TC-OPIN-007",
+      "title": "手术类型编码 99 不在字典范围应拒绝",
+      "module": "录入手术信息",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 POST /medicalInformation/inputMedicalInfo，入参 {\"patientId\": \"197\", \"operationTime\": \"2026-12-20\", \"operationType\": \"99\", \"diagnosticType\": \"01\", \"…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示取值非法"
+      ],
+      "trace": "AC-OPIN-05/R-OPIN-04",
+      "status": "通过",
+      "actual": "POST /medicalInformation/inputMedicalInfo {\"patientId\": \"197\", \"operationTime\": \"2026-12-20\", \"operationType\": \"99\", \"diagnosticType\": \"01\", \"ostomyType\": \"01\", \"operationName\": \"ZZTEST29手术录入\"… → HTTP 200, success=False, code=BUSINESS_ERROR, message=「传入的手术术式错误」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:45",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "282fafa68b00add96bdeda2416c57ac7"
+    },
+    {
+      "id": "TC-OPIN-008",
+      "title": "诊断类型编码 99 不在字典范围应拒绝",
+      "module": "录入手术信息",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 POST /medicalInformation/inputMedicalInfo，入参 {\"patientId\": \"197\", \"operationTime\": \"2026-12-20\", \"operationType\": \"01\", \"diagnosticType\": \"99\", \"…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示取值非法"
+      ],
+      "trace": "R-OPIN-04",
+      "status": "通过",
+      "actual": "POST /medicalInformation/inputMedicalInfo {\"patientId\": \"197\", \"operationTime\": \"2026-12-20\", \"operationType\": \"01\", \"diagnosticType\": \"99\", \"ostomyType\": \"01\", \"operationName\": \"ZZTEST29手术录入\"… → HTTP 200, success=False, code=BUSINESS_ERROR, message=「传入的诊断类型错误」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:47",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "1dd28d85b7e67d3927a28a3a0c57ac4a"
+    },
+    {
+      "id": "TC-OPIN-009",
+      "title": "造口类型编码 99 不在字典范围应拒绝",
+      "module": "录入手术信息",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 POST /medicalInformation/inputMedicalInfo，入参 {\"patientId\": \"197\", \"operationTime\": \"2026-12-20\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示取值非法"
+      ],
+      "trace": "R-OPIN-04",
+      "status": "通过",
+      "actual": "POST /medicalInformation/inputMedicalInfo {\"patientId\": \"197\", \"operationTime\": \"2026-12-20\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"ostomyType\": \"99\", \"operationName\": \"ZZTEST29手术录入\"… → HTTP 200, success=False, code=BUSINESS_ERROR, message=「传入的造口类型错误」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:49",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "9b84f40a91e5f03c20c8a54b8c69a936"
+    },
+    {
+      "id": "TC-OPIN-010",
+      "title": "患者不存在应提示患者不存在",
+      "module": "录入手术信息",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 POST /medicalInformation/inputMedicalInfo，入参 {\"patientId\": 999999, \"operationTime\": \"2026-12-20\", \"operationType\": \"01\", \"diagnosticType\": \"01\", …",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示患者不存在"
+      ],
+      "trace": "R-OPIN-05",
+      "status": "未通过",
+      "actual": "POST /medicalInformation/inputMedicalInfo {\"patientId\": 999999, \"operationTime\": \"2026-12-20\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"ostomyType\": \"01\", \"operationName\": \"ZZTEST29手术录入… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:51",
+      "bugId": "97",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "d2160cfba6aba0bf32395f6606a514c7"
+    },
+    {
+      "id": "TC-OPIN-011",
+      "title": "管理员无权限录入手术信息应被拒绝",
+      "module": "录入手术信息",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalInformation/inputMedicalInfo，入参 {\"patientId\": \"197\", \"operationTime\": \"2026-12-20\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示您没有权限录入手术信息"
+      ],
+      "trace": "AC-OPIN-04/R-OPIN-06",
+      "status": "通过",
+      "actual": "POST /medicalInformation/inputMedicalInfo {\"patientId\": \"197\", \"operationTime\": \"2026-12-20\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"ostomyType\": \"01\"} → HTTP 200, success=False, code=BUSINESS_ERROR, message=「您没有权限录入手术信息」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:53",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "f5eb93dfbb4451eefa656720a05dfbd6"
+    },
+    {
+      "id": "TC-OPIN-012",
+      "title": "未登录录入手术信息被拒绝",
+      "module": "录入手术信息",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "不携带 Authorization 头"
+      ],
+      "steps": [
+        "调用 POST /medicalInformation/inputMedicalInfo，入参 {\"patientId\": \"197\", \"operationTime\": \"2026-12-20\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示令牌为空/未登录"
+      ],
+      "trace": "AC-OPIN-06/F-OPIN-05",
+      "status": "通过",
+      "actual": "POST /medicalInformation/inputMedicalInfo {\"patientId\": \"197\", \"operationTime\": \"2026-12-20\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"ostomyType\": \"01\"} → HTTP 200, success=False, code=LOGIN_ERROR, message=「token为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:55",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "80790e7f3ec48316ca7af00d7b86a5bb"
+    },
+    {
+      "id": "TC-OPIN-013",
+      "title": "非法令牌录入手术信息被拒绝",
+      "module": "录入手术信息",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "携带非法 token"
+      ],
+      "steps": [
+        "调用 POST /medicalInformation/inputMedicalInfo，入参 {\"patientId\": \"197\", \"operationTime\": \"2026-12-20\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示 token 失效"
+      ],
+      "trace": "F-OPIN-05",
+      "status": "通过",
+      "actual": "POST /medicalInformation/inputMedicalInfo {\"patientId\": \"197\", \"operationTime\": \"2026-12-20\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"ostomyType\": \"01\"} → HTTP 200, success=False, code=LOGIN_ERROR, message=「token失效，请重新登录」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:57",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "b0506f24a74724759da60b9f394cb602"
+    },
+    {
+      "id": "TC-OPIN-014",
+      "title": "手术日期晚于当前日期应拒绝",
+      "module": "录入手术信息",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 POST /medicalInformation/inputMedicalInfo，入参 {\"patientId\": \"197\", \"operationTime\": \"2099-01-01\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示日期不得晚于当前"
+      ],
+      "trace": "R-OPIN-03",
+      "status": "未通过",
+      "actual": "POST /medicalInformation/inputMedicalInfo {\"patientId\": \"197\", \"operationTime\": \"2099-01-01\", \"operationType\": \"01\", \"diagnosticType\": \"01\", \"ostomyType\": \"01\", \"operationName\": \"ZZTEST29手术录入\"… → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:59",
+      "bugId": "98",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "3f9093c236973ee4a34fb9f45259b872"
+    },
+    {
+      "id": "TC-OPIN-015",
+      "title": "查询未录入手术的患者应返回明确未录入提示",
+      "module": "录入手术信息",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 GET /medicalInformation/getOperationInfo/198，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示尚未录入/不存在"
+      ],
+      "trace": "F-OPIN-02/R-OPIN-05",
+      "status": "通过",
+      "actual": "GET /medicalInformation/getOperationInfo/198  → HTTP 200, success=False, code=BUSINESS_ERROR, message=「手术信息尚未录入」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:23:09",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "ec95038d3f57035846d8f5a8b041ee76"
+    },
+    {
+      "id": "TC-OPIN-016",
+      "title": "查询不存在患者手术信息应提示患者不存在",
+      "module": "录入手术信息",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 GET /medicalInformation/getOperationInfo/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示患者不存在"
+      ],
+      "trace": "R-OPIN-05/F-OPIN-02",
+      "status": "通过",
+      "actual": "GET /medicalInformation/getOperationInfo/999999  → HTTP 200, success=False, code=BUSINESS_ERROR, message=「当前患者不存在」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:23:11",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "8f9d51f9a8977ad332ab4df12a2310d5"
+    },
+    {
+      "id": "TC-OPIN-017",
+      "title": "未登录查询手术信息被拒绝",
+      "module": "录入手术信息",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "不携带 Authorization 头"
+      ],
+      "steps": [
+        "调用 GET /medicalInformation/getOperationInfo/197，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示令牌为空/未登录"
+      ],
+      "trace": "F-OPIN-05",
+      "status": "通过",
+      "actual": "GET /medicalInformation/getOperationInfo/197  → HTTP 200, success=False, code=LOGIN_ERROR, message=「token为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:23:13",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "0c30c79e64e49c29dc81d0e41bd1b5a8"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 17 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 17 个 / 标题 17 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值：P0/P1/P2"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值：功能/异常/权限/边界"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "执行前状态均为未执行；本文件已按 2026-12-29 实测回写为通过/未通过"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "覆盖功能点：F-OPIN-01, F-OPIN-02, F-OPIN-05"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "覆盖规则/验收：AC-OPIN-01, AC-OPIN-02, AC-OPIN-03, AC-OPIN-04, AC-OPIN-05, AC-OPIN-06, R-OPIN-01, R-OPIN-02, R-OPIN"
+    }
+  ]
+}

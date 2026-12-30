@@ -1,0 +1,513 @@
+{
+  "meta": {
+    "project": "患者术后随访管理系统（造口患者术后回访应用系统）",
+    "module": "人工咨询",
+    "source": "人工咨询需求细化文档249970721-评审修订版.md",
+    "generatedAt": "2026-12-29",
+    "generator": "testcase-generation",
+    "count": 16,
+    "testset": "20261230",
+    "executionMethod": "接口层实测（网页后端同一套接口）"
+  },
+  "cases": [
+    {
+      "id": "TC-CHAT-001",
+      "title": "护士未回复留言列表查询成功并包含测试留言",
+      "module": "人工咨询",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "护士账号已登录，测试会话 id=26 已写入"
+      ],
+      "steps": [
+        "调用 POST /chatConsultationRecord/getNurseHistoryChat，入参 {\"currentPage\": 1, \"pageSize\": 10}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且返回至少 1 条未回复留言"
+      ],
+      "trace": "F-CHAT-01",
+      "status": "通过",
+      "actual": "POST /chatConsultationRecord/getNurseHistoryChat {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:30",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "f9e43fd9fbb9a626690ca060eaec58c9"
+    },
+    {
+      "id": "TC-CHAT-002",
+      "title": "留言列表空请求体应提示当前页/分页不能为空",
+      "module": "人工咨询",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 POST /chatConsultationRecord/getNurseHistoryChat，入参 {}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示当前页不能为空,分页大小不能为空"
+      ],
+      "trace": "AC-CHAT-02/R-CHAT-01",
+      "status": "未通过",
+      "actual": "POST /chatConsultationRecord/getNurseHistoryChat {} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:32",
+      "bugId": "126",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "aff281516d57b2308b9ffc33c20e36e7"
+    },
+    {
+      "id": "TC-CHAT-003",
+      "title": "留言列表 pageSize=-1 应拒绝",
+      "module": "人工咨询",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 POST /chatConsultationRecord/getNurseHistoryChat，入参 {\"currentPage\": 1, \"pageSize\": -1}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示分页非法"
+      ],
+      "trace": "R-CHAT-01",
+      "status": "未通过",
+      "actual": "POST /chatConsultationRecord/getNurseHistoryChat {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:35",
+      "bugId": "127",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "36b80af5f716510b0292a90f4d3063b8"
+    },
+    {
+      "id": "TC-CHAT-004",
+      "title": "按患者查询指定患者聊天记录成功",
+      "module": "人工咨询",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "护士账号已登录，患者 userId=192"
+      ],
+      "steps": [
+        "调用 POST /chatConsultationRecord/queryChatByNurse，入参 {\"currentPage\": 1, \"pageSize\": 10, \"patientId\": \"192\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且返回该患者会话记录"
+      ],
+      "trace": "F-CHAT-03",
+      "status": "通过",
+      "actual": "POST /chatConsultationRecord/queryChatByNurse {\"currentPage\": 1, \"pageSize\": 10, \"patientId\": \"192\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:37",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "fe4efe44fb2eeffe12d5cb7a9e583b39"
+    },
+    {
+      "id": "TC-CHAT-005",
+      "title": "queryChatByNurse 缺 patientId 应提示参数缺失",
+      "module": "人工咨询",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 POST /chatConsultationRecord/queryChatByNurse，入参 {\"currentPage\": 1, \"pageSize\": 10}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示 patientId 缺失/不能为空"
+      ],
+      "trace": "AC-CHAT-03/R-CHAT-02",
+      "status": "未通过",
+      "actual": "POST /chatConsultationRecord/queryChatByNurse {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:39",
+      "bugId": "128",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "916e180814ddee2a38b87679cc250486"
+    },
+    {
+      "id": "TC-CHAT-006",
+      "title": "查询不存在患者的聊天应返回空列表或患者不存在提示",
+      "module": "人工咨询",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 POST /chatConsultationRecord/queryChatByNurse，入参 {\"currentPage\": 1, \"pageSize\": 10, \"patientId\": 999999}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "返回空列表或明确患者不存在，不得返回其他患者数据"
+      ],
+      "trace": "R-CHAT-02",
+      "status": "未通过",
+      "actual": "POST /chatConsultationRecord/queryChatByNurse {\"currentPage\": 1, \"pageSize\": 10, \"patientId\": 999999} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:41",
+      "bugId": "129",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "2eaab05c78879054007f9ee38ff31091"
+    },
+    {
+      "id": "TC-CHAT-007",
+      "title": "查看单个患者已回复聊天分页查询成功",
+      "module": "人工咨询",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 POST /chatConsultationRecord/queryPatientChat，入参 {\"currentPage\": 1, \"pageSize\": 10, \"patientId\": \"192\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "接口返回成功并返回分页结构"
+      ],
+      "trace": "F-CHAT-02",
+      "status": "通过",
+      "actual": "POST /chatConsultationRecord/queryPatientChat {\"currentPage\": 1, \"pageSize\": 10, \"patientId\": \"192\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:43",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "2bfd7d641c6419a65132bcea15a624d4"
+    },
+    {
+      "id": "TC-CHAT-008",
+      "title": "按留言 id 查看留言详情成功",
+      "module": "人工咨询",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 GET /chatConsultationRecord/queryById/26，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功并返回留言内容"
+      ],
+      "trace": "F-CHAT-05",
+      "status": "通过",
+      "actual": "GET /chatConsultationRecord/queryById/26  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:45",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "7ee900796b54cc85b941c8fb838e372c"
+    },
+    {
+      "id": "TC-CHAT-009",
+      "title": "不存在留言详情应提示留言不存在",
+      "module": "人工咨询",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 GET /chatConsultationRecord/queryById/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示留言不存在"
+      ],
+      "trace": "R-CHAT-05",
+      "status": "通过",
+      "actual": "GET /chatConsultationRecord/queryById/999999  → HTTP 200, success=False, code=BUSINESS_ERROR, message=「留言不存在」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:47",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "201cd380cf65e2c7d59bc5df1352f7ff"
+    },
+    {
+      "id": "TC-CHAT-010",
+      "title": "非数字留言 id 应提示参数类型错误",
+      "module": "人工咨询",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 GET /chatConsultationRecord/queryById/abc，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示参数类型错误"
+      ],
+      "trace": "AC-CHAT-04/R-CHAT-05",
+      "status": "通过",
+      "actual": "GET /chatConsultationRecord/queryById/abc  → HTTP 200, success=False, code=INVALID_PARAM, message=「参数类型错误」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:49",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "66240ced9db175a821c53b3b34387e5a"
+    },
+    {
+      "id": "TC-CHAT-011",
+      "title": "护士回复留言写入成功并可查询到回复内容",
+      "module": "人工咨询",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "护士账号已登录，会话 id=26"
+      ],
+      "steps": [
+        "POST /chatConsultationRecord/insertChatInfo 提交 id 与回复内容",
+        "GET /chatConsultationRecord/queryById/{id} 校验回复已写入"
+      ],
+      "expected": [
+        "写入成功 success=true 且查询详情包含回复内容"
+      ],
+      "trace": "F-CHAT-06/AC-CHAT-01",
+      "status": "通过",
+      "actual": "POST /chatConsultationRecord/insertChatInfo {\"id\": 26, \"content\": \"ZZTEST29护士回复\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0；详情含回复=True",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:53",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "bcde9c48945a45bc215d7cb5054049b6"
+    },
+    {
+      "id": "TC-CHAT-012",
+      "title": "回复内容为空应拒绝",
+      "module": "人工咨询",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 POST /chatConsultationRecord/insertChatInfo，入参 {\"id\": 26, \"content\": \"\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示留言内容不能为空"
+      ],
+      "trace": "R-CHAT-03",
+      "status": "未通过",
+      "actual": "POST /chatConsultationRecord/insertChatInfo {\"id\": 26, \"content\": \"\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:55",
+      "bugId": "130",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "d7a5feab429897390ca2db6e036bb60b"
+    },
+    {
+      "id": "TC-CHAT-013",
+      "title": "无会话上下文写入留言应返回明确参数提示",
+      "module": "人工咨询",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 POST /chatConsultationRecord/insertChatInfo，入参 {\"content\": \"ZZTEST29无上下文\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并返回明确的参数缺失/业务提示，而非未知异常"
+      ],
+      "trace": "AC-CHAT-06/F-CHAT-06",
+      "status": "未通过",
+      "actual": "POST /chatConsultationRecord/insertChatInfo {\"content\": \"ZZTEST29无上下文\"} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:57",
+      "bugId": "131",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "8df2126e20bf1686e1a5089891fb530d"
+    },
+    {
+      "id": "TC-CHAT-014",
+      "title": "护士获取护士信息接口调用成功",
+      "module": "人工咨询",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "护士账号已登录"
+      ],
+      "steps": [
+        "调用 POST /chatConsultationRecord/getNurseInfo，入参 {}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "护士调用返回成功"
+      ],
+      "trace": "F-CHAT-07",
+      "status": "未通过",
+      "actual": "POST /chatConsultationRecord/getNurseInfo {} → HTTP 200, success=False, code=BUSINESS_ERROR, message=「您没有访问权限」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:59",
+      "bugId": "132",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "c3c836d92fa1a557e18737fbed33cd0f"
+    },
+    {
+      "id": "TC-CHAT-015",
+      "title": "管理员调用获取护士信息应明确无权限",
+      "module": "人工咨询",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /chatConsultationRecord/getNurseInfo，入参 {}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并返回明确无权限/角色不符提示"
+      ],
+      "trace": "F-CHAT-07/R-CHAT-06",
+      "status": "通过",
+      "actual": "POST /chatConsultationRecord/getNurseInfo {} → HTTP 200, success=False, code=BUSINESS_ERROR, message=「您没有访问权限」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:27:01",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "fd6c1a97c430fadb7e60cc35a0f08554"
+    },
+    {
+      "id": "TC-CHAT-016",
+      "title": "未登录访问留言列表被拦截",
+      "module": "人工咨询",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "不携带 Authorization 头"
+      ],
+      "steps": [
+        "调用 POST /chatConsultationRecord/getNurseHistoryChat，入参 {\"currentPage\": 1, \"pageSize\": 10}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且 token 为空/未登录提示"
+      ],
+      "trace": "F-CHAT-01",
+      "status": "通过",
+      "actual": "POST /chatConsultationRecord/getNurseHistoryChat {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=False, code=LOGIN_ERROR, message=「token为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:27:03",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "563b6862f610c77291109508a44bffd3"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 16 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 16 个 / 标题 16 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值：P0/P1/P2"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值：功能/异常/权限/边界"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "执行前状态均为未执行；本文件已按 2026-12-29 实测回写为通过/未通过"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "覆盖功能点：F-CHAT-01, F-CHAT-02, F-CHAT-03, F-CHAT-05, F-CHAT-06, F-CHAT-07"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "覆盖规则/验收：AC-CHAT-01, AC-CHAT-02, AC-CHAT-03, AC-CHAT-04, AC-CHAT-06, R-CHAT-01, R-CHAT-02, R-CHAT-03, R-CHAT-"
+    }
+  ]
+}

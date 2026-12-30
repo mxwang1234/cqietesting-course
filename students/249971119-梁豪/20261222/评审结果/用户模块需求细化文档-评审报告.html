@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用户模块需求细化文档.md 评审报告</title>
+<style>
+:root{
+  --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0;
+  --card:#f6f8fa; --green:#1a7f37; --amber:#9a6700; --red:#cf222e;
+  --blue:#0969da; --orange:#bc4c00; --gray:#6e7781;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  font-size:16px;line-height:1.75;}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 30px 80px;}
+header.top{border-bottom:3px solid var(--blue);padding-bottom:14px;margin-bottom:18px;}
+h1{font-size:28px;margin:0 0 6px;}
+.sub{color:var(--muted);font-size:15px;}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);
+  padding:10px 0;margin-bottom:20px;z-index:9;}
+nav a{display:inline-block;margin:0 12px 0 0;color:var(--blue);text-decoration:none;font-size:15px;}
+nav a:hover{text-decoration:underline;}
+section{margin:0 0 34px;scroll-margin-top:60px;}
+h2{font-size:22px;margin:0 0 14px;padding-left:10px;border-left:5px solid var(--blue);}
+h3{font-size:18px;margin:20px 0 8px;}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:15px;
+  table-layout:fixed;word-break:break-word;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--card);font-weight:600;}
+.badge{display:inline-block;padding:3px 12px;border-radius:14px;color:#fff;font-size:15px;font-weight:600;}
+.pass{background:var(--green)} .conditional{background:var(--amber)} .reject{background:var(--red)}
+.sev{display:inline-block;padding:1px 9px;border-radius:10px;color:#fff;font-size:14px;}
+.sev-阻断{background:var(--red)} .sev-严重{background:var(--orange)}
+.sev-一般{background:var(--blue)} .sev-建议{background:var(--gray)}
+code{background:#eef1f4;padding:1px 6px;border-radius:4px;font-size:14px;}
+blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:15px;}
+.kpi{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 6px;}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:10px 16px;min-width:130px;}
+.kpi b{display:block;font-size:24px;}
+.bar{background:#eaeef2;border-radius:6px;height:12px;overflow:hidden;}
+.bar span{display:block;height:100%;background:var(--blue);}
+.ok{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);
+  padding:10px 14px;border-radius:6px;margin:10px 0;font-size:15px;}
+.diff{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+  overflow:auto;font-size:13px;line-height:1.65;font-family:Consolas,"Courier New",monospace;}
+.diff-add{display:block;background:#e6ffec;color:#116329;}
+.diff-del{display:block;background:#ffebe9;color:#cf222e;}
+.diff-hunk{display:block;color:#0969da;font-weight:600;}
+.diff-ctx{display:block;color:#59636e;}
+details summary{cursor:pointer;font-weight:600;color:var(--blue);margin:10px 0;}
+@media print{nav{display:none} section{page-break-inside:avoid} body{font-size:14px}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>用户模块需求细化文档.md 需求评审报告</h1>
+<div class="sub">模块：系统管理 ｜ 评审日期：2026-12-28 ｜ 评审工具：requirement-review 规则引擎</div>
+</header>
+<nav>
+<a href="#summary">评审结论</a>
+<a href="#diff">前后对比</a>
+<a href="#scores">六维评分</a>
+<a href="#stats">问题分布</a>
+<a href="#findings">问题清单</a>
+<a href="#highlights">需求质量亮点</a>
+<a href="#revision">需求说明修订结果</a>
+<a href="#selfcheck">自校验结果</a>
+<a href="#basis">评审依据</a>
+</nav>
+<section id="summary"><h2>评审结论</h2>
+<p>结论：<span class="badge pass">通过</span> ｜ 总分：<b>100.0</b> / 100</p>
+<div class="kpi">
+<div><b>0</b>阻断</div>
+<div><b>0</b>严重</div>
+<div><b>0</b>一般</div>
+<div><b>0</b>建议</div>
+</div>
+<div class="note">用户模块需求细化文档.md 共 0 条问题（阻断 0、严重 0、一般 0、建议 0）。未发现阻断与严重问题，可用于测试设计。</div>
+</section>
+<section id="diff"><h2>与上次评审对比</h2>
+<p>已检测到上次评审报告，以下为本次评审与上次评审的前后对比。</p>
+<table><tr><th style="width:22%">指标</th><th>上次评审</th><th>本次评审</th><th>变化</th></tr>
+<tr><td>结论</td><td>退回修改</td><td>通过</td><td>已变化</td></tr>
+<tr><td>总分</td><td>65.5</td><td>100.0</td><td>+34.5</td></tr>
+<tr><td>问题总数</td><td>16</td><td>0</td><td>-16</td></tr>
+<tr><td>阻断</td><td>0</td><td>0</td><td>+0</td></tr>
+<tr><td>严重</td><td>10</td><td>0</td><td>-10</td></tr>
+<tr><td>一般</td><td>4</td><td>0</td><td>-4</td></tr>
+<tr><td>建议</td><td>2</td><td>0</td><td>-2</td></tr>
+</table>
+<h3>已解决问题（上次有、本次无，共 16 条）</h3>
+<table><tr><th style="width:24%">规则编号</th><th>上次问题与影响</th></tr>
+<tr><td>RQ-STRUCT-01</td><td>缺少模块范围与边界说明，无法判断哪些功能属于本模块</td></tr>
+<tr><td>RQ-STRUCT-04</td><td>缺少字段表，字段级校验、边界值与等价类无法设计</td></tr>
+<tr><td>RQ-STRUCT-05</td><td>没有独立的异常与边界章节，测试只能覆盖正向流程</td></tr>
+<tr><td>RQ-STRUCT-06</td><td>业务规则未编号，规则无法被用例与缺陷引用</td></tr>
+<tr><td>RQ-STRUCT-07</td><td>缺少角色权限与数据范围说明，越权类用例无从设计</td></tr>
+<tr><td>RQ-STRUCT-09</td><td>没有可观察的验收标准，需求是否完成无法判定</td></tr>
+<tr><td>RQ-STRUCT-12</td><td>未声明跨模块依赖，联动类用例必然遗漏</td></tr>
+<tr><td>RQ-TEST-01</td><td>全文没有待确认问题清单，通常不是需求清楚，而是未识别歧义</td></tr>
+<tr><td>RQ-SEC-01</td><td>安全措施不足，仅命中：无</td></tr>
+<tr><td>RQ-DATA-03</td><td>提到唯一性但未写唯一范围与判重口径</td></tr>
+<tr><td>RQ-DATA-04</td><td>涉及敏感字段但未说明脱敏与加密要求</td></tr>
+<tr><td>RQ-FUNC-02</td><td>存在启用/停用状态但未定义状态流转与生效时点</td></tr>
+<tr><td>RQ-FUNC-03</td><td>提到删除但未定义删除策略，关联数据与唯一键复用无法验证</td></tr>
+<tr><td>RQ-FUNC-04</td><td>导入/批量功能缺少：导入模板字段、单次导入上限</td></tr>
+<tr><td>RQ-STRUCT-10</td><td>版本与变更信息不完整，缺少：版本、变更记录</td></tr>
+<tr><td>RQ-AMB-04</td><td>文档使用 UC/FR/Q 等代号但无术语表，外部读者无法准确理解</td></tr>
+</table>
+<h3>新增问题（上次无、本次有，共 0 条）</h3>
+<div class="note">没有新增问题。</div>
+<h3>仍存在的问题（两次评审都有，共 0 条）</h3>
+<div class="note">上次的问题已全部解决。</div>
+<h3>需求文档 md 修改对比</h3>
+<details><summary>查看需求文档 md 逐行修改明细（新增 250 行，删除 65 行）</summary><pre class="diff"><span class="diff-ctx">--- 上次评审版本</span>
+<span class="diff-ctx">+++ 本次评审版本</span>
+<span class="diff-hunk">@@ -1,76 +1,261 @@</span>
+<span class="diff-del">-# UC-SYS-01 - 用户管理</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 基本信息</span>
+<span class="diff-add">+# 用户管理需求细化文档（UC-SYS-01）</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+**项目**：患者术后随访管理系统</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 文档信息</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> | 项目 | 内容 |</span>
+<span class="diff-ctx"> |---|---|</span>
+<span class="diff-add">+| 文档名称 | 用户管理需求细化文档 |</span>
+<span class="diff-add">+| 所属模块 | 系统管理 |</span>
+<span class="diff-ctx"> | 用例编号 | UC-SYS-01 |</span>
+<span class="diff-ctx"> | 用例名称 | 用户管理（列表、新增、编辑、停用、重置密码、删除与账号查重） |</span>
+<span class="diff-del">-| 所属模块 | 系统管理 |</span>
+<span class="diff-add">+| 版本 | V1.1 |</span>
+<span class="diff-ctx"> | 优先级 | 高（P0） |</span>
+<span class="diff-ctx"> | 编写人 | 249971119-梁豪 |</span>
+<span class="diff-ctx"> | 编写日期 | 2026-12-22 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 需求来源（测试需求分析报告）</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 测试需求：**TR-F-SYS-01**（P0）——列表展示账号、姓名、角色、状态；新增用户必填项与账号唯一性校验，提交后创建账户并生成初始密码；编辑、停用、重置密码、删除按规则生效；按姓名/角色/状态筛选；删除存在关联数据的用户时提示“该用户存在关联数据，建议停用而非删除”并阻止；上述操作均写入日志。</span>
+<span class="diff-del">-- 联动需求：TR-D-01 登录认证（自动生成账号可登录）、TR-D-04 密码策略与重置、TR-D-05 角色权限、TR-D-07 批量导入、TR-N-SEC-05 日志不可篡改。</span>
+<span class="diff-del">-- SRS 用例：UC-SYS-01 用户管理（系统管理员）。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 需求细化</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-| 细化项 | 说明 |</span>
+<span class="diff-add">+| 修订日期 | 2026-12-28 |</span>
+<span class="diff-add">+| 依据 | 《患者术后随访管理系统需求规格说明书》V1.0 4.1.1 用户管理（UC-SYS-01）；《测试需求分析报告》表 2-1 TR-F-SYS-01、表 2-5 TR-D-01、TR-D-04、TR-D-05、TR-D-07、TR-N-SEC-05；《用户模块需求细化文档-评审报告》 |</span>
+<span class="diff-add">+| 文档状态 | 已按评审意见修订，待复评 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 术语与缩写</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 术语/缩写 | 含义 |</span>
+<span class="diff-ctx"> |---|---|</span>
+<span class="diff-del">-| 列表字段 | 账号（登录账号/手机号）、姓名、角色、状态、所属医院、创建时间；分页与总数正确 |</span>
+<span class="diff-del">-| 查询条件 | 姓名模糊、角色下拉、状态下拉；查询后回到第 1 页，重置恢复全量 |</span>
+<span class="diff-del">-| 新增字段 | 账号（必填、唯一）、姓名（必填）、手机号（必填、格式校验）、角色（必填、可多选或单选按约定）、所属医院（默认登录人医院） |</span>
+<span class="diff-del">-| 初始密码 | 新增成功后系统生成初始密码并提示（或按约定下发），首次登录须改密（联动 TR-D-04） |</span>
+<span class="diff-del">-| 编辑规则 | 回显原值；账号是否可改按约定（默认只读）；修改角色后权限按 TR-D-05 即时生效 |</span>
+<span class="diff-del">-| 停用规则 | 停用后不可登录、不再出现在业务人员选择列表，历史数据保留，可重新启用 |</span>
+<span class="diff-del">-| 重置密码 | 重置后旧密码立即失效、新密码（或初始密码）可登录（联动 TR-D-04） |</span>
+<span class="diff-del">-| 删除规则 | 无任何关联数据可删除；存在关联数据（患者/医嘱/随访记录/业务单据）时提示“该用户存在关联数据，建议停用而非删除”并阻止 |</span>
+<span class="diff-del">-| 日志规则 | 新增、编辑、停用、启用、重置密码、删除均写入操作日志，记录操作人、对象、时间、结果 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 前置条件</span>
+<span class="diff-add">+| UC | Use Case，用例 |</span>
+<span class="diff-add">+| TR | 测试需求编号 |</span>
+<span class="diff-add">+| FR | Functional Requirement，功能需求编号 |</span>
+<span class="diff-add">+| F-SYS-01 | 本模块功能点编号 |</span>
+<span class="diff-add">+| R-SYS-01 | 本模块业务规则编号 |</span>
+<span class="diff-add">+| E-SYS-01 | 本模块异常场景编号 |</span>
+<span class="diff-add">+| AC-SYS-01 | 本模块验收标准编号 |</span>
+<span class="diff-add">+| Q | 待确认事项编号 |</span>
+<span class="diff-add">+| 账号 | 用户登录系统使用的唯一账户名，与人员档案一一对应 |</span>
+<span class="diff-add">+| 初始密码 | 新增用户或重置密码时由系统生成的一次性登录密码 |</span>
+<span class="diff-add">+| 角色 | 一组功能权限的集合，一个账号同一时间只绑定 1 个角色（首版） |</span>
+<span class="diff-add">+| 关联数据 | 该用户名下或经其创建、绑定、审批的业务数据，包括患者绑定关系、随访记录、随访计划、业务单据 |</span>
+<span class="diff-add">+| 逻辑删除 | 数据标记为已删除并在默认列表隐藏，数据库记录不物理清除 |</span>
+<span class="diff-add">+| 脱敏 | 对敏感字段按规则隐藏部分字符后展示，例如手机号仅展示前 3 位与后 4 位 |</span>
+<span class="diff-add">+| 水平越权 | 低权限账号通过修改请求参数访问或修改他人或他院数据的行为 |</span>
+<span class="diff-add">+| 幂等 | 同一请求在时间窗内重复提交只产生一次处理效果，重复请求返回首次处理结果 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 一、模块概述与范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.1 业务定位</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+本模块维护系统登录账号及其基础信息，为登录认证、角色权限分配与业务人员选择提供统一账号数据源，保证账号全系统唯一、状态可控、操作可追溯。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.2 本模块负责</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 用户列表分页展示、组合查询与重置。</span>
+<span class="diff-add">+- 新增用户时校验必填项与账号唯一性，创建账户并生成初始密码。</span>
+<span class="diff-add">+- 编辑用户的姓名、手机号、角色、所属医院。</span>
+<span class="diff-add">+- 停用、启用用户，停用即时生效并拒绝登录。</span>
+<span class="diff-add">+- 重置用户密码，使原密码立即失效。</span>
+<span class="diff-add">+- 逻辑删除无关联数据的用户，对存在关联数据的用户做删除保护。</span>
+<span class="diff-add">+- 用户批量导入，包含导入模板、单次上限、部分成功策略与逐行失败反馈。</span>
+<span class="diff-add">+- 权限校验、数据范围控制与操作审计日志记录。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.3 本模块不负责</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 登录认证、令牌签发与会话失效由登录认证模块负责（TR-D-01）。</span>
+<span class="diff-add">+- 密码复杂度校验、有效期与首次登录强制改密策略由密码策略能力负责（TR-D-04），本模块调用其规则生成并校验密码。</span>
+<span class="diff-add">+- 角色定义、菜单与按钮权限映射由角色管理、菜单管理负责（UC-SYS-02、UC-SYS-03）。</span>
+<span class="diff-add">+- 医护人员档案与自动开号规则由医护基本信息模块负责（UC-ORG-03），开号时调用本模块的账号唯一性校验入口。</span>
+<span class="diff-add">+- 操作日志的存储、查询与导出由日志管理模块负责（UC-SYS-05）。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.4 跨模块依赖</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 依赖模块/能力 | 依赖数据或服务 | 本模块使用方式 | 依赖不可用或异常时的处理 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| 登录认证（TR-D-01） | 登录状态、登录人身份 | 未登录访问本模块页面或接口时跳转登录页并返回 401；按登录人校验用户管理权限 | 登录态解析失败时返回 401 并拒绝请求 |</span>
+<span class="diff-add">+| 密码策略（TR-D-04） | 初始密码规则、密码复杂度、首次登录强制改密 | 新增用户与重置密码时按规则生成初始密码；首次登录校验强制改密 | 密码服务不可用时拒绝新增与重置，原密码保持不变 |</span>
+<span class="diff-add">+| 角色权限（TR-D-05） | 角色列表、角色与权限映射 | 新增与编辑用户时加载可选角色；角色变更后该账号权限即时生效 | 角色服务不可用时禁止保存并提示角色数据加载失败 |</span>
+<span class="diff-add">+| 数据隔离（TR-D-06） | 登录人所属医院 | 所属医院默认取登录人所属医院，列表与接口按所属医院过滤 | 登录人所属医院缺失时拒绝保存并提示所属医院不能为空 |</span>
+<span class="diff-add">+| 批量导入（TR-D-07） | 导入模板、文件解析与失败回执 | 用户批量导入按同一模板、上限与回执规则执行 | 文件解析服务不可用时提示导入失败且不产生任何入库记录 |</span>
+<span class="diff-add">+| 医护基本信息（UC-ORG-03） | 工号、姓名、手机号 | 医护档案保存后自动创建登录账号，账号与用户管理入口保持唯一 | 账号已存在时返回账号重复错误，不重复创建账号 |</span>
+<span class="diff-add">+| 日志审计（TR-N-SEC-05） | 操作日志写入服务 | 记录新增、编辑、停用、启用、重置密码、删除、导入操作 | 日志写入失败时记录本地补偿队列并告警，不阻断主业务 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.5 引用依据</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 《患者术后随访管理系统需求规格说明书》V1.0 4.1.1 用户管理（UC-SYS-01）。</span>
+<span class="diff-add">+- 《测试需求分析报告》表 2-1 TR-F-SYS-01；表 2-5 TR-D-01、TR-D-04、TR-D-05、TR-D-06、TR-D-07；表 4-2 TR-N-SEC-05。</span>
+<span class="diff-add">+- 《用户模块需求细化文档-评审报告》问题清单 F01 至 F16。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 二、功能点清单</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 功能编号 | 功能名称 | 功能描述 | 参与者 | 优先级 | 来源 | 关联规则 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|---|</span>
+<span class="diff-add">+| F-SYS-01-01 | 用户列表展示与分页 | 分页展示账号、姓名、角色、状态、所属医院与创建时间，显示总数与当前页码 | 系统管理员 | 高 | 原文 | R-SYS-01-01、R-SYS-01-12 |</span>
+<span class="diff-add">+| F-SYS-01-02 | 用户组合查询与重置 | 按姓名模糊、角色下拉、状态下拉组合查询，查询后回到第 1 页，重置恢复全量 | 系统管理员 | 中 | 原文 | R-SYS-01-02 |</span>
+<span class="diff-add">+| F-SYS-01-03 | 新增用户 | 填写账号、姓名、手机号、角色、所属医院并保存，创建登录账户 | 系统管理员 | 高 | 原文 | R-SYS-01-03、R-SYS-01-04 |</span>
+<span class="diff-add">+| F-SYS-01-04 | 账号唯一性校验 | 保存前校验账号在全系统范围内唯一，编辑时排除当前账号自身 | 系统管理员 | 高 | 原文 | R-SYS-01-05 |</span>
+<span class="diff-add">+| F-SYS-01-05 | 初始密码生成与下发 | 新增成功后生成初始密码，仅向操作者展示 1 次，首次登录强制改密 | 系统管理员 | 高 | 原文 | R-SYS-01-06 |</span>
+<span class="diff-add">+| F-SYS-01-06 | 编辑用户 | 回显原值，修改姓名、手机号、角色、所属医院并保存，账号只读 | 系统管理员 | 高 | 原文 | R-SYS-01-07 |</span>
+<span class="diff-add">+| F-SYS-01-07 | 停用与启用用户 | 按状态流转停用或启用账号，停用即时生效并拒绝登录 | 系统管理员 | 高 | 原文 | R-SYS-01-08 |</span>
+<span class="diff-add">+| F-SYS-01-08 | 重置密码 | 将指定账号密码重置为新的初始密码，原密码立即失效 | 系统管理员 | 中 | 原文 | R-SYS-01-09 |</span>
+<span class="diff-add">+| F-SYS-01-09 | 删除用户与关联数据保护 | 无关联数据时逻辑删除；存在关联数据时提示建议停用并阻止删除 | 系统管理员 | 中 | 原文 | R-SYS-01-10 |</span>
+<span class="diff-add">+| F-SYS-01-10 | 用户批量导入 | 按模板批量创建用户，单次上限 500 条，逐行返回成功与失败结果 | 系统管理员 | 中 | 联动 TR-D-07 | R-SYS-01-13 |</span>
+<span class="diff-add">+| F-SYS-01-11 | 权限控制与审计 | 按角色校验请求并写入操作日志 | 系统管理员 | 高 | 原文 | R-SYS-01-11、R-SYS-01-14 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 三、字段与校验规则</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 3.1 用户字段</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 字段 | 必填 | 类型/长度/格式与校验规则 | 默认值/来源 | 说明 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| 用户 ID | 系统维护 | 系统内部主键，页面不展示、不可编辑 | 新增用户时生成 | 业务模块引用账号时使用 |</span>
+<span class="diff-add">+| 账号 | 是 | 文本，4 至 20 位字母、数字或下划线，不允许中文与空格；判重前去除首尾空格并统一转小写 | 无默认值，用户输入 | 全系统唯一，创建后只读 |</span>
+<span class="diff-add">+| 姓名 | 是 | 文本，2 至 20 个字符，允许中文、字母与间隔号，不允许首尾空格 | 无默认值，用户输入 | 列表与详情展示使用 |</span>
+<span class="diff-add">+| 手机号 | 是 | 文本，11 位数字，首位为 1，第二位为 3 至 9 | 无默认值，用户输入 | 脱敏展示、加密存储 |</span>
+<span class="diff-add">+| 角色 | 是 | 单选，取值来源于启用状态的角色列表，必须选择 1 项 | 无默认值，用户下拉选择 | 角色变更后权限即时生效 |</span>
+<span class="diff-add">+| 所属医院 | 是 | 单选，取值来源于医院字典，默认取登录人所属医院 | 默认登录人所属医院 | 列表与接口按所属医院过滤 |</span>
+<span class="diff-add">+| 状态 | 系统维护 | 枚举：启用、停用、已删除 | 新增默认启用 | 只能通过停用、启用、删除操作变更 |</span>
+<span class="diff-add">+| 初始密码 | 系统生成 | 8 至 16 位，至少包含大写字母、小写字母、数字、特殊字符中的 3 类 | 新增或重置密码时生成 | 仅展示 1 次，加密存储，不写日志 |</span>
+<span class="diff-add">+| 创建时间 | 系统生成 | 日期时间，格式 YYYY-MM-DD HH:mm:ss | 保存时生成 | 列表默认按创建时间倒序 |</span>
+<span class="diff-add">+| 更新时间 | 系统生成 | 日期时间，格式 YYYY-MM-DD HH:mm:ss | 每次编辑时更新 | 用于并发编辑校验 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 3.2 批量导入模板字段</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 模板列 | 必填 | 类型/长度/格式与校验规则 | 示例 | 说明 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| 账号 | 是 | 4 至 20 位字母、数字或下划线，全系统唯一，判重忽略首尾空格与大小写差异 | nurse_test02 | 与已有账号或文件内前面行重复时该行失败 |</span>
+<span class="diff-add">+| 姓名 | 是 | 2 至 20 个字符，自动去除首尾空格 | 测试护士 | 为空或超长时该行失败 |</span>
+<span class="diff-add">+| 手机号 | 是 | 11 位数字，首位为 1，第二位为 3 至 9 | 13800000000 | 格式错误时该行失败 |</span>
+<span class="diff-add">+| 角色 | 是 | 取值为启用状态的角色名称或角色编码 | 普通医护 | 角色不存在或已停用时该行失败 |</span>
+<span class="diff-add">+| 所属医院 | 否 | 留空时取登录人所属医院；填写时须与登录人所属医院一致 | 重庆医科大学附属第一医院 | 与登录人医院不一致时该行失败 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+统一校验口径：所有文本字段按 UTF-8 编码后的字符数计数；日期时间统一使用 YYYY-MM-DD HH:mm:ss 格式；账号判重前去除首尾空格并统一转为小写后比较；不在枚举范围内的取值一律视为非法输入。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 四、业务规则</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 规则编号 | 规则名称 | 规则内容 | 关联功能 | 关联异常 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| R-SYS-01-01 | 列表展示与分页 | 列表展示账号、姓名、角色、状态、所属医院与创建时间；默认按创建时间倒序，创建时间相同按用户 ID 升序；每页条数支持 10、20、50，默认 10；页码超过总页数返回空列表，总数保持不变 | F-SYS-01-01 | E-SYS-01-12 | 原文 |</span>
+<span class="diff-add">+| R-SYS-01-02 | 查询与重置 | 姓名按包含匹配，角色与状态按精确匹配，多条件同时生效；姓名前后空格自动去除；查询后回到第 1 页；重置清空全部条件并恢复全量第 1 页 | F-SYS-01-02 | — | 原文 |</span>
+<span class="diff-add">+| R-SYS-01-03 | 新增必填与格式校验 | 账号、姓名、手机号、角色、所属医院任一为空或仅含空格时阻止保存并提示字段不能为空；账号、姓名、手机号不符合格式或超长时阻止保存并指出具体字段 | F-SYS-01-03 | E-SYS-01-01、E-SYS-01-02 | 原文 |</span>
+<span class="diff-add">+| R-SYS-01-04 | 新增成功处理 | 新增成功后创建账户，状态为启用，按 R-SYS-01-06 生成初始密码并初始化所选角色权限，写入操作日志；新账号首次登录前不允许删除，只允许停用 | F-SYS-01-03、F-SYS-01-05 | — | 原文，口径见 Q-04 |</span>
+<span class="diff-add">+| R-SYS-01-05 | 账号唯一性 | 账号在全系统范围内唯一；判重前去除首尾空格并统一转小写后比较；编辑时排除当前用户自身；逻辑删除的账号仍占用该账号，不可复用；医护自动开号与用户管理入口共用同一唯一性校验 | F-SYS-01-03、F-SYS-01-04 | E-SYS-01-03 | 原文，复用口径见 Q-01 |</span>
+<span class="diff-add">+| R-SYS-01-06 | 初始密码与敏感数据保护 | 初始密码 8 至 16 位且至少包含大写字母、小写字母、数字、特殊字符中的 3 类；初始密码加密存储，仅在生成时向操作者展示 1 次，不回显、不写日志；首次登录强制修改密码；手机号在列表与详情脱敏展示为前 3 位加 4 个星号加后 4 位，存储加密，日志与导出文件脱敏 | F-SYS-01-05、F-SYS-01-08 | E-SYS-01-08 | 原文，口径见 Q-03 |</span>
+<span class="diff-add">+| R-SYS-01-07 | 编辑范围 | 用户 ID 与账号只读不可修改；姓名、手机号、角色、所属医院可修改；编辑保存后权限按新角色即时生效，该账号已登录会话的下一次请求按新权限校验 | F-SYS-01-06 | E-SYS-01-07 | 原文，范围见 Q-02 |</span>
+<span class="diff-add">+| R-SYS-01-08 | 状态流转与生效时点 | 状态枚举为启用、停用、已删除；启用转停用由管理员点击停用并二次确认，停用即时生效：该账号下一次登录被拒绝并提示账号已停用，已登录会话立即失效，不再出现在业务人员选择列表；停用转启用由管理员点击启用并恢复登录；已删除状态不允许转回启用或停用；停用与启用均保留历史数据与关联关系 | F-SYS-01-07 | E-SYS-01-10 | 原文，生效时点见 Q-05 |</span>
+<span class="diff-add">+| R-SYS-01-09 | 重置密码 | 重置后原密码立即失效，新密码按 R-SYS-01-06 生成并加密存储；重置操作写入日志，日志不记录密码明文；处于停用状态的账号不允许重置密码，需先启用 | F-SYS-01-08 | E-SYS-01-08 | 原文，口径见 Q-06 |</span>
+<span class="diff-add">+| R-SYS-01-10 | 删除策略 | 采用逻辑删除，不执行物理删除；用户存在患者绑定、随访记录、随访计划或业务单据中任一关联数据时阻止删除，提示“该用户存在关联数据，建议停用而非删除”；无关联数据时二次确认后逻辑删除，删除后默认列表隐藏、记录保留可查、账号不可复用 | F-SYS-01-09 | E-SYS-01-09 | 原文，策略见 Q-01 |</span>
+<span class="diff-add">+| R-SYS-01-11 | 权限与数据范围 | 系统管理员可执行本模块全部操作，数据范围为全部；科室负责人、普通医护、患者无本模块任何操作权限；未登录访问跳转登录页并返回 401；越权请求返回 403 并记录审计日志 | F-SYS-01-01、F-SYS-01-11 | E-SYS-01-05 | 原文，权限矩阵见第五章 |</span>
+<span class="diff-add">+| R-SYS-01-12 | 防重复提交与并发控制 | 同一保存、停用、启用、重置密码、删除请求在 3 秒内重复提交按幂等处理，返回首次处理结果，不产生重复账号或重复状态变更；并发编辑按更新时间戳校验，不一致时拒绝覆盖并提示刷新后重试 | F-SYS-01-01、F-SYS-01-03、F-SYS-01-06、F-SYS-01-07、F-SYS-01-08、F-SYS-01-09 | E-SYS-01-06、E-SYS-01-11 | 补充，口径见 Q-08 |</span>
+<span class="diff-add">+| R-SYS-01-13 | 批量导入规则 | 导入模板包含账号、姓名、手机号、角色、所属医院 5 列；单次导入上限 500 条，文件不超过 2 MB；按行校验，合法行入库、非法行不入库，部分成功时返回成功条数与失败条数，失败回执逐行给出行号与失败原因；同一文件内账号重复按账号已存在处理 | F-SYS-01-10 | E-SYS-01-13 | 补充，口径见 Q-01、Q-09 |</span>
+<span class="diff-add">+| R-SYS-01-14 | 操作留痕 | 新增、编辑、停用、启用、重置密码、删除、导入均记录操作日志，日志包含操作人、操作时间、操作对象、操作类型、操作结果；日志保留不少于 180 天；密码明文不写入日志 | F-SYS-01-11 | — | 原文，保留期见 SRS 安全需求 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 五、权限与数据范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 操作 | 系统管理员 | 科室负责人 | 普通医护 | 患者 | 数据范围 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 查看用户列表 | 允许 | 禁止 | 禁止 | 禁止 | 全部 |</span>
+<span class="diff-add">+| 查询用户 | 允许 | 禁止 | 禁止 | 禁止 | 全部 |</span>
+<span class="diff-add">+| 新增用户 | 允许 | 禁止 | 禁止 | 禁止 | 全部 |</span>
+<span class="diff-add">+| 编辑用户 | 允许 | 禁止 | 禁止 | 禁止 | 全部 |</span>
+<span class="diff-add">+| 停用或启用用户 | 允许 | 禁止 | 禁止 | 禁止 | 全部 |</span>
+<span class="diff-add">+| 重置密码 | 允许 | 禁止 | 禁止 | 禁止 | 全部 |</span>
+<span class="diff-add">+| 删除用户 | 允许 | 禁止 | 禁止 | 禁止 | 全部 |</span>
+<span class="diff-add">+| 批量导入用户 | 允许 | 禁止 | 禁止 | 禁止 | 全部 |</span>
+<span class="diff-add">+| 查看操作日志 | 允许 | 禁止 | 禁止 | 禁止 | 全部 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+数据范围定义：全部指全系统全部账号；本模块不设本科室或本人数据范围。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+安全控制要求：未登录访问本模块页面或接口时跳转登录页并返回 401；越权访问接口返回 403 并记录审计日志，不返回账号数据；停用、启用、重置密码、删除等敏感操作需弹出二次确认弹窗；登录态空闲超过 30 分钟自动失效；手机号脱敏展示、初始密码加密存储且不回显；全部请求通过 HTTPS 或 TLS 1.2 及以上协议加密传输。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 六、异常与边界场景</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 异常编号 | 异常场景 | 触发条件 | 系统行为 | 提示文案 | 关联规则 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| E-SYS-01-01 | 必填项为空 | 新增或编辑时账号、姓名、手机号、角色、所属医院任一为空或仅含空格 | 阻止保存，高亮空字段并返回字段级错误，原数据不变 | 账号不能为空 | R-SYS-01-03 |</span>
+<span class="diff-add">+| E-SYS-01-02 | 字段格式非法或超长 | 账号不足 4 位或超过 20 位或含中文空格、姓名超过 20 个字符、手机号不是 11 位或以非 1 开头、账号与姓名带首尾空格 | 阻止保存并提示合法格式与长度 | 手机号格式不正确 | R-SYS-01-03 |</span>
+<span class="diff-add">+| E-SYS-01-03 | 账号重复 | 新增或编辑的账号与已有账号重复，比较时忽略首尾空格与大小写差异；或医护自动开号命中已有账号 | 阻止保存，原数据保持不变，返回账号已存在 | 账号已存在 | R-SYS-01-05 |</span>
+<span class="diff-add">+| E-SYS-01-04 | 角色或所属医院不存在 | 新增或编辑时所选角色不存在或已逻辑删除，所选医院不存在 | 阻止保存并提示重新选择 | 所选角色不存在或已停用 | R-SYS-01-03 |</span>
+<span class="diff-add">+| E-SYS-01-05 | 无权限或越权访问 | 未登录访问；科室负责人、普通医护、患者调用本模块查询或写接口 | 拒绝操作，返回 401 或 403，记录审计日志，不返回账号数据 | 无操作权限 | R-SYS-01-11 |</span>
+<span class="diff-add">+| E-SYS-01-06 | 重复提交 | 同一保存、停用、启用、重置密码或删除请求在 3 秒内重复提交 | 按幂等键拦截，返回首次处理结果，不产生重复账号或重复状态变更 | 请勿重复提交 | R-SYS-01-12 |</span>
+<span class="diff-add">+| E-SYS-01-07 | 编辑时角色已停用 | 打开编辑页后所选角色被其他管理员停用并提交保存 | 阻止保存并提示重新选择启用状态的角色 | 所选角色已停用，请重新选择 | R-SYS-01-07 |</span>
+<span class="diff-add">+| E-SYS-01-08 | 对停用账号重置密码 | 对状态为停用的账号执行重置密码 | 拒绝操作并提示先启用账号 | 账号已停用，请先启用后再重置密码 | R-SYS-01-09 |</span>
+<span class="diff-add">+| E-SYS-01-09 | 删除存在关联数据的用户 | 对存在患者绑定、随访记录、随访计划或业务单据的用户执行删除 | 拒绝删除，数据保持不变，提示改为停用 | 该用户存在关联数据，建议停用而非删除 | R-SYS-01-10 |</span>
+<span class="diff-add">+| E-SYS-01-10 | 状态迁移非法 | 对已逻辑删除的用户执行停用、启用、重置密码或再次删除 | 拒绝操作并提示当前状态不允许该操作 | 当前状态不允许该操作 | R-SYS-01-08 |</span>
+<span class="diff-add">+| E-SYS-01-11 | 并发编辑冲突 | 两名管理员同时编辑同一用户，后提交者的更新时间戳与当前记录不一致 | 拒绝覆盖，提示刷新后重新编辑 | 数据已被他人修改，请刷新后重试 | R-SYS-01-12 |</span>
+<span class="diff-add">+| E-SYS-01-12 | 分页或查询参数非法 | 页码为 0、每页条数不在 10、20、50 之内、页码超过总页数、状态取值不在枚举内 | 非法参数拒绝查询并提示参数不合法；页码超过总页数返回空列表且总数不变 | 查询参数不合法 | R-SYS-01-01 |</span>
+<span class="diff-add">+| E-SYS-01-13 | 导入超限或部分行失败 | 导入文件超过 500 条或超过 2 MB；文件中存在账号重复、手机号格式错误或角色不存在的行 | 超限时整单拒绝并提示上限；未超限时合法行入库、非法行不入库，返回成功条数、失败条数与逐行失败回执 | 单次导入上限为 500 条 | R-SYS-01-13 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 七、非功能需求</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 类别 | 指标 | 目标值与测量条件 | 验证方式 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| 性能 | 用户列表查询响应时间 | 在 200 并发用户、账号总量为 1 万条数据量下，P95 响应时间不超过 2 秒 | 性能测试 |</span>
+<span class="diff-add">+| 性能 | 用户保存响应时间 | 在 50 并发用户条件下，新增或编辑保存 P95 响应时间不超过 3 秒 | 性能测试 |</span>
+<span class="diff-add">+| 性能 | 批量导入耗时 | 单次导入 500 条数据时，总耗时不超过 30 秒 | 功能测试 |</span>
+<span class="diff-add">+| 性能 | 停用与重置密码生效时间 | 操作成功后 3 秒内，下一次登录请求按新状态处理 | 功能测试 |</span>
+<span class="diff-add">+| 安全 | 访问控制与传输 | 未登录跳转登录页并返回 401；越权返回 403；停用、重置密码、删除等敏感操作二次确认；手机号与初始密码加密存储、脱敏展示；HTTPS 或 TLS 1.2 及以上加密传输 | 安全测试 |</span>
+<span class="diff-add">+| 可靠 | 事务一致性与可用性 | 保存、停用、删除、导入失败时整体回滚，不产生部分更新；系统可用性不低于 99.5%（按自然月统计） | 功能测试、稳定性测试 |</span>
+<span class="diff-add">+| 兼容 | 浏览器与分辨率 | 支持 Chrome 与 Edge 最近两个大版本，支持 1366×768 及以上分辨率 | 兼容性测试 |</span>
+<span class="diff-add">+| 可维护 | 日志与审计 | 写操作日志覆盖率 100%，日志包含操作人、时间、对象、类型、结果，保留不少于 180 天 | 日志检查 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 八、验收标准</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 验收标准（给定—当—则） | 关联功能/规则 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| AC-SYS-01-01 | 给定已登录的系统管理员，当进入“系统管理 - 用户管理”，则展示账号、姓名、角色、状态、所属医院与创建时间，默认按创建时间倒序分页展示并显示总数 | F-SYS-01-01、R-SYS-01-01 |</span>
+<span class="diff-add">+| AC-SYS-01-02 | 给定列表存在 3 个角色、2 种状态的账号，当按姓名关键字、角色、状态组合查询，则返回同时满足条件的记录并回到第 1 页；当点击重置，则清空条件并恢复全量第 1 页 | F-SYS-01-02、R-SYS-01-02 |</span>
+<span class="diff-add">+| AC-SYS-01-03 | 给定已登录的系统管理员，当新增账号 nurse_test02、姓名“测试护士”、合法手机号、角色与所属医院并提交，则保存成功，列表新增该账号且状态为启用，系统生成初始密码并仅展示 1 次 | F-SYS-01-03、F-SYS-01-05、R-SYS-01-03、R-SYS-01-04、R-SYS-01-06 |</span>
+<span class="diff-add">+| AC-SYS-01-04 | 给定已存在账号 nurse_test01，当新增时分别填写 nurse_test01、Nurse_Test01 与前后带空格的 nurse_test01，则均提示账号已存在并阻止保存，列表条数不变 | F-SYS-01-03、F-SYS-01-04、R-SYS-01-05 |</span>
+<span class="diff-add">+| AC-SYS-01-05 | 给定新增的账号 nurse_test02，当使用初始密码登录，则首次登录要求修改密码；修改后可正常进入并看到所选角色对应的菜单与按钮 | F-SYS-01-05、R-SYS-01-06 |</span>
+<span class="diff-add">+| AC-SYS-01-06 | 给定账号 nurse_test02，当编辑姓名与角色并保存，则列表回显新值，账号只读不可修改；该账号重新登录后菜单与按钮按新角色展示 | F-SYS-01-06、R-SYS-01-07 |</span>
+<span class="diff-add">+| AC-SYS-01-07 | 给定启用状态的账号 nurse_test02，当点击停用并二次确认，则该账号登录被拒绝并提示账号已停用，业务人员选择列表不再显示该账号；当重新启用，则恢复登录 | F-SYS-01-07、R-SYS-01-08 |</span>
+<span class="diff-add">+| AC-SYS-01-08 | 给定启用状态的账号 nurse_test02，当执行重置密码，则原密码登录失败，新初始密码可登录，页面与日志均不出现密码明文；对停用账号重置则被拒绝并提示先启用 | F-SYS-01-08、R-SYS-01-09、R-SYS-01-06 |</span>
+<span class="diff-add">+| AC-SYS-01-09 | 给定存在关联数据的账号 admin，当执行删除，则提示“该用户存在关联数据，建议停用而非删除”并阻止；给定无关联数据的账号 nurse_test02，当删除并确认，则逻辑删除成功并从列表隐藏 | F-SYS-01-09、R-SYS-01-10 |</span>
+<span class="diff-add">+| AC-SYS-01-10 | 给定科室负责人、普通医护、患者账号及未登录状态，当调用用户查询、新增、编辑、停用、重置密码、删除、导入接口，则未登录返回 401 并跳转登录页，其余返回 403，不返回账号数据并记录审计日志 | F-SYS-01-11、R-SYS-01-11 |</span>
+<span class="diff-add">+| AC-SYS-01-11 | 给定导入模板 5 列，当上传 500 条合法数据，则成功条数为 500、失败条数为 0；当上传含 5 条合法与 2 条重复账号的文件，则合法 5 条入库、失败回执给出行号与原因；当上传 501 条，则整单拒绝并提示上限 500 条 | F-SYS-01-10、R-SYS-01-13 |</span>
+<span class="diff-add">+| AC-SYS-01-12 | 给定用户保存成功，当 3 秒内重复点击保存，则只生成 1 条记录；当两人同时编辑同一用户，则后提交者收到刷新提示且原数据不被覆盖；当保存失败，则整体回滚不产生部分更新；请求全程通过 HTTPS 或 TLS 1.2 及以上协议传输 | F-SYS-01-03、F-SYS-01-11、R-SYS-01-12、R-SYS-01-14 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 九、待确认事项清单</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 待确认事项 | 建议口径 | 确认方 | 是否阻断用例设计 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| Q-01 | 账号唯一性范围、判重口径与删除后能否复用 | 账号全系统唯一，判重忽略首尾空格与大小写差异；逻辑删除后账号不可复用 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-02 | 编辑时账号是否允许修改 | 账号创建后只读不可修改；确需变更时新建账号并停用旧账号 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-03 | 手机号与初始密码的脱敏与加密要求 | 手机号前端展示前 3 位加 4 个星号加后 4 位，存储加密，日志与导出脱敏；初始密码仅展示 1 次、加密存储、不写日志 | 产品、开发 | 否 |</span>
+<span class="diff-add">+| Q-04 | 新账号首次登录前能否删除 | 首次登录前只允许停用，不允许删除，避免生成未使用即被占用的历史账号 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-05 | 停用生效时点与已登录会话处理 | 停用即时生效，下一次请求即被拒绝，已登录会话立即失效，历史数据与关联关系保留 | 产品、开发 | 是 |</span>
+<span class="diff-add">+| Q-06 | 停用账号能否重置密码、初始密码如何下发 | 停用账号不允许重置密码，需先启用；初始密码在新增或重置成功页面向操作者展示 1 次，不通过短信发送 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-07 | 角色是否允许一人多角色 | 首版一人一角色（单选），多角色列入后续版本 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-08 | 防重复提交时间窗与并发编辑控制方式 | 3 秒内重复提交按幂等处理；并发编辑按更新时间戳校验，冲突时提示刷新 | 开发 | 否 |</span>
+<span class="diff-add">+| Q-09 | 用户批量导入是否首版交付及失败回执格式 | 首版交付批量导入，单次上限 500 条、文件不超过 2 MB，失败回执为带行号与原因的表格 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-10 | 系统管理员账号是否允许删除 | 内置系统管理员账号不可删除、不可停用，仅允许修改密码与姓名 | 产品 | 否 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十、前置条件与验证场景</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 10.1 前置条件</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> - 系统管理员已使用管理员账号成功登录系统，并具备用户管理权限。</span>
+<span class="diff-del">-- 系统中已存在测试账号 `nurse_test01`，用于账号唯一性校验；已存在存在关联数据的用户 `admin`，用于删除保护校验。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 测试步骤</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-1. 以系统管理员身份登录，进入“系统管理 - 用户管理”页面。</span>
+<span class="diff-del">-2. 查看用户列表，并按“姓名 / 角色 / 状态”组合条件筛选查询，再重置。</span>
+<span class="diff-del">-3. 点击“新增”，账号填 `nurse_test02`、姓名填“测试护士”、手机号、角色、所属医院，提交。</span>
+<span class="diff-del">-4. 在列表中查看新增账号 `nurse_test02`，用其初始密码尝试登录。</span>
+<span class="diff-del">-5. 对 `nurse_test02` 执行“编辑”，修改姓名与角色并保存，再用该账号重新登录查看菜单变化。</span>
+<span class="diff-del">-6. 对 `nurse_test02` 执行“停用”，用该账号登录；再“启用”。</span>
+<span class="diff-del">-7. 对 `nurse_test02` 执行“重置密码”，用旧密码和新密码分别登录。</span>
+<span class="diff-del">-8. 再次点击“新增”，账号填写已存在的 `nurse_test01`，留空姓名、手机号格式非法，分别提交。</span>
+<span class="diff-del">-9. 对存在关联数据的 `admin` 执行“删除”；最后对无关联数据的 `nurse_test02` 执行“删除”。</span>
+<span class="diff-del">-10. 进入“日志管理”查看上述操作是否均有记录。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 预期结果</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-1. 正常进入“用户管理”页面，菜单与操作按钮按当前账号权限显示。</span>
+<span class="diff-del">-2. 列表展示账号、姓名、角色、状态等字段；组合筛选结果与条件一致；重置后恢复全量。</span>
+<span class="diff-del">-3. 必填项与账号唯一性校验通过，提示新增成功，列表刷新并出现 `nurse_test02`，系统为其生成初始密码。</span>
+<span class="diff-del">-4. 列表中显示该账号，使用初始密码可正常登录；系统已为该账号初始化默认角色与权限。</span>
+<span class="diff-del">-5. 列表中信息与录入一致；保存后修改生效，角色变更后该账号菜单与按钮按新角色显示（权限即时生效）。</span>
+<span class="diff-del">-6. 停用后状态变为“停用”，该账号登录被拒绝并给出停用类提示；启用后恢复登录。</span>
+<span class="diff-del">-7. 重置后旧密码失效、新密码可登录；提示不泄露密码明文。</span>
+<span class="diff-del">-8. 账号重复时提示“账号已存在”并阻止；必填为空提示必填项不能为空；手机号格式非法提示格式错误；提交均被阻止。</span>
+<span class="diff-del">-9. 删除存在关联数据的用户时提示“该用户存在关联数据，建议停用而非删除”，删除被阻止，数据保留；删除无关联的 `nurse_test02` 成功并提示删除成功。</span>
+<span class="diff-del">-10. 日志按时间倒序记录上述新增、编辑、停用、启用、重置密码、删除操作，操作人、模块、时间、结果完整可查。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 实际结果</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 未执行</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 备注</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 异常分支 E1：账号已存在，系统提示并阻止保存。</span>
+<span class="diff-del">-- 异常分支 E2：必填项为空 / 手机号格式非法，提示字段错误并阻止保存。</span>
+<span class="diff-del">-- 异常分支 E3：删除存在关联数据的用户，提示“该用户存在关联数据，建议停用而非删除”并阻止。</span>
+<span class="diff-del">-- 备选流程 A1：按姓名/角色/状态筛选；A2：停用/启用；A3：重置密码。</span>
+<span class="diff-del">-- 待澄清：账号是否允许修改、角色能否多选、初始密码下发方式（短信/页面提示）。</span>
+<span class="diff-del">-- 关联需求：SRS 4.1.1 UC-SYS-01；测试需求分析报告表 2-1 TR-F-SYS-01、表 2-5 TR-D-01/04/05/07。</span>
+<span class="diff-add">+- 系统中已存在测试账号 `nurse_test01`，用于账号唯一性校验。</span>
+<span class="diff-add">+- 系统中已存在存在关联数据的用户 `admin`，用于删除保护校验。</span>
+<span class="diff-add">+- 系统中已存在启用状态的角色与医院字典数据，用于新增时的下拉选择。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 10.2 验证场景</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 场景编号 | 验证操作 | 期望结果 | 关联验收标准 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| S-SYS-01-01 | 以系统管理员身份登录，进入“系统管理 - 用户管理”页面查看列表 | 正常进入页面，列表展示账号、姓名、角色、状态、所属医院与创建时间，分页与总数正确，操作按钮按权限显示 | AC-SYS-01-01 |</span>
+<span class="diff-add">+| S-SYS-01-02 | 按“姓名、角色、状态”组合条件筛选查询，再点击重置 | 筛选结果与条件一致并回到第 1 页；重置后恢复全量并回到第 1 页 | AC-SYS-01-02 |</span>
+<span class="diff-add">+| S-SYS-01-03 | 点击新增，账号填 `nurse_test02`、姓名“测试护士”、合法手机号、角色与所属医院，提交 | 保存成功，列表出现 `nurse_test02` 且状态为启用，页面只展示 1 次初始密码 | AC-SYS-01-03 |</span>
+<span class="diff-add">+| S-SYS-01-04 | 用 `nurse_test02` 的初始密码登录，按提示修改密码后进入系统 | 首次登录要求修改密码，修改后可正常登录并展示所选角色对应菜单 | AC-SYS-01-05 |</span>
+<span class="diff-add">+| S-SYS-01-05 | 对 `nurse_test02` 执行编辑，修改姓名与角色并保存，再重新登录 | 列表回显新值，账号字段只读；重新登录后菜单与按钮按新角色显示 | AC-SYS-01-06 |</span>
+<span class="diff-add">+| S-SYS-01-06 | 对 `nurse_test02` 执行停用，用该账号登录；再执行启用 | 停用后状态为停用，登录被拒绝并提示账号已停用；启用后恢复登录 | AC-SYS-01-07 |</span>
+<span class="diff-add">+| S-SYS-01-07 | 对 `nurse_test02` 执行重置密码，分别用旧密码与新密码登录；再对停用账号执行重置 | 旧密码失效、新密码可登录，提示不泄露明文；停用账号重置被拒绝并提示先启用 | AC-SYS-01-08 |</span>
+<span class="diff-add">+| S-SYS-01-08 | 再次点击新增，账号分别填 `nurse_test01`、`Nurse_Test01`、带空格的 `nurse_test01`；再留空姓名与填非法手机号分别提交 | 重复账号提示“账号已存在”并阻止；必填为空与格式非法分别提示字段错误并阻止，均不产生新记录 | AC-SYS-01-04 |</span>
+<span class="diff-add">+| S-SYS-01-09 | 对存在关联数据的 `admin` 执行删除；再对无关联数据的 `nurse_test02` 执行删除并确认 | `admin` 删除被阻止并提示“该用户存在关联数据，建议停用而非删除”；`nurse_test02` 逻辑删除成功并从列表隐藏 | AC-SYS-01-09 |</span>
+<span class="diff-add">+| S-SYS-01-10 | 下载导入模板，分别导入 500 条合法数据、含重复账号的混合数据、501 条超限数据 | 500 条全部成功；混合文件合法行入库、失败回执给出行号与原因；超限文件整单拒绝并提示上限 500 条 | AC-SYS-01-11 |</span>
+<span class="diff-add">+| S-SYS-01-11 | 使用科室负责人、普通医护、患者账号与未登录状态调用用户管理接口 | 未登录返回 401 并跳转登录页；已登录非管理员账号返回 403，不返回账号数据，审计日志有记录 | AC-SYS-01-10 |</span>
+<span class="diff-add">+| S-SYS-01-12 | 保存用户时 3 秒内连续点击两次；模拟两人并发编辑同一用户；模拟保存失败；查看日志管理 | 只生成 1 条记录；并发冲突提示刷新后重试且不覆盖；保存失败整体回滚；日志按时间倒序记录新增、编辑、停用、启用、重置密码、删除、导入操作，操作人、模块、时间、结果完整可查 | AC-SYS-01-12 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十一、变更记录</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 版本 | 日期 | 修订人 | 修订内容 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| V1.0 | 2026-12-22 | 249971119-梁豪 | 初稿，包含基本信息、需求来源、需求细化、前置条件、测试步骤、预期结果与备注 |</span>
+<span class="diff-add">+| V1.1 | 2026-12-28 | 249971119-梁豪 | 依据评审报告 F01 至 F16 修订：补充模块概述与范围、跨模块依赖、术语与缩写、功能点清单、字段与校验表、批量导入模板字段、编号化业务规则、权限与数据范围矩阵、异常与边界场景、非功能需求、验收标准、待确认事项清单及变更记录；明确账号全系统唯一与判重口径、状态流转与生效时点、逻辑删除与唯一键复用、手机号与初始密码脱敏加密、批量导入模板与单次上限、安全控制要求 |</span></pre></details>
+</section>
+<section id="scores"><h2>六维评分</h2><table>
+<tr><th>维度</th><th>权重</th><th>得分</th><th>进度</th><th>主要扣分依据</th></tr>
+<tr><td>结构与完整性</td><td>25%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>无歧义与一致性</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可验证与可测试</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>数据与约束</td><td>15%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>非功能与安全</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可追溯与变更受控</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+</table>
+<div class="note">评分只反映可机械判定的问题；人工复核补充的语义问题计入结论与问题清单，不修改脚本分数。</div>
+</section>
+<section id="stats"><h2>问题分布</h2>
+<h3>按级别</h3><table><tr><th>级别</th><th>数量</th><th>占比</th></tr>
+<tr><td><span class="sev sev-阻断">阻断</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-严重">严重</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-一般">一般</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-建议">建议</span></td><td>0</td><td>0%</td></tr>
+</table>
+<h3>按类别</h3><table><tr><th>维度</th><th>数量</th></tr>
+<tr><td>结构与完整性</td><td>0</td></tr>
+<tr><td>无歧义与一致性</td><td>0</td></tr>
+<tr><td>可验证与可测试</td><td>0</td></tr>
+<tr><td>数据与约束</td><td>0</td></tr>
+<tr><td>非功能与安全</td><td>0</td></tr>
+<tr><td>可追溯与变更受控</td><td>0</td></tr>
+</table></section>
+<section id="findings"><h2>问题清单（共 0 条）</h2>
+<table><tr><th style="width:52px">编号</th><th style="width:132px">规则编号</th><th style="width:64px">级别</th><th style="width:58px">行号</th><th>原文证据</th><th>问题与影响</th><th>整改建议</th></tr>
+</table></section>
+<section id="highlights"><h2>需求质量亮点</h2><table>
+<tr><th>检查项</th><th>状态</th><th>说明</th></tr>
+<tr><td>模块范围与边界</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-01</td></tr>
+<tr><td>需求可追溯</td><td class="ok">已具备</td><td>对应规则 RQ-TRACE-01</td></tr>
+<tr><td>异常与边界覆盖</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-05、RQ-FUNC-01</td></tr>
+<tr><td>字段与校验</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-04、RQ-DATA-01、RQ-DATA-02</td></tr>
+<tr><td>非功能需求</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-08、RQ-NFR-01、RQ-UNV-01</td></tr>
+<tr><td>验收标准</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-09</td></tr>
+</table></section>
+<section id="revision"><h2>需求说明修订结果</h2>
+<p>修订版文档：<code>用户模块需求细化文档-评审修订版.md</code></p>
+<h3>已自动补充内容</h3><ul>
+<li>模块范围与边界、依赖说明</li>
+<li>功能点清单（F-RV-xx）与业务规则编号（R-RV-xx）</li>
+<li>字段与校验补充表、异常与边界补充表</li>
+<li>权限与数据范围矩阵、非功能需求补充表、验收标准补充表</li>
+<li>待确认事项清单与评审变更记录</li>
+</ul>
+<h3>需人工确认项</h3><ul>
+<li>产品确认唯一性判重范围与停用生效时点</li>
+<li>开发确认依赖不可用时的提示与降级行为</li>
+<li>测试确认待确认项中标注为阻断用例设计的条目</li>
+</ul>
+</section>
+<section id="selfcheck"><h2>自校验结果</h2><table>
+<tr><th style="width:80px">编号</th><th>检查项</th><th style="width:80px">结果</th><th>说明</th></tr>
+<tr><td>SC-01</td><td>问题要素完整</td><td class="ok">通过</td><td>全部问题含规则/级别/证据/影响/建议</td></tr>
+<tr><td>SC-02</td><td>级别合法</td><td class="ok">通过</td><td>级别取值均在 阻断/严重/一般/建议 内</td></tr>
+<tr><td>SC-03</td><td>统计一致</td><td class="ok">通过</td><td>统计 0 条、清单 0 行</td></tr>
+<tr><td>SC-04</td><td>章节完整</td><td class="ok">通过</td><td>9 个章节齐全</td></tr>
+<tr><td>SC-05</td><td>标签闭合</td><td class="ok">通过</td><td>section 9/9，table 8/8，details 1/1</td></tr>
+<tr><td>SC-06</td><td>无占位残留</td><td class="ok">通过</td><td>未发现未替换标记</td></tr>
+<tr><td>SC-07</td><td>报告文件有效</td><td class="ok">通过</td><td>报告 59734 字节</td></tr>
+<tr><td>SC-08</td><td>修订版已生成</td><td class="ok">通过</td><td>修订版 38640 字节 / 原文 32066 字节</td></tr>
+<tr><td>SC-09</td><td>修订记录存在</td><td class="ok">通过</td><td>含评审变更记录章节</td></tr>
+<tr><td>SC-10</td><td>阻断项清零</td><td class="ok">通过</td><td>修订版重扫阻断项 0 个</td></tr>
+<tr><td>SC-11</td><td>问题收敛</td><td class="ok">通过</td><td>重扫严重项 0 / 原文 0</td></tr>
+<tr><td>SC-12</td><td>待确认标注</td><td class="ok">通过</td><td>自动补充项均带 [待确认]</td></tr>
+</table>
+<p>自校验结论：<b>通过</b></p>
+</section>
+<section id="basis"><h2>评审依据</h2><ul>
+<li>ISO/IEC/IEEE 29148:2018 系统工程—生命周期过程—需求工程（需求质量特征）</li>
+<li>INCOSE Requirements Quality 42 Rules（写作规则：无歧义、可验证、单一条目）</li>
+<li>GB/T 9385-2008 计算机软件需求规格说明规范</li>
+<li>ISO/IEC 25010 系统与软件质量模型（性能、安全、可靠、兼容、可维护）</li>
+<li>ISO/IEC/IEEE 29119 软件测试文档规范（验收标准与用例映射）</li>
+<li>本技能 references/评审规则库.md 中的中文模糊词词典与六级门禁</li>
+</ul></section>
+</div></body></html>

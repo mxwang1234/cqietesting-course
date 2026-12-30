@@ -1,0 +1,676 @@
+{
+  "meta": {
+    "project": "患者术后随访管理系统（造口患者术后回访应用系统）",
+    "module": "宣教知识管理",
+    "source": "宣教知识管理需求细化文档249970721-评审修订版.md",
+    "generatedAt": "2026-12-29",
+    "generator": "testcase-generation",
+    "count": 22,
+    "testset": "20261230",
+    "executionMethod": "接口层实测（网页后端同一套接口）"
+  },
+  "cases": [
+    {
+      "id": "TC-KNO-001",
+      "title": "护理知识列表基线查询成功",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /knowledgePush/queryByPage，入参 {\"currentPage\": 1, \"pageSize\": 20}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且 total≥4"
+      ],
+      "trace": "F-KNO-01",
+      "status": "通过",
+      "actual": "POST /knowledgePush/queryByPage {\"currentPage\": 1, \"pageSize\": 20} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=4，返回4条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:38:41",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "8e2f63f8517ac65dd9f5d1b44182e520"
+    },
+    {
+      "id": "TC-KNO-002",
+      "title": "按标题包含“护理”筛选返回匹配文章",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /knowledgePush/queryByPage，入参 {\"currentPage\": 1, \"pageSize\": 20, \"title\": \"护理\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "返回标题均含“护理”且至少 1 条"
+      ],
+      "trace": "F-KNO-01",
+      "status": "通过",
+      "actual": "POST /knowledgePush/queryByPage {\"currentPage\": 1, \"pageSize\": 20, \"title\": \"护理\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=2，返回2条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:38:43",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "e4916aba975e92e9fb8f2176d8b3246b"
+    },
+    {
+      "id": "TC-KNO-003",
+      "title": "标题查询 % 应按字面匹配返回 0 条",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /knowledgePush/queryByPage，入参 {\"currentPage\": 1, \"pageSize\": 20, \"title\": \"%\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=true 且 total=0"
+      ],
+      "trace": "AC-KNO-06/R-KNO-09",
+      "status": "未通过",
+      "actual": "POST /knowledgePush/queryByPage {\"currentPage\": 1, \"pageSize\": 20, \"title\": \"%\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=4，返回4条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:38:45",
+      "bugId": "105",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "30976ae4804a69ecd1c6d4e30b9cb376"
+    },
+    {
+      "id": "TC-KNO-004",
+      "title": "按不存在标题筛选返回 0 条",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /knowledgePush/queryByPage，入参 {\"currentPage\": 1, \"pageSize\": 20, \"title\": \"ZZTEST29无此文章\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且结果为空"
+      ],
+      "trace": "F-KNO-01",
+      "status": "通过",
+      "actual": "POST /knowledgePush/queryByPage {\"currentPage\": 1, \"pageSize\": 20, \"title\": \"ZZTEST29无此文章\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:38:47",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "e5de48364e8660e31594e3237d41f4b0"
+    },
+    {
+      "id": "TC-KNO-005",
+      "title": "新增合法护理知识成功",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /knowledgePush/addKnowledge，入参 {\"title\": \"ZZTEST29知识A\", \"fileurl\": \"upload/zztest.png\", \"reading\": 0, \"attention\": 0, \"content\": \"<…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功且可按标题查到新文章"
+      ],
+      "trace": "F-KNO-02/AC-KNO-01",
+      "status": "通过",
+      "actual": "POST /knowledgePush/addKnowledge {\"title\": \"ZZTEST29知识A\", \"fileurl\": \"upload/zztest.png\", \"reading\": 0, \"attention\": 0, \"content\": \"<p>ZZTEST内容</p>\"} → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0；知识id=20",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:38:52",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "da98c54c3a3d81b743b8b285ac19e9a8"
+    },
+    {
+      "id": "TC-KNO-006",
+      "title": "新增知识必填为空应逐字段提示",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /knowledgePush/addKnowledge，入参 {}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示标题/封面/内容必填"
+      ],
+      "trace": "AC-KNO-02/R-KNO-01",
+      "status": "通过",
+      "actual": "POST /knowledgePush/addKnowledge {} → HTTP 200, success=False, code=INVALID_PARAM, message=「推送的内容不能为空,标题不能为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:38:54",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "d147f7607a44cb4f2449783ed3fc628b"
+    },
+    {
+      "id": "TC-KNO-007",
+      "title": "新增知识缺少封面应拒绝",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /knowledgePush/addKnowledge，入参 {\"title\": \"ZZTEST29无封面知识\", \"reading\": 0, \"attention\": 0, \"content\": \"<p>无封面</p>\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示封面必填/上传"
+      ],
+      "trace": "R-KNO-03",
+      "status": "未通过",
+      "actual": "POST /knowledgePush/addKnowledge {\"title\": \"ZZTEST29无封面知识\", \"reading\": 0, \"attention\": 0, \"content\": \"<p>无封面</p>\"} → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:38:56",
+      "bugId": "106",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "336d5da4afb004239cce3d32c4886838"
+    },
+    {
+      "id": "TC-KNO-008",
+      "title": "标题纯空格应拒绝",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /knowledgePush/addKnowledge，入参 {\"title\": \"   \", \"fileurl\": \"upload/zztest.png\", \"reading\": 0, \"attention\": 0, \"content\": \"<p>x</p>\"…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示标题不能为空"
+      ],
+      "trace": "R-KNO-02",
+      "status": "通过",
+      "actual": "POST /knowledgePush/addKnowledge {\"title\": \"   \", \"fileurl\": \"upload/zztest.png\", \"reading\": 0, \"attention\": 0, \"content\": \"<p>x</p>\"} → HTTP 200, success=False, code=INVALID_PARAM, message=「标题不能为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:38:58",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "0b0120571a9cf359cf8273fa7e53e22c"
+    },
+    {
+      "id": "TC-KNO-009",
+      "title": "标题超过 100 字符应拒绝",
+      "module": "宣教知识管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /knowledgePush/addKnowledge，入参 {\"title\": \"ZZTEST29长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示标题长度超限"
+      ],
+      "trace": "R-KNO-02",
+      "status": "未通过",
+      "actual": "POST /knowledgePush/addKnowledge {\"title\": \"ZZTEST29长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长\", \"fileurl\": \"upload… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:39:00",
+      "bugId": "107",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "6a4dea6d89e656cdc658088261c0e8ea"
+    },
+    {
+      "id": "TC-KNO-010",
+      "title": "阅读量为负数应拒绝",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /knowledgePush/addKnowledge，入参 {\"title\": \"ZZTEST29负阅读量\", \"fileurl\": \"upload/zztest.png\", \"reading\": -1, \"attention\": 0, \"content\": …",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示阅读量为非负整数"
+      ],
+      "trace": "R-KNO-04",
+      "status": "未通过",
+      "actual": "POST /knowledgePush/addKnowledge {\"title\": \"ZZTEST29负阅读量\", \"fileurl\": \"upload/zztest.png\", \"reading\": -1, \"attention\": 0, \"content\": \"<p>x</p>\"} → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:39:02",
+      "bugId": "108",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "a797375435d894eab4b5f2c0bf3a33f4"
+    },
+    {
+      "id": "TC-KNO-011",
+      "title": "关注度为负数应拒绝",
+      "module": "宣教知识管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /knowledgePush/addKnowledge，入参 {\"title\": \"ZZTEST29负关注度\", \"fileurl\": \"upload/zztest.png\", \"reading\": 0, \"attention\": -1, \"content\": …",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示关注度为非负整数"
+      ],
+      "trace": "R-KNO-04",
+      "status": "未通过",
+      "actual": "POST /knowledgePush/addKnowledge {\"title\": \"ZZTEST29负关注度\", \"fileurl\": \"upload/zztest.png\", \"reading\": 0, \"attention\": -1, \"content\": \"<p>x</p>\"} → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:39:04",
+      "bugId": "109",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "d5e0bd11f2c987efb59de26bf601bead"
+    },
+    {
+      "id": "TC-KNO-012",
+      "title": "修改知识标题与内容成功并回显",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 PUT /knowledgePush/updateKnowledge，入参 {\"id\": 20, \"title\": \"ZZTEST29知识A改\", \"fileurl\": \"upload/zztest.png\", \"reading\": 0, \"attention\": 0, \"c…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "修改成功且详情标题更新"
+      ],
+      "trace": "F-KNO-03",
+      "status": "通过",
+      "actual": "PUT /knowledgePush/updateKnowledge {\"id\": 20, \"title\": \"ZZTEST29知识A改\", \"fileurl\": \"upload/zztest.png\", \"reading\": 0, \"attention\": 0, \"content\": \"<p>ZZTEST内容改</p>\"} → HTTP 200, success=True, code=SUCCESS, message=「修改成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:39:08",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "03821751a899ee4e0fcedcfcef7d69be"
+    },
+    {
+      "id": "TC-KNO-013",
+      "title": "审核通过状态变更为 000002",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 PUT /knowledgePush/updateKnowledgeStatus，入参 {\"id\": 20, \"status\": \"000002\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "审核成功且详情状态变为审核通过"
+      ],
+      "trace": "F-KNO-05/AC-KNO-04",
+      "status": "通过",
+      "actual": "PUT /knowledgePush/updateKnowledgeStatus {\"id\": 20, \"status\": \"000002\"} → HTTP 200, success=True, code=SUCCESS, message=「状态修改成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:39:12",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "5eae406ca7fad47c82e3475715c8a83c"
+    },
+    {
+      "id": "TC-KNO-014",
+      "title": "已审核通过记录再次审核应拒绝",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 PUT /knowledgePush/updateKnowledgeStatus，入参 {\"id\": 20, \"status\": \"000002\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示仅审核中可审核"
+      ],
+      "trace": "AC-KNO-05/R-KNO-05",
+      "status": "未通过",
+      "actual": "PUT /knowledgePush/updateKnowledgeStatus {\"id\": 20, \"status\": \"000002\"} → HTTP 200, success=True, code=SUCCESS, message=「状态修改成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:39:14",
+      "bugId": "110",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "ea08f6c4f0cdc9e4d3b39a997ad7374d"
+    },
+    {
+      "id": "TC-KNO-015",
+      "title": "审核状态非法值 000009 应拒绝",
+      "module": "宣教知识管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 PUT /knowledgePush/updateKnowledgeStatus，入参 {\"id\": 20, \"status\": \"000009\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示状态非法"
+      ],
+      "trace": "R-KNO-05",
+      "status": "未通过",
+      "actual": "PUT /knowledgePush/updateKnowledgeStatus {\"id\": 20, \"status\": \"000009\"} → HTTP 200, success=True, code=SUCCESS, message=「状态修改成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:39:16",
+      "bugId": "111",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "4ebeab1fb6944a673ae4622e92977444"
+    },
+    {
+      "id": "TC-KNO-016",
+      "title": "更新阅读量为 5 成功并回显",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 PUT /knowledgePush/updateReadingVolume，入参 {\"id\": 20, \"readingVolume\": 5}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "更新成功且详情阅读量为更新后的值（详情访问会自增 1）"
+      ],
+      "trace": "F-KNO-07",
+      "status": "通过",
+      "actual": "PUT /knowledgePush/updateReadingVolume {\"id\": 20, \"readingVolume\": 5} → HTTP 200, success=True, code=SUCCESS, message=「修改阅读量成功」，total=0；详情阅读量=6（详情访问自增 1）",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:39:21",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "283127709a93dbf0a42800b028e1e5e6"
+    },
+    {
+      "id": "TC-KNO-017",
+      "title": "查看知识详情成功返回标题/阅读量/关注度/内容",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 GET /knowledgePush/selectKnowledgeById/20，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "详情查询成功并返回文章字段"
+      ],
+      "trace": "F-KNO-04",
+      "status": "通过",
+      "actual": "GET /knowledgePush/selectKnowledgeById/20  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:39:23",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "56dba578dada0188c76abc98f73371ef"
+    },
+    {
+      "id": "TC-KNO-018",
+      "title": "不存在知识详情应提示文章不存在",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 GET /knowledgePush/selectKnowledgeById/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示文章不存在"
+      ],
+      "trace": "F-KNO-04",
+      "status": "通过",
+      "actual": "GET /knowledgePush/selectKnowledgeById/999999  → HTTP 200, success=False, code=BUSINESS_ERROR, message=「该文章不存在」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:39:25",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "06b911e3e888255dc0dc1331ec2ad9fa"
+    },
+    {
+      "id": "TC-KNO-019",
+      "title": "删除临时知识成功且详情不再返回",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 DELETE /knowledgePush/deleteKnowledgeById/20，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "删除成功且详情查不到"
+      ],
+      "trace": "F-KNO-06",
+      "status": "通过",
+      "actual": "DELETE /knowledgePush/deleteKnowledgeById/20  → HTTP 200, success=True, code=SUCCESS, message=「删除成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:39:29",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "2cf5a14a532533d3a4a5eef0930c1922"
+    },
+    {
+      "id": "TC-KNO-020",
+      "title": "删除不存在知识应返回失败提示",
+      "module": "宣教知识管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 DELETE /knowledgePush/deleteKnowledgeById/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示文章不存在"
+      ],
+      "trace": "R-KNO-08",
+      "status": "未通过",
+      "actual": "DELETE /knowledgePush/deleteKnowledgeById/999999  → HTTP 200, success=True, code=SUCCESS, message=「删除成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:39:31",
+      "bugId": "112",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "c1e87a86db78692ed8028bf9433bdca0"
+    },
+    {
+      "id": "TC-KNO-021",
+      "title": "知识列表 pageSize=-1 应拒绝",
+      "module": "宣教知识管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /knowledgePush/queryByPage，入参 {\"currentPage\": 1, \"pageSize\": -1}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示分页非法"
+      ],
+      "trace": "R-KNO-10",
+      "status": "未通过",
+      "actual": "POST /knowledgePush/queryByPage {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回8条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:39:33",
+      "bugId": "113",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "b06a50167c82fe9cf7f05e5fbb2e4d8f"
+    },
+    {
+      "id": "TC-KNO-022",
+      "title": "未登录访问知识列表被拦截",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "不携带 Authorization 头"
+      ],
+      "steps": [
+        "调用 POST /knowledgePush/queryByPage，入参 {\"currentPage\": 1, \"pageSize\": 10}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且 token 为空/未登录提示"
+      ],
+      "trace": "F-KNO-01",
+      "status": "通过",
+      "actual": "POST /knowledgePush/queryByPage {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=False, code=LOGIN_ERROR, message=「token为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:39:35",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "2f43dc3a33d199290ec2acf91e0f3b05"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 22 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 22 个 / 标题 22 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值：P0/P1/P2"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值：功能/异常/权限/边界"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "执行前状态均为未执行；本文件已按 2026-12-29 实测回写为通过/未通过"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "覆盖功能点：F-KNO-01, F-KNO-02, F-KNO-03, F-KNO-04, F-KNO-05, F-KNO-06, F-KNO-07"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "覆盖规则/验收：AC-KNO-01, AC-KNO-02, AC-KNO-04, AC-KNO-05, AC-KNO-06, R-KNO-01, R-KNO-02, R-KNO-03, R-KNO-04, R-KNO"
+    }
+  ]
+}
