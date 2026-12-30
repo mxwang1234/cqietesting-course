@@ -25,7 +25,7 @@
       "expected": [
         "接口均返回 HTTP 200 且 success=true，返回内容与数据库对应患者记录一致"
       ],
-      "trace": "UC-MSG-05",
+      "trace": "UC-MSG-05 / F-CHAT-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -48,7 +48,7 @@
       "expected": [
         "护士仅看到本人负责患者的咨询列表，患者准确获取其绑定护士信息"
       ],
-      "trace": "UC-MSG-05",
+      "trace": "UC-MSG-05 / F-CHAT-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -71,7 +71,7 @@
       "expected": [
         "返回 HTTP 200 且 success=true，数据库新增 1 行并正确关联 patient_id、nurse_id 与提问时间"
       ],
-      "trace": "UC-MSG-05",
+      "trace": "UC-MSG-05 / F-CHAT-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -94,7 +94,7 @@
       "expected": [
         "修复源码 L83-85 用 max(id)+1 预测主键的并发严重缺陷；改为先插主表回填真实自增 ID 后再绑定图片，A/B 患者隐私伤口图绝不互相错绑"
       ],
-      "trace": "UC-MSG-05 / BUG-006",
+      "trace": "UC-MSG-05 / BUG-006 / F-CHAT-02 / R-CHAT-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -117,7 +117,7 @@
       "expected": [
         "回复成功并准确落库，患者再次查询历史即可看到护士回复内容"
       ],
-      "trace": "UC-MSG-05",
+      "trace": "UC-MSG-05 / F-CHAT-03 / R-CHAT-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -140,7 +140,7 @@
       "expected": [
         "空消息与超长消息均被拦截并返回清晰参数提示，数据库无新增空咨询或脏回复"
       ],
-      "trace": "UC-MSG-05 / BUG-006",
+      "trace": "UC-MSG-05 / BUG-006 / F-CHAT-04 / R-CHAT-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -163,7 +163,7 @@
       "expected": [
         "返回明确提示「咨询记录不存在」（HTTP 200 success=false 或 HTTP 404），不返回 HTTP 500 堆栈异常"
       ],
-      "trace": "UC-MSG-05",
+      "trace": "UC-MSG-05 / F-CHAT-01 / R-CHAT-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -181,12 +181,12 @@
       ],
       "steps": [
         "患者端与护士端携带有效用户标识建立 WebSocket 连接",
-        "患者发送测试文本消息，验证护士端实时收到且断开后重连正常"
+        "患者发送测试文本消息，验证护士端实时收到且断开后能重新建立连接并收发消息"
       ],
       "expected": [
         "WebSocket 握手成功、消息无乱码实时送达，异常断开时服务端不抛未捕获异常"
       ],
-      "trace": "UC-MSG-05",
+      "trace": "UC-MSG-05 / F-CHAT-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -209,7 +209,7 @@
       "expected": [
         "修复源码 L88-92 无校验漏洞；仅角色为 005222 且与患者存在绑定关系的护士允许回复，其余一律拒绝"
       ],
-      "trace": "UC-MSG-05 / BUG-006",
+      "trace": "UC-MSG-05 / BUG-006 / F-CHAT-04 / R-CHAT-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -232,7 +232,7 @@
       "expected": [
         "未登录与所有越权查看均被拒绝，严防患者伤口隐私照片与问诊文本泄露"
       ],
-      "trace": "UC-MSG-05 / BUG-006",
+      "trace": "UC-MSG-05 / BUG-006 / F-CHAT-04 / R-CHAT-04",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -290,10 +290,22 @@
       "note": "状态均为未执行，回写字段为空"
     },
     {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
       "id": "TC-SC-10",
       "name": "异常边界权限覆盖",
       "ok": true,
       "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
     }
   ]
 }

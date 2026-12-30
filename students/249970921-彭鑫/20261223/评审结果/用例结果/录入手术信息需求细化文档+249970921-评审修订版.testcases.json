@@ -30,11 +30,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：手术信息依附患者列表展示，而 /basePatientInfo/page 返回 total=0（库中 24 条患者），无法形成可供查询的手术信息列表；/medicalInformation/getOperationInfo/1 返回 BUSINESS_ERROR「手术信息尚未录入」。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "BUG-ORG06-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "43a406e6a9363edd689e2bdd2764efbb"
     },
     {
       "id": "TC-RV-002",
@@ -57,11 +60,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：/medicalInformation/getOperationInfo 传空 body 时响应体仅有 {code:null, message:null}，未返回标准结构（无 success 字段、无错误码），前端无法据此提示必填缺失。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "BUG-ORG08A-03",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "8b2773ca47ea4f5cb8cd75acc9535a68"
     },
     {
       "id": "TC-RV-003",
@@ -84,11 +90,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：查询不存在的 patientId=99999 返回 BUSINESS_ERROR「手术信息尚未录入」，而非「患者不存在」，非法参数与正常空态无法区分。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "BUG-ORG08A-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "c3d5ac575940e3c44237f43806a9df44"
     },
     {
       "id": "TC-RV-004",
@@ -111,11 +120,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：查询类接口无重复提交语义，且无数据可对比结果一致性。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "10f7deea1878639fef523aa8e1c910d2"
     },
     {
       "id": "TC-RV-005",
@@ -138,11 +150,14 @@
         "无数据时显示空状态提示"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：默认查询同样受患者列表 total=0 影响，列表无数据可加载（BUG-ORG06-01）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "BUG-ORG06-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "7cc4ee58e115466a89b83fa2eb22b678"
     },
     {
       "id": "TC-RV-006",
@@ -165,11 +180,14 @@
         "无匹配数据时显示空结果提示，不报错"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：列表无数据，组合筛选无从验证。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "BUG-ORG06-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "5a25673081fb9b4406fa5fd65d3e1c59"
     },
     {
       "id": "TC-RV-007",
@@ -193,11 +211,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：手术信息无删除接口，写入真实患者后无法回收，为保护演示数据未做写入。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "ce220e751f53c83fff32f56e9bd9d17b"
     },
     {
       "id": "TC-RV-008",
@@ -220,11 +241,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "实测：/medicalInformation/inputMedicalInfo 传空对象返回 INVALID_PARAM、message=患者id不能为空,手术时间不能为空,手术类型不能为空,诊断类型不能为空,造口类型不能为空，逐字段提示齐备。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "d2916e2d8477c19821e708672868d821"
     },
     {
       "id": "TC-RV-009",
@@ -247,11 +271,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "实测：operationTime=not-a-date 返回 PARAM_FORMAT_ERROR「参数格式错误」，日期格式校验生效。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "13fda8d19bf58a163166514dc798ff31"
     },
     {
       "id": "TC-RV-010",
@@ -274,11 +301,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：手术信息无删除接口，写入真实患者后无法回收，为保护演示数据未做写入。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "18eb0f14f78c6c36c50b93dec522446b"
     },
     {
       "id": "TC-RV-011",
@@ -302,11 +332,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：库中患者的手术信息均未录入（getOperationInfo 返回「手术信息尚未录入」），无可编辑/删除数据。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "3dc7a774254468aeb8a887aecab1e26b"
     },
     {
       "id": "TC-RV-012",
@@ -329,11 +362,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "实测：仅传 patientId=1（缺手术时间/类型/诊断/造口）返回 INVALID_PARAM，message=手术时间不能为空,手术类型不能为空,诊断类型不能为空,造口类型不能为空，逐字段提示。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "8b5b2751b6327e6968cdad2d352a445e"
     },
     {
       "id": "TC-RV-013",
@@ -356,11 +392,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：编辑接口需既有手术信息，库中无数据且写入不可回收。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "a9fbef233cbf652cf06a1d971a7d91ad"
     },
     {
       "id": "TC-RV-014",
@@ -383,11 +422,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：编辑重复提交需写入数据，为保护演示数据未执行。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "1034fcf29348edc7bce9f633f8081ebd"
     },
     {
       "id": "TC-RV-015",
@@ -411,11 +453,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统未提供手术信息批量导入接口（/medicalInformation/* 仅 getOperationInfo、inputMedicalInfo、updateMedicalInfo）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "0ff96883c3bad11fa903b1d0fa7aa49f"
     },
     {
       "id": "TC-RV-016",
@@ -438,11 +483,14 @@
         "操作日志记录导入人、时间、文件"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统未提供手术信息批量导入接口（/medicalInformation/* 仅 getOperationInfo、inputMedicalInfo、updateMedicalInfo）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "44b3a5356e9c47f626b3f0bfb1fc0266"
     },
     {
       "id": "TC-RV-017",
@@ -465,11 +513,14 @@
         "失败行不影响合法行入库"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统未提供手术信息批量导入接口（/medicalInformation/* 仅 getOperationInfo、inputMedicalInfo、updateMedicalInfo）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "242f8b6200ff57a5e3d3aa9cc6f60fcf"
     },
     {
       "id": "TC-RV-018",
@@ -491,11 +542,14 @@
         "提示文案说明拆分方式"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统未提供手术信息批量导入接口（/medicalInformation/* 仅 getOperationInfo、inputMedicalInfo、updateMedicalInfo）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "2adc5602934499d1c1c7a3e23fef23f6"
     },
     {
       "id": "TC-RV-019",
@@ -519,11 +573,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：手术信息无状态字段与删除接口，状态变更/删除场景无法构造。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "b38ed156d1c44b5824e96f0513c9b0be"
     },
     {
       "id": "TC-RV-020",
@@ -546,11 +603,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：手术信息无状态字段，停用场景无法构造。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "a7047fdcad7ed56f7e7b5e92297aea5c"
     },
     {
       "id": "TC-RV-021",
@@ -573,11 +633,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：手术信息无删除接口，删除策略无法验证。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "de0382295a054f3a1195676573beaea6"
     },
     {
       "id": "TC-RV-022",
@@ -600,11 +663,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "实测：必填为空返回五个字段的缺失提示，异常处理符合预期。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "cfbcc93ed50158f770460fdd69db1d87"
     },
     {
       "id": "TC-RV-023",
@@ -627,11 +693,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：手术信息按患者唯一，需写入数据构造唯一冲突，未执行。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "3a9e76ea4b89f2a70fa7147c873b0368"
     },
     {
       "id": "TC-RV-024",
@@ -654,11 +723,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：超长字段需写入数据后验证，未执行；日期格式非法已验证通过（TC-RV-009）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "084a6f920fe8089b7b2348f311bd914f"
     },
     {
       "id": "TC-RV-025",
@@ -681,11 +753,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "实测：无 token 调用 /medicalInformation/getOperationInfo/109 返回 success=false、code=LOGIN_ERROR、message=token为空，未授权访问被拦截。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "1cb2db8b4900fe0c4b582ad733523e14"
     },
     {
       "id": "TC-RV-026",
@@ -708,11 +783,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：inputMedicalInfo 传 patientId=99999（患者不存在）返回 PARAM_FORMAT_ERROR「参数格式错误」，既非「患者不存在」的业务提示，也未拦截到依赖校验层，提示与真实原因不符。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "BUG-ORG08A-02",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "028786bea7a997d32be6ad7aeda23c80"
     },
     {
       "id": "TC-RV-027",
@@ -735,11 +813,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：手术信息无删除接口，写入真实患者后无法回收，为保护演示数据未做写入。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "8ae8c38e42b47504efe929be68471e23"
     },
     {
       "id": "TC-RV-028",
@@ -761,11 +842,14 @@
         "越权日志有记录"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "实测：无 token 请求返回 LOGIN_ERROR「token为空」，未登录拦截生效。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "b67e7ab7c7facf2bbd91343ce4efb1db"
     },
     {
       "id": "TC-RV-029",
@@ -787,11 +871,14 @@
         "越权行为写入审计日志"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统仅 1 个管理员账号（admin / 005888），无低权限账号可构造越权。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "83336553c4fa90bd9b4883f2522608e3"
     },
     {
       "id": "TC-RV-030",
@@ -812,11 +899,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：/medicalInformation/getOperationInfo/1 耗时 2069 ms、getOperationInfo/109 连续 3 次 2055/2050/2044 ms，均值约 2055 ms，超过 2000 ms 指标。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "BUG-ORG08A-04",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "afbf8e0f6381521ee6c792e650f87bce"
     },
     {
       "id": "TC-RV-031",
@@ -837,11 +927,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：同上采样均大于 2040 ms，未满足单条查询响应时间指标。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "BUG-ORG08A-04",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "fcd0052b4c1e10f1e46344fa59bff0ec"
     },
     {
       "id": "TC-RV-032",
@@ -862,11 +955,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：100 并发压测需独立环境与脚本，当前单机演示环境不宜执行。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "bbb8797fd88437e15c999e30e92d010e"
     },
     {
       "id": "TC-RV-033",
@@ -886,11 +982,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：手术信息无删除接口，写入真实患者后无法回收，为保护演示数据未做写入。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "a7a676764a0547788c2e7667929225e1"
     },
     {
       "id": "TC-RV-034",
@@ -910,11 +1009,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：唯一冲突需写入数据构造，未执行。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "ec9c353fa96de840cd920e6c09f942be"
     },
     {
       "id": "TC-RV-035",
@@ -934,11 +1036,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "实测：必填为空返回五字段缺失提示，逐字段提示达成。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "c82919df736db6711dc508afba681db8"
     },
     {
       "id": "TC-RV-036",
@@ -958,11 +1063,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：手术信息无状态字段，停用被拒场景无法构造。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "d4c313a49ae9d9cdf88c3d640cc53cf5"
     },
     {
       "id": "TC-RV-037",
@@ -982,11 +1090,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统未提供手术信息批量导入接口（/medicalInformation/* 仅 getOperationInfo、inputMedicalInfo、updateMedicalInfo）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "c46e9b045b5a7438e8c2d93f49027712"
     },
     {
       "id": "TC-RV-038",
@@ -1007,11 +1118,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：唯一冲突提示需写入数据，未执行。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "2e52628215528ff5cbc2eb6bfdbdb206"
     },
     {
       "id": "TC-RV-039",
@@ -1032,11 +1146,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "实测：必填为空时逐字段提示，规则成立。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "fdc09b8ce6d93f5bfe294f074af53e37"
     },
     {
       "id": "TC-RV-040",
@@ -1057,11 +1174,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：无状态字段，状态即时生效无法验证。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "b4dfc1e4b3e93e55e5ffcb38c474c75a"
     },
     {
       "id": "TC-RV-041",
@@ -1082,11 +1202,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：删除策略在需求中标注 [待确认]，且无删除接口可验证。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "faa52ee003beb6da9a44b644c07c9771"
     },
     {
       "id": "TC-RV-042",
@@ -1107,11 +1230,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统未提供手术信息批量导入接口（/medicalInformation/* 仅 getOperationInfo、inputMedicalInfo、updateMedicalInfo）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 12:11:42",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "980a7c907feadfe3820b718285c0bf4d"
     }
   ],
   "qualityGate": [

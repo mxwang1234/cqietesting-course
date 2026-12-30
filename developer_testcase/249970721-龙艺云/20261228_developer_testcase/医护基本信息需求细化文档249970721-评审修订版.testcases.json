@@ -1,0 +1,700 @@
+{
+  "meta": {
+    "project": "患者术后随访管理系统（造口患者术后回访应用系统）",
+    "module": "医护基本信息",
+    "source": "医护基本信息需求细化文档249970721-评审修订版.md",
+    "generatedAt": "2026-12-29",
+    "generator": "testcase-generation",
+    "count": 23,
+    "testset": "20261228",
+    "executionMethod": "接口层实测（网页后端同一套接口）"
+  },
+  "cases": [
+    {
+      "id": "TC-NURSE-001",
+      "title": "护士列表查询成功返回分页数据",
+      "module": "医护基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/page，入参 {\"currentPage\": 1, \"pageSize\": 10}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且包含测试护士记录"
+      ],
+      "trace": "F-NURSE-01",
+      "status": "通过",
+      "actual": "POST /baseNurseInfo/page {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=2，返回2条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:56",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "94eb1c06c0a509fcc433d678cf310cce"
+    },
+    {
+      "id": "TC-NURSE-002",
+      "title": "按护士姓名筛选返回匹配记录",
+      "module": "医护基本信息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/page，入参 {\"currentPage\": 1, \"pageSize\": 20, \"name\": \"ZZTEST29护士\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "筛选结果至少 1 条"
+      ],
+      "trace": "F-NURSE-01",
+      "status": "通过",
+      "actual": "POST /baseNurseInfo/page {\"currentPage\": 1, \"pageSize\": 20, \"name\": \"ZZTEST29护士\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:59",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "c7b48621592e765fa3dfe02d9d586574"
+    },
+    {
+      "id": "TC-NURSE-003",
+      "title": "按不存在护士姓名筛选返回 0 条",
+      "module": "医护基本信息",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/page，入参 {\"currentPage\": 1, \"pageSize\": 20, \"name\": \"ZZTEST29不存在护士\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且列表为空"
+      ],
+      "trace": "F-NURSE-01",
+      "status": "通过",
+      "actual": "POST /baseNurseInfo/page {\"currentPage\": 1, \"pageSize\": 20, \"name\": \"ZZTEST29不存在护士\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:01",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "3fcac596d27ed5850febe0f97ed68ec2"
+    },
+    {
+      "id": "TC-NURSE-004",
+      "title": "查看护士详情返回姓名/手机号/科室等字段",
+      "module": "医护基本信息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 GET /baseNurseInfo/detail/206，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "返回护士姓名、手机号、所属科室等字段"
+      ],
+      "trace": "F-NURSE-02",
+      "status": "通过",
+      "actual": "GET /baseNurseInfo/detail/206  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:03",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "66f2e0e3ba7804d28b6841389004a386"
+    },
+    {
+      "id": "TC-NURSE-005",
+      "title": "不存在护士详情明确提示护士不存在",
+      "module": "医护基本信息",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 GET /baseNurseInfo/detail/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示护士不存在"
+      ],
+      "trace": "F-NURSE-02",
+      "status": "未通过",
+      "actual": "GET /baseNurseInfo/detail/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:05",
+      "bugId": "32",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "35628e19f4e7c39c6e398128dcc95e02"
+    },
+    {
+      "id": "TC-NURSE-006",
+      "title": "新增合法护士档案成功并生成账号记录",
+      "module": "医护基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/save，入参 {\"userId\": \"214\", \"nurseName\": \"ZZTEST29护士2\", \"age\": \"1995-05-01\", \"sex\": false, \"departmentId\": 31,…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功且可按 userId 查到护士档案"
+      ],
+      "trace": "F-NURSE-03/F-NURSE-07/AC-NURSE-01",
+      "status": "通过",
+      "actual": "POST /baseNurseInfo/save {\"userId\": \"214\", \"nurseName\": \"ZZTEST29护士2\", \"age\": \"1995-05-01\", \"sex\": false, \"departmentId\": 31, \"position\": \"Nurse\", \"hospitalId\": 1, \"phoneNumbe… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0；护士档案id=55",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:13",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "c65285d711d533f75346e782a93c597a"
+    },
+    {
+      "id": "TC-NURSE-007",
+      "title": "新建护士账号使用手机号后六位可登录",
+      "module": "医护基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "护士档案已绑定用户 role=005222"
+      ],
+      "steps": [
+        "POST /baseUserInfo/login 手机号 13800139003 + 后六位 139003"
+      ],
+      "expected": [
+        "登录成功并返回 token"
+      ],
+      "trace": "F-NURSE-07/AC-NURSE-01",
+      "status": "通过",
+      "actual": "POST /baseUserInfo/login {\"phoneNumber\": \"13800139003\", \"password\": \"***\", \"loginType\": \"010002\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0；token=有",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:15",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "f0b5ee0bc39c6ba527c30fcfb63e9494"
+    },
+    {
+      "id": "TC-NURSE-008",
+      "title": "新增护士必填为空应逐字段提示",
+      "module": "医护基本信息",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/save，入参 {}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示护士姓名/手机号/科室等必填"
+      ],
+      "trace": "R-NURSE-01/AC-NURSE-03",
+      "status": "未通过",
+      "actual": "POST /baseNurseInfo/save {} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:17",
+      "bugId": "33",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "afccbcbd4ebd7a3b6a50ce4ee609cb66"
+    },
+    {
+      "id": "TC-NURSE-009",
+      "title": "护士手机号非 11 位合法号码应拒绝",
+      "module": "医护基本信息",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/save，入参 {\"userId\": \"215\", \"nurseName\": \"ZZTEST29护士3\", \"age\": \"1995-05-01\", \"sex\": false, \"departmentId\": 31,…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示手机号格式错误"
+      ],
+      "trace": "R-NURSE-02",
+      "status": "未通过",
+      "actual": "POST /baseNurseInfo/save {\"userId\": \"215\", \"nurseName\": \"ZZTEST29护士3\", \"age\": \"1995-05-01\", \"sex\": false, \"departmentId\": 31, \"position\": \"Nurse\", \"userName\": \"zztest29_nurse3… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:24",
+      "bugId": "34",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "e74f71431dc5ca2063adf4f6b782e91f"
+    },
+    {
+      "id": "TC-NURSE-010",
+      "title": "护士手机号重复应阻止并提示已存在",
+      "module": "医护基本信息",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/save，入参 {\"userId\": \"216\", \"nurseName\": \"ZZTEST29护士4\", \"age\": \"1995-05-01\", \"sex\": false, \"departmentId\": 31,…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示手机号已存在"
+      ],
+      "trace": "R-NURSE-02/AC-NURSE-02",
+      "status": "未通过",
+      "actual": "POST /baseNurseInfo/save {\"userId\": \"216\", \"nurseName\": \"ZZTEST29护士4\", \"age\": \"1995-05-01\", \"sex\": false, \"departmentId\": 31, \"position\": \"Nurse\", \"userName\": \"zztest29_nurse4… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:30",
+      "bugId": "35",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "612887975e1e5c44e31a630fd85488ee"
+    },
+    {
+      "id": "TC-NURSE-011",
+      "title": "护士用户名重复应阻止并提示用户名已存在",
+      "module": "医护基本信息",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/save，入参 {\"userId\": \"216\", \"nurseName\": \"ZZTEST29护士4\", \"age\": \"1995-05-01\", \"sex\": false, \"departmentId\": 31,…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示用户名已存在"
+      ],
+      "trace": "R-NURSE-03",
+      "status": "未通过",
+      "actual": "POST /baseNurseInfo/save {\"userId\": \"216\", \"nurseName\": \"ZZTEST29护士4\", \"age\": \"1995-05-01\", \"sex\": false, \"departmentId\": 31, \"position\": \"Nurse\", \"userName\": \"zztest29_nurse\"… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:32",
+      "bugId": "36",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "10943851d3f6e9d60292501545c603e3"
+    },
+    {
+      "id": "TC-NURSE-012",
+      "title": "护士出生日期晚于当前日期应拒绝",
+      "module": "医护基本信息",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/save，入参 {\"userId\": \"216\", \"nurseName\": \"ZZTEST29护士4\", \"age\": \"2099-01-01\", \"sex\": false, \"departmentId\": 31,…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示出生日期不得晚于当前"
+      ],
+      "trace": "R-NURSE-04",
+      "status": "未通过",
+      "actual": "POST /baseNurseInfo/save {\"userId\": \"216\", \"nurseName\": \"ZZTEST29护士4\", \"age\": \"2099-01-01\", \"sex\": false, \"departmentId\": 31, \"position\": \"Nurse\", \"userName\": \"zztest29_nurse4… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:34",
+      "bugId": "37",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "650206bf87a14ca79c5defea9bd93f4b"
+    },
+    {
+      "id": "TC-NURSE-013",
+      "title": "修改护士档案姓名/出生日期并回显",
+      "module": "医护基本信息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/save，入参 {\"id\": 55, \"userId\": \"214\", \"nurseName\": \"ZZTEST29护士2改\", \"age\": \"1996-06-02\", \"sex\": false, \"departm…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功且详情显示新姓名"
+      ],
+      "trace": "F-NURSE-04",
+      "status": "通过",
+      "actual": "POST /baseNurseInfo/save {\"id\": 55, \"userId\": \"214\", \"nurseName\": \"ZZTEST29护士2改\", \"age\": \"1996-06-02\", \"sex\": false, \"departmentId\": 31, \"position\": \"Nurse\", \"userName\": \"zzte… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:38",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "0f72f2bcbd27a4d4b62dcf86711fad6c"
+    },
+    {
+      "id": "TC-NURSE-014",
+      "title": "修改护士档案仅传 id 缺必填应逐字段提示",
+      "module": "医护基本信息",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/save，入参 {\"id\": 55}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示必填字段"
+      ],
+      "trace": "R-NURSE-01",
+      "status": "未通过",
+      "actual": "POST /baseNurseInfo/save {\"id\": 55} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:40",
+      "bugId": "38",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "632d99a0df7197a82b9c0b3624ffe48a"
+    },
+    {
+      "id": "TC-NURSE-015",
+      "title": "停用护士账号保存成功",
+      "module": "医护基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseUserInfo/save，入参 {\"id\": \"214\", \"status\": false}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功，状态改为停用"
+      ],
+      "trace": "F-NURSE-05",
+      "status": "通过",
+      "actual": "POST /baseUserInfo/save {\"id\": \"214\", \"status\": false} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:42",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "80adcfd0201e46f1c008a29066493365"
+    },
+    {
+      "id": "TC-NURSE-016",
+      "title": "停用护士账号禁止登录",
+      "module": "医护基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseUserInfo/login，入参 {\"phoneNumber\": \"13800139003\", \"password\": \"***\", \"loginType\": \"010002\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "登录被拒绝并提示账号锁定/停用"
+      ],
+      "trace": "R-NURSE-07/AC-NURSE-04",
+      "status": "通过",
+      "actual": "POST /baseUserInfo/login {\"phoneNumber\": \"13800139003\", \"password\": \"***\", \"loginType\": \"010002\"} → HTTP 200, success=False, code=BUSINESS_ERROR, message=「您的账号已被锁定请联系管理员」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:44",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "4f420b2cf92c34d052148188bbf200e0"
+    },
+    {
+      "id": "TC-NURSE-017",
+      "title": "停用后护士原登录令牌应立即失效",
+      "module": "医护基本信息",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/page，入参 {\"currentPage\": 1, \"pageSize\": 10}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "使用停用前 token 访问接口被拒绝"
+      ],
+      "trace": "R-NURSE-07",
+      "status": "未通过",
+      "actual": "POST /baseNurseInfo/page {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=5，返回5条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:47",
+      "bugId": "39",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "db159f42aa2a655a2777be10b0302f09"
+    },
+    {
+      "id": "TC-NURSE-018",
+      "title": "重新启用护士账号后登录恢复",
+      "module": "医护基本信息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "护士2账号已停用"
+      ],
+      "steps": [
+        "POST /baseUserInfo/save 将 status 改回 true",
+        "重新登录"
+      ],
+      "expected": [
+        "保存成功且可登录"
+      ],
+      "trace": "F-NURSE-05",
+      "status": "通过",
+      "actual": "POST /baseUserInfo/save {\"id\": \"214\", \"status\": true} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0；重新登录=成功",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:51",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "c8be51f55e5e4fa9f53d0bf9f122a569"
+    },
+    {
+      "id": "TC-NURSE-019",
+      "title": "护士所属科室不存在应拒绝",
+      "module": "医护基本信息",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/save，入参 {\"userId\": \"216\", \"nurseName\": \"ZZTEST29护士4\", \"age\": \"1995-05-01\", \"sex\": false, \"departmentId\": 999…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示科室不存在/无效"
+      ],
+      "trace": "R-NURSE-05",
+      "status": "未通过",
+      "actual": "POST /baseNurseInfo/save {\"userId\": \"216\", \"nurseName\": \"ZZTEST29护士4\", \"age\": \"1995-05-01\", \"sex\": false, \"departmentId\": 999999, \"position\": \"Nurse\", \"userName\": \"zztest29_nu… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:53",
+      "bugId": "40",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "aaa09e3f556c862c22ec1a5fbff12b70"
+    },
+    {
+      "id": "TC-NURSE-020",
+      "title": "删除临时护士档案成功并从列表移除",
+      "module": "医护基本信息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/remove/55，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "删除成功且按姓名复查 0 条"
+      ],
+      "trace": "F-NURSE-06",
+      "status": "通过",
+      "actual": "POST /baseNurseInfo/remove/55  → HTTP 200, success=True, code=SUCCESS, message=「删除成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:57",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "2e64dc8288e2a7a8b3d00c0710a63a88"
+    },
+    {
+      "id": "TC-NURSE-021",
+      "title": "删除不存在护士返回明确失败提示",
+      "module": "医护基本信息",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/remove/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示护士不存在"
+      ],
+      "trace": "F-NURSE-06",
+      "status": "未通过",
+      "actual": "POST /baseNurseInfo/remove/999999  → HTTP 200, success=False, code=fail, message=「删除失败！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:34:59",
+      "bugId": "41",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "2977ff7075df623710db749a4c9c378e"
+    },
+    {
+      "id": "TC-NURSE-022",
+      "title": "未登录访问护士列表被拦截",
+      "module": "医护基本信息",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "不携带 Authorization 头"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/page，入参 {\"currentPage\": 1, \"pageSize\": 10}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且 token 为空/未登录提示"
+      ],
+      "trace": "F-NURSE-01",
+      "status": "通过",
+      "actual": "POST /baseNurseInfo/page {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=False, code=LOGIN_ERROR, message=「token为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:35:01",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "038d3f9d6c66249b1aab394a39fc7469"
+    },
+    {
+      "id": "TC-NURSE-023",
+      "title": "护士列表 pageSize=-1 应拒绝",
+      "module": "医护基本信息",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /baseNurseInfo/page，入参 {\"currentPage\": 1, \"pageSize\": -1}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示分页非法"
+      ],
+      "trace": "F-NURSE-01",
+      "status": "未通过",
+      "actual": "POST /baseNurseInfo/page {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=4，返回4条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:35:03",
+      "bugId": "42",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "c662d31f3144ff0e39f0876c084e4f07"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 23 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 23 个 / 标题 23 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值：P0/P1/P2"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值：功能/异常/权限/边界"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "执行前状态均为未执行；本文件已按 2026-12-29 实测回写为通过/未通过"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "覆盖功能点：F-NURSE-01, F-NURSE-02, F-NURSE-03, F-NURSE-04, F-NURSE-05, F-NURSE-06, F-NURSE-07"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "覆盖规则/验收：AC-NURSE-01, AC-NURSE-02, AC-NURSE-03, AC-NURSE-04, R-NURSE-01, R-NURSE-02, R-NURSE-03, R-NURSE-04, "
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "meta": {
+    "project": "造口患者术后回访应用系统",
+    "module": "随访记录",
+    "source": "随访记录需求细化文档-249970739-杨立恒-评审修订版.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 10
+  },
+  "cases": [
+    {
+      "id": "TC-FLW-001",
+      "title": "随访记录分页查询与条件筛选",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员或护士账号登录系统",
+        "打开 http://localhost:8091/#/bussiness/followup"
+      ],
+      "steps": [
+        "触发 POST /recordFollowUp/queryBasicRecordByPage 查看默认列表",
+        "按患者姓名/随访状态条件筛选并点击重置"
+      ],
+      "expected": [
+        "分页接口返回 HTTP 200 且 success=true，列表正确显示患者、问卷标题、发布时间、截止时间与状态"
+      ],
+      "trace": "UC-FOL-08 / F-FLW-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:49:46",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "09bbf233f84705714666be744dee6d8d",
+      "bugId": ""
+    },
+    {
+      "id": "TC-FLW-002",
+      "title": "护士发布随访记录正向流程与落库",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用护士账号（005222）登录并打开 http://localhost:8091/#/bussiness/followup",
+        "存在启用患者与启用问卷模板（003001）"
+      ],
+      "steps": [
+        "点击发布随访，选择患者、模板，设置发布时间 <= 截止时间且截止时间晚于当前时间，提交（POST /recordFollowUp/releaseRecord）",
+        "查询 stoma.record_follow_up 验证记录生成"
+      ],
+      "expected": [
+        "发布成功且列表中可见新记录，record_follow_up 写入对应 patient_id、template_id 与时间字段"
+      ],
+      "trace": "UC-FOL-08 / F-FLW-02 / R-FLW-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:49:46",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "4c7d23f35a95e7b7526adb688571db85",
+      "bugId": ""
+    },
+    {
+      "id": "TC-FLW-003",
+      "title": "发布随访时间倒挂拦截并修复错文案",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已用护士账号登录获取 Token"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/releaseRecord 传入 releaseTime=\"2027-06-10 00:00:00\"、deadline=\"2027-06-01 00:00:00\"",
+        "再传入早于当前时间的 deadline=\"2024-01-01 00:00:00\" 再次调用"
+      ],
+      "expected": [
+        "两种时间异常均被拦截，且错误文案修正为「随访开始时间不能大于截止时间 / 截止时间不能早于当前时间」，不再误报「活动开始时间不能大于结束时间」"
+      ],
+      "trace": "UC-FOL-08 / BUG-031 / F-FLW-02 / R-FLW-01",
+      "status": "未通过",
+      "actual": "实测BUG-031：发布随访时间倒挂虽被拦截但复制粘贴错文案误报“活动开始时间不能大于结束时间”",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:50:09",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "12cb3eb3270a123352a621a613bc0ea2",
+      "bugId": "64"
+    },
+    {
+      "id": "TC-FLW-004",
+      "title": "发布非003001类型模板（如003002）兼容性校验",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已用护士账号登录，准备 1 份类型为 003002 的模板"
+      ],
+      "steps": [
+        "使用该 003002 模板调用 POST /recordFollowUp/releaseRecord 发布随访",
+        "检查 HTTP 响应结果与 stoma.record_follow_up 是否按业务规则生成或明确提示原因"
+      ],
+      "expected": [
+        "按业务规则放行合规非随访问卷类型或给出清晰原因提示，修复原阻断 003002 导致的流程断点"
+      ],
+      "trace": "UC-FOL-08 / BUG-027 / F-FLW-03 / R-FLW-02",
+      "status": "未通过",
+      "actual": "实测BUG-027：RecordWriteContentServiceImpl L81拦截患者填写非003001(如003002)临时问卷",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:49:53",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "1b1c4c008281c43b621a591e4447f190",
+      "bugId": ""
+    },
+    {
+      "id": "TC-FLW-005",
+      "title": "发布随访必填项为空拦截",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已用护士账号登录并打开发布随访弹窗"
+      ],
+      "steps": [
+        "患者数组与模板 ID 留空直接点击确定",
+        "向 POST /recordFollowUp/releaseRecord 发送空患者列表 patientIds=[]"
+      ],
+      "expected": [
+        "前端阻止提交并高亮提示必填；后端返回参数校验失败，record_follow_up 无新增记录"
+      ],
+      "trace": "UC-FOL-08 / F-FLW-02 / R-FLW-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:49:47",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "d38544376f9780f258cb8324342f6d91",
+      "bugId": ""
+    },
+    {
+      "id": "TC-FLW-006",
+      "title": "患者提交答卷与查看填报详情及孤儿答卷排查",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已发布有效随访记录 recordId 给测试患者",
+        "已知初始库 record_follow_up 为 0 行而 record_write_content 存在 69 行孤儿答卷"
+      ],
+      "steps": [
+        "患者携带自身 Token 调用 POST /recordWriteContent/addUpdateContent 提交答案",
+        "调用 GET /recordFollowUp/queryRecordById/{recordId} 与 POST /recordFollowUp/queryRecord/{recordId} 核对回显",
+        "核查数据库 record_write_content 中无对应 record_follow_up 的 69 条孤儿数据"
+      ],
+      "expected": [
+        "提交答卷落库成功，详情完整回显每道题作答内容",
+        "开发清理或说明 69 条历史孤儿答卷，防止统计分母/分子失真"
+      ],
+      "trace": "UC-FOL-08 / BUG-027 / F-FLW-03 / R-FLW-02",
+      "status": "未通过",
+      "actual": "实测BUG-027：实库record_follow_up为0行而record_write_content存69条无父记录孤儿答卷",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:49:56",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "a9781599d2b3179fe9e1da5d72590bb9",
+      "bugId": ""
+    },
+    {
+      "id": "TC-FLW-007",
+      "title": "护士按随访状态查患者与按患者查随访接口",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "无独立 PC 筛选页，使用 Postman/curl 携带绑定护士 Token"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/queryPatientByRecordStatus 查看未完成/已完成患者列表",
+        "调用 POST /recordFollowUp/queryFollowUpByPatientId 与 POST /recordFollowUp/queryFollowUpPatient/{patientId}"
+      ],
+      "expected": [
+        "均返回 HTTP 200 且 success=true，仅返回当前护士绑定患者及其随访记录"
+      ],
+      "trace": "UC-FOL-08 / F-FLW-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:49:47",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "8f3eb69b3c2a10f9a735f6acd5942ebc",
+      "bugId": ""
+    },
+    {
+      "id": "TC-FLW-008",
+      "title": "查询不存在随访记录ID边界容错",
+      "module": "随访记录",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已获取护士/管理员 Token"
+      ],
+      "steps": [
+        "调用 GET /recordFollowUp/queryRecordById/999999 检查不存在 ID 返回",
+        "调用 GET /recordFollowUp/queryRecordById（不传 recordId）核验必填提示文案"
+      ],
+      "expected": [
+        "无参返回「随访记录id不能为空」，不存在 ID 返回友好业务提示，不返回 HTTP 500 未知异常"
+      ],
+      "trace": "UC-FOL-08 / F-FLW-01 / R-FLW-03",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:49:48",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "4ee8477467708dfae813447fc8e8f6cd",
+      "bugId": ""
+    },
+    {
+      "id": "TC-FLW-009",
+      "title": "删除随访记录及关联答卷一致性清理",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已用护士/管理员登录，存在已含测试答卷的随访记录 testRecId"
+      ],
+      "steps": [
+        "调用 POST /recordFollowUp/deleteRecord/{testRecId}",
+        "分别查询 record_follow_up 与 record_write_content 验证结果"
+      ],
+      "expected": [
+        "删除返回 success=true，并同步清理或逻辑标记关联答卷，不继续制造新的孤儿答卷"
+      ],
+      "trace": "UC-FOL-08 / BUG-027 / F-FLW-04 / R-FLW-03",
+      "status": "未通过",
+      "actual": "实测BUG-027：删除随访记录未一致性清理关联答卷，导致孤儿答卷残留",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:49:58",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "51ad394631d05c4ad51675c137bcaa04",
+      "bugId": ""
+    },
+    {
+      "id": "TC-FLW-010",
+      "title": "未登录及患者越权发布删除与代填他人答卷拦截",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "准备未登录会话、患者A Token、属于患者B的随访记录 recB_Id"
+      ],
+      "steps": [
+        "未登录访问 http://localhost:8091/#/bussiness/followup 与 POST /recordFollowUp/queryBasicRecordByPage",
+        "患者A调用 POST /recordFollowUp/releaseRecord、POST /recordFollowUp/deleteRecord/{recB_Id}",
+        "患者A调用 POST /recordWriteContent/addUpdateContent 尝试篡改患者B的 recB_Id 答卷"
+      ],
+      "expected": [
+        "未登录与全部越权发布/删除/代填请求均被拒绝（无权限提示），患者B数据零变更"
+      ],
+      "trace": "UC-FOL-08 / BUG-001 / F-FLW-04 / R-FLW-04",
+      "status": "未通过",
+      "actual": "实测BUG-001/027：随访发布删除缺严格权限控制，且答卷接口无归属校验可越权代填",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:50:01",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "1b1429d26d1c5a32bca451badcc49ba4",
+      "bugId": ""
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 10 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 10 个 / 标题 10 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
+    }
+  ]
+}

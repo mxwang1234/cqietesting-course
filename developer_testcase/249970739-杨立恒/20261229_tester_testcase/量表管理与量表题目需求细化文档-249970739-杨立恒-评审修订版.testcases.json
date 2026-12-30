@@ -25,7 +25,7 @@
       "expected": [
         "列表正确展示全部 7 份启用模板；临床量表具备独立类型标识或标签，避免与普通问卷混用"
       ],
-      "trace": "UC-FOL-01 / BUG-026",
+      "trace": "UC-FOL-01 / BUG-026 / F-SCL-01 / R-SCL-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -48,7 +48,7 @@
       "expected": [
         "返回 HTTP 200 且 success=true，量表题目完整加载且顺序正确"
       ],
-      "trace": "UC-FOL-01",
+      "trace": "UC-FOL-01 / F-SCL-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -69,9 +69,9 @@
         "在 /#/bussiness/paper 新增量表「自测评分量表V1」绑定上述题目（POST /recordTemplate/addTemplate）"
       ],
       "expected": [
-        "量表与题目均保存成功，列表与详情正常回显"
+        "量表与题目均保存成功，列表与详情完整回显新增量表名称与关联题目"
       ],
-      "trace": "UC-FOL-01 / UC-FOL-02",
+      "trace": "UC-FOL-01 / UC-FOL-02 / F-SCL-02 / R-SCL-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -95,7 +95,7 @@
       "expected": [
         "新增选项分值准确落库非 NULL 且详情接口完整回显；初始 6 份临床量表按量表标准补齐选项分值"
       ],
-      "trace": "UC-FOL-02 / BUG-026",
+      "trace": "UC-FOL-02 / BUG-026 / F-SCL-02 / R-SCL-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -116,9 +116,9 @@
         "再传入超大数值 score=99999 提交并检查 stoma.record_option 无非法分值入库"
       ],
       "expected": [
-        "非法分值格式与越界值被拦截并提示合法数值区间，数据库无异常记录"
+        "非法分值格式与越界值被拦截并提示合法数值区间，stoma.record_option 无脏数据写入"
       ],
-      "trace": "UC-FOL-02",
+      "trace": "UC-FOL-02 / F-SCL-02 / R-SCL-02",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -141,7 +141,7 @@
       "expected": [
         "同名量表被拦截并提示标题冲突；必填为空时阻止提交"
       ],
-      "trace": "UC-FOL-01 / BUG-026",
+      "trace": "UC-FOL-01 / BUG-026 / F-SCL-02 / R-SCL-01",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -164,7 +164,7 @@
       "expected": [
         "停用后新发布随访无法再选用；历史已填随访记录与选项内容仍可只读完整回显"
       ],
-      "trace": "UC-FOL-01",
+      "trace": "UC-FOL-01 / F-SCL-03 / R-SCL-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -187,7 +187,7 @@
       "expected": [
         "系统阻止删除并提示「该量表已被随访计划或记录引用，建议停用」，不破坏 five_sheets 与共享题库"
       ],
-      "trace": "UC-FOL-01 / BUG-004",
+      "trace": "UC-FOL-01 / BUG-004 / F-SCL-03 / R-SCL-03",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -210,7 +210,7 @@
       "expected": [
         "未登录与患者越权操作全部被拦截拒绝，量表与分值未被篡改"
       ],
-      "trace": "UC-FOL-01 / BUG-008",
+      "trace": "UC-FOL-01 / BUG-008 / F-SCL-04 / R-SCL-04",
       "status": "未执行",
       "actual": "",
       "executor": "",
@@ -268,10 +268,22 @@
       "note": "状态均为未执行，回写字段为空"
     },
     {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
       "id": "TC-SC-10",
       "name": "异常边界权限覆盖",
       "ok": true,
       "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
     }
   ]
 }

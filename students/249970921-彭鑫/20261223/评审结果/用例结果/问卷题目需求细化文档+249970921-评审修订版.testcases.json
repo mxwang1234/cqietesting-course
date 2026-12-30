@@ -30,11 +30,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：/recordProblem/queryBaseProblemByPage{currentPage:1,pageSize:10} 返回 SUCCESS、total=0、data=[]；而同一模块的 /recordProblem/all 返回 SUCCESS、共 91 条题目，说明数据存在、分页查询接口失效。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "bbbf5bfc6cb04c9d7008cf87838dc26b"
     },
     {
       "id": "TC-RV-002",
@@ -57,11 +60,14 @@
         "无数据时显示空状态提示"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：默认分页请求同样返回 total=0，而 /recordProblem/all 可返回 91 条（BUG-FOL04-01）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "4bef410d45b125abba45dd05e1495c51"
     },
     {
       "id": "TC-RV-003",
@@ -84,11 +90,14 @@
         "无匹配数据时显示空结果提示，不报错"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：题目分页接口 total=0（BUG-FOL04-01），无法按分页定位记录。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "1cd22fe9c02a063d697b39c2d557bdaa"
     },
     {
       "id": "TC-RV-004",
@@ -112,11 +121,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：addProblem 提交 {problemName:接口测试题目, problemType:1, templateId:1, problemContent:你会按时随访吗} 返回 PARAM_FORMAT_ERROR「参数格式错误」；复查分页 total 仍为 0，新增功能不可用。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-03",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "7657d7cf7daee39da2003869de7142bf"
     },
     {
       "id": "TC-RV-005",
@@ -139,11 +151,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "实测：addProblem 传空对象返回 INVALID_PARAM、message=问题描述不能为空,问题类型不能为空，逐字段提示。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "31245fda284c631f43f7535108fed439"
     },
     {
       "id": "TC-RV-006",
@@ -166,11 +181,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：文档字段即被拒为参数格式错误，无法进入格式/长度校验分支。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-03",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "28219e2d56cbfd227c72fd3d6f41e1f9"
     },
     {
       "id": "TC-RV-007",
@@ -193,11 +211,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：新增接口返回 PARAM_FORMAT_ERROR「参数格式错误」（BUG-FOL04-03），无法构造测试数据。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-03",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "6e47e4d29cade942b71ab7b574dc3b9d"
     },
     {
       "id": "TC-RV-008",
@@ -221,11 +242,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：/recordProblem/queryDetailProblem/1 响应体为 {code:null, message:null}，非标准结构；分页接口 total=0，无法定位可编辑题目。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-02",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "9f03baaa25fb8895b777c749e105b68e"
     },
     {
       "id": "TC-RV-009",
@@ -248,11 +272,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：题目分页接口 total=0（BUG-FOL04-01），无法按分页定位记录。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "2d3e5f8dd92578449eec8e1f844459e3"
     },
     {
       "id": "TC-RV-010",
@@ -275,11 +302,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：题目分页接口 total=0（BUG-FOL04-01），无法按分页定位记录。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "9e4f94bc9fdd0148b551afa604a35bd9"
     },
     {
       "id": "TC-RV-011",
@@ -302,11 +332,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：题目分页接口 total=0（BUG-FOL04-01），无法按分页定位记录。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "9e38ab45251dd4deb41ba19047d4345f"
     },
     {
       "id": "TC-RV-012",
@@ -330,11 +363,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统未提供题目批量导入接口（/recordProblem/* 仅 add/update/delete/query 系列）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "369ac01aa7cbc8ffedcc5a46f297550e"
     },
     {
       "id": "TC-RV-013",
@@ -357,11 +393,14 @@
         "操作日志记录导入人、时间、文件"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统未提供题目批量导入接口（/recordProblem/* 仅 add/update/delete/query 系列）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "c016bfc95c204cb221389a341bd0235b"
     },
     {
       "id": "TC-RV-014",
@@ -384,11 +423,14 @@
         "失败行不影响合法行入库"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统未提供题目批量导入接口（/recordProblem/* 仅 add/update/delete/query 系列）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "816d51838ff99d737dd3ab09879ee3eb"
     },
     {
       "id": "TC-RV-015",
@@ -410,11 +452,14 @@
         "提示文案说明拆分方式"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统未提供题目批量导入接口（/recordProblem/* 仅 add/update/delete/query 系列）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "bcc0930af5d7456c50d723b7fa315ad9"
     },
     {
       "id": "TC-RV-016",
@@ -438,11 +483,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：库中 91 条真实题目不宜删除，且分页接口失效无法定位，未做破坏性验证。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "90f5e84d48b55619bbd9421b883e072e"
     },
     {
       "id": "TC-RV-017",
@@ -465,11 +513,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：题目分页接口 total=0（BUG-FOL04-01），无法按分页定位记录。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "d957c151ac78f4bbed4083f83c5e87f2"
     },
     {
       "id": "TC-RV-018",
@@ -492,11 +543,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：删除策略在需求中标注 [待确认]，且分页接口失效无记录可验证。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "25f3f1294976be62aa3b3c9a29bb2cca"
     },
     {
       "id": "TC-RV-019",
@@ -519,11 +573,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "实测：必填为空返回「问题描述不能为空,问题类型不能为空」，逐字段提示。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "e6d6f8df94311b3f7adbcfbcc5a4aa2e"
     },
     {
       "id": "TC-RV-020",
@@ -546,11 +603,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：新增接口返回 PARAM_FORMAT_ERROR「参数格式错误」（BUG-FOL04-03），无法构造测试数据。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-03",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "4214968be83ce568f09b126f0611c68c"
     },
     {
       "id": "TC-RV-021",
@@ -573,11 +633,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：文档字段即被拒为参数格式错误，未进入格式/长度校验分支。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-03",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "ab9c063903311c8857d5414d8ff739fe"
     },
     {
       "id": "TC-RV-022",
@@ -600,11 +663,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统仅 1 个管理员账号（admin / 005888），无低权限账号可构造越权。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "5ec2b04fd9c8eab36bfb1c842fb52658"
     },
     {
       "id": "TC-RV-023",
@@ -627,11 +693,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：新增接口返回 PARAM_FORMAT_ERROR「参数格式错误」（BUG-FOL04-03），无法构造测试数据。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-03",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "e0d94a102877545cf103e30b73f59609"
     },
     {
       "id": "TC-RV-024",
@@ -654,11 +723,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：新增接口返回 PARAM_FORMAT_ERROR「参数格式错误」（BUG-FOL04-03），无法构造测试数据。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-03",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "5f8244d54a24768c6e42eaa73193e84d"
     },
     {
       "id": "TC-RV-025",
@@ -680,11 +752,14 @@
         "越权日志有记录"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "实测：无 token 调用 /recordProblem/queryBaseProblemByPage 返回 success=false、code=LOGIN_ERROR、message=token为空，未登录拦截生效。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "3996697a975719fcbfc64c3596ebca7b"
     },
     {
       "id": "TC-RV-026",
@@ -706,11 +781,14 @@
         "越权行为写入审计日志"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统仅 1 个管理员账号（admin / 005888），无低权限账号可构造越权。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "4445874c56a9346618c9a30edebf2226"
     },
     {
       "id": "TC-RV-027",
@@ -731,11 +809,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：100 并发压测需独立环境与脚本，当前单机演示环境不宜执行。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "197cbe2640d7ba35e36c1d4d97d50e5d"
     },
     {
       "id": "TC-RV-028",
@@ -756,11 +837,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：/recordProblem/queryBaseProblemByPage（20 条/页）连续 3 次耗时 2033/2044/2076 ms，均值约 2051 ms，超过 2000 ms。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-04",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "c5cefb2e4c881e7048f7f541f6eaf79b"
     },
     {
       "id": "TC-RV-029",
@@ -781,11 +865,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：同上 3 次采样均大于 2030 ms，未满足分页查询响应时间指标。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-04",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "2267ae96886ac3374212323e212f1e04"
     },
     {
       "id": "TC-RV-030",
@@ -805,11 +892,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "实测：新增返回「参数格式错误」，分页仍 0 条，保存成功与列表可见均未达成（BUG-FOL04-03）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-03",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "acf424107f66a5bf92b67b17193668a4"
     },
     {
       "id": "TC-RV-031",
@@ -829,11 +919,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：新增接口返回 PARAM_FORMAT_ERROR「参数格式错误」（BUG-FOL04-03），无法构造测试数据。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-03",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "0a2186a93f3fccf26ba110be1e900494"
     },
     {
       "id": "TC-RV-032",
@@ -853,11 +946,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "实测：必填为空返回两项字段缺失提示，逐字段提示达成。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "ea8eb7d3c5ac7e81e4bf63c721b8c3fa"
     },
     {
       "id": "TC-RV-033",
@@ -877,11 +973,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：题目分页接口 total=0（BUG-FOL04-01），无法按分页定位记录。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "fe3913dd13f6820659708c47abcf38f9"
     },
     {
       "id": "TC-RV-034",
@@ -901,11 +1000,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统未提供题目批量导入接口（/recordProblem/* 仅 add/update/delete/query 系列）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "6413ddfc95cb28bb79072a9272c3bb7c"
     },
     {
       "id": "TC-RV-035",
@@ -926,11 +1028,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：新增接口返回 PARAM_FORMAT_ERROR「参数格式错误」（BUG-FOL04-03），无法构造测试数据。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-03",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "a26d3841a5bddb10c740dd0932bb3d4b"
     },
     {
       "id": "TC-RV-036",
@@ -951,11 +1056,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "实测：必填为空时逐字段提示，规则成立。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "6bb09635ce3b81e48a7adaec2820718a"
     },
     {
       "id": "TC-RV-037",
@@ -976,11 +1084,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：题目分页接口 total=0（BUG-FOL04-01），无法按分页定位记录。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "450988e5962f9f4ba47e40ece1c5fd23"
     },
     {
       "id": "TC-RV-038",
@@ -1001,11 +1112,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：分页接口失效且需求标注待确认，删除策略无法验证。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "BUG-FOL04-01",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "f1fec909e3599dedd536aa4a2672db9f"
     },
     {
       "id": "TC-RV-039",
@@ -1026,11 +1140,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "跳过",
+      "actual": "阻塞：系统未提供题目批量导入接口（/recordProblem/* 仅 add/update/delete/query 系列）。",
+      "executor": "彭鑫",
+      "executedAt": "2026-12-29 14:25:39",
+      "bugId": "",
+      "studentId": "249970921",
+      "deviceId": "E516-E521-91E7-DC02",
+      "signature": "1ec6c9ad85646fddb4411754840d3a8b"
     }
   ],
   "qualityGate": [
