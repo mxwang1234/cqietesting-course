@@ -1,0 +1,676 @@
+{
+  "meta": {
+    "project": "患者术后随访管理系统（造口患者术后回访应用系统）",
+    "module": "公益活动发布",
+    "source": "公益活动发布需求细化文档249970721-评审修订版.md",
+    "generatedAt": "2026-12-29",
+    "generator": "testcase-generation",
+    "count": 22,
+    "testset": "20261230",
+    "executionMethod": "接口层实测（网页后端同一套接口）"
+  },
+  "cases": [
+    {
+      "id": "TC-ACT-001",
+      "title": "活动列表基线查询成功",
+      "module": "公益活动发布",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/queryByPage，入参 {\"currentPage\": 1, \"pageSize\": 20}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且 total≥1"
+      ],
+      "trace": "F-ACT-01",
+      "status": "通过",
+      "actual": "POST /activeInfo/queryByPage {\"currentPage\": 1, \"pageSize\": 20} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:25:37",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "30cc60adbef8df2f0bd2fedcb46ebe57"
+    },
+    {
+      "id": "TC-ACT-002",
+      "title": "按标题筛选活动返回目标记录",
+      "module": "公益活动发布",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/queryByPage，入参 {\"currentPage\": 1, \"pageSize\": 20, \"title\": \"“胃”您守护，健康“肠”伴——打造“五心”精品护理\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "结果包含基线活动 id=7"
+      ],
+      "trace": "F-ACT-01",
+      "status": "通过",
+      "actual": "POST /activeInfo/queryByPage {\"currentPage\": 1, \"pageSize\": 20, \"title\": \"“胃”您守护，健康“肠”伴——打造“五心”精品护理\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:25:39",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "24971771422413c978c5453509be078c"
+    },
+    {
+      "id": "TC-ACT-003",
+      "title": "活动标题查询 % 应按字面匹配返回 0 条",
+      "module": "公益活动发布",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/queryByPage，入参 {\"currentPage\": 1, \"pageSize\": 20, \"title\": \"%\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=true 且 total=0"
+      ],
+      "trace": "R-ACT-11",
+      "status": "未通过",
+      "actual": "POST /activeInfo/queryByPage {\"currentPage\": 1, \"pageSize\": 20, \"title\": \"%\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:25:41",
+      "bugId": "114",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "047bb0fe34d948d14df389efe7f5bde1"
+    },
+    {
+      "id": "TC-ACT-004",
+      "title": "按时间范围 2024-07-01 至 2024-07-31 查询返回基线活动 1 条",
+      "module": "公益活动发布",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/queryByPage，入参 {\"currentPage\": 1, \"pageSize\": 20, \"beginTime\": \"2024-07-01 00:00:00\", \"endTime\": \"2024-07-31 23:59:…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "按活动起止时间与区间交集过滤，返回基线活动 1 条"
+      ],
+      "trace": "AC-ACT-04/R-ACT-09",
+      "status": "未通过",
+      "actual": "POST /activeInfo/queryByPage {\"currentPage\": 1, \"pageSize\": 20, \"beginTime\": \"2024-07-01 00:00:00\", \"endTime\": \"2024-07-31 23:59:59\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:25:43",
+      "bugId": "115",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "94d2dffcc0fe6d36ae6f1c31effa8f16"
+    },
+    {
+      "id": "TC-ACT-005",
+      "title": "新增合法公益活动成功",
+      "module": "公益活动发布",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/addActive，入参 {\"title\": \"ZZTEST29活动A\", \"fileurl\": \"upload/zztest.png\", \"hospitalId\": 1, \"beginTime\": \"2026-12-30 0…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功且可按标题查到新活动"
+      ],
+      "trace": "F-ACT-02/AC-ACT-01",
+      "status": "通过",
+      "actual": "POST /activeInfo/addActive {\"title\": \"ZZTEST29活动A\", \"fileurl\": \"upload/zztest.png\", \"hospitalId\": 1, \"beginTime\": \"2026-12-30 00:00:00\", \"endTime\": \"2027-01-05 00:00:00\", \"perso… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0；活动id=17",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:25:47",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "b58fa106686d8c41862145b6e94bfaa8"
+    },
+    {
+      "id": "TC-ACT-006",
+      "title": "新增活动必填为空应逐字段提示",
+      "module": "公益活动发布",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/addActive，入参 {}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示封面/医院/标题/日期/人数/内容必填"
+      ],
+      "trace": "AC-ACT-02/R-ACT-01",
+      "status": "通过",
+      "actual": "POST /activeInfo/addActive {} → HTTP 200, success=False, code=INVALID_PARAM, message=「活动结束时间不能为空,推送的内容不能为空,活动开始时间不能为空,活动最大人数不能为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:25:49",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "40a2157c528430fe87bf3782ddd64b37"
+    },
+    {
+      "id": "TC-ACT-007",
+      "title": "活动结束日期早于开始日期应拒绝",
+      "module": "公益活动发布",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/addActive，入参 {\"title\": \"ZZTEST29活动倒置\", \"fileurl\": \"upload/zztest.png\", \"hospitalId\": 1, \"beginTime\": \"2026-12-30 …",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示开始日期不能晚于结束日期"
+      ],
+      "trace": "AC-ACT-03/R-ACT-02",
+      "status": "未通过",
+      "actual": "POST /activeInfo/addActive {\"title\": \"ZZTEST29活动倒置\", \"fileurl\": \"upload/zztest.png\", \"hospitalId\": 1, \"beginTime\": \"2026-12-30 00:00:00\", \"endTime\": \"2026-12-29 00:00:00\", \"pers… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:25:51",
+      "bugId": "116",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "cbc53067433489df78feb38ccaef4ec9"
+    },
+    {
+      "id": "TC-ACT-008",
+      "title": "活动参与人数为 0 应拒绝",
+      "module": "公益活动发布",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/addActive，入参 {\"title\": \"ZZTEST29活动人数0\", \"fileurl\": \"upload/zztest.png\", \"hospitalId\": 1, \"beginTime\": \"2026-12-30…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示参与人数为正整数"
+      ],
+      "trace": "R-ACT-04",
+      "status": "未通过",
+      "actual": "POST /activeInfo/addActive {\"title\": \"ZZTEST29活动人数0\", \"fileurl\": \"upload/zztest.png\", \"hospitalId\": 1, \"beginTime\": \"2026-12-30 00:00:00\", \"endTime\": \"2027-01-05 00:00:00\", \"per… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:25:53",
+      "bugId": "117",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "b1af7ca6bfbfc0739e2e30f29170a4be"
+    },
+    {
+      "id": "TC-ACT-009",
+      "title": "活动参与人数为负数应拒绝",
+      "module": "公益活动发布",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/addActive，入参 {\"title\": \"ZZTEST29活动人数负\", \"fileurl\": \"upload/zztest.png\", \"hospitalId\": 1, \"beginTime\": \"2026-12-30…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示参与人数为正整数"
+      ],
+      "trace": "R-ACT-04",
+      "status": "未通过",
+      "actual": "POST /activeInfo/addActive {\"title\": \"ZZTEST29活动人数负\", \"fileurl\": \"upload/zztest.png\", \"hospitalId\": 1, \"beginTime\": \"2026-12-30 00:00:00\", \"endTime\": \"2027-01-05 00:00:00\", \"per… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:25:55",
+      "bugId": "118",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "24c756d98610449ba18f79e228076227"
+    },
+    {
+      "id": "TC-ACT-010",
+      "title": "活动标题超过 100 字符应拒绝",
+      "module": "公益活动发布",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/addActive，入参 {\"title\": \"ZZTEST29长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示标题长度超限"
+      ],
+      "trace": "R-ACT-07",
+      "status": "未通过",
+      "actual": "POST /activeInfo/addActive {\"title\": \"ZZTEST29长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长\", \"fileurl\": \"upload… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:25:57",
+      "bugId": "119",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "b5683e179cf759f0c709c7377db3c353"
+    },
+    {
+      "id": "TC-ACT-011",
+      "title": "活动所属医院不存在应拒绝",
+      "module": "公益活动发布",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/addActive，入参 {\"title\": \"ZZTEST29活动医院不存在\", \"fileurl\": \"upload/zztest.png\", \"hospitalId\": 999999, \"beginTime\": \"202…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示医院无效"
+      ],
+      "trace": "R-ACT-05",
+      "status": "未通过",
+      "actual": "POST /activeInfo/addActive {\"title\": \"ZZTEST29活动医院不存在\", \"fileurl\": \"upload/zztest.png\", \"hospitalId\": 999999, \"beginTime\": \"2026-12-30 00:00:00\", \"endTime\": \"2027-01-05 00:00:00… → HTTP 200, success=True, code=SUCCESS, message=「新增成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:25:59",
+      "bugId": "120",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "646cecee31fc395e8c9c5a96ab83a3a6"
+    },
+    {
+      "id": "TC-ACT-012",
+      "title": "查看活动详情成功",
+      "module": "公益活动发布",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 GET /activeInfo/selectKnowledgeById/17，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "详情查询成功并返回活动字段"
+      ],
+      "trace": "F-ACT-04",
+      "status": "通过",
+      "actual": "GET /activeInfo/selectKnowledgeById/17  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:01",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "135843fcee82af8d4e5fd25db93abf65"
+    },
+    {
+      "id": "TC-ACT-013",
+      "title": "不存在活动详情应提示活动不存在",
+      "module": "公益活动发布",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 GET /activeInfo/selectKnowledgeById/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示活动不存在"
+      ],
+      "trace": "AC-ACT-06/R-ACT-10",
+      "status": "未通过",
+      "actual": "GET /activeInfo/selectKnowledgeById/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:04",
+      "bugId": "121",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "1b3b271508f5792fa76bb75bb29195b5"
+    },
+    {
+      "id": "TC-ACT-014",
+      "title": "审核通过活动状态变为 000002",
+      "module": "公益活动发布",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 PUT /activeInfo/updateKnowledgeStatus，入参 {\"id\": 17, \"status\": \"000002\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "审核成功且详情状态为审核通过"
+      ],
+      "trace": "F-ACT-05/AC-ACT-05",
+      "status": "通过",
+      "actual": "PUT /activeInfo/updateKnowledgeStatus {\"id\": 17, \"status\": \"000002\"} → HTTP 200, success=True, code=SUCCESS, message=「状态修改成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:08",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "01cb87678dfced43babda5d3cfad44ce"
+    },
+    {
+      "id": "TC-ACT-015",
+      "title": "已审核通过活动再次审核应拒绝",
+      "module": "公益活动发布",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 PUT /activeInfo/updateKnowledgeStatus，入参 {\"id\": 17, \"status\": \"000002\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示仅审核中可审核"
+      ],
+      "trace": "R-ACT-08",
+      "status": "未通过",
+      "actual": "PUT /activeInfo/updateKnowledgeStatus {\"id\": 17, \"status\": \"000002\"} → HTTP 200, success=True, code=SUCCESS, message=「状态修改成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:10",
+      "bugId": "122",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "c25893ca203fdf6d9084e2333b61aa6a"
+    },
+    {
+      "id": "TC-ACT-016",
+      "title": "活动审核状态非法值 000009 应拒绝",
+      "module": "公益活动发布",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 PUT /activeInfo/updateKnowledgeStatus，入参 {\"id\": 17, \"status\": \"000009\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示状态非法"
+      ],
+      "trace": "R-ACT-08",
+      "status": "未通过",
+      "actual": "PUT /activeInfo/updateKnowledgeStatus {\"id\": 17, \"status\": \"000009\"} → HTTP 200, success=True, code=SUCCESS, message=「状态修改成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:12",
+      "bugId": "123",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "bc47b36b64b55517d19a75e36d8bb82b"
+    },
+    {
+      "id": "TC-ACT-017",
+      "title": "修改活动标题成功并回显",
+      "module": "公益活动发布",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 PUT /activeInfo/updateActive，入参 {\"title\": \"ZZTEST29活动A改\", \"fileurl\": \"upload/zztest.png\", \"hospitalId\": 1, \"beginTime\": \"2026-12-30 …",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "修改成功且详情标题更新"
+      ],
+      "trace": "F-ACT-03",
+      "status": "通过",
+      "actual": "PUT /activeInfo/updateActive {\"title\": \"ZZTEST29活动A改\", \"fileurl\": \"upload/zztest.png\", \"hospitalId\": 1, \"beginTime\": \"2026-12-30 00:00:00\", \"endTime\": \"2027-01-05 00:00:00\", \"pers… → HTTP 200, success=True, code=SUCCESS, message=「修改成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:16",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "0ca6e68ac196563fcc1393e057cbf28f"
+    },
+    {
+      "id": "TC-ACT-018",
+      "title": "更新活动阅读量接口调用成功",
+      "module": "公益活动发布",
+      "priority": "P2",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/updateReadingVolume/17，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "接口返回成功并更新阅读量"
+      ],
+      "trace": "F-ACT-07",
+      "status": "未通过",
+      "actual": "POST /activeInfo/updateReadingVolume/17  → HTTP 404, success=False, code=, message=「」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:18",
+      "bugId": "124",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "baa141026624573cf5cfcad535e5f218"
+    },
+    {
+      "id": "TC-ACT-019",
+      "title": "删除临时活动成功且详情不再返回",
+      "module": "公益活动发布",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/deleteById/17，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "删除成功且详情查不到"
+      ],
+      "trace": "F-ACT-06",
+      "status": "通过",
+      "actual": "POST /activeInfo/deleteById/17  → HTTP 200, success=True, code=SUCCESS, message=「删除成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:22",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "0fe646bf10e4d4e6723388cb205cd3d6"
+    },
+    {
+      "id": "TC-ACT-020",
+      "title": "删除不存在活动应返回失败提示",
+      "module": "公益活动发布",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/deleteById/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示活动不存在"
+      ],
+      "trace": "R-ACT-10",
+      "status": "通过",
+      "actual": "POST /activeInfo/deleteById/999999  → HTTP 200, success=False, code=BUSINESS_ERROR, message=「活动不存在」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:24",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "130379da6af8d1ba999f45a8699b8d33"
+    },
+    {
+      "id": "TC-ACT-021",
+      "title": "活动列表 pageSize=-1 应拒绝",
+      "module": "公益活动发布",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/queryByPage，入参 {\"currentPage\": 1, \"pageSize\": -1}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示分页非法"
+      ],
+      "trace": "R-ACT-11",
+      "status": "未通过",
+      "actual": "POST /activeInfo/queryByPage {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回5条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:26",
+      "bugId": "125",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "3cc5f79797bce7fee4724f25c753ba4a"
+    },
+    {
+      "id": "TC-ACT-022",
+      "title": "未登录访问活动列表被拦截",
+      "module": "公益活动发布",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "不携带 Authorization 头"
+      ],
+      "steps": [
+        "调用 POST /activeInfo/queryByPage，入参 {\"currentPage\": 1, \"pageSize\": 10}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且 token 为空/未登录提示"
+      ],
+      "trace": "F-ACT-01",
+      "status": "通过",
+      "actual": "POST /activeInfo/queryByPage {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=False, code=LOGIN_ERROR, message=「token为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:26:28",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "cc898c58ae5f7b9736622ac0d1e4464f"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 22 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 22 个 / 标题 22 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值：P0/P1/P2"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值：功能/异常/权限/边界"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "执行前状态均为未执行；本文件已按 2026-12-29 实测回写为通过/未通过"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "覆盖功能点：F-ACT-01, F-ACT-02, F-ACT-03, F-ACT-04, F-ACT-05, F-ACT-06, F-ACT-07"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "覆盖规则/验收：AC-ACT-01, AC-ACT-02, AC-ACT-03, AC-ACT-04, AC-ACT-05, AC-ACT-06, R-ACT-01, R-ACT-02, R-ACT-04, R-AC"
+    }
+  ]
+}

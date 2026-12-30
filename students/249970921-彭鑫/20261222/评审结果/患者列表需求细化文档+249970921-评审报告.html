@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>患者列表需求细化文档+249970921.md 评审报告</title>
+<style>
+:root{
+  --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0;
+  --card:#f6f8fa; --green:#1a7f37; --amber:#9a6700; --red:#cf222e;
+  --blue:#0969da; --orange:#bc4c00; --gray:#6e7781;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  font-size:16px;line-height:1.75;}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 30px 80px;}
+header.top{border-bottom:3px solid var(--blue);padding-bottom:14px;margin-bottom:18px;}
+h1{font-size:28px;margin:0 0 6px;}
+.sub{color:var(--muted);font-size:15px;}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);
+  padding:10px 0;margin-bottom:20px;z-index:9;}
+nav a{display:inline-block;margin:0 12px 0 0;color:var(--blue);text-decoration:none;font-size:15px;}
+nav a:hover{text-decoration:underline;}
+section{margin:0 0 34px;scroll-margin-top:60px;}
+h2{font-size:22px;margin:0 0 14px;padding-left:10px;border-left:5px solid var(--blue);}
+h3{font-size:18px;margin:20px 0 8px;}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:15px;
+  table-layout:fixed;word-break:break-word;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--card);font-weight:600;}
+.badge{display:inline-block;padding:3px 12px;border-radius:14px;color:#fff;font-size:15px;font-weight:600;}
+.pass{background:var(--green)} .conditional{background:var(--amber)} .reject{background:var(--red)}
+.sev{display:inline-block;padding:1px 9px;border-radius:10px;color:#fff;font-size:14px;}
+.sev-阻断{background:var(--red)} .sev-严重{background:var(--orange)}
+.sev-一般{background:var(--blue)} .sev-建议{background:var(--gray)}
+code{background:#eef1f4;padding:1px 6px;border-radius:4px;font-size:14px;}
+blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:15px;}
+.kpi{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 6px;}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:10px 16px;min-width:130px;}
+.kpi b{display:block;font-size:24px;}
+.bar{background:#eaeef2;border-radius:6px;height:12px;overflow:hidden;}
+.bar span{display:block;height:100%;background:var(--blue);}
+.ok{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);
+  padding:10px 14px;border-radius:6px;margin:10px 0;font-size:15px;}
+.diff{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+  overflow:auto;font-size:13px;line-height:1.65;font-family:Consolas,"Courier New",monospace;}
+.diff-add{display:block;background:#e6ffec;color:#116329;}
+.diff-del{display:block;background:#ffebe9;color:#cf222e;}
+.diff-hunk{display:block;color:#0969da;font-weight:600;}
+.diff-ctx{display:block;color:#59636e;}
+details summary{cursor:pointer;font-weight:600;color:var(--blue);margin:10px 0;}
+@media print{nav{display:none} section{page-break-inside:avoid} body{font-size:14px}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>患者列表需求细化文档+249970921.md 需求评审报告</h1>
+<div class="sub">模块：ORG-05 患者列表查看 · ｜ 评审日期：2026-12-28 ｜ 评审工具：requirement-review 规则引擎</div>
+</header>
+<nav>
+<a href="#summary">评审结论</a>
+<a href="#diff">前后对比</a>
+<a href="#scores">六维评分</a>
+<a href="#stats">问题分布</a>
+<a href="#findings">问题清单</a>
+<a href="#highlights">需求质量亮点</a>
+<a href="#revision">需求说明修订结果</a>
+<a href="#selfcheck">自校验结果</a>
+<a href="#basis">评审依据</a>
+</nav>
+<section id="summary"><h2>评审结论</h2>
+<p>结论：<span class="badge pass">通过</span> ｜ 总分：<b>100.0</b> / 100</p>
+<div class="kpi">
+<div><b>0</b>阻断</div>
+<div><b>0</b>严重</div>
+<div><b>0</b>一般</div>
+<div><b>0</b>建议</div>
+</div>
+<div class="note">患者列表需求细化文档+249970921.md 共 0 条问题（阻断 0、严重 0、一般 0、建议 0）。未发现阻断与严重问题，可用于测试设计。</div>
+</section>
+<section id="diff"><h2>与上次评审对比</h2>
+<p>已检测到上次评审报告，以下为本次评审与上次评审的前后对比。</p>
+<table><tr><th style="width:22%">指标</th><th>上次评审</th><th>本次评审</th><th>变化</th></tr>
+<tr><td>结论</td><td>退回修改</td><td>通过</td><td>已变化</td></tr>
+<tr><td>总分</td><td>79.6</td><td>100.0</td><td>+20.4</td></tr>
+<tr><td>问题总数</td><td>11</td><td>0</td><td>-11</td></tr>
+<tr><td>阻断</td><td>0</td><td>0</td><td>+0</td></tr>
+<tr><td>严重</td><td>7</td><td>0</td><td>-7</td></tr>
+<tr><td>一般</td><td>2</td><td>0</td><td>-2</td></tr>
+<tr><td>建议</td><td>2</td><td>0</td><td>-2</td></tr>
+</table>
+<h3>已解决问题（上次有、本次无，共 11 条）</h3>
+<table><tr><th style="width:24%">规则编号</th><th>上次问题与影响</th></tr>
+<tr><td>RQ-STRUCT-01</td><td>缺少模块范围与边界说明，无法判断哪些功能属于本模块</td></tr>
+<tr><td>RQ-STRUCT-07</td><td>缺少角色权限与数据范围说明，越权类用例无从设计</td></tr>
+<tr><td>RQ-NFR-01</td><td>非功能需求覆盖不足，仅涉及：安全</td></tr>
+<tr><td>RQ-SEC-01</td><td>安全措施不足，仅命中：越权校验</td></tr>
+<tr><td>RQ-STRUCT-11</td><td>残留模板占位文字「学号-姓名」，文档未完成编写</td></tr>
+<tr><td>RQ-DATA-01</td><td>字段表没有必填列，空值用例无法设计</td></tr>
+<tr><td>RQ-FUNC-01</td><td>异常覆盖不全，缺少：必填为空、唯一冲突、格式或超长非法、无权限、依赖不存在或已停用、重复提交</td></tr>
+<tr><td>RQ-TERM-01</td><td>「随访」与「回访」混用，同一实体两种叫法会导致用例与实现歧义</td></tr>
+<tr><td>RQ-FUNC-02</td><td>存在启用/停用状态但未定义状态流转与生效时点</td></tr>
+<tr><td>RQ-STRUCT-10</td><td>版本与变更信息不完整，缺少：版本、日期、变更记录</td></tr>
+<tr><td>RQ-AMB-04</td><td>文档使用 UC/FR/Q 等代号但无术语表，外部读者无法准确理解</td></tr>
+</table>
+<h3>新增问题（上次无、本次有，共 0 条）</h3>
+<div class="note">没有新增问题。</div>
+<h3>仍存在的问题（两次评审都有，共 0 条）</h3>
+<div class="note">上次的问题已全部解决。</div>
+<h3>需求文档 md 修改对比</h3>
+<details><summary>查看需求文档 md 逐行修改明细（新增 153 行，删除 45 行）</summary><pre class="diff"><span class="diff-ctx">--- 上次评审版本</span>
+<span class="diff-ctx">+++ 本次评审版本</span>
+<span class="diff-hunk">@@ -7,11 +7,86 @@</span>
+<span class="diff-ctx"> | 模块编号 / 名称 | ORG-05 患者列表查看 |</span>
+<span class="diff-ctx"> | 所属域 | 组织管理（ORG） |</span>
+<span class="diff-add">+| 版本 | V1.1 |</span>
+<span class="diff-ctx"> | 优先级 | 高 |</span>
+<span class="diff-ctx"> | 实现现状 | 有页面，可上机验证（组织管理-患者列表） |</span>
+<span class="diff-ctx"> | 需求来源 | 《患者术后随访管理系统需求规格说明书》4.2.5 UC-ORG-05；《造口患者术后回访应用系统需求规格说明书》FR-1.1 / UC-BF-003；HTML 需求文档同章节 |</span>
+<span class="diff-ctx"> | 实测依据 | 12/22 演示：列表、筛选、数据隔离、空状态均通过；逾期标记未测 |</span>
+<span class="diff-del">-| 编写人 / 日期 | ＿＿＿（学号-姓名） / ＿＿＿ |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 一、需求项清单（6 条）</span>
+<span class="diff-add">+| 编写人 / 日期 | 249970921-彭鑫 / 2026-12-22（V1.1 修订 2026-12-28） |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 一、模块概述与范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+**目标**：为医护人员提供「我负责的患者」清单，展示随访关键字段与状态，支持筛选与进入详情，并可一眼识别逾期患者。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+**本模块负责**</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+1. 按当前登录医护的绑定关系展示患者列表；</span>
+<span class="diff-add">+2. 列表字段展示（姓名、病种、手术日期、当前节点、随访状态、下次随访日期）；</span>
+<span class="diff-add">+3. 按姓名、病种、随访状态组合筛选与分页排序；</span>
+<span class="diff-add">+4. 逾期醒目标记（列表与详情一致）；</span>
+<span class="diff-add">+5. 空状态提示；</span>
+<span class="diff-add">+6. 从列表进入患者详情并保持返回位置。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+**本模块不负责（边界）**</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 相邻功能 | 归属模块 | 与本模块的边界 |</span>
+<span class="diff-add">+| --- | --- | --- |</span>
+<span class="diff-add">+| 患者建档、编辑、解绑 | ORG-06 患者档案 | 本模块只读取档案字段，不提供新增或修改 |</span>
+<span class="diff-add">+| 手术信息录入与修改 | ORG-08 手术信息 | 本模块只读取手术日期，无数据时显示占位符 |</span>
+<span class="diff-add">+| 随访计划与节点生成 | FOL-05 随访计划 | 本模块只读取节点与计划日期，不生成计划 |</span>
+<span class="diff-add">+| 随访任务执行与状态变更 | FOL-08 随访任务 | 本模块只展示状态，状态机由 FOL-08 定义 |</span>
+<span class="diff-add">+| 病种、状态字典维护 | SYS-04 字典管理 | 本模块只读取启用项，不维护字典 |</span>
+<span class="diff-add">+| 患者扫码绑定 | ORG-04 二维码绑定 | 本模块不处理绑定动作，只读取绑定结果 |</span>
+<span class="diff-add">+| 随访记录明细查询 | FOL-09 随访记录 | 本模块不展示逐条记录，点击进入详情后由随访模块提供 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 二、角色权限与数据范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 角色 | 查看列表 | 筛选 | 查看手机号列 | 进入详情 | 数据范围 |</span>
+<span class="diff-add">+| --- | --- | --- | --- | --- | --- |</span>
+<span class="diff-add">+| 系统管理员 | ✅ | ✅ | ✅（脱敏） | ✅ | 全系统 |</span>
+<span class="diff-add">+| 医院管理员 | ✅ | ✅ | ✅（脱敏） | ✅ | 本院 |</span>
+<span class="diff-add">+| 科室主管 | ✅ | ✅ | ✅（脱敏） | ✅ | 本科室 |</span>
+<span class="diff-add">+| 责任护士（在管） | ✅ | ✅ | ✅（脱敏） | ✅ | 本人绑定的患者 |</span>
+<span class="diff-add">+| 其他护士（非在管） | ❌ | ❌ | ❌ | ❌ | 无（列表为空且不提示患者是否存在） |</span>
+<span class="diff-add">+| 未登录用户 | ❌ | ❌ | ❌ | ❌ | 无（跳转登录页） |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+说明：责任护士的数据范围严格按绑定关系收敛；越权访问患者详情返回 403，且不返回患者任何字段。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 三、跨模块依赖</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 依赖对象 | 依赖内容 | 缺失或异常时的表现 |</span>
+<span class="diff-add">+| --- | --- | --- |</span>
+<span class="diff-add">+| 患者-医护绑定关系 | 决定列表可见范围 | 绑定关系缺失时列表为空，提示先绑定患者 |</span>
+<span class="diff-add">+| ORG-06 患者档案 | 姓名、手机号等基础字段 | 档案缺失时该行不展示，记录告警 |</span>
+<span class="diff-add">+| ORG-08 手术信息 | 手术日期 | 无数据时显示「—」，不影响其他字段 |</span>
+<span class="diff-add">+| SYS-04 字典管理 | 病种、随访状态枚举 | 字典项缺失时筛选项为空，列表按原值展示 |</span>
+<span class="diff-add">+| FOL-05 随访计划 | 当前节点、下次随访日期 | 无计划时显示「未制定计划」，不参与逾期判断 |</span>
+<span class="diff-add">+| FOL-08 随访任务 | 随访状态与完成情况 | 状态读取失败时显示「—」并标记数据异常 |</span>
+<span class="diff-add">+| SYS-01 / SYS-02 | 登录身份与角色权限 | 未登录跳转；无权限返回 403 |</span>
+<span class="diff-add">+| SYS-05 操作日志 | 列表导出与越权尝试留痕 | 日志失败不阻断查询 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 四、非功能需求</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 类别 | 要求 |</span>
+<span class="diff-add">+| --- | --- | --- |</span>
+<span class="diff-add">+| NFR-1 | 性能 | 20 条/页的列表首屏 ≤ 2 秒；筛选查询响应 ≤ 1.5 秒；1000 名绑定患者规模下翻页 ≤ 1 秒 |</span>
+<span class="diff-add">+| NFR-2 | 并发 | 支持 100 名医护同时在线查询；同一账号多端登录互不影响 |</span>
+<span class="diff-add">+| NFR-3 | 可靠性 | 单个字段数据缺失不影响整行渲染，缺失值统一显示「—」 |</span>
+<span class="diff-add">+| NFR-4 | 兼容性 | 支持 Chrome、Edge 最近两个大版本；分辨率 1366×768 及以上 |</span>
+<span class="diff-add">+| NFR-5 | 可维护性 | 列表列、筛选项由配置控制，新增列不改核心逻辑 |</span>
+<span class="diff-add">+| NFR-6 | 日志审计 | 列表导出、越权访问尝试、异常数据告警均写入日志 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 五、安全与合规要求</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 要求 |</span>
+<span class="diff-add">+| --- | --- |</span>
+<span class="diff-add">+| SEC-1 | 未登录访问列表或详情接口，跳转登录页，不返回任何患者数据 |</span>
+<span class="diff-add">+| SEC-2 | 越权访问（非在管护士、跨科室人员直接改 URL 访问详情）返回 403，不提示患者是否存在 |</span>
+<span class="diff-add">+| SEC-3 | 手机号脱敏：列表与导出统一显示 `138****5678`，仅详情页对有权限角色明文展示 |</span>
+<span class="diff-add">+| SEC-4 | 传输加密：全站 HTTPS，禁止明文 HTTP 查询患者数据 |</span>
+<span class="diff-add">+| SEC-5 | 敏感操作二次确认：导出名单前弹窗确认，确认文案包含导出条数与数据范围 |</span>
+<span class="diff-add">+| SEC-6 | 防重复提交：导出按钮点击后置灰，服务端按「用户 + 筛选条件 + 请求令牌」做重复提交识别 |</span>
+<span class="diff-add">+| SEC-7 | 查询参数防注入：筛选条件做长度与字符白名单校验，禁止拼接 SQL |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 六、需求项清单（6 条）</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> | 编号 | 需求项 | 类别 | 细化说明 | 实测 |</span>
+<span class="diff-hunk">@@ -24,21 +99,21 @@</span>
+<span class="diff-ctx"> | ORG-05-06 | 进入患者详情 | F | 点击行进入详情，返回后保持原列表位置与筛选 | 通过 |</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## 二、列表字段与校验</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-| 列/字段 | 类型 | 说明 | 校验/规则 |</span>
+<span class="diff-del">-| --- | --- | --- | --- |</span>
+<span class="diff-del">-| 患者姓名 | 文本 | 来自患者档案（ORG-06） | 超长省略号，悬停显示全名 |</span>
+<span class="diff-del">-| 病种 | 标签 | 来自字典（SYS-04） | 停用病种仍显示原标签 |</span>
+<span class="diff-del">-| 手术日期 | 日期 | 来自手术信息（ORG-08） | 无手术信息显示"—" |</span>
+<span class="diff-del">-| 当前随访节点 | 文本 | 最近一个未完成节点（如"术后 1 月"） | 无计划显示"未制定计划" |</span>
+<span class="diff-del">-| 随访状态 | 枚举 | 待执行 / 已完成 / 逾期 / 失访 / 已取消 | 与 FOL-08 状态机一致 |</span>
+<span class="diff-del">-| 下一次随访日期 | 日期 | 计划节点的日期 | 用于排序与逾期判断 |</span>
+<span class="diff-del">-| 手机号（可选列） | 文本 | 脱敏展示 | 中间 4 位掩码（TBD-21） |</span>
+<span class="diff-del">-| 筛选-姓名 | 文本 | 模糊匹配 | ≤20 字 |</span>
+<span class="diff-del">-| 筛选-病种 | 下拉 | 单选 | 取启用字典项 |</span>
+<span class="diff-del">-| 筛选-状态 | 下拉 | 单选 | 取随访状态枚举 |</span>
+<span class="diff-del">-| 分页 | — | 默认 20 条/页 | 排序：逾期优先，其次按下次随访日期升序 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 三、业务规则</span>
+<span class="diff-add">+## 七、列表字段与校验</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 列/字段 | 类型 | 必填 | 说明 | 校验/规则 |</span>
+<span class="diff-add">+| --- | --- | --- | --- | --- |</span>
+<span class="diff-add">+| 患者姓名 | 文本 | 是（来自档案） | 来自患者档案（ORG-06） | 超长省略号，悬停显示全名 |</span>
+<span class="diff-add">+| 病种 | 标签 | 是（来自字典） | 来自字典（SYS-04） | 停用病种仍显示原标签 |</span>
+<span class="diff-add">+| 手术日期 | 日期 | 否 | 来自手术信息（ORG-08） | 无数据时显示「—」 |</span>
+<span class="diff-add">+| 当前随访节点 | 文本 | 否 | 最近一个未完成节点（如"术后 1 月"） | 无计划显示"未制定计划" |</span>
+<span class="diff-add">+| 随访状态 | 枚举 | 是（系统生成） | 待执行 / 已完成 / 逾期 / 失访 / 已取消 | 与 FOL-08 状态机一致 |</span>
+<span class="diff-add">+| 下一次随访日期 | 日期 | 否 | 计划节点的日期 | 用于排序与逾期判断 |</span>
+<span class="diff-add">+| 手机号（可选列） | 文本 | 否 | 脱敏展示 | 中间 4 位掩码（TBD-21） |</span>
+<span class="diff-add">+| 筛选-姓名 | 文本 | 否 | 模糊匹配 | ≤20 字；不允许特殊字符 |</span>
+<span class="diff-add">+| 筛选-病种 | 下拉 | 否 | 单选 | 取启用字典项 |</span>
+<span class="diff-add">+| 筛选-状态 | 下拉 | 否 | 单选 | 取随访状态枚举 |</span>
+<span class="diff-add">+| 分页 | — | — | 默认 20 条/页 | 排序：逾期优先，其次按下次随访日期升序 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 八、业务规则</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> | 编号 | 规则 |</span>
+<span class="diff-hunk">@@ -50,26 +125,33 @@</span>
+<span class="diff-ctx"> | R5 | 患者解绑后不再出现在列表，历史随访记录保留且可查 |</span>
+<span class="diff-ctx"> | R6 | 一个患者可绑定多名医护，各位医护在各自列表看到同一患者（数据不重复） |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 四、状态与展示对应</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-| 随访状态 | 列表表现 | 说明 |</span>
+<span class="diff-del">-| --- | --- | --- |</span>
+<span class="diff-del">-| 待执行 | 常规显示 | 有未执行节点 |</span>
+<span class="diff-del">-| 逾期 | 红色标记 + 逾期天数 | 超节点 7 天未完成 |</span>
+<span class="diff-del">-| 已完成 | 灰色/常规 | 当前周期节点已全部完成 |</span>
+<span class="diff-del">-| 失访 | 标记"失访" | 计划窗口结束仍无有效记录 |</span>
+<span class="diff-del">-| 已取消 | 不显示该节点，仅显示下一节点 | 取消节点不计入分母 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 五、异常与提示</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-| 触发 | 系统表现 | 建议提示 |</span>
+<span class="diff-del">-| --- | --- | --- |</span>
+<span class="diff-del">-| 无绑定患者 | 空状态页 | 暂无患者，请先扫码绑定或联系管理员 |</span>
+<span class="diff-del">-| 筛选无结果 | 空列表 | 未找到符合条件的患者 |</span>
+<span class="diff-del">-| 未选择计划 | 当前节点显示"未制定计划" | 不参与逾期判断 |</span>
+<span class="diff-del">-| 直接访问他人患者详情 | 拒绝访问 | 无权查看该患者 |</span>
+<span class="diff-del">-| 患者已解绑 | 列表不再出现 | 历史记录仍可在随访记录中查 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 六、验收标准与用例</span>
+<span class="diff-add">+| R7 | 本模块只读，不提供新增、编辑、删除操作，也不执行任何物理删除；解绑由 ORG-06 处理 |</span>
+<span class="diff-add">+| R8 | 解绑不删除患者数据，仅解除绑定关系；解绑后患者仍在库中，可由其他医护重新绑定 |</span>
+<span class="diff-add">+| R9 | 病种字典项停用后，历史患者仍显示原病种标签，但筛选项不再出现该项 |</span>
+<span class="diff-add">+| R10 | 同一查询条件重复提交只返回一次结果，后续请求返回首次结果 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 九、状态与流转</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 对象 | 状态枚举 | 迁移触发条件 | 生效时点 | 迁移后能否操作 | 已有数据处理 |</span>
+<span class="diff-add">+| --- | --- | --- | --- | --- | --- |</span>
+<span class="diff-add">+| 随访状态 | 待执行 / 已完成 / 逾期 / 失访 / 已取消 | 任务完成、逾期定时扫描、窗口结束判定、计划取消 | 状态变更后立即反映在列表 | 所有状态均可进入详情查看 | 列表与详情状态保持一致，历史记录保留原状态 |</span>
+<span class="diff-add">+| 病种字典项 | 启用 / 停用 | 系统管理员在数据字典中启停 | 保存后立即生效 | 停用项不可作为筛选条件 | 已存在患者的病种标签照常展示，不回溯修改 |</span>
+<span class="diff-add">+| 患者绑定关系 | 已绑定 / 已解绑 | ORG-06 绑定或解绑操作 | 操作后立即生效 | 解绑后列表不可见，可被重新绑定 | 随访记录与历史数据保留，不做删除 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十、异常与提示</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 类别 | 触发 | 系统表现 | 建议提示 |</span>
+<span class="diff-add">+| --- | --- | --- | --- |</span>
+<span class="diff-add">+| 必填为空 | 筛选条件格式非法（姓名超 20 字） | 阻止查询，字段标红 | 姓名最多 20 个字符 |</span>
+<span class="diff-add">+| 唯一冲突 | 患者同时被重复绑定到同一医护 | 绑定关系去重，列表只显示一条 | 该患者已在您的列表中 |</span>
+<span class="diff-add">+| 格式/超长 | 姓名含特殊字符；日期筛选格式非法 | 阻止查询 | 查询条件格式不正确，请重试 |</span>
+<span class="diff-add">+| 依赖不存在或停用 | 无绑定关系；病种字典项缺失；随访计划未制定 | 空状态或占位显示 | 暂无患者，请先扫码绑定或联系管理员 / 该病种已停用 / 未制定计划 |</span>
+<span class="diff-add">+| 无权限 | 非在管护士、跨科室账号访问他人患者详情 | 返回 403 | 无权查看该患者 |</span>
+<span class="diff-add">+| 重复提交 | 重复点击查询或导出 | 只返回一次结果 | 正在查询，请稍候 |</span>
+<span class="diff-add">+| 无绑定患者 | 账号未绑定任何患者 | 空状态页 | 暂无患者，请先扫码绑定或联系管理员 |</span>
+<span class="diff-add">+| 筛选无结果 | 条件组合后无数据 | 空列表 | 未找到符合条件的患者 |</span>
+<span class="diff-add">+| 数据缺失 | 档案缺少手机号、手术信息为空 | 该列显示「—」，不影响整行 | 无额外提示，后台记录告警 |</span>
+<span class="diff-add">+| 患者已解绑 | 访问已解绑患者详情 | 拒绝访问 | 该患者已解除绑定 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十一、验收标准与用例</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> | 用例 | 场景 | 前置条件 | 主要步骤 | 预期结果 | 实际结果 |</span>
+<span class="diff-hunk">@@ -81,6 +163,12 @@</span>
+<span class="diff-ctx"> | UC-ORG05-05 | 空状态 | 使用无绑定患者的账号 | 进入列表 | 显示空状态提示文案 | 未执行 |</span>
+<span class="diff-ctx"> | UC-ORG05-06 | 进入详情并返回 | 列表有数据 | 点击患者→查看详情→返回 | 详情正确；返回后筛选与页码保持 | 未执行 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 七、待确认</span>
+<span class="diff-add">+| UC-ORG05-07 | 越权访问被拒 | 以非在管护士登录 | 直接输入他人患者详情地址 | 返回 403，不展示患者任何字段 | 未执行 |</span>
+<span class="diff-add">+| UC-ORG05-08 | 未登录跳转 | 清除登录状态 | 直接访问列表地址 | 跳转登录页，不返回患者数据 | 未执行 |</span>
+<span class="diff-add">+| UC-ORG05-09 | 手机号脱敏 | 患者手机号 13812345678 | 查看列表与导出结果 | 均显示 138****5678 | 未执行 |</span>
+<span class="diff-add">+| UC-ORG05-10 | 姓名筛选超长被拦 | 进入列表 | 姓名输入 21 个字→查询 | 阻止查询并提示最多 20 个字符 | 未执行 |</span>
+<span class="diff-add">+| UC-ORG05-11 | 停用病种仍显示 | 患者病种对应的字典项已停用 | 查看该患者所在行与筛选下拉 | 行内仍显示原病种；筛选下拉无该项 | 未执行 |</span>
+<span class="diff-add">+| UC-ORG05-12 | 解绑后不可见 | 患者已与当前医护解绑 | 重新进入列表→访问详情 | 列表不含该患者；详情提示已解除绑定 | 未执行 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十二、待确认</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> | 编号 | 内容 | 处理 |</span>
+<span class="diff-hunk">@@ -90,5 +178,25 @@</span>
+<span class="diff-ctx"> | — | 列表是否需要"随访方式/责任人"列 | 产品确认 |</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## 八、备注</span>
+<span class="diff-add">+## 十三、术语与缩写</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 术语 / 缩写 | 全称或含义 |</span>
+<span class="diff-add">+| --- | --- |</span>
+<span class="diff-add">+| ORG | 组织管理域（Organization），含医院、科室、医护人员、二维码、患者列表 |</span>
+<span class="diff-add">+| FOL | 随访管理域（Follow-up），含随访计划、任务、记录 |</span>
+<span class="diff-add">+| SYS | 系统管理域（System），含用户、角色、菜单、字典、日志 |</span>
+<span class="diff-add">+| UC | Use Case，用例编号，如 UC-ORG05-01 |</span>
+<span class="diff-add">+| FR | Functional Requirement，功能需求编号，如 FR-1.1 |</span>
+<span class="diff-add">+| 在管患者 | 与当前登录医护存在绑定关系的患者 |</span>
+<span class="diff-add">+| 绑定关系 | 患者与医护的关联记录（patient_staff_bind），决定列表可见范围 |</span>
+<span class="diff-add">+| 回访 / 随访 | 本文档统一使用「随访」；需求原文标题中的「回访」为历史叫法，二者指同一业务，等价 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十四、版本与变更记录</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 版本 | 日期 | 编写人 | 变更内容 |</span>
+<span class="diff-add">+| --- | --- | --- | --- |</span>
+<span class="diff-add">+| V1.0 | 2026-12-22 | 249970921-彭鑫 | 初稿：需求项、列表字段、业务规则、状态展示、异常提示、验收用例 |</span>
+<span class="diff-add">+| V1.1 | 2026-12-28 | 249970921-彭鑫 | 按评审意见补齐：模块范围与边界、角色权限×数据范围矩阵、跨模块依赖、非功能需求（性能/并发/可靠/兼容/可维护/审计）、安全与合规（越权、脱敏、二次确认、传输加密、重复提交识别）；字段表补必填列；新增状态与流转表（随访状态、病种字典项、绑定关系）；明确只读与解绑不删除数据；异常表补全六类；统一「随访」术语并补术语表；验收用例扩到 12 条 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十五、备注</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> - 本模块是"数据隔离"的主战场：越权访问必须在服务端拦截，不能只靠前端不显示。</span></pre></details>
+</section>
+<section id="scores"><h2>六维评分</h2><table>
+<tr><th>维度</th><th>权重</th><th>得分</th><th>进度</th><th>主要扣分依据</th></tr>
+<tr><td>结构与完整性</td><td>25%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>无歧义与一致性</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可验证与可测试</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>数据与约束</td><td>15%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>非功能与安全</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可追溯与变更受控</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+</table>
+<div class="note">评分只反映可机械判定的问题；人工复核补充的语义问题计入结论与问题清单，不修改脚本分数。</div>
+</section>
+<section id="stats"><h2>问题分布</h2>
+<h3>按级别</h3><table><tr><th>级别</th><th>数量</th><th>占比</th></tr>
+<tr><td><span class="sev sev-阻断">阻断</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-严重">严重</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-一般">一般</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-建议">建议</span></td><td>0</td><td>0%</td></tr>
+</table>
+<h3>按类别</h3><table><tr><th>维度</th><th>数量</th></tr>
+<tr><td>结构与完整性</td><td>0</td></tr>
+<tr><td>无歧义与一致性</td><td>0</td></tr>
+<tr><td>可验证与可测试</td><td>0</td></tr>
+<tr><td>数据与约束</td><td>0</td></tr>
+<tr><td>非功能与安全</td><td>0</td></tr>
+<tr><td>可追溯与变更受控</td><td>0</td></tr>
+</table></section>
+<section id="findings"><h2>问题清单（共 0 条）</h2>
+<table><tr><th style="width:52px">编号</th><th style="width:132px">规则编号</th><th style="width:64px">级别</th><th style="width:58px">行号</th><th>原文证据</th><th>问题与影响</th><th>整改建议</th></tr>
+</table></section>
+<section id="highlights"><h2>需求质量亮点</h2><table>
+<tr><th>检查项</th><th>状态</th><th>说明</th></tr>
+<tr><td>模块范围与边界</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-01</td></tr>
+<tr><td>需求可追溯</td><td class="ok">已具备</td><td>对应规则 RQ-TRACE-01</td></tr>
+<tr><td>异常与边界覆盖</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-05、RQ-FUNC-01</td></tr>
+<tr><td>字段与校验</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-04、RQ-DATA-01、RQ-DATA-02</td></tr>
+<tr><td>非功能需求</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-08、RQ-NFR-01、RQ-UNV-01</td></tr>
+<tr><td>验收标准</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-09</td></tr>
+</table></section>
+<section id="revision"><h2>需求说明修订结果</h2>
+<p>修订版文档：<code>患者列表需求细化文档+249970921-评审修订版.md</code></p>
+<h3>已自动补充内容</h3><ul>
+<li>模块范围与边界、依赖说明</li>
+<li>功能点清单（F-RV-xx）与业务规则编号（R-RV-xx）</li>
+<li>字段与校验补充表、异常与边界补充表</li>
+<li>权限与数据范围矩阵、非功能需求补充表、验收标准补充表</li>
+<li>待确认事项清单与评审变更记录</li>
+</ul>
+<h3>需人工确认项</h3><ul>
+<li>产品确认唯一性判重范围与停用生效时点</li>
+<li>开发确认依赖不可用时的提示与降级行为</li>
+<li>测试确认待确认项中标注为阻断用例设计的条目</li>
+</ul>
+</section>
+<section id="selfcheck"><h2>自校验结果</h2><table>
+<tr><th style="width:80px">编号</th><th>检查项</th><th style="width:80px">结果</th><th>说明</th></tr>
+<tr><td>SC-01</td><td>问题要素完整</td><td class="ok">通过</td><td>全部问题含规则/级别/证据/影响/建议</td></tr>
+<tr><td>SC-02</td><td>级别合法</td><td class="ok">通过</td><td>级别取值均在 阻断/严重/一般/建议 内</td></tr>
+<tr><td>SC-03</td><td>统计一致</td><td class="ok">通过</td><td>统计 0 条、清单 0 行</td></tr>
+<tr><td>SC-04</td><td>章节完整</td><td class="ok">通过</td><td>9 个章节齐全</td></tr>
+<tr><td>SC-05</td><td>标签闭合</td><td class="ok">通过</td><td>section 9/9，table 8/8，details 1/1</td></tr>
+<tr><td>SC-06</td><td>无占位残留</td><td class="ok">通过</td><td>未发现未替换标记</td></tr>
+<tr><td>SC-07</td><td>报告文件有效</td><td class="ok">通过</td><td>报告 33935 字节</td></tr>
+<tr><td>SC-08</td><td>修订版已生成</td><td class="ok">通过</td><td>修订版 21781 字节 / 原文 15077 字节</td></tr>
+<tr><td>SC-09</td><td>修订记录存在</td><td class="ok">通过</td><td>含评审变更记录章节</td></tr>
+<tr><td>SC-10</td><td>阻断项清零</td><td class="ok">通过</td><td>修订版重扫阻断项 0 个</td></tr>
+<tr><td>SC-11</td><td>问题收敛</td><td class="ok">通过</td><td>重扫严重项 0 / 原文 0</td></tr>
+<tr><td>SC-12</td><td>待确认标注</td><td class="ok">通过</td><td>自动补充项均带 [待确认]</td></tr>
+</table>
+<p>自校验结论：<b>通过</b></p>
+</section>
+<section id="basis"><h2>评审依据</h2><ul>
+<li>ISO/IEC/IEEE 29148:2018 系统工程—生命周期过程—需求工程（需求质量特征）</li>
+<li>INCOSE Requirements Quality 42 Rules（写作规则：无歧义、可验证、单一条目）</li>
+<li>GB/T 9385-2008 计算机软件需求规格说明规范</li>
+<li>ISO/IEC 25010 系统与软件质量模型（性能、安全、可靠、兼容、可维护）</li>
+<li>ISO/IEC/IEEE 29119 软件测试文档规范（验收标准与用例映射）</li>
+<li>本技能 references/评审规则库.md 中的中文模糊词词典与六级门禁</li>
+</ul></section>
+</div></body></html>

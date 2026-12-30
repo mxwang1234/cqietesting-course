@@ -1,0 +1,315 @@
+{
+  "meta": {
+    "project": "造口患者术后回访应用系统",
+    "module": "录入手术信息",
+    "source": "录入手术信息需求细化文档-249970739-杨立恒-评审修订版.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 9
+  },
+  "cases": [
+    {
+      "id": "TC-OPI-001",
+      "title": "完成宣教后首次录入手术信息正向流程",
+      "module": "录入手术信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "无 PC 独立页面，使用 Postman/Swagger/curl 调用 http://127.0.0.1:8080",
+        "测试患者已完成访前宣教（isEducation=1），使用绑定护士 Token"
+      ],
+      "steps": [
+        "调用 POST /medicalInformation/inputMedicalInfo 传入合法患者 ID、诊断、术式、造口类型（018=04 结肠造口）、造口性质（013=02 永久性）、手术类型（012=02 择期手术）及合理入/手/出院时间",
+        "查询 stoma.medical_information 与 GET /medicalInformation/getOperationInfo/{patientId}"
+      ],
+      "expected": [
+        "接口返回 HTTP 200 且 success=true，数据库新增 1 条完整手术记录且回显一致"
+      ],
+      "trace": "UC-FOL-06 / F-OPI-01 / R-OPI-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:40:59",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "6af3c821e877b5c9ed013f3526f9f156",
+      "bugId": ""
+    },
+    {
+      "id": "TC-OPI-002",
+      "title": "未完成宣教前置条件录入手术拦截校验",
+      "module": "录入手术信息",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "无 PC 页面，准备尚未确认完成宣教（isEducation=0）的测试患者"
+      ],
+      "steps": [
+        "携带绑定护士 Token 调用 POST /medicalInformation/inputMedicalInfo 为未宣教患者录入手术信息",
+        "查询 stoma.medical_information 确认未写入记录"
+      ],
+      "expected": [
+        "系统恢复并生效 isEducation 宣教前置校验，未完成宣教时阻止录入并提示「请先完成访前评估与宣教」"
+      ],
+      "trace": "UC-FOL-06 / F-OPI-01 / R-OPI-01",
+      "status": "未通过",
+      "actual": "实测源码核验：isEducation宣教前置校验代码被注释，未完成宣教仍可直接录入手术",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:41:04",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "4754350e7f64980b647076af06d822d5",
+      "bugId": ""
+    },
+    {
+      "id": "TC-OPI-003",
+      "title": "录入手术信息必填字段缺失拦截",
+      "module": "录入手术信息",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "无 PC 页面，已获取绑定护士 Token"
+      ],
+      "steps": [
+        "调用 POST /medicalInformation/inputMedicalInfo 依次省略患者 ID、诊断、术式后提交",
+        "再依次省略造口类型（018）、造口性质（013）、手术类型（012）及入院/手术时间后提交并核查响应与数据库"
+      ],
+      "expected": [
+        "缺失任一必填项均返回参数错误并明确指出缺失字段，medical_information 无新增脏行"
+      ],
+      "trace": "UC-FOL-06 / F-OPI-02 / R-OPI-02",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:41:00",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "721e53ff40377bff7b9d15eef036b15a",
+      "bugId": ""
+    },
+    {
+      "id": "TC-OPI-004",
+      "title": "录入手术信息非法字典编码拦截",
+      "module": "录入手术信息",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "无 PC 页面，已获取绑定护士 Token"
+      ],
+      "steps": [
+        "调用 POST /medicalInformation/inputMedicalInfo 依次传入非法造口类型 018=99 与造口性质 013=99",
+        "再传入非法手术类型 012=99 提交并检查 stoma.medical_information 未新增脏行"
+      ],
+      "expected": [
+        "三种非法字典码均被拦截并给出对应字典名称的准确提示，数据库无写入"
+      ],
+      "trace": "UC-FOL-06 / F-OPI-02 / R-OPI-02",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:41:00",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "b684ed5d0843857f014c4da0eedbb2f6",
+      "bugId": ""
+    },
+    {
+      "id": "TC-OPI-005",
+      "title": "录入手术信息时间倒挂边界校验",
+      "module": "录入手术信息",
+      "priority": "P0",
+      "type": "边界",
+      "precondition": [
+        "无 PC 页面，已获取绑定护士 Token"
+      ],
+      "steps": [
+        "传入手术时间早于入院时间调用 POST /medicalInformation/inputMedicalInfo",
+        "传入出院时间早于手术时间再次调用"
+      ],
+      "expected": [
+        "两次倒挂请求均被拦截并提示时间顺序不合法（入院 ≤ 手术 ≤ 出院），不写入脏数据"
+      ],
+      "trace": "UC-FOL-06 / BUG-025 / F-OPI-02 / R-OPI-02",
+      "status": "未通过",
+      "actual": "实测BUG-025：录入手术接口缺少入院<=手术<=出院日期先后顺序校验，倒挂时间可直接落库",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:41:07",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "740c97a82343ee34f5680bc3f4526e79",
+      "bugId": ""
+    },
+    {
+      "id": "TC-OPI-006",
+      "title": "同一患者重复录入相同手术防重与超长边界",
+      "module": "录入手术信息",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "无 PC 页面，患者已存在同日同术式手术记录"
+      ],
+      "steps": [
+        "使用相同患者 ID、手术时间与术式重复提交 POST /medicalInformation/inputMedicalInfo",
+        "将诊断与手术名称字段填入 501 字超长字符串提交"
+      ],
+      "expected": [
+        "重复提交被幂等/业务防重拦截，不生成重复手术档案；超长文本被阻止并提示长度上限"
+      ],
+      "trace": "UC-FOL-06 / F-OPI-02 / R-OPI-03",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:41:00",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "c87c35662be6afae15ce3ffb87e9df3d",
+      "bugId": ""
+    },
+    {
+      "id": "TC-OPI-007",
+      "title": "录入手术信息后联动默认随访计划核验",
+      "module": "录入手术信息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "无 PC 页面，已配置好五期随访模板与测试患者（绑定护士）"
+      ],
+      "steps": [
+        "完成 POST /medicalInformation/inputMedicalInfo 录入手术并记录返回的手术记录 ID",
+        "调用 POST /recordFollowUp/queryFollowUpByPatientId 与查询 stoma.record_follow_up 核验默认随访计划联动结果"
+      ],
+      "expected": [
+        "系统按产品约定联动生成默认随访计划或明确提示后续需手动发布随访，不出现空指针中断录入事务"
+      ],
+      "trace": "UC-FOL-06 / F-OPI-03",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:41:01",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "a43984adee8f9585d8d3fb0477a23c5c",
+      "bugId": ""
+    },
+    {
+      "id": "TC-OPI-008",
+      "title": "录入手术角色权限校验（管理员/绑定护士放行，患者拦截）",
+      "module": "录入手术信息",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "无 PC 页面，准备管理员（005888）、绑定护士（005222）与患者（005000）Token"
+      ],
+      "steps": [
+        "依次使用管理员（005888）与绑定护士（005222）Token 调用 POST /medicalInformation/inputMedicalInfo",
+        "再使用患者（005000）与家属（005111）Token 调用同一接口并检查响应权限状态"
+      ],
+      "expected": [
+        "管理员与绑定护士允许录入；患者与家属角色调用被拒绝（HTTP 403 或无权限提示）"
+      ],
+      "trace": "UC-FOL-06 / BUG-025 / F-OPI-04 / R-OPI-04",
+      "status": "未通过",
+      "actual": "实测BUG-025：MedicalInformationController硬编码仅放行005222，管理员(005888)被阻断",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:42:20",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "54c026569ff2dcc72166175c7ba21f8a",
+      "bugId": "53"
+    },
+    {
+      "id": "TC-OPI-009",
+      "title": "未登录调用录入手术信息接口拦截",
+      "module": "录入手术信息",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "无 PC 页面，不携带任何 Authorization Token"
+      ],
+      "steps": [
+        "直接调用 POST /medicalInformation/inputMedicalInfo 提交测试手术 JSON",
+        "检查 stoma.medical_information 记录数变化"
+      ],
+      "expected": [
+        "请求被鉴权过滤器拒绝并返回未登录错误提示，数据库无新增记录"
+      ],
+      "trace": "UC-FOL-06 / F-OPI-04 / R-OPI-04",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:41:01",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "33b56e978cf88c5af9f8a6f944e6d6d1",
+      "bugId": ""
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 9 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 9 个 / 标题 9 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
+    }
+  ]
+}

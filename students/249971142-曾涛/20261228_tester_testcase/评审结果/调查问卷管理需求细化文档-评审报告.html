@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>调查问卷管理需求细化文档.md 评审报告</title>
+<style>
+:root{
+  --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0;
+  --card:#f6f8fa; --green:#1a7f37; --amber:#9a6700; --red:#cf222e;
+  --blue:#0969da; --orange:#bc4c00; --gray:#6e7781;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  font-size:16px;line-height:1.75;}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 30px 80px;}
+header.top{border-bottom:3px solid var(--blue);padding-bottom:14px;margin-bottom:18px;}
+h1{font-size:28px;margin:0 0 6px;}
+.sub{color:var(--muted);font-size:15px;}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);
+  padding:10px 0;margin-bottom:20px;z-index:9;}
+nav a{display:inline-block;margin:0 12px 0 0;color:var(--blue);text-decoration:none;font-size:15px;}
+nav a:hover{text-decoration:underline;}
+section{margin:0 0 34px;scroll-margin-top:60px;}
+h2{font-size:22px;margin:0 0 14px;padding-left:10px;border-left:5px solid var(--blue);}
+h3{font-size:18px;margin:20px 0 8px;}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:15px;
+  table-layout:fixed;word-break:break-word;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--card);font-weight:600;}
+.badge{display:inline-block;padding:3px 12px;border-radius:14px;color:#fff;font-size:15px;font-weight:600;}
+.pass{background:var(--green)} .conditional{background:var(--amber)} .reject{background:var(--red)}
+.sev{display:inline-block;padding:1px 9px;border-radius:10px;color:#fff;font-size:14px;}
+.sev-阻断{background:var(--red)} .sev-严重{background:var(--orange)}
+.sev-一般{background:var(--blue)} .sev-建议{background:var(--gray)}
+code{background:#eef1f4;padding:1px 6px;border-radius:4px;font-size:14px;}
+blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:15px;}
+.kpi{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 6px;}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:10px 16px;min-width:130px;}
+.kpi b{display:block;font-size:24px;}
+.bar{background:#eaeef2;border-radius:6px;height:12px;overflow:hidden;}
+.bar span{display:block;height:100%;background:var(--blue);}
+.ok{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);
+  padding:10px 14px;border-radius:6px;margin:10px 0;font-size:15px;}
+.diff{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+  overflow:auto;font-size:13px;line-height:1.65;font-family:Consolas,"Courier New",monospace;}
+.diff-add{display:block;background:#e6ffec;color:#116329;}
+.diff-del{display:block;background:#ffebe9;color:#cf222e;}
+.diff-hunk{display:block;color:#0969da;font-weight:600;}
+.diff-ctx{display:block;color:#59636e;}
+details summary{cursor:pointer;font-weight:600;color:var(--blue);margin:10px 0;}
+@media print{nav{display:none} section{page-break-inside:avoid} body{font-size:14px}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>调查问卷管理需求细化文档.md 需求评审报告</h1>
+<div class="sub">模块：随访管理 ｜ 评审日期：2026-12-28 ｜ 评审工具：requirement-review 规则引擎</div>
+</header>
+<nav>
+<a href="#summary">评审结论</a>
+<a href="#diff">前后对比</a>
+<a href="#scores">六维评分</a>
+<a href="#stats">问题分布</a>
+<a href="#findings">问题清单</a>
+<a href="#highlights">需求质量亮点</a>
+<a href="#revision">需求说明修订结果</a>
+<a href="#selfcheck">自校验结果</a>
+<a href="#basis">评审依据</a>
+</nav>
+<section id="summary"><h2>评审结论</h2>
+<p>结论：<span class="badge pass">通过</span> ｜ 总分：<b>100.0</b> / 100</p>
+<div class="kpi">
+<div><b>0</b>阻断</div>
+<div><b>0</b>严重</div>
+<div><b>0</b>一般</div>
+<div><b>0</b>建议</div>
+</div>
+<div class="note">调查问卷管理需求细化文档.md 共 0 条问题（阻断 0、严重 0、一般 0、建议 0）。未发现阻断与严重问题，可用于测试设计。</div>
+</section>
+<section id="diff"><h2>与上次评审对比</h2>
+<p>已检测到上次评审报告，以下为本次评审与上次评审的前后对比。</p>
+<table><tr><th style="width:22%">指标</th><th>上次评审</th><th>本次评审</th><th>变化</th></tr>
+<tr><td>结论</td><td>退回修改</td><td>通过</td><td>已变化</td></tr>
+<tr><td>总分</td><td>68.1</td><td>100.0</td><td>+31.9</td></tr>
+<tr><td>问题总数</td><td>14</td><td>0</td><td>-14</td></tr>
+<tr><td>阻断</td><td>0</td><td>0</td><td>+0</td></tr>
+<tr><td>严重</td><td>9</td><td>0</td><td>-9</td></tr>
+<tr><td>一般</td><td>3</td><td>0</td><td>-3</td></tr>
+<tr><td>建议</td><td>2</td><td>0</td><td>-2</td></tr>
+</table>
+<h3>已解决问题（上次有、本次无，共 14 条）</h3>
+<table><tr><th style="width:24%">规则编号</th><th>上次问题与影响</th></tr>
+<tr><td>RQ-STRUCT-01</td><td>缺少模块范围与边界说明，无法判断哪些功能属于本模块</td></tr>
+<tr><td>RQ-STRUCT-04</td><td>缺少字段表，字段级校验、边界值与等价类无法设计</td></tr>
+<tr><td>RQ-STRUCT-05</td><td>没有独立的异常与边界章节，测试只能覆盖正向流程</td></tr>
+<tr><td>RQ-STRUCT-07</td><td>缺少角色权限与数据范围说明，越权类用例无从设计</td></tr>
+<tr><td>RQ-STRUCT-08</td><td>完全缺少非功能需求，性能、安全、兼容性无法验证</td></tr>
+<tr><td>RQ-STRUCT-09</td><td>没有可观察的验收标准，需求是否完成无法判定</td></tr>
+<tr><td>RQ-STRUCT-12</td><td>未声明跨模块依赖，联动类用例必然遗漏</td></tr>
+<tr><td>RQ-TEST-01</td><td>全文没有待确认问题清单，通常不是需求清楚，而是未识别歧义</td></tr>
+<tr><td>RQ-SEC-01</td><td>安全措施不足，仅命中：无</td></tr>
+<tr><td>RQ-TRACE-02</td><td>未声明评审依据与引用文档，结论无法回溯</td></tr>
+<tr><td>RQ-FUNC-02</td><td>存在启用/停用状态但未定义状态流转与生效时点</td></tr>
+<tr><td>RQ-FUNC-03</td><td>提到删除但未定义删除策略，关联数据与唯一键复用无法验证</td></tr>
+<tr><td>RQ-STRUCT-10</td><td>版本与变更信息不完整，缺少：版本、变更记录</td></tr>
+<tr><td>RQ-AMB-04</td><td>文档使用 UC/FR/Q 等代号但无术语表，外部读者无法准确理解</td></tr>
+</table>
+<h3>新增问题（上次无、本次有，共 0 条）</h3>
+<div class="note">没有新增问题。</div>
+<h3>仍存在的问题（两次评审都有，共 0 条）</h3>
+<div class="note">上次的问题已全部解决。</div>
+<h3>需求文档 md 修改对比</h3>
+<details><summary>查看需求文档 md 逐行修改明细（新增 145 行，删除 35 行）</summary><pre class="diff"><span class="diff-ctx">--- 上次评审版本</span>
+<span class="diff-ctx">+++ 本次评审版本</span>
+<span class="diff-hunk">@@ -1,3 +1,25 @@</span>
+<span class="diff-del">-# UC-FOL-03 - 调查问卷管理</span>
+<span class="diff-add">+# UC-FOL-03 调查问卷管理需求细化文档</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+**项目**：患者术后随访管理系统（造口患者术后回访应用系统）</span>
+<span class="diff-add">+**学号**：249971142</span>
+<span class="diff-add">+**姓名**：曾涛</span>
+<span class="diff-add">+**模块**：随访管理 / 调查问卷管理（UC-FOL-03）</span>
+<span class="diff-add">+**版本**：V2.0（依据 12/23 初审意见整改）</span>
+<span class="diff-add">+**日期**：2026-12-28</span>
+<span class="diff-add">+**依据**：《患者术后随访管理系统》V1.0 需求规格说明书 4.3.3；《开发需求文档》UC-FOL-03；本目录评审结果下《调查问卷管理需求细化文档-评审报告.html》初审意见</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+&gt; 标注约定：`[原文]` 表示直接来源于需求文档的既定要求；`[建议·待确认]` 表示本稿为可验证、可追溯而补充的建议口径。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 术语与缩写</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 代号 | 含义 |</span>
+<span class="diff-add">+|---|---|</span>
+<span class="diff-add">+| UC-FOL-03 | 需求规格说明书中「调查问卷管理」用例编号 |</span>
+<span class="diff-add">+| F-FOL03-xx | 本模块功能点编号 |</span>
+<span class="diff-add">+| R-FOL03-xx | 本模块业务规则编号 |</span>
+<span class="diff-add">+| AC-FOL03-xx | 本模块验收标准编号 |</span>
+<span class="diff-add">+| Q-FOL03-xx | 本模块待确认问题编号 |</span>
+<span class="diff-add">+| 问卷 | 由若干题目按固定顺序组成、用于术后随访作答的表单 |</span>
+<span class="diff-add">+| 已发布问卷 | 状态为「已发布」、可被随访计划或临时随访引用的问卷 |</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> ## 基本信息</span>
+<span class="diff-hunk">@@ -8,48 +30,136 @@</span>
+<span class="diff-ctx"> | 用例名称 | 调查问卷管理 |</span>
+<span class="diff-ctx"> | 所属模块 | 随访管理 |</span>
+<span class="diff-del">-| 主要参与者 | 科室负责人、医护人员 |</span>
+<span class="diff-ctx"> | 优先级 | 中 |</span>
+<span class="diff-ctx"> | 编写人 | 249971142-曾涛 |</span>
+<span class="diff-del">-| 编写日期 | 2026-12-23 |</span>
+<span class="diff-add">+| 编写日期 | 2026-12-28（V2.0 整改版） |</span>
+<span class="diff-add">+| 评审依据 | 初审结论「退回修改」，总分 68.1，严重项 9 条 |</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## 前置条件</span>
+<span class="diff-add">+## 一、模块概述与范围</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-- 医护人员已登录系统，并具备问卷管理权限。</span>
+<span class="diff-del">-- 题目库中已存在可用题目，题目题型与选项配置完整。</span>
+<span class="diff-del">-- 已预置至少一份问卷，用于查看、编辑、复制和发布状态验证。</span>
+<span class="diff-add">+### 1.1 业务定位</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## 测试步骤</span>
+<span class="diff-add">+维护术后随访所用调查问卷的元数据与状态，支持问卷新建、编辑、复制、发布、停用与删除，为随访计划生成、临时随访任务提供可引用的问卷定义 `[原文]` SRS 4.3.3。</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-1. 进入“随访管理-调查问卷管理”页面，查看问卷列表。</span>
+<span class="diff-del">-2. 点击“新增”，填写问卷名称、说明，并从题目库选择题目。</span>
+<span class="diff-del">-3. 保存新问卷，返回列表查看名称、类型和状态。</span>
+<span class="diff-del">-4. 对已有问卷进行编辑，修改名称、说明或题目清单后保存。</span>
+<span class="diff-del">-5. 使用“复制”功能复制一份已有问卷。</span>
+<span class="diff-del">-6. 对问卷执行发布、停用或状态切换操作。</span>
+<span class="diff-del">-7. 新增一份与现有问卷名称相同的问卷并提交。</span>
+<span class="diff-del">-8. 删除一份无后续业务关联的问卷，并在列表中确认。</span>
+<span class="diff-del">-9. 使用无问卷管理权限的账号访问问卷管理页面。</span>
+<span class="diff-add">+### 1.2 范围与用例</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## 预期结果</span>
+<span class="diff-add">+| 用例 | 名称 | 参与者 | 优先级 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| UC-FOL-03 | 调查问卷管理 | 科室负责人、医护人员 | 中 | `[原文]` SRS 4.3.3 |</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-1. 列表正确展示问卷名称、类型、状态等信息，分页与查询结果一致。</span>
+<span class="diff-del">-2. 新增页面可选择题目，必填项有明确标识。</span>
+<span class="diff-del">-3. 保存成功后列表刷新，新问卷信息与填写内容一致。</span>
+<span class="diff-del">-4. 编辑保存成功，列表与详情展示最新信息。</span>
+<span class="diff-del">-5. 复制成功，生成一份名称可区分、题目配置完整的新问卷。</span>
+<span class="diff-del">-6. 状态按规则切换，已发布/停用状态在列表与详情中一致。</span>
+<span class="diff-del">-7. 系统提示问卷名称重复，阻止保存。</span>
+<span class="diff-del">-8. 删除成功，列表中不再显示该问卷，且不残留无效关联。</span>
+<span class="diff-del">-9. 无权限账号被拒绝访问或操作，提示无权限。</span>
+<span class="diff-add">+本模块不负责：题目内容定义与选项配置（UC-FOL-04）、随访计划与任务生成（UC-FOL-05）、患者作答与随访记录（UC-FOL-06）、角色权限与操作日志存储（系统管理模块）。</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## 实际结果</span>
+<span class="diff-add">+### 1.3 跨模块依赖</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-- 未执行</span>
+<span class="diff-add">+- 依赖账号体系：登录态有效且角色具备「问卷管理」权限，未登录跳转登录页，越权请求返回 403 `[原文]`。</span>
+<span class="diff-add">+- 依赖题目库：UC-FOL-04 已保存且未逻辑删除的题目，草稿题目不可加入已发布问卷 `[建议·待确认]` Q-FOL03-03。</span>
+<span class="diff-add">+- 依赖操作日志服务：新增、编辑、复制、发布、停用、删除均写入操作日志，含操作人、服务器时间、对象编号、操作结果 `[建议·待确认]` Q-FOL03-04。</span>
+<span class="diff-add">+- 依赖随访计划与随访记录：问卷被已发布随访计划或历史随访记录引用时，删除受引用保护 `[原文]` 备注。</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## 备注</span>
+<span class="diff-add">+## 二、功能点清单</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-- 备选流程 A1：支持问卷复制与发布状态管理。</span>
+<span class="diff-del">-- 异常流程 E1：问卷名称重复时提示错误并阻止提交。</span>
+<span class="diff-del">-- 数据准备：准备默认型/临时型问卷、不同状态问卷、完整题目库及无权限账号。</span>
+<span class="diff-del">-- 关联需求：SRS 4.3.3 调查问卷管理（UC-FOL-03）；测试需求 TR-FOL-03-01～TR-FOL-03-03。</span>
+<span class="diff-del">-- 关联文档：《问卷题目管理需求细化文档》（UC-FOL-04）；问卷题目为空或题目被删除时的处理需与题目管理口径一致。</span>
+<span class="diff-add">+| 功能编号 | 功能名称 | 描述 | 参与者 | 优先级 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| F-FOL03-01 | 问卷列表查询 | 按问卷名称、问卷类型、状态组合筛选并分页展示名称、类型、状态、创建时间 | 科室负责人、医护人员 | 中 | `[原文]` 测试步骤 1 |</span>
+<span class="diff-add">+| F-FOL03-02 | 新增调查问卷 | 填写问卷名称、说明并从题目库选择题目，保存为「草稿」问卷 | 科室负责人、医护人员 | 中 | `[原文]` 测试步骤 2-3 |</span>
+<span class="diff-add">+| F-FOL03-03 | 编辑调查问卷 | 修改问卷名称、说明或题目清单，保存后更新列表与详情 | 科室负责人、医护人员 | 中 | `[原文]` 测试步骤 4 |</span>
+<span class="diff-add">+| F-FOL03-04 | 复制调查问卷 | 复制已有问卷及题目清单，生成名称可区分的新草稿问卷 | 科室负责人、医护人员 | 中 | `[原文]` 备选流程 A1 |</span>
+<span class="diff-add">+| F-FOL03-05 | 问卷状态管理 | 在草稿、已发布、已停用三态间按规则切换 | 科室负责人 | 中 | `[原文]` 测试步骤 6 |</span>
+<span class="diff-add">+| F-FOL03-06 | 问卷名称唯一校验 | 全局范围内问卷名称判重，重复时阻止保存并提示冲突值 | 科室负责人、医护人员 | 中 | `[原文]` 异常流程 E1 |</span>
+<span class="diff-add">+| F-FOL03-07 | 删除无关联问卷 | 仅删除无随访计划与历史记录引用的问卷，采用逻辑删除 | 科室负责人 | 中 | `[原文]` 测试步骤 8 |</span>
+<span class="diff-add">+| F-FOL03-08 | 问卷管理权限控制 | 无问卷管理权限的账号访问页面或接口时拒绝并显示无权限提示 | 系统管理员 | 高 | `[原文]` 测试步骤 9 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 三、字段与校验规则</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 字段 | 必填 | 类型/长度/校验 | 默认值 | 来源/备注 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| 问卷编号 | 是 | 系统生成，全局唯一，格式 `Q-YYYYMMDD-四位序号` | 系统生成 | `[建议·待确认]` Q-FOL03-01 |</span>
+<span class="diff-add">+| 问卷名称 | 是 | 文本，2-50 字符，全局唯一，忽略首尾空格与大小写判重 | 空 | `[原文]` E1；唯一范围见 R-FOL03-01 |</span>
+<span class="diff-add">+| 问卷说明 | 否 | 多行文本，0-500 字符 | 空 | `[原文]` 测试步骤 2 |</span>
+<span class="diff-add">+| 问卷类型 | 是 | 枚举：默认型、临时型，仅限这两个取值 | 默认型 | `[原文]` 数据准备 |</span>
+<span class="diff-add">+| 题目清单 | 是 | 至少 1 道有效题目，题目来源 UC-FOL-04 未逻辑删除题目 | 空 | `[建议·待确认]` Q-FOL03-03 |</span>
+<span class="diff-add">+| 状态 | 是 | 枚举：草稿、已发布、已停用 | 草稿 | `[原文]` 状态切换 |</span>
+<span class="diff-add">+| 创建人 | — | 当前登录账号，只读，禁止前端传值 | 当前账号 | `[建议·待确认]` Q-FOL03-04 |</span>
+<span class="diff-add">+| 创建时间 | — | 服务器时间，格式 `YYYY-MM-DD HH:MM:SS`，只读 | 服务器时间 | `[建议·待确认]` Q-FOL03-04 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 四、业务规则与异常处理</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 规则编号 | 规则/异常 | 内容 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| R-FOL03-01 | 名称唯一 | 问卷名称在全系统唯一，判重时忽略首尾空格与大小写；重复时阻止保存并提示冲突名称；逻辑删除后名称不可复用 | `[原文]` E1；`[建议·待确认]` Q-FOL03-01 |</span>
+<span class="diff-add">+| R-FOL03-02 | 状态流转 | 草稿可发布为已发布；已发布可停用为已停用；已停用可重新发布为已发布；已发布问卷不可直接编辑题目清单，须先停用 | `[原文]` 测试步骤 6；`[建议·待确认]` Q-FOL03-02 |</span>
+<span class="diff-add">+| R-FOL03-03 | 引用保护 | 被已发布随访计划或历史随访记录引用的问卷禁止删除，提示引用数量；逻辑删除后历史数据仍可查询 | `[原文]` 备注；`[建议·待确认]` Q-FOL03-01 |</span>
+<span class="diff-add">+| R-FOL03-04 | 复制规则 | 复制生成新问卷编号，名称追加「_副本」后缀，题目清单与原问卷一致，状态置为草稿 | `[原文]` 备选流程 A1 |</span>
+<span class="diff-add">+| R-FOL03-05 | 必填校验 | 问卷名称、问卷类型、题目清单为空时阻止保存并逐字段提示 | `[原文]` 测试步骤 2；`[建议·待确认]` Q-FOL03-03 |</span>
+<span class="diff-add">+| R-FOL03-06 | 权限隔离 | 科室负责人与医护人员仅可管理本科室问卷，系统管理员可管理全院；越权访问返回 403 并记审计日志 | `[原文]` 测试步骤 9 |</span>
+<span class="diff-add">+| R-FOL03-07 | 操作留痕 | 新增、编辑、复制、发布、停用、删除写入操作日志，含操作人、时间、对象、结果 | `[建议·待确认]` Q-FOL03-04 |</span>
+<span class="diff-add">+| R-FOL03-08 | 重复提交 | 同一问卷新建请求按幂等键拦截，连续提交两次只生成一条记录 | `[建议·待确认]` Q-FOL03-04 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 4.1 异常与边界</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 场景 | 系统行为 | 提示文案 | 关联规则 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| 必填为空 | 阻止提交，高亮空字段 | 「问卷名称不能为空」 | R-FOL03-05 |</span>
+<span class="diff-add">+| 问卷名称重复 | 阻止保存并提示冲突值 | 「该问卷名称已存在」 | R-FOL03-01 |</span>
+<span class="diff-add">+| 名称长度越界（1 字符或 51 字符） | 阻止保存并提示合法长度 | 「问卷名称需 2-50 字符」 | R-FOL03-05 |</span>
+<span class="diff-add">+| 无权限访问 | 拒绝操作并返回 403，记录越权日志 | 「无操作权限」 | R-FOL03-06 |</span>
+<span class="diff-add">+| 依赖题目已停用或已删除 | 禁止选择并提示题目状态 | 「该题目已停用，不可加入问卷」 | R-FOL03-05 |</span>
+<span class="diff-add">+| 重复提交 | 幂等键拦截并返回首次结果 | 「请勿重复提交」 | R-FOL03-08 |</span>
+<span class="diff-add">+| 已发布问卷直接编辑题目 | 阻止编辑并提示先停用 | 「请先停用问卷后再修改题目」 | R-FOL03-02 |</span>
+<span class="diff-add">+| 删除被引用问卷 | 阻止删除并提示引用数量 | 「该问卷已被随访计划引用，不可删除」 | R-FOL03-03 |</span>
+<span class="diff-add">+| 分页边界（第 0 页、超界页） | 第 0 页按第 1 页返回，超界页返回空列表 | 分页信息显示总条数 0 | R-FOL03-01 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 五、权限与数据范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 操作 | 系统管理员 | 科室负责人 | 医护人员 | 患者 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| 列表查询 | 全部 | 本科室 | 本科室 | 无 |</span>
+<span class="diff-add">+| 新增与编辑 | 全部 | 本科室 | 本科室 | 无 |</span>
+<span class="diff-add">+| 复制 | 全部 | 本科室 | 本科室 | 无 |</span>
+<span class="diff-add">+| 发布与停用 | 全部 | 本科室 | 无 | 无 |</span>
+<span class="diff-add">+| 删除 | 全部 | 本科室 | 无 | 无 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+数据范围定义：全部=全系统；本科室=仅所属科室创建的问卷。未登录访问跳转登录页；越权请求返回 403 并记录审计日志；传输使用 HTTPS 加密通道；发布与删除操作需二次确认弹窗 `[建议·待确认]` Q-FOL03-04。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 六、非功能需求</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 指标 | 目标值 | 测量条件 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| 列表查询响应时间 | ≤2 秒 | 100 并发、10 万条问卷数据 |</span>
+<span class="diff-add">+| 新增与发布响应时间 | ≤1.5 秒 | 单问卷含 50 道题目、50 并发 |</span>
+<span class="diff-add">+| 日志审计 | 全部写操作留痕 | 含操作人、服务器时间、对象编号、结果 |</span>
+<span class="diff-add">+| 传输安全 | HTTPS/TLS 1.2 及以上 | 全部页面与接口 |</span>
+<span class="diff-add">+| 兼容性 | Chrome、Edge 最新两个大版本 | 1366×768 及以上分辨率 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 七、验收标准</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 验收标准（给定—当—则） | 关联规则 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| AC-FOL03-01 | 给定合法问卷信息，当提交新增，则保存为草稿且列表可见 | F-FOL03-02 |</span>
+<span class="diff-add">+| AC-FOL03-02 | 给定同名问卷，当提交保存，则阻止并提示冲突名称 | R-FOL03-01 |</span>
+<span class="diff-add">+| AC-FOL03-03 | 给定必填为空，当提交保存，则阻止并逐字段提示 | R-FOL03-05 |</span>
+<span class="diff-add">+| AC-FOL03-04 | 给定一份草稿问卷，当执行发布，则状态变为已发布且可被随访计划引用 | R-FOL03-02 |</span>
+<span class="diff-add">+| AC-FOL03-05 | 给定一份已有问卷，当执行复制，则生成新编号且名称带「_副本」后缀 | R-FOL03-04 |</span>
+<span class="diff-add">+| AC-FOL03-06 | 给定被随访计划引用的问卷，当执行删除，则阻止并提示引用数量 | R-FOL03-03 |</span>
+<span class="diff-add">+| AC-FOL03-07 | 给定无权限账号，当访问问卷管理接口，则返回 403 并记录越权日志 | R-FOL03-06 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 八、待确认问题清单</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 事项 | 建议口径 | 确认方 | 是否阻断用例设计 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| Q-FOL03-01 | 问卷编号格式与名称唯一范围、删除后能否复用 | 编号 `Q-YYYYMMDD-四位序号`；名称全系统唯一；逻辑删除后不可复用 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-FOL03-02 | 已发布问卷是否允许编辑及状态迁移方向 | 已发布不可直接编辑；停用后可重新发布 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-FOL03-03 | 问卷是否允许无题目保存及题目状态限制 | 至少 1 道有效题目；草稿题目不可加入已发布问卷 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-FOL03-04 | 日志范围、幂等键与二次确认范围 | 全部写操作留痕；新建按幂等键防重；发布与删除二次确认 | 开发 | 否 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 九、需求细化结论</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+1. 功能范围：列表查询、新增、编辑、复制、状态管理、名称唯一校验、删除与权限控制共 8 个功能点。</span>
+<span class="diff-add">+2. 原文明确：问卷字段与状态、复制与发布、名称重复提示、删除无关联问卷、权限拒绝。</span>
+<span class="diff-add">+3. 待确认项按第八节跟踪，其中 Q-FOL03-02 与 Q-FOL03-03 阻断用例设计，须产品确认后转正。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十、评审变更记录</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 版本 | 日期 | 修订内容 | 修订人 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| V1.0 | 2026-12-23 | 初稿（套用测试用例模板，初审退回修改） | 249971142-曾涛 |</span>
+<span class="diff-add">+| V2.0 | 2026-12-28 | 按初审意见重建为需求说明结构，补功能点、字段校验、编号规则、异常边界、权限矩阵、非功能与验收标准 | 249971142-曾涛 |</span></pre></details>
+</section>
+<section id="scores"><h2>六维评分</h2><table>
+<tr><th>维度</th><th>权重</th><th>得分</th><th>进度</th><th>主要扣分依据</th></tr>
+<tr><td>结构与完整性</td><td>25%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>无歧义与一致性</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可验证与可测试</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>数据与约束</td><td>15%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>非功能与安全</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可追溯与变更受控</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+</table>
+<div class="note">评分只反映可机械判定的问题；人工复核补充的语义问题计入结论与问题清单，不修改脚本分数。</div>
+</section>
+<section id="stats"><h2>问题分布</h2>
+<h3>按级别</h3><table><tr><th>级别</th><th>数量</th><th>占比</th></tr>
+<tr><td><span class="sev sev-阻断">阻断</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-严重">严重</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-一般">一般</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-建议">建议</span></td><td>0</td><td>0%</td></tr>
+</table>
+<h3>按类别</h3><table><tr><th>维度</th><th>数量</th></tr>
+<tr><td>结构与完整性</td><td>0</td></tr>
+<tr><td>无歧义与一致性</td><td>0</td></tr>
+<tr><td>可验证与可测试</td><td>0</td></tr>
+<tr><td>数据与约束</td><td>0</td></tr>
+<tr><td>非功能与安全</td><td>0</td></tr>
+<tr><td>可追溯与变更受控</td><td>0</td></tr>
+</table></section>
+<section id="findings"><h2>问题清单（共 0 条）</h2>
+<table><tr><th style="width:52px">编号</th><th style="width:132px">规则编号</th><th style="width:64px">级别</th><th style="width:58px">行号</th><th>原文证据</th><th>问题与影响</th><th>整改建议</th></tr>
+</table></section>
+<section id="highlights"><h2>需求质量亮点</h2><table>
+<tr><th>检查项</th><th>状态</th><th>说明</th></tr>
+<tr><td>模块范围与边界</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-01</td></tr>
+<tr><td>需求可追溯</td><td class="ok">已具备</td><td>对应规则 RQ-TRACE-01</td></tr>
+<tr><td>异常与边界覆盖</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-05、RQ-FUNC-01</td></tr>
+<tr><td>字段与校验</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-04、RQ-DATA-01、RQ-DATA-02</td></tr>
+<tr><td>非功能需求</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-08、RQ-NFR-01、RQ-UNV-01</td></tr>
+<tr><td>验收标准</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-09</td></tr>
+</table></section>
+<section id="revision"><h2>需求说明修订结果</h2>
+<p>修订版文档：<code>调查问卷管理需求细化文档-评审修订版.md</code></p>
+<h3>已自动补充内容</h3><ul>
+<li>模块范围与边界、依赖说明</li>
+<li>功能点清单（F-RV-xx）与业务规则编号（R-RV-xx）</li>
+<li>字段与校验补充表、异常与边界补充表</li>
+<li>权限与数据范围矩阵、非功能需求补充表、验收标准补充表</li>
+<li>待确认事项清单与评审变更记录</li>
+</ul>
+<h3>需人工确认项</h3><ul>
+<li>产品确认唯一性判重范围与停用生效时点</li>
+<li>开发确认依赖不可用时的提示与降级行为</li>
+<li>测试确认待确认项中标注为阻断用例设计的条目</li>
+</ul>
+</section>
+<section id="selfcheck"><h2>自校验结果</h2><table>
+<tr><th style="width:80px">编号</th><th>检查项</th><th style="width:80px">结果</th><th>说明</th></tr>
+<tr><td>SC-01</td><td>问题要素完整</td><td class="ok">通过</td><td>全部问题含规则/级别/证据/影响/建议</td></tr>
+<tr><td>SC-02</td><td>级别合法</td><td class="ok">通过</td><td>级别取值均在 阻断/严重/一般/建议 内</td></tr>
+<tr><td>SC-03</td><td>统计一致</td><td class="ok">通过</td><td>统计 0 条、清单 0 行</td></tr>
+<tr><td>SC-04</td><td>章节完整</td><td class="ok">通过</td><td>9 个章节齐全</td></tr>
+<tr><td>SC-05</td><td>标签闭合</td><td class="ok">通过</td><td>section 9/9，table 8/8，details 1/1</td></tr>
+<tr><td>SC-06</td><td>无占位残留</td><td class="ok">通过</td><td>未发现未替换标记</td></tr>
+<tr><td>SC-07</td><td>报告文件有效</td><td class="ok">通过</td><td>报告 32427 字节</td></tr>
+<tr><td>SC-08</td><td>修订版已生成</td><td class="ok">通过</td><td>修订版 18686 字节 / 原文 12082 字节</td></tr>
+<tr><td>SC-09</td><td>修订记录存在</td><td class="ok">通过</td><td>含评审变更记录章节</td></tr>
+<tr><td>SC-10</td><td>阻断项清零</td><td class="ok">通过</td><td>修订版重扫阻断项 0 个</td></tr>
+<tr><td>SC-11</td><td>问题收敛</td><td class="ok">通过</td><td>重扫严重项 0 / 原文 0</td></tr>
+<tr><td>SC-12</td><td>待确认标注</td><td class="ok">通过</td><td>自动补充项均带 [待确认]</td></tr>
+</table>
+<p>自校验结论：<b>通过</b></p>
+</section>
+<section id="basis"><h2>评审依据</h2><ul>
+<li>ISO/IEC/IEEE 29148:2018 系统工程—生命周期过程—需求工程（需求质量特征）</li>
+<li>INCOSE Requirements Quality 42 Rules（写作规则：无歧义、可验证、单一条目）</li>
+<li>GB/T 9385-2008 计算机软件需求规格说明规范</li>
+<li>ISO/IEC 25010 系统与软件质量模型（性能、安全、可靠、兼容、可维护）</li>
+<li>ISO/IEC/IEEE 29119 软件测试文档规范（验收标准与用例映射）</li>
+<li>本技能 references/评审规则库.md 中的中文模糊词词典与六级门禁</li>
+</ul></section>
+</div></body></html>

@@ -1,0 +1,676 @@
+{
+  "meta": {
+    "project": "患者术后随访管理系统（造口患者术后回访应用系统）",
+    "module": "问卷题目",
+    "source": "问卷题目需求细化文档249970721-评审修订版.md",
+    "generatedAt": "2026-12-29",
+    "generator": "testcase-generation",
+    "count": 22,
+    "testset": "20261229",
+    "executionMethod": "接口层实测（网页后端同一套接口）"
+  },
+  "cases": [
+    {
+      "id": "TC-PROB-001",
+      "title": "题库列表分页查询成功",
+      "module": "问卷题目",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/queryBaseProblemByPage，入参 {\"currentPage\": 1, \"pageSize\": 10}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且 total≥88"
+      ],
+      "trace": "F-PROB-01",
+      "status": "通过",
+      "actual": "POST /recordProblem/queryBaseProblemByPage {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=90，返回10条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:22",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "de0e2202a0b82cb9469aeee5b1126404"
+    },
+    {
+      "id": "TC-PROB-002",
+      "title": "按题型填空 008002 筛选结果均为填空",
+      "module": "问卷题目",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/queryBaseProblemByPage，入参 {\"currentPage\": 1, \"pageSize\": 30, \"questionType\": \"008002\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "返回记录题型均为 008002"
+      ],
+      "trace": "F-PROB-01/AC-PROB-06",
+      "status": "通过",
+      "actual": "POST /recordProblem/queryBaseProblemByPage {\"currentPage\": 1, \"pageSize\": 30, \"questionType\": \"008002\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=5，返回5条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:24",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "706b7fec1e1336b94267cdd68a174a3f"
+    },
+    {
+      "id": "TC-PROB-003",
+      "title": "按题干包含“体重”筛选返回匹配题目",
+      "module": "问卷题目",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/queryBaseProblemByPage，入参 {\"currentPage\": 1, \"pageSize\": 20, \"description\": \"体重\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且至少 1 条"
+      ],
+      "trace": "F-PROB-01",
+      "status": "通过",
+      "actual": "POST /recordProblem/queryBaseProblemByPage {\"currentPage\": 1, \"pageSize\": 20, \"description\": \"体重\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:26",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "de40e2fbad9f296c6f12e996a0e7a12c"
+    },
+    {
+      "id": "TC-PROB-004",
+      "title": "按不存在题干筛选返回 0 条",
+      "module": "问卷题目",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/queryBaseProblemByPage，入参 {\"currentPage\": 1, \"pageSize\": 20, \"description\": \"ZZTEST29无此题目\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且结果为空"
+      ],
+      "trace": "F-PROB-01",
+      "status": "通过",
+      "actual": "POST /recordProblem/queryBaseProblemByPage {\"currentPage\": 1, \"pageSize\": 20, \"description\": \"ZZTEST29无此题目\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:28",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "b09f034e5b0b4b81a5dcdd1a2eedac27"
+    },
+    {
+      "id": "TC-PROB-005",
+      "title": "查看题目详情返回题干/题型/选项",
+      "module": "问卷题目",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/queryDetailProblem/2137719698509398016，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "详情返回题干与题型"
+      ],
+      "trace": "F-PROB-03",
+      "status": "通过",
+      "actual": "POST /recordProblem/queryDetailProblem/2137719698509398016  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:30",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "82374c616622690f995b1ebb3aea7686"
+    },
+    {
+      "id": "TC-PROB-006",
+      "title": "不存在题目详情应提示当前问题不存在",
+      "module": "问卷题目",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/queryDetailProblem/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示问题不存在"
+      ],
+      "trace": "R-PROB-08",
+      "status": "通过",
+      "actual": "POST /recordProblem/queryDetailProblem/999999  → HTTP 200, success=False, code=BUSINESS_ERROR, message=「该问题不存在」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:32",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "2567d7ac51bbad74148d876c51571b6f"
+    },
+    {
+      "id": "TC-PROB-007",
+      "title": "新增填空题成功",
+      "module": "问卷题目",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/addProblem，入参 {\"description\": \"ZZTEST29A填空题\", \"questionType\": \"008002\", \"list\": []}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功且可按题干查到题目"
+      ],
+      "trace": "F-PROB-02/AC-PROB-04",
+      "status": "通过",
+      "actual": "POST /recordProblem/addProblem {\"description\": \"ZZTEST29A填空题\", \"questionType\": \"008002\", \"list\": []} → HTTP 200, success=True, code=SUCCESS, message=「创建成功」，total=0；题目id=2137720649957900288",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:36",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "46fb3553ee688450c17246cfdc1d4b42"
+    },
+    {
+      "id": "TC-PROB-008",
+      "title": "新增单选题（2 个选项）成功",
+      "module": "问卷题目",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/addProblem，入参 {\"description\": \"ZZTEST29A单选题\", \"questionType\": \"008001\", \"list\": [{\"description\": \"选项A\", \"optionOrd…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功且可查到题目"
+      ],
+      "trace": "AC-PROB-01",
+      "status": "通过",
+      "actual": "POST /recordProblem/addProblem {\"description\": \"ZZTEST29A单选题\", \"questionType\": \"008001\", \"list\": [{\"description\": \"选项A\", \"optionOrder\": 1, \"score\": 1}, {\"description\": \"选项B\", \"optio… → HTTP 200, success=True, code=SUCCESS, message=「创建成功」，total=0；题目id=2137720667397816320",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:40",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "3b6822c2c2f1148af7ad3b69b1295ba8"
+    },
+    {
+      "id": "TC-PROB-009",
+      "title": "单选题仅 1 个选项应拒绝",
+      "module": "问卷题目",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/addProblem，入参 {\"description\": \"ZZTEST29单选项不足\", \"questionType\": \"008001\", \"list\": [{\"description\": \"选项A\", \"optionOr…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示选项数量不足"
+      ],
+      "trace": "AC-PROB-03/R-PROB-03",
+      "status": "未通过",
+      "actual": "POST /recordProblem/addProblem {\"description\": \"ZZTEST29单选项不足\", \"questionType\": \"008001\", \"list\": [{\"description\": \"选项A\", \"optionOrder\": 1, \"score\": 1}]} → HTTP 200, success=True, code=SUCCESS, message=「创建成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:42",
+      "bugId": "92",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "070354adb3d4ba1f97b146889e3c4abf"
+    },
+    {
+      "id": "TC-PROB-010",
+      "title": "单选题 0 个选项应拒绝",
+      "module": "问卷题目",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/addProblem，入参 {\"description\": \"ZZTEST29单选题无选项\", \"questionType\": \"008001\", \"list\": []}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示选项数量不足"
+      ],
+      "trace": "R-PROB-03",
+      "status": "未通过",
+      "actual": "POST /recordProblem/addProblem {\"description\": \"ZZTEST29单选题无选项\", \"questionType\": \"008001\", \"list\": []} → HTTP 200, success=True, code=SUCCESS, message=「创建成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:44",
+      "bugId": "93",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "b2476b498847400de95952bb3e2e2ad8"
+    },
+    {
+      "id": "TC-PROB-011",
+      "title": "新增多选题（2 个选项）成功",
+      "module": "问卷题目",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/addProblem，入参 {\"description\": \"ZZTEST29A多选题\", \"questionType\": \"008003\", \"list\": [{\"description\": \"选项A\", \"optionOrd…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功且可查到题目"
+      ],
+      "trace": "F-PROB-02",
+      "status": "通过",
+      "actual": "POST /recordProblem/addProblem {\"description\": \"ZZTEST29A多选题\", \"questionType\": \"008003\", \"list\": [{\"description\": \"选项A\", \"optionOrder\": 1, \"score\": 1}, {\"description\": \"选项B\", \"optio… → HTTP 200, success=True, code=SUCCESS, message=「创建成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:49",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "072ce65889cb4c53334808b5d6cb1259"
+    },
+    {
+      "id": "TC-PROB-012",
+      "title": "非法题型 999 应拒绝",
+      "module": "问卷题目",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/addProblem，入参 {\"description\": \"ZZTEST29非法题型\", \"questionType\": \"999\", \"list\": [{\"description\": \"选项A\", \"optionOrder\"…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示题型非法"
+      ],
+      "trace": "R-PROB-02",
+      "status": "未通过",
+      "actual": "POST /recordProblem/addProblem {\"description\": \"ZZTEST29非法题型\", \"questionType\": \"999\", \"list\": [{\"description\": \"选项A\", \"optionOrder\": 1, \"score\": 1}, {\"description\": \"选项B\", \"optionOr… → HTTP 200, success=True, code=SUCCESS, message=「创建成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:51",
+      "bugId": "94",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "e44740da64d577874f394dc4e84bc2b5"
+    },
+    {
+      "id": "TC-PROB-013",
+      "title": "题干为空应提示问题描述不能为空",
+      "module": "问卷题目",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/addProblem，入参 {\"description\": \"\", \"questionType\": \"008001\", \"list\": [{\"description\": \"选项A\", \"optionOrder\": 1, \"sco…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示题干不能为空"
+      ],
+      "trace": "AC-PROB-02/R-PROB-01",
+      "status": "通过",
+      "actual": "POST /recordProblem/addProblem {\"description\": \"\", \"questionType\": \"008001\", \"list\": [{\"description\": \"选项A\", \"optionOrder\": 1, \"score\": 1}, {\"description\": \"选项B\", \"optionOrder\": 2, … → HTTP 200, success=False, code=INVALID_PARAM, message=「问题描述不能为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:53",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "93d3a9bdda3e32a0eafd7966f27d63d0"
+    },
+    {
+      "id": "TC-PROB-014",
+      "title": "题干纯空格应视为空并拒绝",
+      "module": "问卷题目",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/addProblem，入参 {\"description\": \"   \", \"questionType\": \"008001\", \"list\": [{\"description\": \"选项A\", \"optionOrder\": 1, \"…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示问题描述不能为空"
+      ],
+      "trace": "R-PROB-01",
+      "status": "通过",
+      "actual": "POST /recordProblem/addProblem {\"description\": \"   \", \"questionType\": \"008001\", \"list\": [{\"description\": \"选项A\", \"optionOrder\": 1, \"score\": 1}, {\"description\": \"选项B\", \"optionOrder\": … → HTTP 200, success=False, code=INVALID_PARAM, message=「问题描述不能为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:55",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "f66c4e24d99767956d39967912eccfb4"
+    },
+    {
+      "id": "TC-PROB-015",
+      "title": "单选题存在空选项描述应拒绝",
+      "module": "问卷题目",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/addProblem，入参 {\"description\": \"ZZTEST29空选项单选\", \"questionType\": \"008001\", \"list\": [{\"description\": \"\", \"optionOrder…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示选项描述不能为空"
+      ],
+      "trace": "R-PROB-03",
+      "status": "通过",
+      "actual": "POST /recordProblem/addProblem {\"description\": \"ZZTEST29空选项单选\", \"questionType\": \"008001\", \"list\": [{\"description\": \"\", \"optionOrder\": 1, \"score\": 1}, {\"description\": \"选项B\", \"optionO… → HTTP 200, success=False, code=INVALID_PARAM, message=「选项的描述不能为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:21:57",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "61025c5ceca7be73194f7c7fb155705f"
+    },
+    {
+      "id": "TC-PROB-016",
+      "title": "修改题目题干成功并回显",
+      "module": "问卷题目",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/updateProblem，入参 {\"id\": \"2137720649957900288\", \"description\": \"ZZTEST29A填空题改\", \"questionType\": \"008002\", \"list\": []}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "修改成功且详情显示新题干"
+      ],
+      "trace": "F-PROB-04",
+      "status": "通过",
+      "actual": "POST /recordProblem/updateProblem {\"id\": \"2137720649957900288\", \"description\": \"ZZTEST29A填空题改\", \"questionType\": \"008002\", \"list\": []} → HTTP 200, success=True, code=SUCCESS, message=「修改成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:01",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "72f645584d96cb3b765a53e60d55ddb8"
+    },
+    {
+      "id": "TC-PROB-017",
+      "title": "修改不存在题目应提示当前问题不存在",
+      "module": "问卷题目",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/updateProblem，入参 {\"id\": 999999}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示问题不存在"
+      ],
+      "trace": "R-PROB-08",
+      "status": "未通过",
+      "actual": "POST /recordProblem/updateProblem {\"id\": 999999} → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:03",
+      "bugId": "95",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "aabf2e883f6d0d86e0e21a7c53195459"
+    },
+    {
+      "id": "TC-PROB-018",
+      "title": "删除临时题目成功并从题库移除",
+      "module": "问卷题目",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/deleteProblem/2137720649957900288，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "删除成功且按题干复查 0 条"
+      ],
+      "trace": "F-PROB-05",
+      "status": "通过",
+      "actual": "POST /recordProblem/deleteProblem/2137720649957900288  → HTTP 200, success=True, code=SUCCESS, message=「删除成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:07",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "8a59cc46df552f4902ce19d9c61a9ebf"
+    },
+    {
+      "id": "TC-PROB-019",
+      "title": "删除不存在题目应提示当前问题不存在",
+      "module": "问卷题目",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/deleteProblem/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示问题不存在"
+      ],
+      "trace": "R-PROB-08",
+      "status": "通过",
+      "actual": "POST /recordProblem/deleteProblem/999999  → HTTP 200, success=False, code=BUSINESS_ERROR, message=「当前问题不存在」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:09",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "c6d6ea8d3fe207cac1a63cb76707430a"
+    },
+    {
+      "id": "TC-PROB-020",
+      "title": "被问卷引用的题目删除应被禁止",
+      "module": "问卷题目",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/deleteProblem/2137720806699040768，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示题目被引用"
+      ],
+      "trace": "R-PROB-06",
+      "status": "通过",
+      "actual": "POST /recordProblem/deleteProblem/2137720806699040768  → HTTP 200, success=False, code=BUSINESS_ERROR, message=「该问题被问卷关联，无法删除」；引用问卷id=2137720824097013760",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:18",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "57a31bdb3b139984e23f959672a65466"
+    },
+    {
+      "id": "TC-PROB-021",
+      "title": "题库分页 pageSize=-1 应拒绝",
+      "module": "问卷题目",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/queryBaseProblemByPage，入参 {\"currentPage\": 1, \"pageSize\": -1}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示分页非法"
+      ],
+      "trace": "R-PROB-07",
+      "status": "未通过",
+      "actual": "POST /recordProblem/queryBaseProblemByPage {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0，返回96条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:20",
+      "bugId": "96",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "7b529e0db7b185c1014dfdfbeef8f6b5"
+    },
+    {
+      "id": "TC-PROB-022",
+      "title": "未登录访问题库被拦截",
+      "module": "问卷题目",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "不携带 Authorization 头"
+      ],
+      "steps": [
+        "调用 POST /recordProblem/queryBaseProblemByPage，入参 {\"currentPage\": 1, \"pageSize\": 10}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且 token 为空/未登录提示"
+      ],
+      "trace": "F-PROB-06",
+      "status": "通过",
+      "actual": "POST /recordProblem/queryBaseProblemByPage {\"currentPage\": 1, \"pageSize\": 10} → HTTP 200, success=False, code=LOGIN_ERROR, message=「token为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:22:22",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "7304dc924d9af6d31392cb2ea5112860"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 22 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 22 个 / 标题 22 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值：P0/P1/P2"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值：功能/异常/权限/边界"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "执行前状态均为未执行；本文件已按 2026-12-29 实测回写为通过/未通过"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "覆盖功能点：F-PROB-01, F-PROB-02, F-PROB-03, F-PROB-04, F-PROB-05, F-PROB-06"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "覆盖规则/验收：AC-PROB-01, AC-PROB-02, AC-PROB-03, AC-PROB-04, AC-PROB-06, R-PROB-01, R-PROB-02, R-PROB-03, R-PROB-"
+    }
+  ]
+}

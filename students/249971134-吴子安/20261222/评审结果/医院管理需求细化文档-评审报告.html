@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>医院管理需求细化文档.md 评审报告</title>
+<style>
+:root{
+  --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0;
+  --card:#f6f8fa; --green:#1a7f37; --amber:#9a6700; --red:#cf222e;
+  --blue:#0969da; --orange:#bc4c00; --gray:#6e7781;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  font-size:16px;line-height:1.75;}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 30px 80px;}
+header.top{border-bottom:3px solid var(--blue);padding-bottom:14px;margin-bottom:18px;}
+h1{font-size:28px;margin:0 0 6px;}
+.sub{color:var(--muted);font-size:15px;}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);
+  padding:10px 0;margin-bottom:20px;z-index:9;}
+nav a{display:inline-block;margin:0 12px 0 0;color:var(--blue);text-decoration:none;font-size:15px;}
+nav a:hover{text-decoration:underline;}
+section{margin:0 0 34px;scroll-margin-top:60px;}
+h2{font-size:22px;margin:0 0 14px;padding-left:10px;border-left:5px solid var(--blue);}
+h3{font-size:18px;margin:20px 0 8px;}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:15px;
+  table-layout:fixed;word-break:break-word;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--card);font-weight:600;}
+.badge{display:inline-block;padding:3px 12px;border-radius:14px;color:#fff;font-size:15px;font-weight:600;}
+.pass{background:var(--green)} .conditional{background:var(--amber)} .reject{background:var(--red)}
+.sev{display:inline-block;padding:1px 9px;border-radius:10px;color:#fff;font-size:14px;}
+.sev-阻断{background:var(--red)} .sev-严重{background:var(--orange)}
+.sev-一般{background:var(--blue)} .sev-建议{background:var(--gray)}
+code{background:#eef1f4;padding:1px 6px;border-radius:4px;font-size:14px;}
+blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:15px;}
+.kpi{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 6px;}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:10px 16px;min-width:130px;}
+.kpi b{display:block;font-size:24px;}
+.bar{background:#eaeef2;border-radius:6px;height:12px;overflow:hidden;}
+.bar span{display:block;height:100%;background:var(--blue);}
+.ok{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);
+  padding:10px 14px;border-radius:6px;margin:10px 0;font-size:15px;}
+.diff{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+  overflow:auto;font-size:13px;line-height:1.65;font-family:Consolas,"Courier New",monospace;}
+.diff-add{display:block;background:#e6ffec;color:#116329;}
+.diff-del{display:block;background:#ffebe9;color:#cf222e;}
+.diff-hunk{display:block;color:#0969da;font-weight:600;}
+.diff-ctx{display:block;color:#59636e;}
+details summary{cursor:pointer;font-weight:600;color:var(--blue);margin:10px 0;}
+@media print{nav{display:none} section{page-break-inside:avoid} body{font-size:14px}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>医院管理需求细化文档.md 需求评审报告</h1>
+<div class="sub">模块：组织管理 ｜ 评审日期：2026-12-28 ｜ 评审工具：requirement-review 规则引擎</div>
+</header>
+<nav>
+<a href="#summary">评审结论</a>
+<a href="#diff">前后对比</a>
+<a href="#scores">六维评分</a>
+<a href="#stats">问题分布</a>
+<a href="#findings">问题清单</a>
+<a href="#highlights">需求质量亮点</a>
+<a href="#revision">需求说明修订结果</a>
+<a href="#selfcheck">自校验结果</a>
+<a href="#basis">评审依据</a>
+</nav>
+<section id="summary"><h2>评审结论</h2>
+<p>结论：<span class="badge pass">通过</span> ｜ 总分：<b>100.0</b> / 100</p>
+<div class="kpi">
+<div><b>0</b>阻断</div>
+<div><b>0</b>严重</div>
+<div><b>0</b>一般</div>
+<div><b>0</b>建议</div>
+</div>
+<div class="note">医院管理需求细化文档.md 共 0 条问题（阻断 0、严重 0、一般 0、建议 0）。未发现阻断与严重问题，可用于测试设计。</div>
+</section>
+<section id="diff"><h2>与上次评审对比</h2>
+<p>已检测到上次评审报告，以下为本次评审与上次评审的前后对比。</p>
+<table><tr><th style="width:22%">指标</th><th>上次评审</th><th>本次评审</th><th>变化</th></tr>
+<tr><td>结论</td><td>退回修改</td><td>通过</td><td>已变化</td></tr>
+<tr><td>总分</td><td>68.5</td><td>100.0</td><td>+31.5</td></tr>
+<tr><td>问题总数</td><td>14</td><td>0</td><td>-14</td></tr>
+<tr><td>阻断</td><td>0</td><td>0</td><td>+0</td></tr>
+<tr><td>严重</td><td>9</td><td>0</td><td>-9</td></tr>
+<tr><td>一般</td><td>3</td><td>0</td><td>-3</td></tr>
+<tr><td>建议</td><td>2</td><td>0</td><td>-2</td></tr>
+</table>
+<h3>已解决问题（上次有、本次无，共 14 条）</h3>
+<table><tr><th style="width:24%">规则编号</th><th>上次问题与影响</th></tr>
+<tr><td>RQ-STRUCT-01</td><td>缺少模块范围与边界说明，无法判断哪些功能属于本模块</td></tr>
+<tr><td>RQ-STRUCT-04</td><td>缺少字段表，字段级校验、边界值与等价类无法设计</td></tr>
+<tr><td>RQ-STRUCT-05</td><td>没有独立的异常与边界章节，测试只能覆盖正向流程</td></tr>
+<tr><td>RQ-STRUCT-06</td><td>业务规则未编号，规则无法被用例与缺陷引用</td></tr>
+<tr><td>RQ-STRUCT-07</td><td>缺少角色权限与数据范围说明，越权类用例无从设计</td></tr>
+<tr><td>RQ-STRUCT-09</td><td>没有可观察的验收标准，需求是否完成无法判定</td></tr>
+<tr><td>RQ-STRUCT-12</td><td>未声明跨模块依赖，联动类用例必然遗漏</td></tr>
+<tr><td>RQ-SEC-01</td><td>安全措施不足，仅命中：敏感操作二次确认</td></tr>
+<tr><td>RQ-DATA-03</td><td>提到唯一性但未写唯一范围与判重口径</td></tr>
+<tr><td>RQ-DATA-04</td><td>涉及敏感字段但未说明脱敏与加密要求</td></tr>
+<tr><td>RQ-FUNC-03</td><td>提到删除但未定义删除策略，关联数据与唯一键复用无法验证</td></tr>
+<tr><td>RQ-FUNC-02</td><td>存在启用/停用状态但未定义状态流转与生效时点</td></tr>
+<tr><td>RQ-STRUCT-10</td><td>版本与变更信息不完整，缺少：变更记录</td></tr>
+<tr><td>RQ-AMB-04</td><td>文档使用 UC/FR/Q 等代号但无术语表，外部读者无法准确理解</td></tr>
+</table>
+<h3>新增问题（上次无、本次有，共 0 条）</h3>
+<div class="note">没有新增问题。</div>
+<h3>仍存在的问题（两次评审都有，共 0 条）</h3>
+<div class="note">上次的问题已全部解决。</div>
+<h3>需求文档 md 修改对比</h3>
+<details><summary>查看需求文档 md 逐行修改明细（新增 201 行，删除 48 行）</summary><pre class="diff"><span class="diff-ctx">--- 上次评审版本</span>
+<span class="diff-ctx">+++ 本次评审版本</span>
+<span class="diff-hunk">@@ -1,55 +1,208 @@</span>
+<span class="diff-del">-# UC-ORG-01 - 医院管理</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 基本信息</span>
+<span class="diff-add">+# 医院管理需求细化文档</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> | 项目 | 内容 |</span>
+<span class="diff-ctx"> |---|---|</span>
+<span class="diff-del">-| 用例编号 | UC-ORG-01 |</span>
+<span class="diff-del">-| 用例名称 | 医院管理（授权医院） |</span>
+<span class="diff-add">+| 需求编号 | UC-ORG-01 |</span>
+<span class="diff-add">+| 需求名称 | 授权医院管理 |</span>
+<span class="diff-ctx"> | 所属模块 | 组织管理 |</span>
+<span class="diff-ctx"> | 优先级 | 中 |</span>
+<span class="diff-ctx"> | 编写人 | 249971134-吴子安 |</span>
+<span class="diff-ctx"> | 编写日期 | 2026-12-22 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 前置条件</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 系统管理员已登录系统，并具备医院管理权限。</span>
+<span class="diff-del">-- 系统中已存在顶层授权医院及子医院测试数据；存在可用的管理员列表用于选择授权人。</span>
+<span class="diff-del">-- 已准备符合要求的 logo 图片（png/jpg/jpeg/bmp/gif，小于 2MB）及超限/不支持格式的测试文件。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 测试步骤</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-1. 进入“系统管理-医院管理”页面，查看授权医院树形列表，展开/折叠节点。</span>
+<span class="diff-del">-2. 按医院名称、联系方式、创建时间范围查询，点击“重置”。</span>
+<span class="diff-del">-3. 点击“新增”，不填必填项提交；再填写重复医院名称提交；最后填写合法信息（医院名称、联系方式、排序值、地址、预约链接、授权起止日期、授权人，可选上传 logo）提交顶层医院。</span>
+<span class="diff-del">-4. 在医院行点击“新增”添加子医院；填写已有医院名称、授权结束日期早于起始日期，观察校验。</span>
+<span class="diff-del">-5. 查看某医院详情，核对父医院名称、医院编码等字段；修改该医院可编辑字段并保存，核对上级医院、医院编码不可修改。</span>
+<span class="diff-del">-6. 分别上传合法图片、超过 2MB 图片及不支持格式文件，查看上传回填与列表 80×80 展示。</span>
+<span class="diff-del">-7. 对无关联医院执行删除并确认；查看确认文案；核对存在子医院/被引用医院的处理。</span>
+<span class="diff-del">-8. 在科室、用户、护士等页面查看所属医院下拉；管理员执行启用/停用后再次查看下拉。</span>
+<span class="diff-del">-9. 使用非管理员账号直接访问医院管理接口；查询不存在的医院 ID。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 预期结果</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-1. 列表展示医院名称、logo、联系方式、预约链接、状态、创建日期；按 parentId 正确形成树；展开/折叠可用。</span>
+<span class="diff-del">-2. 医院名称、联系方式模糊查询和创建时间范围过滤准确；重置清空条件并恢复全量列表。</span>
+<span class="diff-del">-3. 必填缺失逐字段提示并阻止提交；新增重名提示“医院名称重复”并拦截；合法信息保存成功并出现在正确父级下；父医院名称自动带出“主目录”或当前医院名；医院编码自动生成、授权级别维护、默认启用状态符合规则。</span>
+<span class="diff-del">-4. 子医院挂在所选父医院之下；重名与日期非法（结束早于起始）被拦截提示；修正后可保存。</span>
+<span class="diff-del">-5. 详情完整回显（父医院名称、医院编码、医院名称、logo、联系方式、排序值、地址、预约链接、状态、授权起止日期、授权人、创建时间）；修改保存成功并刷新列表；父医院与医院编码不可手工修改。</span>
+<span class="diff-del">-6. 仅 png/jpg/jpeg/bmp/gif 且小于 2MB 可上传；上传成功返回可访问图片地址并回填；列表显示 80×80 图片；类型或大小不符时提示。</span>
+<span class="diff-del">-7. 删除有二次确认，文案为“是否确认删除授权医院编号为「id」的数据项？”；确认后删除成功并刷新列表；存在子医院或被引用时按已确认规则处理。</span>
+<span class="diff-del">-8. 下拉仅返回 status=1 的启用医院；停用后不再出现，启用后恢复。</span>
+<span class="diff-del">-9. 非管理员访问被拒绝并记录；不存在医院返回明确“医院不存在或已删除”提示，不出现“未知异常”作为唯一提示。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 实际结果</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 未执行</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 备注</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 异常分支：必填缺失、重名、日期非法、记录不存在、上传失败等场景均须有明确中文提示，不出现“未知异常”作为唯一提示。</span>
+<span class="diff-del">-- 业务规则：医院名称在全部授权医院中唯一（新增与修改均校验）；医院编码系统自动生成、唯一且体现父子层级；顶层 parentId=0，子医院 parentId 取父医院 id，修改时不提供直接改挂；同一父级下按 sort 升序；授权起始/结束日期必填且结束不得早于起始；授权人必填；新增默认启用；ddlist 仅返回启用医院；logo 选填、小于 2MB、限定格式；authorized 为内部授权级别、页面不可编辑。</span>
+<span class="diff-del">-- 现状偏差（待修复）：列表/详情 DTO 缺 status 导致回显异常；前端删除引用未定义变量 tmp；新增编码重复“000-001”且子医院未体现父级；修改未校验重名；日期先后未校验；后端缺完整必填校验；logo 链接 404/上传未返回可用地址；核心接口未校验管理员角色；不存在 ID 返回“未知异常”。</span>
+<span class="diff-del">-- 待确认：是否仅系统管理员可用；授权到期是否自动停用并移出下拉；医院编码格式与生成规则；删除存在子医院或被引用时的策略；授权人取当前登录人还是手工选择；authorized 的业务含义。</span>
+<span class="diff-del">-- 关联需求：UC-ORG-01 医院管理；《医院管理模块需求文档》V1.0；测试需求 TS_ORG_001～TS_ORG_004（原 SRS 口径，需按现状基线同步修订）。</span>
+<span class="diff-del">-- 说明：本项目实际实现为“授权医院管理”，以现状基线为准，不沿用原“本院信息维护”口径；按 `templates/20261222/医院管理需求细化文档.md` 模板填写。</span>
+<span class="diff-add">+| 当前版本 | V1.1 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 版本与变更记录</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 版本 | 日期 | 编写人 | 变更记录 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| V1.0 | 2026-12-22 | 249971134-吴子安 | 初稿 |</span>
+<span class="diff-add">+| V1.1 | 2026-12-28 | 249971134-吴子安 | 按评审报告整改：补齐模块范围、术语、功能点、字段表、业务规则编号、异常与边界、权限矩阵、非功能需求、依赖说明、验收标准与待确认清单 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 一、模块概述与范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.1 业务定位</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+维护平台授权医院的树形组织结构，为科室、用户、护士等模块提供医院下拉数据。本模块实际业务为「授权医院管理」，不沿用「本院信息维护」口径。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.2 本模块负责</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 授权医院树形列表的展示、查询与重置。</span>
+<span class="diff-add">+- 顶层医院与子医院的新增、编辑、详情查看。</span>
+<span class="diff-add">+- 医院 logo 的上传与展示。</span>
+<span class="diff-add">+- 授权医院的停用、启用与删除。</span>
+<span class="diff-add">+- 授权医院信息变更的操作留痕。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.3 本模块不负责</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 科室、用户、护士等业务数据的维护。</span>
+<span class="diff-add">+- 登录认证、角色权限配置与操作日志存储（由公共模块提供）。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.4 依据与引用</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 《医院管理模块需求文档》V1.0。</span>
+<span class="diff-add">+- UC-ORG-01 授权医院管理。</span>
+<span class="diff-add">+- 测试需求 TS_ORG_001～TS_ORG_004。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.5 已知现状偏差（待修复）</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 列表与详情的数据返回缺少状态字段，导致状态回显异常。</span>
+<span class="diff-add">+- 删除确认逻辑引用了未定义变量 tmp，需按规范修复。</span>
+<span class="diff-add">+- 修改医院时未校验名称重名。</span>
+<span class="diff-add">+- 未校验授权开始日期与结束日期的先后关系。</span>
+<span class="diff-add">+- 后端缺少完整的必填校验。</span>
+<span class="diff-add">+- logo 链接返回 404，上传后未返回可用地址。</span>
+<span class="diff-add">+- 核心接口未校验管理员角色。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 二、术语与缩写</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 缩写/术语 | 含义 |</span>
+<span class="diff-add">+|---|---|</span>
+<span class="diff-add">+| UC | 用例（Use Case）编号，如 UC-ORG-01 表示组织管理模块的授权医院管理用例 |</span>
+<span class="diff-add">+| FR | 功能需求编号 |</span>
+<span class="diff-add">+| TS | 测试需求编号 |</span>
+<span class="diff-add">+| R-HOSP-xx | 本文档业务规则编号 |</span>
+<span class="diff-add">+| AC-HOSP-xx | 本文档验收标准编号 |</span>
+<span class="diff-add">+| E-xx | 异常场景编号 |</span>
+<span class="diff-add">+| Q-xx | 待确认事项编号 |</span>
+<span class="diff-add">+| 上级医院 | 当前医院在树中的父节点，顶层医院取值为 0 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 三、功能点清单</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 功能编号 | 功能名称 | 功能描述 | 参与者 | 优先级 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| FR-HOSP-01 | 授权医院树形列表 | 展示医院名称、logo、联系方式、状态、创建日期，按父级关系成树并支持展开折叠，按名称、联系方式、创建时间查询与重置 | 系统管理员 | 高 | UC-ORG-01 |</span>
+<span class="diff-add">+| FR-HOSP-02 | 新增授权医院 | 新增顶层医院或子医院，校验必填、名称唯一、授权日期与 logo 规则后保存 | 系统管理员 | 高 | UC-ORG-01 |</span>
+<span class="diff-add">+| FR-HOSP-03 | 编辑授权医院 | 修改可编辑字段，校验规则与新增一致，父医院名称与医院编码不可修改 | 系统管理员 | 中 | UC-ORG-01 |</span>
+<span class="diff-add">+| FR-HOSP-04 | 查看授权医院详情 | 展示医院全部字段，详情页可修改可编辑字段 | 系统管理员 | 中 | UC-ORG-01 |</span>
+<span class="diff-add">+| FR-HOSP-05 | 停用与启用 | 切换医院状态，停用后从各模块下拉中移出，启用后恢复 | 系统管理员 | 中 | UC-ORG-01 |</span>
+<span class="diff-add">+| FR-HOSP-06 | 删除授权医院 | 二次确认后按删除策略执行，处理子医院与引用关系 | 系统管理员 | 中 | UC-ORG-01 |</span>
+<span class="diff-add">+| FR-HOSP-07 | 上传医院 logo | 上传前校验图片格式与大小，上传成功后回填并展示图片 | 系统管理员 | 中 | UC-ORG-01 |</span>
+<span class="diff-add">+| FR-HOSP-08 | 权限与操作留痕 | 校验管理员权限，拒绝未授权请求并记录关键操作日志 | 系统管理员 | 高 | UC-ORG-01 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 四、字段与校验</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 字段 | 必填 | 类型/长度 | 校验规则/格式 | 默认值 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 医院 ID | —（系统生成） | 整数 | 全局唯一，不可修改 | 系统生成 | 系统生成 |</span>
+<span class="diff-add">+| 医院名称 | 是 | 文本，≤50 字符（长度待确认 Q-07） | 非空，首尾去空格；在全部授权医院内全局唯一，新增与修改均判重，忽略大小写 | 无 | 用户录入 |</span>
+<span class="diff-add">+| 医院编码 | —（系统生成） | 文本，≤20 字符（格式待确认 Q-02） | 系统自动生成，全局唯一，体现父子层级，保存后不可修改 | 系统生成 | 系统生成 |</span>
+<span class="diff-add">+| 上级医院 | 是（系统带出） | 引用医院 ID | 顶层医院取 0，子医院取父医院 ID；编辑时不可改挂 | 0（顶层） | 用户选择、系统带出 |</span>
+<span class="diff-add">+| 联系方式 | 是 | 文本，≤20 字符 | 手机号 11 位或座机「区号-号码」；列表脱敏展示，存储加密 | 无 | 用户录入 |</span>
+<span class="diff-add">+| 排序值 | 是 | 整数，0-9999 | 非负整数；同父级按升序排列 | 0 | 用户录入 |</span>
+<span class="diff-add">+| 地址 | 否 | 文本，≤200 字符 | 长度不超过 200 字符 | 空 | 用户录入 |</span>
+<span class="diff-add">+| 预约链接 | 否 | 文本，≤255 字符 | 以 http:// 或 https:// 开头，保存前校验 URL 格式 | 空 | 用户录入 |</span>
+<span class="diff-add">+| 授权开始日期 | 是 | 日期，YYYY-MM-DD | 合法日期，不得晚于授权结束日期 | 无 | 用户录入 |</span>
+<span class="diff-add">+| 授权结束日期 | 是 | 日期，YYYY-MM-DD | 合法日期，不得早于授权开始日期 | 无 | 用户录入 |</span>
+<span class="diff-add">+| 授权人 | 是 | 下拉单选 | 从系统内有效管理员账号中选择，不可手工输入 | 无 | 管理员账号数据 |</span>
+<span class="diff-add">+| logo | 否 | 图片文件 | 仅限 png、jpg、jpeg、bmp、gif；文件小于 2MB；上传成功返回可访问图片地址；列表按 80×80 px 展示 | 空 | 用户上传 |</span>
+<span class="diff-add">+| 授权级别 authorized | 是（系统维护） | 内部字段 | 页面不可编辑，业务含义见 Q-06 | 按授权规则写入 | 系统维护 |</span>
+<span class="diff-add">+| 状态 | 是（系统维护） | 枚举 | 仅限启用、停用两态，新增默认启用，流转见 5.1 | 启用 | 系统生成 |</span>
+<span class="diff-add">+| 创建日期 | —（系统生成） | 日期，YYYY-MM-DD | 保存时自动生成，不可修改 | 保存当天 | 系统生成 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 五、业务规则</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 规则编号 | 规则名称 | 规则内容 | 关联功能 | 关联异常 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| R-HOSP-01 | 医院名称唯一 | 医院名称在全部授权医院范围内全局唯一，新增与修改均校验；判重前去除首尾空格，忽略大小写；编辑时保留自身名称不判重；逻辑删除后名称不可复用 | FR-HOSP-02、FR-HOSP-03 | E-02 |</span>
+<span class="diff-add">+| R-HOSP-02 | 医院编码生成 | 医院编码由系统自动生成，全局唯一，体现父级与子级关系；不可出现同级重复编码；保存后不可修改；格式按 Q-02 口径执行 | FR-HOSP-02、FR-HOSP-03 | E-03 |</span>
+<span class="diff-add">+| R-HOSP-03 | 医院层级 | 顶层医院上级医院取 0；子医院挂入所选父医院；编辑时不得改挂父医院；同父级按排序值升序展示；树形列表支持展开与折叠 | FR-HOSP-01、FR-HOSP-02、FR-HOSP-03 | E-05 |</span>
+<span class="diff-add">+| R-HOSP-04 | 授权期限校验 | 授权开始日期与授权结束日期必填；结束日期不得早于开始日期 | FR-HOSP-02、FR-HOSP-03 | E-01、E-03 |</span>
+<span class="diff-add">+| R-HOSP-05 | 授权人 | 授权人必填，从系统内有效管理员账号中选择；是否默认取当前登录人按 Q-05 口径执行 | FR-HOSP-02、FR-HOSP-03 | E-01、E-05 |</span>
+<span class="diff-add">+| R-HOSP-06 | 状态流转 | 状态仅有启用、停用两态；新增默认启用；停用与启用即时生效；停用医院从科室、用户、护士三类下拉中移出，重新启用后恢复；历史数据保留可查；授权到期自动停用按 Q-04 口径执行 | FR-HOSP-05 | E-01 |</span>
+<span class="diff-add">+| R-HOSP-07 | logo 规则 | logo 仅限 png、jpg、jpeg、bmp、gif，文件小于 2MB；不合法文件拦截；上传成功返回可访问地址并回填，列表按 80×80 px 展示 | FR-HOSP-07 | E-03、E-09 |</span>
+<span class="diff-add">+| R-HOSP-08 | 删除规则 | 删除前须二次确认，文案为「是否确认删除授权医院编号为「id」的数据项？」；删除采用逻辑删除，不做物理删除；存在子医院或被引用时拒绝删除并提示；删除后关联数据保留；名称与编码是否复用按 Q-03 口径执行 | FR-HOSP-06 | E-04、E-06、E-08 |</span>
+<span class="diff-add">+| R-HOSP-09 | 查询与回显 | 树形列表展示医院名称、logo、联系方式、状态、创建日期，状态在列表与详情正常回显；支持按医院名称、联系方式、创建时间范围查询，重置清空查询条件 | FR-HOSP-01、FR-HOSP-04 | — |</span>
+<span class="diff-add">+| R-HOSP-10 | 权限控制 | 仅系统管理员可访问本模块全部功能；未登录或非管理员访问接口一律拒绝并记录日志 | FR-HOSP-08 | E-04 |</span>
+<span class="diff-add">+| R-HOSP-11 | 异常提示 | 不存在的医院 ID 返回「医院不存在或已删除」；所有业务异常返回明确中文提示，不得将「未知异常」作为唯一提示 | FR-HOSP-01、FR-HOSP-03、FR-HOSP-04、FR-HOSP-06 | E-07 |</span>
+<span class="diff-add">+| R-HOSP-12 | 操作留痕 | 新增、编辑、停用、启用、删除、logo 上传记录操作人、时间、对象、结果，日志保留 ≥180 天 | FR-HOSP-08 | — |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 5.1 状态流转</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+状态仅有「启用」「停用」两态，新增默认启用。停用由系统管理员发起并二次确认，停用即时生效：该医院不再出现在科室、用户、护士三类页面的下拉列表，已归属该医院的科室、用户、医护历史数据保留可查。重新启用后恢复出现在下拉列表。授权到期是否自动停用按 Q-04 口径执行。每次状态流转写入操作日志。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 六、异常与边界</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 异常类别 | 触发条件 | 系统处理 | 提示文案 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| E-01 | 必填为空 | 医院名称、授权开始日期、授权结束日期、授权人、排序值为空或仅含空格 | 阻止提交并逐字段高亮提示 | 「医院名称不能为空」 |</span>
+<span class="diff-add">+| E-02 | 唯一冲突 | 医院名称与已有授权医院重复，修改时保留自身名称除外 | 阻止保存并提示冲突字段 | 「该医院名称已存在」 |</span>
+<span class="diff-add">+| E-03 | 格式或超长非法 | 联系方式格式错误、日期倒置、名称或地址超长、预约链接格式非法、logo 格式非法或超过 2MB | 阻止提交并提示合法格式与长度 | 「仅支持 png、jpg、jpeg、bmp、gif，且大小小于 2MB」 |</span>
+<span class="diff-add">+| E-04 | 无权限 | 未登录、非系统管理员访问或调用接口 | 拒绝请求并记录越权日志 | 「无操作权限」 |</span>
+<span class="diff-add">+| E-05 | 依赖不存在或已停用 | 上级医院不存在、已停用或已删除，授权人账号不存在或已停用 | 禁止选择并阻止保存 | 「上级医院不存在或已删除」 |</span>
+<span class="diff-add">+| E-06 | 重复提交 | 连续点击保存、删除或启停按钮 | 按幂等键拦截，返回首次处理结果 | 「请勿重复提交」 |</span>
+<span class="diff-add">+| E-07 | 记录不存在 | 详情、编辑、删除传入不存在的医院 ID | 返回明确业务提示，不暴露底层异常 | 「医院不存在或已删除」 |</span>
+<span class="diff-add">+| E-08 | 删除受限 | 待删除医院存在子医院或已被科室、用户、护士引用 | 拒绝删除并说明原因 | 「该医院存在子医院或关联数据，无法删除」 |</span>
+<span class="diff-add">+| E-09 | 图片上传失败 | logo 上传失败或返回地址不可访问 | 阻止保存并提示重试 | 「图片上传失败，请重试」 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 七、角色权限与数据范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 操作 | 系统管理员 | 其他已登录角色 | 未登录用户 | 数据范围 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| 查看授权医院树 | 允许 | 仅可在下拉中读取已启用医院 | 拒绝 | 系统管理员为全部授权医院；其他角色仅启用医院 |</span>
+<span class="diff-add">+| 新增医院或子医院 | 允许 | 拒绝 | 拒绝 | 全部授权医院 |</span>
+<span class="diff-add">+| 编辑医院 | 允许 | 拒绝 | 拒绝 | 全部授权医院 |</span>
+<span class="diff-add">+| 停用与启用 | 允许 | 拒绝 | 拒绝 | 全部授权医院 |</span>
+<span class="diff-add">+| 删除医院 | 允许 | 拒绝 | 拒绝 | 全部授权医院 |</span>
+<span class="diff-add">+| 上传 logo | 允许 | 拒绝 | 拒绝 | 全部授权医院 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 八、非功能需求</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.1 性能</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 授权医院树列表加载：100 并发、1000 家医院数据量下，响应时间 ≤2 秒。</span>
+<span class="diff-add">+- 新增或编辑保存：100 并发下，响应时间 ≤1 秒。</span>
+<span class="diff-add">+- 条件查询与重置：100 并发下，响应时间 ≤2 秒。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.2 安全</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 未登录访问跳转登录页，登录会话超时时间为 30 分钟。</span>
+<span class="diff-add">+- 越权访问数据或接口一律拒绝并记录审计日志。</span>
+<span class="diff-add">+- 删除、停用、授权信息变更三类敏感操作须二次确认。</span>
+<span class="diff-add">+- 全站使用 HTTPS 与 TLS 1.2 及以上版本加密传输。</span>
+<span class="diff-add">+- 联系方式在列表与详情脱敏展示（保留前 3 位与后 4 位），存储加密，日志与导出均脱敏。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.3 可靠性与可用性</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 系统可用性 ≥99.9%；数据每日备份 1 次，故障恢复时间 ≤30 分钟；医院树与下拉数据支持从备份恢复。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.4 兼容性</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 支持 Chrome、Edge 浏览器最近 2 个大版本，页面最小分辨率 1366×768。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.5 可维护性与审计</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 关键操作全部写入审计日志，日志保留 ≥180 天，可按操作人、操作时间、操作对象检索。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 九、依赖与关联模块</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 依赖对象 | 提供方 | 用途 | 依赖不可用时的处理 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| 登录账号与角色权限 | 公共权限模块 | 校验登录态与系统管理员角色 | 未登录跳转登录页；权限数据不可用时拒绝所有写操作 |</span>
+<span class="diff-add">+| 科室、用户、护士模块 | 组织管理与系统管理模块 | 下拉仅读取启用状态医院；删除前判断是否存在引用 | 引用关系查询不可用时按存在引用处理，拒绝删除 |</span>
+<span class="diff-add">+| 操作日志服务 | 公共日志模块 | 保存新增、编辑、启停、删除操作记录 | 日志写入失败时记录告警并提示 |</span>
+<span class="diff-add">+| 图片存储服务 | 文件服务 | 保存 logo 并返回可访问地址 | 上传失败时阻止保存并提示重试 |</span>
+<span class="diff-add">+| 管理员账号数据 | 用户管理模块（UC-SYS-01） | 提供授权人下拉选项 | 无有效管理员账号时禁止新增与编辑 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十、验收标准</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 验收标准（给定—当—则） | 关联功能与规则 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| AC-HOSP-01 | 给定合法医院信息，当提交新增，则保存成功、列表显示新医院且状态默认为启用 | FR-HOSP-02；R-HOSP-06 |</span>
+<span class="diff-add">+| AC-HOSP-02 | 给定医院名称与已有授权医院重复，当提交新增或修改，则阻止保存并提示「该医院名称已存在」 | FR-HOSP-02、FR-HOSP-03；R-HOSP-01 |</span>
+<span class="diff-add">+| AC-HOSP-03 | 给定已存在的上级医院，当新增子医院，则子医院挂入该父医院下并按排序值升序展示 | FR-HOSP-02；R-HOSP-03 |</span>
+<span class="diff-add">+| AC-HOSP-04 | 给定授权结束日期早于开始日期，当提交，则阻止保存并提示日期先后关系 | FR-HOSP-02、FR-HOSP-03；R-HOSP-04 |</span>
+<span class="diff-add">+| AC-HOSP-05 | 给定启用状态的医院，当执行停用，则科室、用户、护士下拉中不再出现该医院；当重新启用，则恢复出现 | FR-HOSP-05；R-HOSP-06 |</span>
+<span class="diff-add">+| AC-HOSP-06 | 给定无子医院且无引用的医院，当确认删除，则执行逻辑删除后列表不再显示 | FR-HOSP-06；R-HOSP-08 |</span>
+<span class="diff-add">+| AC-HOSP-07 | 给定存在子医院或引用的医院，当执行删除，则拒绝删除并提示无法删除的原因 | FR-HOSP-06；R-HOSP-08 |</span>
+<span class="diff-add">+| AC-HOSP-08 | 给定未登录或非管理员账号，当访问接口，则请求被拒绝并记录越权日志；给定不存在的医院 ID，则提示「医院不存在或已删除」 | FR-HOSP-08；R-HOSP-10、R-HOSP-11 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十一、待确认事项</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 待确认事项 | 建议口径 | 确认方 | 是否阻断用例设计 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| Q-01 | 本模块是否仅系统管理员可用 | 是，仅系统管理员可访问本模块全部功能 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-02 | 医院编码格式与生成规则 | 格式为「父级编码-两位序号」，全局唯一，自动生成不可修改 | 产品、开发 | 是 |</span>
+<span class="diff-add">+| Q-03 | 存在子医院或被引用时的删除策略 | 拒绝删除并提示，仅允许停用；逻辑删除后名称与编码不复用 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-04 | 授权到期是否自动停用并移出下拉 | 到期次日 00:00 自动停用并移出下拉 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-05 | 授权人取当前登录人还是手工选择 | 默认当前登录人，可手工改选有效管理员 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-06 | authorized 的业务含义 | 表示授权级别，页面只读，不影响列表与下拉过滤 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-07 | 医院名称与联系方式长度上限 | 医院名称 ≤50 字符，联系方式 ≤20 字符 | 产品 | 否 |</span></pre></details>
+</section>
+<section id="scores"><h2>六维评分</h2><table>
+<tr><th>维度</th><th>权重</th><th>得分</th><th>进度</th><th>主要扣分依据</th></tr>
+<tr><td>结构与完整性</td><td>25%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>无歧义与一致性</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可验证与可测试</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>数据与约束</td><td>15%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>非功能与安全</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可追溯与变更受控</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+</table>
+<div class="note">评分只反映可机械判定的问题；人工复核补充的语义问题计入结论与问题清单，不修改脚本分数。</div>
+</section>
+<section id="stats"><h2>问题分布</h2>
+<h3>按级别</h3><table><tr><th>级别</th><th>数量</th><th>占比</th></tr>
+<tr><td><span class="sev sev-阻断">阻断</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-严重">严重</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-一般">一般</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-建议">建议</span></td><td>0</td><td>0%</td></tr>
+</table>
+<h3>按类别</h3><table><tr><th>维度</th><th>数量</th></tr>
+<tr><td>结构与完整性</td><td>0</td></tr>
+<tr><td>无歧义与一致性</td><td>0</td></tr>
+<tr><td>可验证与可测试</td><td>0</td></tr>
+<tr><td>数据与约束</td><td>0</td></tr>
+<tr><td>非功能与安全</td><td>0</td></tr>
+<tr><td>可追溯与变更受控</td><td>0</td></tr>
+</table></section>
+<section id="findings"><h2>问题清单（共 0 条）</h2>
+<table><tr><th style="width:52px">编号</th><th style="width:132px">规则编号</th><th style="width:64px">级别</th><th style="width:58px">行号</th><th>原文证据</th><th>问题与影响</th><th>整改建议</th></tr>
+</table></section>
+<section id="highlights"><h2>需求质量亮点</h2><table>
+<tr><th>检查项</th><th>状态</th><th>说明</th></tr>
+<tr><td>模块范围与边界</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-01</td></tr>
+<tr><td>需求可追溯</td><td class="ok">已具备</td><td>对应规则 RQ-TRACE-01</td></tr>
+<tr><td>异常与边界覆盖</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-05、RQ-FUNC-01</td></tr>
+<tr><td>字段与校验</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-04、RQ-DATA-01、RQ-DATA-02</td></tr>
+<tr><td>非功能需求</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-08、RQ-NFR-01、RQ-UNV-01</td></tr>
+<tr><td>验收标准</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-09</td></tr>
+</table></section>
+<section id="revision"><h2>需求说明修订结果</h2>
+<p>修订版文档：<code>医院管理需求细化文档-评审修订版.md</code></p>
+<h3>已自动补充内容</h3><ul>
+<li>模块范围与边界、依赖说明</li>
+<li>功能点清单（F-RV-xx）与业务规则编号（R-RV-xx）</li>
+<li>字段与校验补充表、异常与边界补充表</li>
+<li>权限与数据范围矩阵、非功能需求补充表、验收标准补充表</li>
+<li>待确认事项清单与评审变更记录</li>
+</ul>
+<h3>需人工确认项</h3><ul>
+<li>产品确认唯一性判重范围与停用生效时点</li>
+<li>开发确认依赖不可用时的提示与降级行为</li>
+<li>测试确认待确认项中标注为阻断用例设计的条目</li>
+</ul>
+</section>
+<section id="selfcheck"><h2>自校验结果</h2><table>
+<tr><th style="width:80px">编号</th><th>检查项</th><th style="width:80px">结果</th><th>说明</th></tr>
+<tr><td>SC-01</td><td>问题要素完整</td><td class="ok">通过</td><td>全部问题含规则/级别/证据/影响/建议</td></tr>
+<tr><td>SC-02</td><td>级别合法</td><td class="ok">通过</td><td>级别取值均在 阻断/严重/一般/建议 内</td></tr>
+<tr><td>SC-03</td><td>统计一致</td><td class="ok">通过</td><td>统计 0 条、清单 0 行</td></tr>
+<tr><td>SC-04</td><td>章节完整</td><td class="ok">通过</td><td>9 个章节齐全</td></tr>
+<tr><td>SC-05</td><td>标签闭合</td><td class="ok">通过</td><td>section 9/9，table 8/8，details 1/1</td></tr>
+<tr><td>SC-06</td><td>无占位残留</td><td class="ok">通过</td><td>未发现未替换标记</td></tr>
+<tr><td>SC-07</td><td>报告文件有效</td><td class="ok">通过</td><td>报告 41426 字节</td></tr>
+<tr><td>SC-08</td><td>修订版已生成</td><td class="ok">通过</td><td>修订版 23050 字节 / 原文 16475 字节</td></tr>
+<tr><td>SC-09</td><td>修订记录存在</td><td class="ok">通过</td><td>含评审变更记录章节</td></tr>
+<tr><td>SC-10</td><td>阻断项清零</td><td class="ok">通过</td><td>修订版重扫阻断项 0 个</td></tr>
+<tr><td>SC-11</td><td>问题收敛</td><td class="ok">通过</td><td>重扫严重项 0 / 原文 0</td></tr>
+<tr><td>SC-12</td><td>待确认标注</td><td class="ok">通过</td><td>自动补充项均带 [待确认]</td></tr>
+</table>
+<p>自校验结论：<b>通过</b></p>
+</section>
+<section id="basis"><h2>评审依据</h2><ul>
+<li>ISO/IEC/IEEE 29148:2018 系统工程—生命周期过程—需求工程（需求质量特征）</li>
+<li>INCOSE Requirements Quality 42 Rules（写作规则：无歧义、可验证、单一条目）</li>
+<li>GB/T 9385-2008 计算机软件需求规格说明规范</li>
+<li>ISO/IEC 25010 系统与软件质量模型（性能、安全、可靠、兼容、可维护）</li>
+<li>ISO/IEC/IEEE 29119 软件测试文档规范（验收标准与用例映射）</li>
+<li>本技能 references/评审规则库.md 中的中文模糊词词典与六级门禁</li>
+</ul></section>
+</div></body></html>

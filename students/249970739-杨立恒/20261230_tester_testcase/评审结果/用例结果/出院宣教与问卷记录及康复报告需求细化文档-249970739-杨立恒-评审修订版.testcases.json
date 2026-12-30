@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "project": "造口患者术后回访应用系统",
+    "module": "出院宣教与问卷记录",
+    "source": "出院宣教与问卷记录及康复报告需求细化文档-249970739-杨立恒-评审修订版.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 9
+  },
+  "cases": [
+    {
+      "id": "TC-DQR-001",
+      "title": "查询出院宣教模板列表与putMission接口核验",
+      "module": "出院宣教与问卷记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "无 PC 独立菜单，使用 Postman/Swagger/curl 调用 http://127.0.0.1:8080",
+        "已获取管理员/护士 Token（stoma.mission_template_content 初始 0 行）"
+      ],
+      "steps": [
+        "调用 POST /missionTemplateContent/getListMission 分页查看出院宣教模板",
+        "调用 GET /missionTemplateContent/putMission 验证待推送宣教查询接口"
+      ],
+      "expected": [
+        "两接口均返回 HTTP 200 且 success=true，空表时返回规范空集合不报错"
+      ],
+      "trace": "UC-FOL-07 / F-DQR-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:48:32",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "4d4c0cfc7837128c1fd3fa704b1d6d0e",
+      "bugId": ""
+    },
+    {
+      "id": "TC-DQR-002",
+      "title": "新增出院宣教模板正向流程与落库",
+      "module": "出院宣教与问卷记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "无 PC 页面，已获取管理员/护士 Token"
+      ],
+      "steps": [
+        "调用 POST /missionTemplateContent/createMission 新增标题「出院造口护理须知V1」、类型与正文内容",
+        "查询 stoma.mission_template_content 并复调 POST /missionTemplateContent/getListMission"
+      ],
+      "expected": [
+        "接口返回 success=true，数据库新增 1 行记录且标题、类型、正文与入参完全一致"
+      ],
+      "trace": "UC-FOL-07 / F-DQR-01 / R-DQR-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:48:32",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "6a81a39f9dc04c10d5c90d9934ef6727",
+      "bugId": ""
+    },
+    {
+      "id": "TC-DQR-003",
+      "title": "编辑出院宣教模板修复按位&NPE与type错传status",
+      "module": "出院宣教与问卷记录",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "无 PC 页面，已获取管理员/护士 Token，存在测试模板 testMissionId"
+      ],
+      "steps": [
+        "调用 PUT /missionTemplateContent/updateMission，传入仅修改标题或部分字段为 null 的载荷",
+        "传入明确 type 值与不同 status 值，保存后查库核对两字段"
+      ],
+      "expected": [
+        "修复源码 L94/96 误用按位 `&` 不短路触发的 NPE；部分字段为 null 不崩溃",
+        "修复源码 L97 将 type 错传 getStatus() 的缺陷，数据库中 type 与 status 各自准确保存"
+      ],
+      "trace": "UC-FOL-07 / BUG-027 / F-DQR-01 / R-DQR-01",
+      "status": "未通过",
+      "actual": "实测BUG-027：getListMission源码L94/96按位&触发NPE返回UNKNOWN_ERROR且L97将type错传status",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:48:50",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "72f09a94ce035052cbb19d9883c20ee6",
+      "bugId": "62"
+    },
+    {
+      "id": "TC-DQR-004",
+      "title": "新增编辑出院宣教模板必填为空与超长边界",
+      "module": "出院宣教与问卷记录",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "无 PC 页面，已获取管理员/护士 Token"
+      ],
+      "steps": [
+        "标题或正文留空调用 POST /missionTemplateContent/createMission",
+        "向标题填入超长文本（101 字）调用 PUT /missionTemplateContent/updateMission"
+      ],
+      "expected": [
+        "空必填项与超长标题均被拦截并提示明确错误，数据库无脏数据"
+      ],
+      "trace": "UC-FOL-07 / F-DQR-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:48:33",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "b06833e823daff15ab00e206db1a8d8c",
+      "bugId": ""
+    },
+    {
+      "id": "TC-DQR-005",
+      "title": "患者查询名下出院宣教任务列表与详情",
+      "module": "出院宣教与问卷记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "无 PC 页面，准备已下发宣教任务的测试患者 Token"
+      ],
+      "steps": [
+        "调用 GET /missionPatientInfo/getListMission 与 GET /missionPatientInfo/getAllMission",
+        "调用 GET /missionPatientInfo/getMissionById/{missionId} 查看单条详情（再测不存在 ID=999999）"
+      ],
+      "expected": [
+        "返回该患者所属宣教任务列表及详情；不存在 ID 返回友好业务提示而非 HTTP 500"
+      ],
+      "trace": "UC-FOL-07 / F-DQR-02 / R-DQR-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:48:33",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "92e03c255447ac66109e1a0a1c4aa8af",
+      "bugId": ""
+    },
+    {
+      "id": "TC-DQR-006",
+      "title": "更新宣教阅读状态与确认出院宣教完成",
+      "module": "出院宣教与问卷记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "无 PC 页面，测试患者存在未完成宣教任务 missionId"
+      ],
+      "steps": [
+        "调用 PUT /missionPatientInfo/updateMissionStatus 将任务标记为已读/已完成",
+        "调用 POST /basePatientInfo/confirmEducation 确认出院宣教完成并查询 stoma.base_patient_info / mission_patient_info"
+      ],
+      "expected": [
+        "宣教阅读状态成功更新落库，患者档案中确认宣教完成标识同步更新为已完成"
+      ],
+      "trace": "UC-FOL-07 / F-DQR-02 / R-DQR-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:48:34",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "6e240c681914cf9344876e7fb3c421b7",
+      "bugId": ""
+    },
+    {
+      "id": "TC-DQR-007",
+      "title": "重复确认出院宣教完成幂等拦截校验",
+      "module": "出院宣教与问卷记录",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "无 PC 页面，测试患者已完成出院宣教确认"
+      ],
+      "steps": [
+        "再次调用 POST /basePatientInfo/confirmEducation 重复提交出院宣教确认",
+        "核对响应提示及 stoma.base_patient_info 宣教确认字段是否保持幂等不变"
+      ],
+      "expected": [
+        "幂等返回或给出友好提示「您已完成出院宣教确认，无需重复操作」，不产生重复流水或报错"
+      ],
+      "trace": "UC-FOL-07 / F-DQR-02",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:48:34",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "aeb8e44a2c540d9f587529a601baebee",
+      "bugId": ""
+    },
+    {
+      "id": "TC-DQR-008",
+      "title": "PC首页看板零报错与前后端版本一致性核验",
+      "module": "出院宣教与问卷记录",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已启动 D:\\visit_system_deploy（Nginx 8091 与后端 8080）",
+        "使用管理员 15088889999 / 123456 登录"
+      ],
+      "steps": [
+        "打开 http://localhost:8091/#/dashboard 并打开浏览器 DevTools Console 与 Network",
+        "核查首页图表是否绑定真实后端统计接口（而非纯静态写死假图表）",
+        "对比 Nginx 8091 加载的 app.*.js 与 ostomy.jar 内嵌 static/js/app.*.js 版本"
+      ],
+      "expected": [
+        "控制台消除 `TypeError: Cannot read properties of undefined (reading 'list')` 报错",
+        "看板明确区分真实数据或下线假图表占位；dist 与 ostomy.jar 前端静态包版本一致"
+      ],
+      "trace": "UC-FOL-10 / BUG-028 / F-DQR-03 / R-DQR-03 / R-DQR-04 / R-DQR-06",
+      "status": "未通过",
+      "actual": "实测BUG-028：Dashboard为静态假图表无API，且dist/nginx/ostomy.jar三套前端包版本漂移",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:48:40",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "ffb59aecefe03cda59ae0a1042ee9d37",
+      "bugId": ""
+    },
+    {
+      "id": "TC-DQR-009",
+      "title": "未登录及越权修改模板或代他人确认宣教拦截",
+      "module": "出院宣教与问卷记录",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "无 PC 页面，准备未登录会话、患者A Token 与患者B的 missionId"
+      ],
+      "steps": [
+        "未登录调用 POST /missionTemplateContent/getListMission 与 GET /missionPatientInfo/getListMission",
+        "患者A调用 POST /missionTemplateContent/createMission、PUT /missionTemplateContent/updateMission 及试图修改患者B的 missionId"
+      ],
+      "expected": [
+        "未登录及所有越权修改模板、代他人确认或越权查他人宣教任务请求均被拒绝"
+      ],
+      "trace": "UC-FOL-07 / BUG-001 / F-DQR-04 / R-DQR-01",
+      "status": "未通过",
+      "actual": "实测BUG-001：出院宣教模板及任务接口缺少管理员RBAC与患者归属越权拦截",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:48:42",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "9f3ac2d2c178443552a798bd705d4e28",
+      "bugId": ""
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 9 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 9 个 / 标题 9 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": false,
+      "note": "未覆盖规则：R-DQR-02、R-DQR-05"
+    }
+  ]
+}

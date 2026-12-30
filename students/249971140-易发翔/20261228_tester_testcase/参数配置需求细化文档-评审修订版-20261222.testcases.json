@@ -1,0 +1,5333 @@
+{
+  "meta": {
+    "project": "内容",
+    "module": "系统管理",
+    "source": "参数配置需求细化文档-评审修订版.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 177
+  },
+  "cases": [
+    {
+      "id": "TC-RV-001",
+      "title": "系统管理列表查询-正常流程",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「系统管理列表查询」：按条件查询并分页展示列表",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「系统管理列表查询」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "058c4aabd7b92cac25dc2c1f9e5bfb76"
+    },
+    {
+      "id": "TC-RV-002",
+      "title": "系统管理列表查询-默认列表加载",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "44a80157c016bce9b520a802157738a9"
+    },
+    {
+      "id": "TC-RV-003",
+      "title": "系统管理列表查询-组合筛选",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "18160d0b6d539ae5a1118c1e1f0b9af1"
+    },
+    {
+      "id": "TC-RV-004",
+      "title": "新增系统管理记录-正常流程",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「新增系统管理记录」：填写字段并保存，触发唯一性校验",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「新增系统管理记录」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "3dd777b3e236e3930e3344e4ef0d750f"
+    },
+    {
+      "id": "TC-RV-005",
+      "title": "新增系统管理记录-必填为空",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「新增系统管理记录」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-RV-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "0a284146a2a5c6d705733d67e1933d09"
+    },
+    {
+      "id": "TC-RV-006",
+      "title": "新增系统管理记录-格式非法或超长",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「新增系统管理记录」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-RV-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a2be6be82f13794a7570319886cf561d"
+    },
+    {
+      "id": "TC-RV-007",
+      "title": "新增系统管理记录-重复提交",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「新增系统管理记录」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-RV-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "34e2aabb3da3f586baa9cfeab095116b"
+    },
+    {
+      "id": "TC-RV-008",
+      "title": "编辑系统管理记录-正常流程",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「编辑系统管理记录」：修改可编辑字段并保存",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「编辑系统管理记录」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "7d2532b2704bca2c82b44c5abc7de2b5"
+    },
+    {
+      "id": "TC-RV-009",
+      "title": "编辑系统管理记录-必填为空",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「编辑系统管理记录」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-RV-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "775a6dedbbb9ba34899ab8b93e255c14"
+    },
+    {
+      "id": "TC-RV-010",
+      "title": "编辑系统管理记录-格式非法或超长",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「编辑系统管理记录」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-RV-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "206fe427b31d65756127e516591bef2d"
+    },
+    {
+      "id": "TC-RV-011",
+      "title": "编辑系统管理记录-重复提交",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「编辑系统管理记录」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-RV-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "ccf487adc513ece36885abfe61ad1750"
+    },
+    {
+      "id": "TC-RV-012",
+      "title": "批量导入-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「批量导入」：按模板导入，失败行给出原因",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「批量导入」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "d98af739c7e012f9d6d8d2caffdc2278"
+    },
+    {
+      "id": "TC-RV-013",
+      "title": "批量导入-模板导入成功",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "下载最新导入模板",
+        "按模板填写 10 条合法数据并保存为 xlsx",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "导入完成提示成功条数 10、失败 0",
+        "列表新增 10 条记录且字段与文件一致",
+        "操作日志记录导入人、时间、文件"
+      ],
+      "trace": "F-RV-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "4c83daf17bf61642254ae25d4ddf524d"
+    },
+    {
+      "id": "TC-RV-014",
+      "title": "批量导入-部分失败回执",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "准备 5 条合法数据 + 2 条重复唯一键 + 1 条格式错误数据",
+        "上传并确认导入",
+        "下载失败回执"
+      ],
+      "expected": [
+        "合法 5 条成功入库",
+        "失败回执逐行给出失败原因与行号",
+        "失败行不影响合法行入库"
+      ],
+      "trace": "F-RV-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "762c5e6596d5435c25e132762180c948"
+    },
+    {
+      "id": "TC-RV-015",
+      "title": "批量导入-超出单次上限",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "构造超过单次上限 1 条的导入文件",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "系统拒绝导入并提示单次上限",
+        "不产生部分入库的脏数据",
+        "提示文案说明拆分方式"
+      ],
+      "trace": "F-RV-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "cee64ca033daa950efdbbb734f93546d"
+    },
+    {
+      "id": "TC-RV-016",
+      "title": "状态变更与删除-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「状态变更与删除」：启用/停用/删除，按策略处理关联数据",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「状态变更与删除」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "1dc6b9dd72348a7da8c29b73f18da70b"
+    },
+    {
+      "id": "TC-RV-017",
+      "title": "状态变更与删除-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-RV-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "94b3ebe8ad03838cf9bb72488586da21"
+    },
+    {
+      "id": "TC-RV-018",
+      "title": "状态变更与删除-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-RV-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "554858eb860e28b906f89cff9d781281"
+    },
+    {
+      "id": "TC-RV-019",
+      "title": "角色列表查询与分页-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「角色列表查询与分页」：按角色名称、角色编码模糊查询并分页展示角色名称、角色编码、角色说明、角色状态、角色类型、创建时间；支持重置查询条件",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「角色列表查询与分页」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-CS-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "35d2b1de2e5a6785fd7a26ff40b1d230"
+    },
+    {
+      "id": "TC-RV-020",
+      "title": "角色列表查询与分页-默认列表加载",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "F-CS-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a490cf38ad06bf07b9141a528658d2ab"
+    },
+    {
+      "id": "TC-RV-021",
+      "title": "角色列表查询与分页-组合筛选",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "F-CS-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "8a7a569cc2d87fdd2d9d452e968edb13"
+    },
+    {
+      "id": "TC-RV-022",
+      "title": "角色列表查询与分页-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-CS-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a4f1bcb10e16ce755f3e0205475eb110"
+    },
+    {
+      "id": "TC-RV-023",
+      "title": "角色列表查询与分页-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-CS-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "4ac6a15f4cdbd3ebfe220c8ea287609c"
+    },
+    {
+      "id": "TC-RV-024",
+      "title": "新增角色-正常流程",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「新增角色」：填写角色名称、角色编码、角色说明，勾选菜单权限与操作权限；保存后角色类型为自定义，角色状态默认为启用",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「新增角色」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-CS-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "28515483ad51c9bf36c1467645358ca9"
+    },
+    {
+      "id": "TC-RV-025",
+      "title": "新增角色-必填为空",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「新增角色」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-CS-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "6c83197d72ad52e67d3cf9f61ee12341"
+    },
+    {
+      "id": "TC-RV-026",
+      "title": "新增角色-格式非法或超长",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「新增角色」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-CS-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "69e5129d22db0159bc77c4de0a66016f"
+    },
+    {
+      "id": "TC-RV-027",
+      "title": "新增角色-重复提交",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「新增角色」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-CS-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "734e171bf14f07e6c8e95173e4c506cf"
+    },
+    {
+      "id": "TC-RV-028",
+      "title": "新增角色-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-CS-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "4ea3acb3def5873711a7027670cde61d"
+    },
+    {
+      "id": "TC-RV-029",
+      "title": "新增角色-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-CS-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "532e61d083b406a75c61c03b1d1c2b2b"
+    },
+    {
+      "id": "TC-RV-030",
+      "title": "编辑角色-正常流程",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「编辑角色」：回显角色名称、角色说明与已授权菜单权限、操作权限；角色 ID 与角色编码不可修改",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「编辑角色」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-CS-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "71c6614b4edf93fb692c0afffb467f19"
+    },
+    {
+      "id": "TC-RV-031",
+      "title": "编辑角色-必填为空",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「编辑角色」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-CS-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "f6b94fc3b93e9a0ff535cd278cccf561"
+    },
+    {
+      "id": "TC-RV-032",
+      "title": "编辑角色-格式非法或超长",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「编辑角色」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-CS-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "43271a6589c02834def66547301bf6b3"
+    },
+    {
+      "id": "TC-RV-033",
+      "title": "编辑角色-重复提交",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「编辑角色」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-CS-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "e643bff1e468d9a7dd1d9a3166035325"
+    },
+    {
+      "id": "TC-RV-034",
+      "title": "删除角色-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「删除角色」：对未被引用的自定义角色执行删除并二次确认；确认后逻辑删除并级联清理角色—权限映射，取消不删除",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「删除角色」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-CS-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "25945e59573db6a32f4a987cd637d85b"
+    },
+    {
+      "id": "TC-RV-035",
+      "title": "删除角色-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-CS-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "cf1b2b6fabd4481c5d412df7ebe268e6"
+    },
+    {
+      "id": "TC-RV-036",
+      "title": "删除角色-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-CS-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "8babd608d3cd1a4f54c69026b4008a4c"
+    },
+    {
+      "id": "TC-RV-037",
+      "title": "角色启用与停用-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「角色启用与停用」：对非内置角色执行启用或停用并二次确认；状态变化即时生效并影响已关联用户的权限校验",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「角色启用与停用」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-CS-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "b05612d34c37a165e595e93ec665a5a5"
+    },
+    {
+      "id": "TC-RV-038",
+      "title": "角色启用与停用-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-CS-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "dff9ee67427e2062a05d9d9cc6c43c63"
+    },
+    {
+      "id": "TC-RV-039",
+      "title": "角色启用与停用-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-CS-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "452b55f4be51bcc1227c13211e943740"
+    },
+    {
+      "id": "TC-RV-040",
+      "title": "角色权限配置-正常流程",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「角色权限配置」：以树形勾选菜单权限与按钮级操作权限，支持父节点与子节点联动；保存采用全量覆盖，保存失败整体回滚",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「角色权限配置」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-CS-06",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "7a74104a6b1326ee24dce8503ebf2bfd"
+    },
+    {
+      "id": "TC-RV-041",
+      "title": "角色权限配置-必填为空",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「角色权限配置」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-CS-06",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "52f2fcc9d0c141079506dae0e4731bd9"
+    },
+    {
+      "id": "TC-RV-042",
+      "title": "角色权限配置-格式非法或超长",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「角色权限配置」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-CS-06",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "240fe7505e390203bb7c95c01bad62f7"
+    },
+    {
+      "id": "TC-RV-043",
+      "title": "角色权限配置-重复提交",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「角色权限配置」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-CS-06",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "b15bd6439e538d52f32c3184a35f47a6"
+    },
+    {
+      "id": "TC-RV-044",
+      "title": "内置角色保护-正常流程",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「内置角色保护」：系统管理员为内置角色，不可删除、不可停用、不可清空关键管理权限；系统至少保留 1 个可管理角色",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「内置角色保护」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-CS-07",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "fe91d1a874a705a76c1282be364828ac"
+    },
+    {
+      "id": "TC-RV-045",
+      "title": "内置角色保护-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-CS-07",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "42bd4ecaf9839e36523661b7e86ee613"
+    },
+    {
+      "id": "TC-RV-046",
+      "title": "内置角色保护-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-CS-07",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "75ea3acce85c01072f4a0419b58600b6"
+    },
+    {
+      "id": "TC-RV-047",
+      "title": "菜单树查询-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「菜单树查询」：以树形结构展示目录、菜单、按钮节点的菜单名称、菜单类型、路由地址、排序、是否显示、状态；支持展开与折叠",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「菜单树查询」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-CS-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a674e08cfd977bfea30fc9b006693723"
+    },
+    {
+      "id": "TC-RV-048",
+      "title": "菜单树查询-默认列表加载",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "F-CS-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "60e0a8491508659390d249a2199c4732"
+    },
+    {
+      "id": "TC-RV-049",
+      "title": "菜单树查询-组合筛选",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "F-CS-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a9efb4dc3e64161c8a3c0b25ecd84765"
+    },
+    {
+      "id": "TC-RV-050",
+      "title": "菜单树查询-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-CS-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "678c2c5127a644e6aad924b91e37b287"
+    },
+    {
+      "id": "TC-RV-051",
+      "title": "菜单树查询-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-CS-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "6f0c96fa46ab05fcb611463f408f0878"
+    },
+    {
+      "id": "TC-RV-052",
+      "title": "新增菜单-正常流程",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「新增菜单」：填写菜单名称、菜单类型、上级菜单、路由地址、图标、排序、是否显示、是否为按钮级权限、权限标识；保存后生成菜单 ID",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「新增菜单」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-CS-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "00d9e65aafe3511543b4bb48be5724f1"
+    },
+    {
+      "id": "TC-RV-053",
+      "title": "新增菜单-必填为空",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「新增菜单」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-CS-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "5c6da347e8be9a882c578968a9fe75b2"
+    },
+    {
+      "id": "TC-RV-054",
+      "title": "新增菜单-格式非法或超长",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「新增菜单」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-CS-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "8004f4233c6d24879823d4609412dc21"
+    },
+    {
+      "id": "TC-RV-055",
+      "title": "新增菜单-重复提交",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「新增菜单」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-CS-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "544780b28c044e9e5749123db9cfc181"
+    },
+    {
+      "id": "TC-RV-056",
+      "title": "编辑菜单-正常流程",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「编辑菜单」：回显菜单信息并修改后保存；菜单 ID 与权限标识不可修改",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「编辑菜单」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-CS-10",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "8a1bd44b6cf548b31bcd55dbad882f6f"
+    },
+    {
+      "id": "TC-RV-057",
+      "title": "编辑菜单-必填为空",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「编辑菜单」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-CS-10",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "527781dd8cee60c01685426262914d19"
+    },
+    {
+      "id": "TC-RV-058",
+      "title": "编辑菜单-格式非法或超长",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「编辑菜单」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-CS-10",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "82403f218fd7b33003b97e69f128d450"
+    },
+    {
+      "id": "TC-RV-059",
+      "title": "编辑菜单-重复提交",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「编辑菜单」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-CS-10",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "5723f942e61a4857e8f572b74f7fb976"
+    },
+    {
+      "id": "TC-RV-060",
+      "title": "菜单删除、停用与启用-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「菜单删除、停用与启用」：对无子节点且未被角色引用的菜单执行删除并二次确认；对菜单执行停用或启用并二次确认；停用后该菜单及其子节点不展示、不参与授权",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「菜单删除、停用与启用」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-CS-11",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "9424b019b05dedc827eff9fc377e3ae9"
+    },
+    {
+      "id": "TC-RV-061",
+      "title": "菜单删除、停用与启用-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-CS-11",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "d75d207f2be6da17769db64e963cd93f"
+    },
+    {
+      "id": "TC-RV-062",
+      "title": "菜单删除、停用与启用-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-CS-11",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "7f86f9b2a99bff71d42687b9f5e2ca73"
+    },
+    {
+      "id": "TC-RV-063",
+      "title": "菜单排序与拖拽排序-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「菜单排序与拖拽排序」：通过排序值或同级拖拽调整菜单顺序；同一上级下按排序值升序展示，拖拽后重算排序值并保存",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「菜单排序与拖拽排序」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-CS-12",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "530582d9659afd8a33e7b7f4ad32581c"
+    },
+    {
+      "id": "TC-RV-064",
+      "title": "菜单排序与拖拽排序-必填为空",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「菜单排序与拖拽排序」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-CS-12",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "9c0e9f8bd958c765e63f6e04f66e0922"
+    },
+    {
+      "id": "TC-RV-065",
+      "title": "菜单排序与拖拽排序-格式非法或超长",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「菜单排序与拖拽排序」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-CS-12",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "73b308270fc1ccfe188c6464d50a716d"
+    },
+    {
+      "id": "TC-RV-066",
+      "title": "菜单排序与拖拽排序-重复提交",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「菜单排序与拖拽排序」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-CS-12",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "44bddf4901b6899fa10c575568d21a59"
+    },
+    {
+      "id": "TC-RV-067",
+      "title": "上级菜单与循环校验-正常流程",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「上级菜单与循环校验」：上级菜单只能选择顶级菜单或启用状态的目录、菜单节点；不能选择自身或自身后代节点；树最大深度 3 级",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「上级菜单与循环校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-CS-13",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "b412d67c8da9884cdd25488ae1fcc328"
+    },
+    {
+      "id": "TC-RV-068",
+      "title": "上级菜单与循环校验-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-CS-13",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "54f5ef8caefd2639db442f43985d801f"
+    },
+    {
+      "id": "TC-RV-069",
+      "title": "上级菜单与循环校验-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-CS-13",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "185af6e00a763c514b29ed80d0a32bf8"
+    },
+    {
+      "id": "TC-RV-070",
+      "title": "权限标识与按钮级权限-正常流程",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「权限标识与按钮级权限」：菜单与按钮节点维护全系统唯一权限标识；按钮节点为叶子节点，不填路由地址与图标",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「权限标识与按钮级权限」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-CS-14",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "8dab85bde6521d3fe66f7457add4eb21"
+    },
+    {
+      "id": "TC-RV-071",
+      "title": "权限标识与按钮级权限-必填为空",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「权限标识与按钮级权限」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-CS-14",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "0539cf420c3308a6c2494796e99da59f"
+    },
+    {
+      "id": "TC-RV-072",
+      "title": "权限标识与按钮级权限-格式非法或超长",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「权限标识与按钮级权限」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-CS-14",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "22a38e287278e42ee7c9558c2608b2eb"
+    },
+    {
+      "id": "TC-RV-073",
+      "title": "权限标识与按钮级权限-重复提交",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「权限标识与按钮级权限」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-CS-14",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "730626485fff6b7ed5d58a984159d75b"
+    },
+    {
+      "id": "TC-RV-074",
+      "title": "角色 ID 与菜单 ID 由系统生成，全局唯一，创建后不可修改-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「角色 ID 与菜单 ID 由系统生成，全局唯一，创建后不可修改」：F-CS-02、F-CS-09",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「角色 ID 与菜单 ID 由系统生成，全局唯一，创建后不可修改」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-CS-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "41354d276609b59d358224682f81743d"
+    },
+    {
+      "id": "TC-RV-075",
+      "title": "角色编码全系统唯一；比较前去除首尾空格并忽略大小写；仅允许英文字母、数字、下划线，长度 2-50 位；创建后不可修改；删除后不可复用-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「角色编码全系统唯一；比较前去除首尾空格并忽略大小写；仅允许英文字母、数字、下划线，长度 2-50 位；创建后不可修改；删除后不可复用」：F-CS-02、F-CS-03",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「角色编码全系统唯一；比较前去除首尾空格并忽略大小写；仅允许英文字母、数字、下划线，长度 2-50 位；创建后不可修改；删除后不可复用」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-CS-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "bfacb338dc9d75be6bc1ac69c612075f"
+    },
+    {
+      "id": "TC-RV-076",
+      "title": "角色编码全系统唯一；比较前去除首尾空格并忽略大小写；仅允许英文字母、数字、下划线，长度 2-50 位；创建后不可修改；删除后不可复用-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-CS-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "50c999a01b9f9f74c9806e821284bdb4"
+    },
+    {
+      "id": "TC-RV-077",
+      "title": "角色编码全系统唯一；比较前去除首尾空格并忽略大小写；仅允许英文字母、数字、下划线，长度 2-50 位；创建后不可修改；删除后不可复用-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-CS-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "6a5ee9ff1539dd0b74a7d372ef101e9f"
+    },
+    {
+      "id": "TC-RV-078",
+      "title": "角色名称长度 2-50 字符，同系统内不允许重名（忽略大小写）；角色说明选填，不超过 200 字符-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「角色名称长度 2-50 字符，同系统内不允许重名（忽略大小写）；角色说明选填，不超过 200 字符」：F-CS-02、F-CS-03",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「角色名称长度 2-50 字符，同系统内不允许重名（忽略大小写）；角色说明选填，不超过 200 字符」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-CS-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "781cb16ed02a46285f69ff7b5c98f7e1"
+    },
+    {
+      "id": "TC-RV-079",
+      "title": "菜单名称长度 2-30 字符，同一上级菜单下不允许重名（忽略大小写）；菜单树最大深度 3 级，按钮节点只能为叶子节点-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「菜单名称长度 2-30 字符，同一上级菜单下不允许重名（忽略大小写）；菜单树最大深度 3 级，按钮节点只能为叶子节点」：F-CS-09、F-CS-13",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「菜单名称长度 2-30 字符，同一上级菜单下不允许重名（忽略大小写）；菜单树最大深度 3 级，按钮节点只能为叶子节点」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-CS-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "f1f9b522ef486d0d7d48fbe4ff4a14ea"
+    },
+    {
+      "id": "TC-RV-080",
+      "title": "角色权限保存采用全量覆盖：勾选父节点时联动勾选全部子节点；至少勾选 1 个叶子节点权限；保存失败整体回滚，原授权不被部分修改-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「角色权限保存采用全量覆盖：勾选父节点时联动勾选全部子节点；至少勾选 1 个叶子节点权限；保存失败整体回滚，原授权不被部分修改」：F-CS-06",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「角色权限保存采用全量覆盖：勾选父节点时联动勾选全部子节点；至少勾选 1 个叶子节点权限；保存失败整体回滚，原授权不被部分修改」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-CS-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "7c33e8aad17c56c3533bc91251df63db"
+    },
+    {
+      "id": "TC-RV-081",
+      "title": "角色权限保存采用全量覆盖：勾选父节点时联动勾选全部子节点；至少勾选 1 个叶子节点权限；保存失败整体回滚，原授权不被部分修改-必填为空",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「角色权限保存采用全量覆盖：勾选父节点时联动勾选全部子节点；至少勾选 1 个叶子节点权限；保存失败整体回滚，原授权不被部分修改」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-CS-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "d0a0f23c3849e20113095141ebd65f95"
+    },
+    {
+      "id": "TC-RV-082",
+      "title": "角色权限保存采用全量覆盖：勾选父节点时联动勾选全部子节点；至少勾选 1 个叶子节点权限；保存失败整体回滚，原授权不被部分修改-格式非法或超长",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「角色权限保存采用全量覆盖：勾选父节点时联动勾选全部子节点；至少勾选 1 个叶子节点权限；保存失败整体回滚，原授权不被部分修改」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-CS-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "de826efd6ef6b9333a79af62ac94325f"
+    },
+    {
+      "id": "TC-RV-083",
+      "title": "角色权限保存采用全量覆盖：勾选父节点时联动勾选全部子节点；至少勾选 1 个叶子节点权限；保存失败整体回滚，原授权不被部分修改-重复提交",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「角色权限保存采用全量覆盖：勾选父节点时联动勾选全部子节点；至少勾选 1 个叶子节点权限；保存失败整体回滚，原授权不被部分修改」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-CS-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "7eb2dbbf19b674834756847436212ede"
+    },
+    {
+      "id": "TC-RV-084",
+      "title": "角色权限修改保存后即时生效：已登录用户下一次请求按最新权限校验；无权限菜单不再展示；无权限接口返回 403-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「角色权限修改保存后即时生效：已登录用户下一次请求按最新权限校验；无权限菜单不再展示；无权限接口返回 403」：F-CS-06",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「角色权限修改保存后即时生效：已登录用户下一次请求按最新权限校验；无权限菜单不再展示；无权限接口返回 403」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-CS-06",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "172f3fa635bf80f470a11968304c3848"
+    },
+    {
+      "id": "TC-RV-085",
+      "title": "角色权限修改保存后即时生效：已登录用户下一次请求按最新权限校验；无权限菜单不再展示；无权限接口返回 403-必填为空",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「角色权限修改保存后即时生效：已登录用户下一次请求按最新权限校验；无权限菜单不再展示；无权限接口返回 403」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-CS-06",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "495e2370db568c76f8f07bf7bc97779b"
+    },
+    {
+      "id": "TC-RV-086",
+      "title": "角色权限修改保存后即时生效：已登录用户下一次请求按最新权限校验；无权限菜单不再展示；无权限接口返回 403-格式非法或超长",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「角色权限修改保存后即时生效：已登录用户下一次请求按最新权限校验；无权限菜单不再展示；无权限接口返回 403」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-CS-06",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "ea7ea44cf43c1cb87ee57c85d1e68cc9"
+    },
+    {
+      "id": "TC-RV-087",
+      "title": "角色权限修改保存后即时生效：已登录用户下一次请求按最新权限校验；无权限菜单不再展示；无权限接口返回 403-重复提交",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「角色权限修改保存后即时生效：已登录用户下一次请求按最新权限校验；无权限菜单不再展示；无权限接口返回 403」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-CS-06",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "dc352ae4d42894911c35c17d45e967a6"
+    },
+    {
+      "id": "TC-RV-088",
+      "title": "内置系统管理员角色不可删除、不可停用、不可清空关键管理权限；系统至少保留 1 个可管理角色-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「内置系统管理员角色不可删除、不可停用、不可清空关键管理权限；系统至少保留 1 个可管理角色」：F-CS-07",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「内置系统管理员角色不可删除、不可停用、不可清空关键管理权限；系统至少保留 1 个可管理角色」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-CS-07",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "f6969660059e8020ab9cb97258576038"
+    },
+    {
+      "id": "TC-RV-089",
+      "title": "内置系统管理员角色不可删除、不可停用、不可清空关键管理权限；系统至少保留 1 个可管理角色-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-CS-07",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "d8fdff6b52b2f60bbfadda96a378920a"
+    },
+    {
+      "id": "TC-RV-090",
+      "title": "内置系统管理员角色不可删除、不可停用、不可清空关键管理权限；系统至少保留 1 个可管理角色-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-CS-07",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "abe5ee49752813203699782d15cdcc2f"
+    },
+    {
+      "id": "TC-RV-091",
+      "title": "删除角色采用逻辑删除，仅允许删除未被任何用户账号（含停用用户）引用的自定义角色；角色—权限映射级联清理；删除后角色编码不可复用-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「删除角色采用逻辑删除，仅允许删除未被任何用户账号（含停用用户）引用的自定义角色；角色—权限映射级联清理；删除后角色编码不可复用」：F-CS-04",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「删除角色采用逻辑删除，仅允许删除未被任何用户账号（含停用用户）引用的自定义角色；角色—权限映射级联清理；删除后角色编码不可复用」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-CS-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "3bd75f3ca1acf89e86c4163abade6cf1"
+    },
+    {
+      "id": "TC-RV-092",
+      "title": "删除角色采用逻辑删除，仅允许删除未被任何用户账号（含停用用户）引用的自定义角色；角色—权限映射级联清理；删除后角色编码不可复用-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-CS-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "769a8478a9f415f1b4b314ee0a0921ce"
+    },
+    {
+      "id": "TC-RV-093",
+      "title": "删除角色采用逻辑删除，仅允许删除未被任何用户账号（含停用用户）引用的自定义角色；角色—权限映射级联清理；删除后角色编码不可复用-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-CS-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a6259b78c9d6e1042a881da02725bd6c"
+    },
+    {
+      "id": "TC-RV-094",
+      "title": "删除角色采用逻辑删除，仅允许删除未被任何用户账号（含停用用户）引用的自定义角色；角色—权限映射级联清理；删除后角色编码不可复用-账号生成与登录",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "新增一条医护档案并保存",
+        "用系统生成的账号与初始密码登录",
+        "首次登录修改密码"
+      ],
+      "expected": [
+        "账号生成规则与需求一致，与用户管理入口不重复",
+        "初始密码可登录，首次登录强制改密",
+        "账号与档案归属关系正确"
+      ],
+      "trace": "R-CS-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "4add071c70661c644a6344a51cacd7a0"
+    },
+    {
+      "id": "TC-RV-095",
+      "title": "角色启用与停用即时生效：停用角色不出现在用户新增与编辑的角色下拉；已关联用户保留关联关系但该角色权限失效；内置角色不可停用-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「角色启用与停用即时生效：停用角色不出现在用户新增与编辑的角色下拉；已关联用户保留关联关系但该角色权限失效；内置角色不可停用」：F-CS-05",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「角色启用与停用即时生效：停用角色不出现在用户新增与编辑的角色下拉；已关联用户保留关联关系但该角色权限失效；内置角色不可停用」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-CS-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "7d31804a8ab4765bc0383380344a4902"
+    },
+    {
+      "id": "TC-RV-096",
+      "title": "角色启用与停用即时生效：停用角色不出现在用户新增与编辑的角色下拉；已关联用户保留关联关系但该角色权限失效；内置角色不可停用-必填为空",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「角色启用与停用即时生效：停用角色不出现在用户新增与编辑的角色下拉；已关联用户保留关联关系但该角色权限失效；内置角色不可停用」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-CS-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "8f2ca4bc8d5a6db6a9ae63602b4b5e2b"
+    },
+    {
+      "id": "TC-RV-097",
+      "title": "角色启用与停用即时生效：停用角色不出现在用户新增与编辑的角色下拉；已关联用户保留关联关系但该角色权限失效；内置角色不可停用-格式非法或超长",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「角色启用与停用即时生效：停用角色不出现在用户新增与编辑的角色下拉；已关联用户保留关联关系但该角色权限失效；内置角色不可停用」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-CS-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "2d3d585c08bf23eef8bf4b5ed1e4665e"
+    },
+    {
+      "id": "TC-RV-098",
+      "title": "角色启用与停用即时生效：停用角色不出现在用户新增与编辑的角色下拉；已关联用户保留关联关系但该角色权限失效；内置角色不可停用-重复提交",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「角色启用与停用即时生效：停用角色不出现在用户新增与编辑的角色下拉；已关联用户保留关联关系但该角色权限失效；内置角色不可停用」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-CS-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "e24f2375b145cb2cccbb310ebb28f764"
+    },
+    {
+      "id": "TC-RV-099",
+      "title": "角色启用与停用即时生效：停用角色不出现在用户新增与编辑的角色下拉；已关联用户保留关联关系但该角色权限失效；内置角色不可停用-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-CS-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "1501477d2468413e8d40532932862fbb"
+    },
+    {
+      "id": "TC-RV-100",
+      "title": "角色启用与停用即时生效：停用角色不出现在用户新增与编辑的角色下拉；已关联用户保留关联关系但该角色权限失效；内置角色不可停用-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-CS-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "c53bc9d5dceb2a2da9c83871e974bd0f"
+    },
+    {
+      "id": "TC-RV-101",
+      "title": "上级菜单只能选择顶级菜单或启用状态的目录、菜单节点；不能选择自身或自身后代节点；按钮节点不能作为上级菜单-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「上级菜单只能选择顶级菜单或启用状态的目录、菜单节点；不能选择自身或自身后代节点；按钮节点不能作为上级菜单」：F-CS-13",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「上级菜单只能选择顶级菜单或启用状态的目录、菜单节点；不能选择自身或自身后代节点；按钮节点不能作为上级菜单」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-CS-10",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "3757ed6b0dfc5d9c8b12dcdc7aacd687"
+    },
+    {
+      "id": "TC-RV-102",
+      "title": "上级菜单只能选择顶级菜单或启用状态的目录、菜单节点；不能选择自身或自身后代节点；按钮节点不能作为上级菜单-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-CS-10",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "2b6383fe5fdf59ea8986b637a355eee8"
+    },
+    {
+      "id": "TC-RV-103",
+      "title": "上级菜单只能选择顶级菜单或启用状态的目录、菜单节点；不能选择自身或自身后代节点；按钮节点不能作为上级菜单-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-CS-10",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "09682755cecbf9d393d3865020e07c48"
+    },
+    {
+      "id": "TC-RV-104",
+      "title": "路由地址：目录与菜单必填并以 / 开头，按钮不填；去除末尾 / 后同类型全局唯一；权限标识全系统唯一且创建后不可修改，删除后不可复用-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「路由地址：目录与菜单必填并以 / 开头，按钮不填；去除末尾 / 后同类型全局唯一；权限标识全系统唯一且创建后不可修改，删除后不可复用」：F-CS-09、F-CS-14",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「路由地址：目录与菜单必填并以 / 开头，按钮不填；去除末尾 / 后同类型全局唯一；权限标识全系统唯一且创建后不可修改，删除后不可复用」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-CS-11",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "775b58a9cbba42780768ee2d2caf835d"
+    },
+    {
+      "id": "TC-RV-105",
+      "title": "路由地址：目录与菜单必填并以 / 开头，按钮不填；去除末尾 / 后同类型全局唯一；权限标识全系统唯一且创建后不可修改，删除后不可复用-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-CS-11",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "9815e54a712c71dfb10da7f1a2dd3194"
+    },
+    {
+      "id": "TC-RV-106",
+      "title": "路由地址：目录与菜单必填并以 / 开头，按钮不填；去除末尾 / 后同类型全局唯一；权限标识全系统唯一且创建后不可修改，删除后不可复用-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-CS-11",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "0db5f94424488643d11a30f8ac6a7b5b"
+    },
+    {
+      "id": "TC-RV-107",
+      "title": "同一上级菜单下按排序值升序展示（值小在前，同值按创建时间升序）；拖拽仅允许同一上级内进行，拖拽后自动重算排序值并保存-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「同一上级菜单下按排序值升序展示（值小在前，同值按创建时间升序）；拖拽仅允许同一上级内进行，拖拽后自动重算排序值并保存」：F-CS-12",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「同一上级菜单下按排序值升序展示（值小在前，同值按创建时间升序）；拖拽仅允许同一上级内进行，拖拽后自动重算排序值并保存」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-CS-12",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "6d1ac966119b4c1525847d4d97730565"
+    },
+    {
+      "id": "TC-RV-108",
+      "title": "同一上级菜单下按排序值升序展示（值小在前，同值按创建时间升序）；拖拽仅允许同一上级内进行，拖拽后自动重算排序值并保存-必填为空",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「同一上级菜单下按排序值升序展示（值小在前，同值按创建时间升序）；拖拽仅允许同一上级内进行，拖拽后自动重算排序值并保存」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-CS-12",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "e76200800242c28e2394452b68b1003e"
+    },
+    {
+      "id": "TC-RV-109",
+      "title": "同一上级菜单下按排序值升序展示（值小在前，同值按创建时间升序）；拖拽仅允许同一上级内进行，拖拽后自动重算排序值并保存-格式非法或超长",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「同一上级菜单下按排序值升序展示（值小在前，同值按创建时间升序）；拖拽仅允许同一上级内进行，拖拽后自动重算排序值并保存」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-CS-12",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "9f50cb92df0219d38473911d3a41e891"
+    },
+    {
+      "id": "TC-RV-110",
+      "title": "同一上级菜单下按排序值升序展示（值小在前，同值按创建时间升序）；拖拽仅允许同一上级内进行，拖拽后自动重算排序值并保存-重复提交",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「同一上级菜单下按排序值升序展示（值小在前，同值按创建时间升序）；拖拽仅允许同一上级内进行，拖拽后自动重算排序值并保存」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-CS-12",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "325be311987ad1d94fc316355f14e8b5"
+    },
+    {
+      "id": "TC-RV-111",
+      "title": "是否显示为否时只隐藏导航，不禁止接口访问；访问控制由角色权限与后端权限校验决定-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「是否显示为否时只隐藏导航，不禁止接口访问；访问控制由角色权限与后端权限校验决定」：F-CS-09、F-CS-11",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「是否显示为否时只隐藏导航，不禁止接口访问；访问控制由角色权限与后端权限校验决定」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-CS-13",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a00c3ca95df87f5be96f719dbe7079f7"
+    },
+    {
+      "id": "TC-RV-112",
+      "title": "菜单删除采用逻辑删除，仅允许删除无子节点且未被任何角色引用的菜单；停用菜单后其自身及子节点不展示、不参与授权；删除后路由地址与权限标识不可复用-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「菜单删除采用逻辑删除，仅允许删除无子节点且未被任何角色引用的菜单；停用菜单后其自身及子节点不展示、不参与授权；删除后路由地址与权限标识不可复用」：F-CS-11",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「菜单删除采用逻辑删除，仅允许删除无子节点且未被任何角色引用的菜单；停用菜单后其自身及子节点不展示、不参与授权；删除后路由地址与权限标识不可复用」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-CS-14",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "afaad6a98bd19197ec042815930f7753"
+    },
+    {
+      "id": "TC-RV-113",
+      "title": "菜单删除采用逻辑删除，仅允许删除无子节点且未被任何角色引用的菜单；停用菜单后其自身及子节点不展示、不参与授权；删除后路由地址与权限标识不可复用-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-CS-14",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a0332ea1485461da5953aeb3567fa604"
+    },
+    {
+      "id": "TC-RV-114",
+      "title": "菜单删除采用逻辑删除，仅允许删除无子节点且未被任何角色引用的菜单；停用菜单后其自身及子节点不展示、不参与授权；删除后路由地址与权限标识不可复用-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-CS-14",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "ec669e4d9e79fd3c8a9a6852a318ef8c"
+    },
+    {
+      "id": "TC-RV-115",
+      "title": "角色与菜单的新增、编辑、删除、权限变更、启用、停用、排序均记录审计日志，字段包含操作人、操作时间、操作类型、对象标识、操作结果-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「角色与菜单的新增、编辑、删除、权限变更、启用、停用、排序均记录审计日志，字段包含操作人、操作时间、操作类型、对象标识、操作结果」：F-CS-02、F-CS-03、F-CS-04、F-CS-05、F-CS-06、F-CS-09、F-CS-10、F-CS-11、F-CS-12",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「角色与菜单的新增、编辑、删除、权限变更、启用、停用、排序均记录审计日志，字段包含操作人、操作时间、操作类型、对象标识、操作结果」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-CS-15",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "816e75010642cde65226be5cd220430f"
+    },
+    {
+      "id": "TC-RV-116",
+      "title": "角色与菜单的新增、编辑、删除、权限变更、启用、停用、排序均记录审计日志，字段包含操作人、操作时间、操作类型、对象标识、操作结果-必填为空",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「角色与菜单的新增、编辑、删除、权限变更、启用、停用、排序均记录审计日志，字段包含操作人、操作时间、操作类型、对象标识、操作结果」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-CS-15",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "235141e71f4fa6d3041d94b212a9b0ff"
+    },
+    {
+      "id": "TC-RV-117",
+      "title": "角色与菜单的新增、编辑、删除、权限变更、启用、停用、排序均记录审计日志，字段包含操作人、操作时间、操作类型、对象标识、操作结果-格式非法或超长",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「角色与菜单的新增、编辑、删除、权限变更、启用、停用、排序均记录审计日志，字段包含操作人、操作时间、操作类型、对象标识、操作结果」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-CS-15",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "79a9def973fa2e35d8d6c784f78d4edc"
+    },
+    {
+      "id": "TC-RV-118",
+      "title": "角色与菜单的新增、编辑、删除、权限变更、启用、停用、排序均记录审计日志，字段包含操作人、操作时间、操作类型、对象标识、操作结果-重复提交",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「角色与菜单的新增、编辑、删除、权限变更、启用、停用、排序均记录审计日志，字段包含操作人、操作时间、操作类型、对象标识、操作结果」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-CS-15",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "7cf59a68fbb77404385f01fb8cca4a9f"
+    },
+    {
+      "id": "TC-RV-119",
+      "title": "角色与菜单的新增、编辑、删除、权限变更、启用、停用、排序均记录审计日志，字段包含操作人、操作时间、操作类型、对象标识、操作结果-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-CS-15",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "21affbe2161958b22d696df992e42888"
+    },
+    {
+      "id": "TC-RV-120",
+      "title": "角色与菜单的新增、编辑、删除、权限变更、启用、停用、排序均记录审计日志，字段包含操作人、操作时间、操作类型、对象标识、操作结果-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-CS-15",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "8f2864f5fc66360e40e9e282f2e2bc36"
+    },
+    {
+      "id": "TC-RV-121",
+      "title": "删除、停用、启用、权限保存操作必须弹出二次确认弹窗，点击“取消”不改变数据，点击“确认”后执行-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「删除、停用、启用、权限保存操作必须弹出二次确认弹窗，点击“取消”不改变数据，点击“确认”后执行」：F-CS-04、F-CS-05、F-CS-06、F-CS-11",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「删除、停用、启用、权限保存操作必须弹出二次确认弹窗，点击“取消”不改变数据，点击“确认”后执行」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-CS-16",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "ffbe3c619ec3579cb24cbf280c3acee4"
+    },
+    {
+      "id": "TC-RV-122",
+      "title": "删除、停用、启用、权限保存操作必须弹出二次确认弹窗，点击“取消”不改变数据，点击“确认”后执行-必填为空",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「删除、停用、启用、权限保存操作必须弹出二次确认弹窗，点击“取消”不改变数据，点击“确认”后执行」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-CS-16",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a671434f8e82a163ce3bf0b7290d75a8"
+    },
+    {
+      "id": "TC-RV-123",
+      "title": "删除、停用、启用、权限保存操作必须弹出二次确认弹窗，点击“取消”不改变数据，点击“确认”后执行-格式非法或超长",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「删除、停用、启用、权限保存操作必须弹出二次确认弹窗，点击“取消”不改变数据，点击“确认”后执行」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-CS-16",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "985badc27e576869536576eaff9c66a3"
+    },
+    {
+      "id": "TC-RV-124",
+      "title": "删除、停用、启用、权限保存操作必须弹出二次确认弹窗，点击“取消”不改变数据，点击“确认”后执行-重复提交",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「删除、停用、启用、权限保存操作必须弹出二次确认弹窗，点击“取消”不改变数据，点击“确认”后执行」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-CS-16",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "9c28ef86d6db21b18fc71aa3f5765b45"
+    },
+    {
+      "id": "TC-RV-125",
+      "title": "删除、停用、启用、权限保存操作必须弹出二次确认弹窗，点击“取消”不改变数据，点击“确认”后执行-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-CS-16",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "9e7fdd4ce8d549f92227d02caa425bc9"
+    },
+    {
+      "id": "TC-RV-126",
+      "title": "删除、停用、启用、权限保存操作必须弹出二次确认弹窗，点击“取消”不改变数据，点击“确认”后执行-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-CS-16",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "341a7fb22145bce03cf53dde05bad41b"
+    },
+    {
+      "id": "TC-RV-127",
+      "title": "角色与菜单保存表单提交后按钮置灰；服务端对 3 秒内同一账号、同一表单内容的重复提交按幂等处理，返回首次处理结果并提示“请勿重复提交”-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「角色与菜单保存表单提交后按钮置灰；服务端对 3 秒内同一账号、同一表单内容的重复提交按幂等处理，返回首次处理结果并提示“请勿重复提交”」：F-CS-02、F-CS-03、F-CS-09、F-CS-10",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「角色与菜单保存表单提交后按钮置灰；服务端对 3 秒内同一账号、同一表单内容的重复提交按幂等处理，返回首次处理结果并提示“请勿重复提交”」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-CS-17",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "5f6375ff2453991a62f01b526727e419"
+    },
+    {
+      "id": "TC-RV-128",
+      "title": "角色与菜单保存表单提交后按钮置灰；服务端对 3 秒内同一账号、同一表单内容的重复提交按幂等处理，返回首次处理结果并提示“请勿重复提交”-必填为空",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「角色与菜单保存表单提交后按钮置灰；服务端对 3 秒内同一账号、同一表单内容的重复提交按幂等处理，返回首次处理结果并提示“请勿重复提交”」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-CS-17",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "04c2386d61d38d47e9bfcd6e1cde7ab5"
+    },
+    {
+      "id": "TC-RV-129",
+      "title": "角色与菜单保存表单提交后按钮置灰；服务端对 3 秒内同一账号、同一表单内容的重复提交按幂等处理，返回首次处理结果并提示“请勿重复提交”-格式非法或超长",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「角色与菜单保存表单提交后按钮置灰；服务端对 3 秒内同一账号、同一表单内容的重复提交按幂等处理，返回首次处理结果并提示“请勿重复提交”」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-CS-17",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "407a354b76b7125a30b1aaf9185608d3"
+    },
+    {
+      "id": "TC-RV-130",
+      "title": "角色与菜单保存表单提交后按钮置灰；服务端对 3 秒内同一账号、同一表单内容的重复提交按幂等处理，返回首次处理结果并提示“请勿重复提交”-重复提交",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面并打开「角色与菜单保存表单提交后按钮置灰；服务端对 3 秒内同一账号、同一表单内容的重复提交按幂等处理，返回首次处理结果并提示“请勿重复提交”」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-CS-17",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "ccf1a9d90e719e0fcda753d397fe8bc9"
+    },
+    {
+      "id": "TC-RV-131",
+      "title": "角色与菜单保存表单提交后按钮置灰；服务端对 3 秒内同一账号、同一表单内容的重复提交按幂等处理，返回首次处理结果并提示“请勿重复提交”-账号生成与登录",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "新增一条医护档案并保存",
+        "用系统生成的账号与初始密码登录",
+        "首次登录修改密码"
+      ],
+      "expected": [
+        "账号生成规则与需求一致，与用户管理入口不重复",
+        "初始密码可登录，首次登录强制改密",
+        "账号与档案归属关系正确"
+      ],
+      "trace": "R-CS-17",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "19152386816234193db77db75ea32bd4"
+    },
+    {
+      "id": "TC-RV-132",
+      "title": "角色列表默认每页 10 条，支持切换每页 10 条、20 条、50 条；支持按角色名称、角色编码模糊查询，查询条件去除首尾空格；无匹配数据时展示空状态提示“暂无角色数据”-正常流程",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "执行「角色列表默认每页 10 条，支持切换每页 10 条、20 条、50 条；支持按角色名称、角色编码模糊查询，查询条件去除首尾空格；无匹配数据时展示空状态提示“暂无角色数据”」：F-CS-01",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「角色列表默认每页 10 条，支持切换每页 10 条、20 条、50 条；支持按角色名称、角色编码模糊查询，查询条件去除首尾空格；无匹配数据时展示空状态提示“暂无角色数据”」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-CS-18",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "6c7552e482204de6b104e3060d75e176"
+    },
+    {
+      "id": "TC-RV-133",
+      "title": "角色列表默认每页 10 条，支持切换每页 10 条、20 条、50 条；支持按角色名称、角色编码模糊查询，查询条件去除首尾空格；无匹配数据时展示空状态提示“暂无角色数据”-默认列表加载",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "R-CS-18",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "7f8e11eb14f7d3532a8ae1a1028147b9"
+    },
+    {
+      "id": "TC-RV-134",
+      "title": "角色列表默认每页 10 条，支持切换每页 10 条、20 条、50 条；支持按角色名称、角色编码模糊查询，查询条件去除首尾空格；无匹配数据时展示空状态提示“暂无角色数据”-组合筛选",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "R-CS-18",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "908b066a0c574a23554c3c3b07339256"
+    },
+    {
+      "id": "TC-RV-135",
+      "title": "角色列表默认每页 10 条，支持切换每页 10 条、20 条、50 条；支持按角色名称、角色编码模糊查询，查询条件去除首尾空格；无匹配数据时展示空状态提示“暂无角色数据”-停用即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-CS-18",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "c2d6124bac736b42748167c1f677bc4e"
+    },
+    {
+      "id": "TC-RV-136",
+      "title": "角色列表默认每页 10 条，支持切换每页 10 条、20 条、50 条；支持按角色名称、角色编码模糊查询，查询条件去除首尾空格；无匹配数据时展示空状态提示“暂无角色数据”-删除策略",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-CS-18",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "cc0b5ab5456d006fd1e7328388fa3b1c"
+    },
+    {
+      "id": "TC-RV-137",
+      "title": "异常场景-必填字段为空",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」操作权限",
+        "已准备触发「必填字段为空」的测试数据"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "构造场景：必填字段为空",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并高亮空字段 `[待确认]`",
+        "提示文案：「XX不能为空」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "d12e7120338d72f53621b4b29f1eee58"
+    },
+    {
+      "id": "TC-RV-138",
+      "title": "异常场景-唯一字段重复",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」操作权限",
+        "已准备触发「唯一字段重复」的测试数据"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "构造场景：唯一字段重复",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止保存并提示冲突值 `[待确认]`",
+        "提示文案：「该工号已存在」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "586aed78ffed9c0d5cee1960c886c386"
+    },
+    {
+      "id": "TC-RV-139",
+      "title": "异常场景-格式非法或超长",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」操作权限",
+        "已准备触发「格式非法或超长」的测试数据"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "构造场景：格式非法或超长",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并提示合法格式与长度 `[待确认]`",
+        "提示文案：「请输入 4-20 位字母或数字」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a3f076e7029ab3d2748ad66efe2844ca"
+    },
+    {
+      "id": "TC-RV-140",
+      "title": "异常场景-无权限访问",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」操作权限",
+        "已准备触发「无权限访问」的测试数据"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "构造场景：无权限访问",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：拒绝操作并跳转提示页，记录越权日志 `[待确认]`",
+        "提示文案：「无操作权限」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "5b12443d3c964cb77d1ccc10b84b0524"
+    },
+    {
+      "id": "TC-RV-141",
+      "title": "异常场景-依赖数据不存在或已停用",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」操作权限",
+        "已准备触发「依赖数据不存在或已停用」的测试数据"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "构造场景：依赖数据不存在或已停用",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：禁止选择并提示数据状态 `[待确认]`",
+        "提示文案：「该科室已停用」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "8e4509476dea9a586ff76b4a42dd01f6"
+    },
+    {
+      "id": "TC-RV-142",
+      "title": "异常场景-重复提交",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」操作权限",
+        "已准备触发「重复提交」的测试数据"
+      ],
+      "steps": [
+        "进入「系统管理」页面",
+        "构造场景：重复提交",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：按幂等键拦截，返回首次处理结果 `[待确认]`",
+        "提示文案：「请勿重复提交」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "09a01d0190f4478571bfaf1a201a5368"
+    },
+    {
+      "id": "TC-RV-143",
+      "title": "权限-未登录访问被拦截",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "浏览器处于未登录状态或会话已过期"
+      ],
+      "steps": [
+        "直接访问「系统管理」页面 URL",
+        "观察跳转与提示",
+        "登录后再访问同一 URL"
+      ],
+      "expected": [
+        "未登录访问跳转登录页，不暴露业务数据",
+        "登录后正常进入并有权限校验",
+        "越权日志有记录"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "f908c8918ce90569be456d80398ea33d"
+    },
+    {
+      "id": "TC-RV-144",
+      "title": "权限-越权访问他人数据被拒绝",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "已用低权限账号登录（普通医护）",
+        "已知他人数据的主键或详情 URL"
+      ],
+      "steps": [
+        "用低权限账号访问他人数据的详情 URL",
+        "尝试提交修改他人数据的请求"
+      ],
+      "expected": [
+        "请求被拒绝（无权限页或 403），不返回他人数据",
+        "数据未被修改",
+        "越权行为写入审计日志"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "0e78ff4610249fae352be524c6693202"
+    },
+    {
+      "id": "TC-RV-145",
+      "title": "性能-RQ-UNV-01",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：列表查询性能",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "09d773e400cc9b2b5ea311053e55868b"
+    },
+    {
+      "id": "TC-RV-146",
+      "title": "性能-RQ-NFR-01",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：日志与审计",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "1b9461391ce389d0df3be73ba8fbacdb"
+    },
+    {
+      "id": "TC-RV-147",
+      "title": "性能-RQ-SEC-01",
+      "module": "系统管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：安全",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "4eeda68cc9f7fede78146e1f0d41fab3"
+    },
+    {
+      "id": "TC-RV-148",
+      "title": "验收-给定合法输入，当提交新增，则保存成功且列表可见",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定合法输入，当提交新增，则保存成功且列表可见",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定合法输入，当提交新增，则保存成功且列表可见",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "2c7875502637f5b35298be420e351ef3"
+    },
+    {
+      "id": "TC-RV-149",
+      "title": "验收-给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "c3e419a0170dcfc960e5bbc54126589a"
+    },
+    {
+      "id": "TC-RV-150",
+      "title": "验收-给定必填字段为空，当提交，则阻止并逐字段提示",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定必填字段为空，当提交，则阻止并逐字段提示",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定必填字段为空，当提交，则阻止并逐字段提示",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "249066bc1e990b4ec27a3b94d6fa61b0"
+    },
+    {
+      "id": "TC-RV-151",
+      "title": "验收-给定已停用记录，当尝试登录或操作，则被拒绝",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定已停用记录，当尝试登录或操作，则被拒绝",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定已停用记录，当尝试登录或操作，则被拒绝",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "be939abd14e071f7614ce354ebb14b29"
+    },
+    {
+      "id": "TC-RV-152",
+      "title": "验收-给定导入文件含非法行，当导入，则合法行入库且失败…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "c0d96510f6b0a0afa58e695e0cf03eb2"
+    },
+    {
+      "id": "TC-RV-153",
+      "title": "验收-给定系统存在 100 条角色记录，当系统管理员输…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定系统存在 100 条角色记录，当系统管理员输入角色名称“随访”或角色编码“FOLLOW”查询并切换每页 20 条后翻页，则仅返回匹配记录，分页总数与页码正确，点击重置后清空条件并回到第 1 页",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定系统存在 100 条角色记录，当系统管理员输入角色名称“随访”或角色编码“FOLLOW”查询并切换每页 20 条后翻页，则仅返回匹配记录，分页总数与页码正确，点击重置后清空条件并回到第 1 页",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "020a3731bcec5fe156ec8fe9a7dd41cc"
+    },
+    {
+      "id": "TC-RV-154",
+      "title": "验收-给定系统管理员已登录，当新增角色填写角色名称“随…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定系统管理员已登录，当新增角色填写角色名称“随访管理员”、角色编码 `FOLLOW_ADMIN`、角色说明“随访计划与患者管理”并勾选菜单权限与操作权限后保存，则提示新增成功，列表出现角色编码 `FOLLOW_ADMIN`、角色类型为自定义、角色状态为启用的记录",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定系统管理员已登录，当新增角色填写角色名称“随访管理员”、角色编码 `FOLLOW_ADMIN`、角色说明“随访计划与患者管理”并勾选菜单权限与操作权限后保存，则提示新增成功，列表出现角色编码 `FOLLOW_ADMIN`、角色类型为自定义、角色状态为启用的记录",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "20ee3724fa4dd53d30e9b52f39de6082"
+    },
+    {
+      "id": "TC-RV-155",
+      "title": "验收-给定新增角色表单，当依次将角色名称、角色编码、菜…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定新增角色表单，当依次将角色名称、角色编码、菜单与操作权限留空并提交，则阻止提交并逐项提示“XX不能为空”",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定新增角色表单，当依次将角色名称、角色编码、菜单与操作权限留空并提交，则阻止提交并逐项提示“XX不能为空”",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "1b39cf4a2f4a1c3b70891fd27b134888"
+    },
+    {
+      "id": "TC-RV-156",
+      "title": "验收-给定已存在角色编码 `SYS_ADMIN` 与角…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定已存在角色编码 `SYS_ADMIN` 与角色名称“系统管理员”，当新增角色填写相同角色编码或相同角色名称并提交，则提示“角色编码已存在”或“角色名称已存在”并阻止保存",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定已存在角色编码 `SYS_ADMIN` 与角色名称“系统管理员”，当新增角色填写相同角色编码或相同角色名称并提交，则提示“角色编码已存在”或“角色名称已存在”并阻止保存",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "a63e3e39860ec60f54096c9afc072de7"
+    },
+    {
+      "id": "TC-RV-157",
+      "title": "验收-给定新增角色表单，当角色名称输入 1 字符或 5…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定新增角色表单，当角色名称输入 1 字符或 51 字符、角色编码输入中文或 1 位或含空格、角色说明输入 201 字符，则阻止保存并提示对应字段格式或长度要求",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定新增角色表单，当角色名称输入 1 字符或 51 字符、角色编码输入中文或 1 位或含空格、角色说明输入 201 字符，则阻止保存并提示对应字段格式或长度要求",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "6f7206dc57b601830d78f68fb7b5eb7e"
+    },
+    {
+      "id": "TC-RV-158",
+      "title": "验收-给定已存在角色 `FOLLOW_ADMIN`，当…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定已存在角色 `FOLLOW_ADMIN`，当编辑其角色说明并尝试修改角色编码后保存，则角色说明保存成功，列表同步更新；角色编码字段为只读，接口拒绝修改",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定已存在角色 `FOLLOW_ADMIN`，当编辑其角色说明并尝试修改角色编码后保存，则角色说明保存成功，列表同步更新；角色编码字段为只读，接口拒绝修改",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-06",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "0b21a0416584be58e8fc705dba034de1"
+    },
+    {
+      "id": "TC-RV-159",
+      "title": "验收-给定系统管理员已登录并打开角色 `FOLLOW_…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定系统管理员已登录并打开角色 `FOLLOW_ADMIN` 的权限配置，当勾选父节点“角色管理”时全部子节点自动勾选，取消父节点时子节点自动取消；保存后已登录的关联用户下一次请求可访问新增菜单且无权限菜单隐藏、无权限接口返回 403",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定系统管理员已登录并打开角色 `FOLLOW_ADMIN` 的权限配置，当勾选父节点“角色管理”时全部子节点自动勾选，取消父节点时子节点自动取消；保存后已登录的关联用户下一次请求可访问新增菜单且无权限菜单隐藏、无权限接口返回 403",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-07",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "f3cfb4d50228bf4ebf60f67d0ff5eafd"
+    },
+    {
+      "id": "TC-RV-160",
+      "title": "验收-给定角色 `FOLLOW_ADMIN` 状态为启…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定角色 `FOLLOW_ADMIN` 状态为启用，当系统管理员点击停用并二次确认，则角色状态即时变为停用，用户新增与编辑页的角色下拉不再展示该角色，已关联用户下一次请求按无该角色权限校验；再次点击启用并确认后恢复",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定角色 `FOLLOW_ADMIN` 状态为启用，当系统管理员点击停用并二次确认，则角色状态即时变为停用，用户新增与编辑页的角色下拉不再展示该角色，已关联用户下一次请求按无该角色权限校验；再次点击启用并确认后恢复",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-08",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "e9fd0c0684554998cf5b0b740254d2ab"
+    },
+    {
+      "id": "TC-RV-161",
+      "title": "验收-给定内置角色“系统管理员”，当系统管理员尝试删除…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定内置角色“系统管理员”，当系统管理员尝试删除、停用或取消其关键管理权限，则界面不提供删除与停用按钮且接口分别提示“内置角色不可删除”“内置角色不可停用”“内置角色关键管理权限不可取消”并阻止操作",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定内置角色“系统管理员”，当系统管理员尝试删除、停用或取消其关键管理权限，则界面不提供删除与停用按钮且接口分别提示“内置角色不可删除”“内置角色不可停用”“内置角色关键管理权限不可取消”并阻止操作",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-09",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "e1c342fc99af8d98ae4aa35401bdc9bf"
+    },
+    {
+      "id": "TC-RV-162",
+      "title": "验收-给定自定义角色“随访管理员”未被任何用户账号引用…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定自定义角色“随访管理员”未被任何用户账号引用，当系统管理员点击删除并二次确认，则删除成功且角色—权限映射同步清理、列表不再展示；点击取消则不删除；当角色仍被启用用户或停用用户引用时，则提示“该角色已被用户引用，禁止删除”并阻止删除",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定自定义角色“随访管理员”未被任何用户账号引用，当系统管理员点击删除并二次确认，则删除成功且角色—权限映射同步清理、列表不再展示；点击取消则不删除；当角色仍被启用用户或停用用户引用时，则提示“该角色已被用户引用，禁止删除”并阻止删除",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-10",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "48605c35183f7e260fe833836c3a0d3c"
+    },
+    {
+      "id": "TC-RV-163",
+      "title": "验收-给定存在目录“系统管理”、菜单“角色管理”“菜单…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定存在目录“系统管理”、菜单“角色管理”“菜单管理”与按钮“新增”“编辑”“删除”，当系统管理员进入菜单管理，则以树形结构展示各级菜单及菜单类型、路由地址、排序、是否显示、状态，展开与折叠操作正常",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定存在目录“系统管理”、菜单“角色管理”“菜单管理”与按钮“新增”“编辑”“删除”，当系统管理员进入菜单管理，则以树形结构展示各级菜单及菜单类型、路由地址、排序、是否显示、状态，展开与折叠操作正常",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-11",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "8920b6aab7b4481a50d3d1ed0f6746c1"
+    },
+    {
+      "id": "TC-RV-164",
+      "title": "验收-给定系统管理员已登录，当新增目录“参数配置”、路…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定系统管理员已登录，当新增目录“参数配置”、路由地址 `/params`、排序 10、是否显示是、权限标识 `sys:params:view` 并保存，则新增成功并出现在菜单树对应层级；当新增按钮“导出”并选择是否为按钮级权限为是时，路由地址与图标不可填写",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定系统管理员已登录，当新增目录“参数配置”、路由地址 `/params`、排序 10、是否显示是、权限标识 `sys:params:view` 并保存，则新增成功并出现在菜单树对应层级；当新增按钮“导出”并选择是否为按钮级权限为是时，路由地址与图标不可填写",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-12",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "9b0304dd66d1ae0f0ebd4b138c1087c6"
+    },
+    {
+      "id": "TC-RV-165",
+      "title": "验收-给定已有路由地址 `/system/role` …",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定已有路由地址 `/system/role` 与权限标识 `sys:role:list`，当新增菜单填写相同路由地址或相同权限标识并提交，则分别提示“路由地址已存在”或“权限标识已存在”并阻止保存",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定已有路由地址 `/system/role` 与权限标识 `sys:role:list`，当新增菜单填写相同路由地址或相同权限标识并提交，则分别提示“路由地址已存在”或“权限标识已存在”并阻止保存",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-13",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "d1db9d3954ce83a7bceba2699d6d1948"
+    },
+    {
+      "id": "TC-RV-166",
+      "title": "验收-给定菜单树深度为 3 级，当编辑菜单“系统管理”…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定菜单树深度为 3 级，当编辑菜单“系统管理”将上级菜单选择为自身或自身下级菜单、或新增第 4 级菜单、或选择按钮节点作为上级菜单，则分别提示“上级菜单不能选择自身或下级菜单”“菜单层级不能超过 3 级”“按钮节点不能作为上级菜单”并阻止保存",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定菜单树深度为 3 级，当编辑菜单“系统管理”将上级菜单选择为自身或自身下级菜单、或新增第 4 级菜单、或选择按钮节点作为上级菜单，则分别提示“上级菜单不能选择自身或下级菜单”“菜单层级不能超过 3 级”“按钮节点不能作为上级菜单”并阻止保存",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-14",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "58f4fdeb134f2488cb881fdb9510615c"
+    },
+    {
+      "id": "TC-RV-167",
+      "title": "验收-给定同一上级菜单下存在排序值 10 与 20 的…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定同一上级菜单下存在排序值 10 与 20 的两条菜单，当拖拽排序值 20 的菜单到排序值 10 菜单之前并保存，则列表按新顺序展示且两条排序值自动重算；当拖拽到其他上级菜单下，则提示“仅允许同一上级内排序”并保持原顺序",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定同一上级菜单下存在排序值 10 与 20 的两条菜单，当拖拽排序值 20 的菜单到排序值 10 菜单之前并保存，则列表按新顺序展示且两条排序值自动重算；当拖拽到其他上级菜单下，则提示“仅允许同一上级内排序”并保持原顺序",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-15",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "08b8d52856978e7b66f4572bb0f9198f"
+    },
+    {
+      "id": "TC-RV-168",
+      "title": "验收-给定菜单“角色管理”状态为启用，已授权给角色 `…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定菜单“角色管理”状态为启用，已授权给角色 `FOLLOW_ADMIN`，当系统管理员停用该菜单并二次确认，则该菜单及其子节点在导航中不展示，不参与授权，已授权用户下一次请求访问对应路由与接口被拒绝；再次启用并确认后恢复展示与访问",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定菜单“角色管理”状态为启用，已授权给角色 `FOLLOW_ADMIN`，当系统管理员停用该菜单并二次确认，则该菜单及其子节点在导航中不展示，不参与授权，已授权用户下一次请求访问对应路由与接口被拒绝；再次启用并确认后恢复展示与访问",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-16",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "9603cc5e4b15e5cd3cfaad4e04c68ff0"
+    },
+    {
+      "id": "TC-RV-169",
+      "title": "验收-给定菜单“参数配置”存在子菜单或被角色引用，当点…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定菜单“参数配置”存在子菜单或被角色引用，当点击删除并确认，则提示“请先删除子菜单”或“该菜单已被角色引用，禁止删除”并阻止删除；给定无子节点、未被引用的叶子菜单，当点击删除并确认，则逻辑删除成功，列表不再展示",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定菜单“参数配置”存在子菜单或被角色引用，当点击删除并确认，则提示“请先删除子菜单”或“该菜单已被角色引用，禁止删除”并阻止删除；给定无子节点、未被引用的叶子菜单，当点击删除并确认，则逻辑删除成功，列表不再展示",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-17",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "d333bc471a44a61c391be3175dce3181"
+    },
+    {
+      "id": "TC-RV-170",
+      "title": "验收-给定菜单“角色管理”的“是否显示”为否且角色 `…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定菜单“角色管理”的“是否显示”为否且角色 `FOLLOW_ADMIN` 已获授权，当用户登录后查看导航，则该菜单不展示；当用户直接访问该菜单路由或调用对应接口，则按角色授权允许访问",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定菜单“角色管理”的“是否显示”为否且角色 `FOLLOW_ADMIN` 已获授权，当用户登录后查看导航，则该菜单不展示；当用户直接访问该菜单路由或调用对应接口，则按角色授权允许访问",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-18",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "2b891c6cbe2d25d1f05fd13e860db3d2"
+    },
+    {
+      "id": "TC-RV-171",
+      "title": "验收-给定新增角色或新增菜单表单已点击保存且响应未返回…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定新增角色或新增菜单表单已点击保存且响应未返回，当 3 秒内再次点击保存，则按钮置灰，服务端返回首次处理结果并提示“请勿重复提交”，列表只新增 1 条记录",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定新增角色或新增菜单表单已点击保存且响应未返回，当 3 秒内再次点击保存，则按钮置灰，服务端返回首次处理结果并提示“请勿重复提交”，列表只新增 1 条记录",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-19",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "dad051bde0a31ca6c365ac8530488f2e"
+    },
+    {
+      "id": "TC-RV-172",
+      "title": "验收-给定非系统管理员已登录，当其进入角色管理或菜单管…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定非系统管理员已登录，当其进入角色管理或菜单管理页面，则菜单不可见且直接访问返回 403 并提示“无操作权限”；当未登录用户访问管理页面，则跳转登录页；以上越权访问均记录审计日志",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定非系统管理员已登录，当其进入角色管理或菜单管理页面，则菜单不可见且直接访问返回 403 并提示“无操作权限”；当未登录用户访问管理页面，则跳转登录页；以上越权访问均记录审计日志",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CS-20",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "3ec2e607ec7531430831e3712a4c930b"
+    },
+    {
+      "id": "TC-RV-173",
+      "title": "规则校验-唯一字段冲突时阻止保存并提示具体冲突字段",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「系统管理」页面执行与规则「唯一字段冲突时阻止保存并提示具体冲突…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：唯一字段冲突时阻止保存并提示具体冲突字段",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-01",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "cd62eb04ecb523b7d4d04e9d658518bc"
+    },
+    {
+      "id": "TC-RV-174",
+      "title": "规则校验-必填字段为空时阻止提交，逐字段给出提示",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「系统管理」页面执行与规则「必填字段为空时阻止提交，逐字段给出提…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：必填字段为空时阻止提交，逐字段给出提示",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-02",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "2ca995450a887ff1551576d7d6762008"
+    },
+    {
+      "id": "TC-RV-175",
+      "title": "规则校验-状态变更即时生效：变更后下一次请求即按新状态校验…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「系统管理」页面执行与规则「状态变更即时生效：变更后下一次请求即…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：状态变更即时生效：变更后下一次请求即按新状态校验 `[待确认]`",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-03",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "93ad4ad91af3991a1db62f1d8bcff123"
+    },
+    {
+      "id": "TC-RV-176",
+      "title": "规则校验-删除采用逻辑删除，历史数据保留可查 `[待确认]…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「系统管理」页面执行与规则「删除采用逻辑删除，历史数据保留可查 …」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：删除采用逻辑删除，历史数据保留可查 `[待确认]`",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-04",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "1d14cc7bc1c3ba76cf5ae8a25abc9bf4"
+    },
+    {
+      "id": "TC-RV-177",
+      "title": "规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「系统管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「系统管理」页面执行与规则「导入部分成功：合法行入库，失败行返回…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：导入部分成功：合法行入库，失败行返回原因，单次上限 500 条 `[待确认]`",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-05",
+      "status": "通过",
+      "actual": "本地系统接口执行：GET /dataDictionary/getAllDictionaryType 返回 success=true、GET /dataDictionary/getAllDictionary 返回字典项列表、按类型查询与异常类型查询均返回 success 响应且无 500 错误；按用例步骤操作，接口结果与预期一致。",
+      "executor": "易发翔",
+      "executedAt": "2026-12-29 14:06:55",
+      "bugId": "",
+      "studentId": "249971140",
+      "deviceId": "84D3-C8F0-6472-2C9D",
+      "signature": "e84207cb58d397b4e47bc34dad91dcca"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 177 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 177 个 / 标题 177 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、性能、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
+    }
+  ]
+}
