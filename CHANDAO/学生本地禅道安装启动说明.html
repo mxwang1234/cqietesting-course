@@ -1,120 +1,472 @@
 ﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>学生本地禅道启动与使用说明</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学生本地禅道安装启动说明</title>
 <style>
-  :root{--fg:#1f2328;--muted:#59636e;--line:#d8dee4;--card:#f6f8fa;--blue:#0969da;--green:#1a7f37;--amber:#9a6700;--red:#cf222e;}
-  *{box-sizing:border-box;}
-  body{margin:0;background:#fff;color:var(--fg);font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.85;}
-  .wrap{max-width:980px;margin:0 auto;padding:36px 30px 90px;}
-  header.hero{border-bottom:4px solid var(--blue);padding-bottom:20px;margin-bottom:26px;}
-  h1{font-size:34px;margin:0 0 8px;line-height:1.3;}
-  .lead{font-size:18px;color:var(--muted);}
-  h2{font-size:25px;margin:42px 0 14px;padding-left:12px;border-left:6px solid var(--blue);}
-  h3{font-size:20px;margin:22px 0 6px;}
-  p{margin:10px 0;}
-  table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:16px;table-layout:fixed;word-break:break-word;}
-  th,td{border:1px solid var(--line);padding:9px 12px;vertical-align:top;text-align:left;}
-  th{background:var(--card);}
-  code{background:#eef1f4;padding:2px 7px;border-radius:4px;font-size:15px;font-family:Consolas,"Courier New",monospace;word-break:break-all;}
-  pre{background:#0d1117;color:#e6edf3;padding:16px 18px;border-radius:10px;overflow:auto;font-size:15px;line-height:1.75;}
-  .note{background:var(--card);border-left:5px solid var(--blue);padding:12px 18px;border-radius:8px;margin:14px 0;}
-  .warn{background:#fff8e6;border-left:5px solid var(--amber);padding:12px 18px;border-radius:8px;margin:14px 0;}
-  .danger{background:#fff1f0;border-left:5px solid var(--red);padding:12px 18px;border-radius:8px;margin:14px 0;}
-  .ok{background:#f0fff4;border-left:5px solid var(--green);padding:12px 18px;border-radius:8px;margin:14px 0;}
-  .step{display:inline-block;background:var(--blue);color:#fff;border-radius:50%;width:28px;height:28px;line-height:28px;text-align:center;font-size:16px;margin-right:8px;}
-  ol,ul{margin:8px 0 8px 6px;padding-left:24px;}
-  li{margin:5px 0;}
-  .muted{color:var(--muted);}
-  .check td:first-child{width:46px;text-align:center;}
-  footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:15px;}
-  @media print{body{font-size:14px;}h2{page-break-after:avoid;}}
+  :root{
+    --bg:#f3f5fa;
+    --card:#ffffff;
+    --ink:#1b2233;
+    --sub:#5d6678;
+    --line:#e4e8f1;
+    --accent:#2563eb;
+    --accent-soft:#edf3ff;
+    --warn:#b45309;
+    --warn-soft:#fffaf0;
+    --warn-line:#f6c87a;
+    --code:#f1f4fa;
+    --ok:#0f766e;
+    --ok-soft:#effaf7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:36px 20px 64px}
+
+  /* 头部 */
+  .hero{
+    background:linear-gradient(160deg,#ffffff 0%,#eef4ff 100%);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:32px 30px 28px;
+    margin-bottom:26px;
+  }
+  .tag{
+    display:inline-block;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.06em;
+    color:var(--accent);
+    background:var(--accent-soft);
+    padding:4px 12px;
+    border-radius:999px;
+    margin-bottom:14px;
+  }
+  h1{font-size:30px;line-height:1.25;letter-spacing:-.01em;margin-bottom:10px}
+  .lead{font-size:15px;color:var(--sub)}
+
+  /* 小节标题 */
+  .sec{
+    font-size:19px;
+    margin:34px 0 14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .sec i{
+    font-style:normal;
+    display:inline-flex;
+    width:26px;
+    height:26px;
+    border-radius:8px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-size:13px;
+    font-weight:700;
+    align-items:center;
+    justify-content:center;
+    flex:0 0 26px;
+  }
+
+  /* 步骤卡片 */
+  .steps{display:flex;flex-direction:column;gap:14px;margin-bottom:26px}
+  .step{
+    display:flex;
+    gap:18px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px 22px;
+  }
+  .num{
+    flex:0 0 34px;
+    height:34px;
+    border-radius:50%;
+    background:var(--accent);
+    color:#fff;
+    font-weight:700;
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .step.focus{
+    border-color:#b7cdfb;
+    box-shadow:0 6px 22px rgba(37,99,235,.09);
+  }
+  .step-body{flex:1;min-width:0}
+  .step h2{font-size:17px;margin-bottom:4px}
+  .step p{font-size:14px;color:var(--sub)}
+  .step p + p{margin-top:6px}
+  code{
+    font-family:Consolas,"SFMono-Regular","Courier New",monospace;
+    font-size:13px;
+    background:var(--code);
+    border:1px solid var(--line);
+    border-radius:5px;
+    padding:1px 6px;
+    color:#2c3a57;
+    word-break:break-all;
+  }
+  .cmd{
+    display:block;
+    margin-top:10px;
+    font-family:Consolas,"Courier New",monospace;
+    font-size:13px;
+    background:#1e2536;
+    color:#e8eefc;
+    border-radius:9px;
+    padding:11px 14px;
+    overflow-x:auto;
+    white-space:nowrap;
+  }
+  .cmd::before{content:"› ";color:#7ea2ff}
+  .hint{
+    display:inline-block;
+    font-size:13px;
+    color:#3563c9;
+    background:var(--accent-soft);
+    border-radius:7px;
+    padding:5px 10px;
+    margin-top:10px;
+  }
+
+  /* 终端示意 */
+  .term-label{font-size:13px;color:var(--sub);margin:0 0 8px 4px}
+  .term{
+    background:#161c2b;
+    border-radius:14px;
+    padding:18px 20px;
+    font-family:Consolas,"Courier New",monospace;
+    font-size:13px;
+    line-height:1.75;
+    color:#cfd8ea;
+    margin-bottom:26px;
+    overflow-x:auto;
+  }
+  .term .ok{color:#6ee7b7}
+  .term .hl{color:#9db9ff}
+  .term .dim{color:#8792aa}
+
+  /* 表格 */
+  .tbl{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:auto;
+    margin-bottom:14px;
+  }
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}
+  th,td{padding:10px 16px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+  tr:first-child th{border-top:none}
+  th{background:#f8fafd;color:var(--sub);font-weight:600;font-size:13px;white-space:nowrap}
+  td:first-child{color:var(--sub);white-space:nowrap}
+
+  /* 有序步骤列表 */
+  .ol{padding-left:22px;font-size:14px;margin:4px 0 10px}
+  .ol li{margin:7px 0;padding-left:2px}
+  p.txt{font-size:14px;color:var(--sub);margin:8px 0}
+  p.txt strong, .ol strong{color:var(--ink)}
+
+  /* 提示块 */
+  .tip{
+    background:var(--accent-soft);
+    border-left:5px solid var(--accent);
+    border-radius:10px;
+    padding:12px 18px;
+    font-size:14px;
+    color:#27437a;
+    margin:4px 0 22px;
+  }
+  .qnote{
+    display:inline-block;
+    font-size:13px;
+    color:#0f6b62;
+    background:var(--ok-soft);
+    border-radius:8px;
+    padding:6px 12px;
+    margin-top:2px;
+  }
+  .tip.strong{
+    background:var(--warn-soft);
+    border:1px solid var(--warn-line);
+    border-left:5px solid var(--warn);
+    color:#6b4a16;
+    font-size:15px;
+    padding:16px 20px;
+    margin:-12px 0 24px;
+  }
+  .tip.strong strong{color:#b45309}
+
+  /* 注意便签 */
+  .notes{
+    background:var(--warn-soft);
+    border:1px solid #f3e2c3;
+    border-left:5px solid var(--warn-line);
+    border-radius:12px;
+    padding:18px 22px;
+    margin-bottom:8px;
+  }
+  .notes h3{font-size:15px;color:var(--warn);margin-bottom:6px}
+  .notes ul{list-style:none}
+  .notes li{
+    font-size:14px;
+    color:#6b4a16;
+    padding:3px 0 3px 18px;
+    position:relative;
+  }
+  .notes li::before{
+    content:"";
+    position:absolute;
+    left:2px;
+    top:12px;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--warn-line);
+  }
+
+  /* 故障速查 */
+  .faq-list{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    margin-bottom:8px;
+  }
+  .faq-row{
+    display:flex;
+    gap:16px;
+    padding:12px 20px;
+    font-size:14px;
+    border-top:1px solid var(--line);
+  }
+  .faq-row:first-child{border-top:none}
+  .faq-q{flex:0 0 42%;color:var(--sub)}
+  .faq-a{flex:1;color:var(--ink)}
+
+  /* 自查清单 */
+  .check{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:4px 20px;
+  }
+  .check div{
+    display:flex;
+    gap:10px;
+    padding:10px 0;
+    font-size:14px;
+    border-top:1px solid var(--line);
+  }
+  .check div:first-child{border-top:none}
+  .check .box{color:var(--accent);font-size:16px;line-height:1.45}
+
+  footer{
+    margin-top:36px;
+    font-size:12.5px;
+    color:#8a93a6;
+    text-align:center;
+    line-height:1.8;
+  }
+
+  @media (max-width:560px){
+    .step{flex-direction:column;gap:10px}
+    .num{flex:0 0 30px;width:30px;height:30px;font-size:14px}
+    h1{font-size:24px}
+    .faq-row{flex-direction:column;gap:4px}
+    .faq-q{flex:none}
+    td:first-child{white-space:normal}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<header class="hero">
-  <h1>学生本地禅道启动与使用说明</h1>
-  <p class="lead">拉取课程代码后，双击一个 bat 获取本机访问地址，用学号登录，提交缺陷并导出缺陷报告。</p>
-</header>
+  <header class="hero">
+    <span class="tag">4 步启动 · 含登录 / 插件提交 / 导出报告</span>
+    <h1>学生本地禅道安装启动说明</h1>
+    <p class="lead">把课程仓库拉下来，双击一个脚本获取本机访问地址，用学号登录，提交缺陷并导出缺陷报告。</p>
+  </header>
 
-<h2>一、<span class="step">1</span>启动本地禅道</h2>
-<ol>
-  <li>把课程仓库拉取到本地（路径用纯英文，不要放中文或带空格的目录）。</li>
-  <li>进入 <code>cqietesting-course\CHANDAO</code> 目录，双击 <strong><code>生成禅道访问地址.bat</code></strong>。</li>
-  <li>脚本会自动启动本机的 Apache 和 MySQL（已启动则跳过），并显示一行地址，例如：</li>
-</ol>
-<pre><code>禅道访问地址：http://192.168.0.101/zentao/</code></pre>
-<p>这个地址里的 IP 就是你<strong>自己电脑的 IP</strong>，同时已写入 <code>zentao-url.txt</code> 并复制到剪贴板。</p>
+  <!-- 一、快速启动 -->
+  <h2 class="sec"><i>1</i>快速启动（4 步）</h2>
 
-<div class="danger">
-  <strong>注意：</strong>
-  <ul>
-    <li>不要修改或重命名 <code>CHANDAO\xampp</code> 文件夹；不要移动目录结构。</li>
-    <li>不要把整个 CHANDAO 目录在运行时复制给别人。</li>
-    <li>80 / 3306 端口被其他程序占用时 Apache 或 MySQL 会启动失败，先关掉占用程序再双击 bat。</li>
-  </ul>
-</div>
+  <section class="steps">
 
-<h2>二、<span class="step">2</span>登录禅道</h2>
-<p>用浏览器打开 bat 显示的地址（或直接打开 <code>http://localhost/zentao/</code>），使用自己的账号登录：</p>
-<table>
-  <tr><th style="width:34%">身份</th><th style="width:30%">账号</th><th>密码</th></tr>
-  <tr><td>学生</td><td>你的学号（如 <code>249970420</code>）</td><td><code>Zentao2026</code></td></tr>
-  <tr><td>管理员</td><td><code>admin</code></td><td><code>Zentao2026</code></td></tr>
-</table>
-<div class="note">
-  每个同学电脑上运行的是一份独立的本地禅道，数据只保存在自己电脑上，互不影响。请<strong>用自己的学号账号登录</strong>，这样提交的缺陷创建者才是你本人。
-</div>
+    <article class="step">
+      <div class="num">1</div>
+      <div class="step-body">
+        <h2>拉取最新代码</h2>
+        <p>在课程仓库根目录执行命令，把 <code>CHANDAO</code> 更新到最新。</p>
+        <span class="cmd">git pull</span>
+        <span class="hint">看到 <code>CHANDAO/config-templates</code> 文件夹就说明更新成功了</span>
+      </div>
+    </article>
 
-<h2>三、<span class="step">3</span>在 PyCharm 插件里提交缺陷</h2>
-<table>
-  <tr><th style="width:26%">字段</th><th style="width:34%">填写内容</th><th>说明</th></tr>
-  <tr><td>禅道地址</td><td><code>http://本机IP/zentao</code></td><td>用 bat 显示的地址，结尾不要带 <code>/api.php</code></td></tr>
-  <tr><td>登录账号</td><td>你的学号</td><td>本地禅道账号</td></tr>
-  <tr><td>登录密码</td><td><code>Zentao2026</code></td><td>—</td></tr>
-  <tr><td>产品ID</td><td><code>1</code></td><td>造口患者术后回访应用系统</td></tr>
-  <tr><td>模块ID</td><td>留空</td><td>使用产品默认模块</td></tr>
-</table>
-<ol>
-  <li>打开 PyCharm 右侧 <strong>TestCaseRunner</strong>，点顶部 <strong>「禅道配置」</strong>，填好后点 <strong>「测试连接」</strong>，提示获取 token 成功即可。</li>
-  <li>在工具栏填好自己的<strong>学号</strong>和<strong>执行人姓名</strong>，再标记用例执行结果。</li>
-  <li>选中「未通过」的用例，点 <strong>「提交禅道缺陷」</strong>，确认后提交，缺陷编号会写回用例。</li>
-</ol>
+    <article class="step focus">
+      <div class="num">2</div>
+      <div class="step-body">
+        <h2>重启电脑</h2>
+        <p>只要之前运行过旧版脚本，就必须重启一次。否则上次遗留的 Apache / MySQL 会继续占着端口，新脚本看到端口已被占用，就不会再启动它，项目也就无法正常打开。</p>
+      </div>
+    </article>
 
-<h2>四、<span class="step">4</span>导出自己的缺陷报告</h2>
-<ol>
-  <li>浏览器登录本地禅道，进入 <strong>「测试」→「缺陷」</strong>（或项目 → 测试 → 缺陷）。</li>
-  <li>确认列表里是本次提交的缺陷（可按「创建者 = 自己」筛选）。</li>
-  <li>点缺陷列表右上角 <strong>「导出」</strong>，选择老师要求的格式（HTML / Excel / CSV）。</li>
-  <li>导出文件重命名为 <strong><code>学号-姓名-缺陷报告</code></strong>（扩展名保持导出格式），按课程要求提交。</li>
-</ol>
-<div class="ok">学生账号已开通缺陷导出权限，可直接导出自己提交的缺陷表格。</div>
+    <article class="step">
+      <div class="num">3</div>
+      <div class="step-body">
+        <h2>双击 生成禅道访问地址.bat</h2>
+        <p>进入 <code>cqietesting-course\CHANDAO</code> 目录，双击这个脚本。</p>
+        <p>脚本会按当前目录自动生成 Apache / PHP / MySQL 的配置文件，首次运行会自动解压本地数据库（约 10～60 秒），然后启动 Apache 和 MySQL（已启动则跳过）；之后每次启动只要几秒。</p>
+      </div>
+    </article>
 
-<h2>五、常见问题</h2>
-<table>
-  <tr><th style="width:34%">现象</th><th>原因与处理</th></tr>
-  <tr><td>bat 提示 80 或 3306 端口未监听</td><td>端口被占用或服务未启动；关掉占用程序后重新双击 bat</td></tr>
-  <tr><td>浏览器打不开 / 404</td><td>地址要带 <code>/zentao/</code>；等几秒后刷新</td></tr>
-  <tr><td>插件测试连接 401</td><td>账号或密码错；浏览器先确认能用学号 + <code>Zentao2026</code> 登录</td></tr>
-  <tr><td>插件测试连接 404</td><td>禅道地址或产品ID 错；地址结尾不要带 <code>/api.php</code>，产品ID 填 <code>1</code></td></tr>
-  <tr><td>导出按钮是灰的</td><td>确认用学号账号登录；确认在「缺陷」列表页而不是详情页</td></tr>
-  <tr><td>重启电脑后打不开</td><td>重新双击 <code>生成禅道访问地址.bat</code> 启动</td></tr>
-</table>
+    <article class="step">
+      <div class="num">4</div>
+      <div class="step-body">
+        <h2>打开地址并登录</h2>
+        <p>窗口里显示的那行 <code>禅道访问地址</code> 就是你要打开的网址，复制到浏览器即可。</p>
+        <p>这个地址里的 IP 就是你<strong>自己电脑的 IP</strong>，本机也可以用 <code>http://localhost/zentao/</code> 打开。</p>
+        <p>登录账号：<strong>你的学号</strong>　　密码：<code>Zentao2026</code></p>
+        <span class="qnote">地址同时写入 <code>CHANDAO\zentao-url.txt</code>（运行脚本后生成，见下方提示）</span>
+      </div>
+    </article>
 
-<h2>六、自查清单</h2>
-<table class="check">
-  <tr><th>✓</th><th>检查项</th></tr>
-  <tr><td>☐</td><td>双击 bat 成功显示本机访问地址</td></tr>
-  <tr><td>☐</td><td>能用自己学号 + <code>Zentao2026</code> 登录本地禅道</td></tr>
-  <tr><td>☐</td><td>插件「测试连接」成功，未通过用例已提交为禅道缺陷</td></tr>
-  <tr><td>☐</td><td>已导出缺陷报告，命名为 <code>学号-姓名-缺陷报告</code> 并提交</td></tr>
-</table>
+  </section>
 
-<footer>软件测试课程 · 本地禅道使用说明 · 如遇问题请在课程群反馈并附报错截图。</footer>
+  <div class="tip strong">
+    <strong>关于 zentao-url.txt：</strong>这个文件<strong>不在代码仓库里</strong>，拉取代码后找不到它是正常的。它是你双击 <code>生成禅道访问地址.bat</code> 之后，由脚本自动在 <code>CHANDAO</code> 目录里生成的，里面保存的就是你本机的访问地址。
+  </div>
+
+  <p class="term-label">完成后脚本窗口会显示这样一行 ↓</p>
+  <div class="term">
+    <div class="dim">[初始化] 首次运行，正在解压本地数据库，请稍候...</div>
+    <div class="dim">[启动] 正在等待 Apache 与 MySQL 就绪...</div>
+    <div>==============================================</div>
+    <div class="hl">  禅道访问地址：http://192.168.0.104/zentao/</div>
+    <div class="hl">  本机访问也可用：http://localhost/zentao/</div>
+    <div>==============================================</div>
+    <div class="ok">  ▶ 地址已复制到剪贴板，并写入 zentao-url.txt</div>
+  </div>
+
+  <!-- 二、登录禅道 -->
+  <h2 class="sec"><i>2</i>登录禅道</h2>
+
+  <div class="tbl">
+    <table>
+      <tr><th>身份</th><th>账号</th><th>密码</th></tr>
+      <tr><td>学生</td><td>你的学号（如 249970420）</td><td>Zentao2026</td></tr>
+      <tr><td>管理员</td><td>admin</td><td>Zentao2026</td></tr>
+    </table>
+  </div>
+  <div class="tip">每个同学电脑上运行的是一份独立的本地禅道，数据只保存在自己电脑上，互不影响。请用自己的学号账号登录，这样提交的缺陷创建者才是你本人。</div>
+
+  <!-- 三、PyCharm 插件 -->
+  <h2 class="sec"><i>3</i>在 PyCharm 插件里提交缺陷</h2>
+
+  <p class="txt">打开 PyCharm 右侧 <strong>TestCaseRunner</strong>，点顶部 <strong>「禅道配置」</strong>，按下表填写后点 <strong>「测试连接」</strong>，提示获取 token 成功即可。</p>
+
+  <div class="tbl">
+    <table>
+      <tr><th>字段</th><th>填写内容</th><th>说明</th></tr>
+      <tr><td>禅道地址</td><td>http://本机IP/zentao</td><td>用 bat 显示的地址，结尾不要带 /api.php</td></tr>
+      <tr><td>登录账号</td><td>你的学号</td><td>本地禅道账号</td></tr>
+      <tr><td>登录密码</td><td>Zentao2026</td><td>—</td></tr>
+      <tr><td>产品ID</td><td>1</td><td>造口患者术后回访应用系统</td></tr>
+      <tr><td>模块ID</td><td>留空</td><td>使用产品默认模块</td></tr>
+    </table>
+  </div>
+
+  <ol class="ol">
+    <li>在工具栏填好自己的学号和执行人姓名，再标记用例执行结果。</li>
+    <li>选中「未通过」的用例，点 <strong>「提交禅道缺陷」</strong>，确认后提交，缺陷编号会写回用例。</li>
+  </ol>
+
+  <!-- 四、导出缺陷报告 -->
+  <h2 class="sec"><i>4</i>导出自己的缺陷报告</h2>
+
+  <ol class="ol">
+    <li>浏览器登录本地禅道，进入 <strong>「测试」→「缺陷」</strong>（或 项目 → 测试 → 缺陷）。</li>
+    <li>确认列表里是本次提交的缺陷（可按「创建者 = 自己」筛选）。</li>
+    <li>点缺陷列表右上角 <strong>「导出」</strong>，选择老师要求的格式（HTML / Excel / CSV）。</li>
+    <li>导出文件重命名为 <code>学号-姓名-缺陷报告</code>（扩展名保持导出格式），按课程要求提交。</li>
+  </ol>
+  <span class="qnote">学生账号已开通缺陷导出权限，可直接导出自己提交的缺陷表格。</span>
+
+  <!-- 五、注意事项 -->
+  <h2 class="sec"><i>5</i>注意事项</h2>
+
+  <section class="notes">
+    <ul>
+      <li>仓库放在<strong>纯英文、不含空格</strong>的路径，例如 <code>D:\cqietesting-course</code>；路径带中文或空格 Apache 起不来。</li>
+      <li>不要修改或重命名 <code>CHANDAO\xampp</code> 与 <code>CHANDAO\config-templates</code> 文件夹，不要移动目录结构。</li>
+      <li>电脑的 <strong>80 和 3306 端口</strong>不能被其他程序占用（IIS、迅雷、其他 MySQL 等），被占用时脚本会提示并退出。</li>
+      <li>首次启动如弹出 Windows 防火墙提示，请点<strong>允许访问</strong>，手机或同网段其他电脑才能访问。</li>
+      <li>首次双击会解压数据库（<code>xampp\mysql\data</code>），等窗口提示启动完成再关闭；之后每次启动只需几秒。</li>
+      <li>不要把整个 CHANDAO 目录在运行时复制给别人。</li>
+    </ul>
+  </section>
+
+  <!-- 六、常见问题 -->
+  <h2 class="sec"><i>6</i>常见问题</h2>
+
+  <div class="faq-list">
+    <div class="faq-row">
+      <div class="faq-q">脚本说 80 / 3306 端口未监听</div>
+      <div class="faq-a">端口被占用或服务未启动；关掉占用程序后重新双击 bat；仍失败看 <code>xampp\apache\logs</code> 或 <code>xampp\mysql\mysql_error</code> 末尾报错</div>
+    </div>
+    <div class="faq-row">
+      <div class="faq-q">浏览器打不开 / 404</div>
+      <div class="faq-a">用窗口里显示的完整地址（带端口），地址要带 <code>/zentao/</code>，等几秒后刷新</div>
+    </div>
+    <div class="faq-row">
+      <div class="faq-q">提示缺少配置模板 / 运行文件不完整</div>
+      <div class="faq-a">仓库没拉全（缺少 <code>config-templates</code> 或 <code>xampp</code> 子目录），重新 <code>git pull</code> 完整拉取</div>
+    </div>
+    <div class="faq-row">
+      <div class="faq-q">提示数据库解压失败</div>
+      <div class="faq-a">确认磁盘剩余空间 ≥ 1GB、路径为纯英文、无空格；删除未解压完的 <code>xampp\mysql\data</code> 后重试</div>
+    </div>
+    <div class="faq-row">
+      <div class="faq-q">重启电脑后打不开</div>
+      <div class="faq-a">重新双击 <code>生成禅道访问地址.bat</code> 启动</div>
+    </div>
+    <div class="faq-row">
+      <div class="faq-q">启动窗口能不能关</div>
+      <div class="faq-a">不要关，关了之后再重新双击脚本即可</div>
+    </div>
+    <div class="faq-row">
+      <div class="faq-q">插件「测试连接」401</div>
+      <div class="faq-a">账号或密码错；先用浏览器确认学号 + Zentao2026 能登录</div>
+    </div>
+    <div class="faq-row">
+      <div class="faq-q">插件「测试连接」404</div>
+      <div class="faq-a">禅道地址或产品ID 错；地址结尾不要带 <code>/api.php</code>，产品ID 填 <code>1</code></div>
+    </div>
+    <div class="faq-row">
+      <div class="faq-q">导出按钮是灰的</div>
+      <div class="faq-a">确认用学号账号登录；确认在「缺陷」列表页而不是详情页</div>
+    </div>
+  </div>
+
+  <!-- 七、自查清单 -->
+  <h2 class="sec"><i>7</i>自查清单</h2>
+
+  <div class="check">
+    <div><span class="box">☐</span><span>双击 bat 成功显示本机访问地址</span></div>
+    <div><span class="box">☐</span><span>能用自己学号 + Zentao2026 登录本地禅道</span></div>
+    <div><span class="box">☐</span><span>插件「测试连接」成功，未通过用例已提交为禅道缺陷</span></div>
+    <div><span class="box">☐</span><span>已导出缺陷报告，命名为 学号-姓名-缺陷报告 并提交</span></div>
+  </div>
+
+  <footer>软件测试课程 · 本地禅道使用说明 · 如遇问题请在课程群反馈并附报错截图</footer>
 
 </div>
 </body>

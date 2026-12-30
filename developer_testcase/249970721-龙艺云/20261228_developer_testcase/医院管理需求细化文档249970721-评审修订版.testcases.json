@@ -1,0 +1,676 @@
+{
+  "meta": {
+    "project": "患者术后随访管理系统（造口患者术后回访应用系统）",
+    "module": "医院管理",
+    "source": "医院管理需求细化文档249970721-评审修订版.md",
+    "generatedAt": "2026-12-29",
+    "generator": "testcase-generation",
+    "count": 22,
+    "testset": "20261228",
+    "executionMethod": "接口层实测（网页后端同一套接口）"
+  },
+  "cases": [
+    {
+      "id": "TC-HOSP-001",
+      "title": "医院列表基线查询正常",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/list，入参 {\"currentPage\": 1, \"pageSize\": 20}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功，返回基线医院（total≥2）"
+      ],
+      "trace": "F-HOSP-01",
+      "status": "通过",
+      "actual": "POST /medicalAuthorizedHospital/list {\"currentPage\": 1, \"pageSize\": 20} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=2，返回2条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:00",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "8f188a0b4081db31032139d0a30b8f96"
+    },
+    {
+      "id": "TC-HOSP-002",
+      "title": "按医院名称筛选返回目标医院",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/list，入参 {\"currentPage\": 1, \"pageSize\": 20, \"name\": \"重庆医科大学附属第一医院\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "筛选结果包含 id=1 的医院"
+      ],
+      "trace": "F-HOSP-01",
+      "status": "通过",
+      "actual": "POST /medicalAuthorizedHospital/list {\"currentPage\": 1, \"pageSize\": 20, \"name\": \"重庆医科大学附属第一医院\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:02",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "29cc9a0c92fbd31cf5dc5d2c58ddeff8"
+    },
+    {
+      "id": "TC-HOSP-003",
+      "title": "按不存在医院名称筛选返回 0 条",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/list，入参 {\"currentPage\": 1, \"pageSize\": 20, \"name\": \"ZZTEST29不存在医院\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且列表为空"
+      ],
+      "trace": "F-HOSP-01",
+      "status": "通过",
+      "actual": "POST /medicalAuthorizedHospital/list {\"currentPage\": 1, \"pageSize\": 20, \"name\": \"ZZTEST29不存在医院\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:05",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "6d3b8720cae823d9a42ee3d4774e2025"
+    },
+    {
+      "id": "TC-HOSP-004",
+      "title": "查看医院详情成功",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 GET /medicalAuthorizedHospital/detail/1，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "返回医院名称、编码等详情字段"
+      ],
+      "trace": "F-HOSP-04",
+      "status": "通过",
+      "actual": "GET /medicalAuthorizedHospital/detail/1  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:07",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "44153493f1856ec730c166ea68565031"
+    },
+    {
+      "id": "TC-HOSP-005",
+      "title": "不存在医院详情明确提示医院不存在",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 GET /medicalAuthorizedHospital/detail/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示医院不存在"
+      ],
+      "trace": "F-HOSP-04",
+      "status": "未通过",
+      "actual": "GET /medicalAuthorizedHospital/detail/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:09",
+      "bugId": "14",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "502ddc10c0b2870e993bde9c478fb847"
+    },
+    {
+      "id": "TC-HOSP-006",
+      "title": "新增合法医院成功",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/save，入参 {\"name\": \"ZZTEST29医院A\", \"code\": \"ZZTEST29-001\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-1234567…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功且列表中可查到新增医院"
+      ],
+      "trace": "F-HOSP-02/AC-HOSP-01",
+      "status": "通过",
+      "actual": "POST /medicalAuthorizedHospital/save {\"name\": \"ZZTEST29医院A\", \"code\": \"ZZTEST29-001\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-12345678\", \"authorizedPerson\": \"admin\", \"authorizedBeginT… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0；新增医院 id=18",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:13",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "c7e71bc627fa8eeed6e4b47b41f2cef4"
+    },
+    {
+      "id": "TC-HOSP-007",
+      "title": "新增医院后按名称可查询",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/list，入参 {\"currentPage\": 1, \"pageSize\": 20, \"name\": \"ZZTEST29医院A\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询结果包含新增医院"
+      ],
+      "trace": "F-HOSP-01",
+      "status": "通过",
+      "actual": "POST /medicalAuthorizedHospital/list {\"currentPage\": 1, \"pageSize\": 20, \"name\": \"ZZTEST29医院A\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:15",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "b73b1a295d3d7c626583a3000be597a6"
+    },
+    {
+      "id": "TC-HOSP-008",
+      "title": "新增医院必填为空应逐字段提示",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/save，入参 {}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示医院名称/地址/授权等必填项"
+      ],
+      "trace": "AC-HOSP-03/R-HOSP-01",
+      "status": "未通过",
+      "actual": "POST /medicalAuthorizedHospital/save {} → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:17",
+      "bugId": "15",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "a269c67a638809a3c89a85773c0f1304"
+    },
+    {
+      "id": "TC-HOSP-009",
+      "title": "医院名称重复应阻止并提示已存在",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/save，入参 {\"name\": \"ZZTEST29医院A\", \"code\": \"ZZTEST29-002\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-1234567…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示医院名称已存在"
+      ],
+      "trace": "R-HOSP-02/AC-HOSP-02",
+      "status": "通过",
+      "actual": "POST /medicalAuthorizedHospital/save {\"name\": \"ZZTEST29医院A\", \"code\": \"ZZTEST29-002\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-12345678\", \"authorizedPerson\": \"admin\", \"authorizedBeginT… → HTTP 200, success=False, code=BUSINESS_ERROR, message=「医院名称重复」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:19",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "2ac25b61ece1fe8f16fa04fcc32d4b87"
+    },
+    {
+      "id": "TC-HOSP-010",
+      "title": "医院编码重复应阻止并提示已存在",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/save，入参 {\"name\": \"ZZTEST29医院B\", \"code\": \"ZZTEST29-001\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-1234567…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示医院编码已存在"
+      ],
+      "trace": "R-HOSP-03/AC-HOSP-02",
+      "status": "未通过",
+      "actual": "POST /medicalAuthorizedHospital/save {\"name\": \"ZZTEST29医院B\", \"code\": \"ZZTEST29-001\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-12345678\", \"authorizedPerson\": \"admin\", \"authorizedBeginT… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:21",
+      "bugId": "16",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "6c84838d5d9243cb270f7457e82feb14"
+    },
+    {
+      "id": "TC-HOSP-011",
+      "title": "授权结束日期早于开始日期应拒绝保存",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/save，入参 {\"name\": \"ZZTEST29医院C\", \"code\": \"ZZTEST29-003\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-1234567…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示日期区间错误"
+      ],
+      "trace": "R-HOSP-04/AC-HOSP-04",
+      "status": "未通过",
+      "actual": "POST /medicalAuthorizedHospital/save {\"name\": \"ZZTEST29医院C\", \"code\": \"ZZTEST29-003\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-12345678\", \"authorizedPerson\": \"admin\", \"authorizedBeginT… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:23",
+      "bugId": "17",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "d2c6c99121f347a571189ef5afac0fa7"
+    },
+    {
+      "id": "TC-HOSP-012",
+      "title": "预约链接非 http/https 应拒绝",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/save，入参 {\"name\": \"ZZTEST29医院D\", \"code\": \"ZZTEST29-004\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-1234567…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示链接格式错误"
+      ],
+      "trace": "R-HOSP-06",
+      "status": "未通过",
+      "actual": "POST /medicalAuthorizedHospital/save {\"name\": \"ZZTEST29医院D\", \"code\": \"ZZTEST29-004\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-12345678\", \"authorizedPerson\": \"admin\", \"authorizedBeginT… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:25",
+      "bugId": "18",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "71f16d8b75d0317e3122df8b00df2b4f"
+    },
+    {
+      "id": "TC-HOSP-013",
+      "title": "排序值为负数应拒绝",
+      "module": "医院管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/save，入参 {\"name\": \"ZZTEST29医院S\", \"code\": \"ZZTEST29-005\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-1234567…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示排序值非负"
+      ],
+      "trace": "R-HOSP-05",
+      "status": "未通过",
+      "actual": "POST /medicalAuthorizedHospital/save {\"name\": \"ZZTEST29医院S\", \"code\": \"ZZTEST29-005\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-12345678\", \"authorizedPerson\": \"admin\", \"authorizedBeginT… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:27",
+      "bugId": "19",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "b578cd3b89c0ed6789d2fe20ff6844f4"
+    },
+    {
+      "id": "TC-HOSP-014",
+      "title": "医院名称超过 100 字符应拒绝",
+      "module": "医院管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/save，入参 {\"name\": \"ZZTEST29长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示名称长度超限"
+      ],
+      "trace": "R-HOSP-07",
+      "status": "未通过",
+      "actual": "POST /medicalAuthorizedHospital/save {\"name\": \"ZZTEST29长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长\", \"code\": \"ZZTEST29-006\", \"add… → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:29",
+      "bugId": "20",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "8445e79a9020cdda9bd236bae7e211a1"
+    },
+    {
+      "id": "TC-HOSP-015",
+      "title": "上级医院不存在应拒绝保存",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/save，入参 {\"name\": \"ZZTEST29医院P\", \"code\": \"ZZTEST29-008\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-1234567…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示上级医院无效"
+      ],
+      "trace": "R-HOSP-09/AC-HOSP-06",
+      "status": "未通过",
+      "actual": "POST /medicalAuthorizedHospital/save {\"name\": \"ZZTEST29医院P\", \"code\": \"ZZTEST29-008\", \"address\": \"ZZTEST29地址\", \"phoneNumber\": \"023-12345678\", \"authorizedPerson\": \"admin\", \"authorizedBeginT… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:32",
+      "bugId": "21",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "88602e969251d6c4086a3d199a42da3b"
+    },
+    {
+      "id": "TC-HOSP-016",
+      "title": "修改医院地址保存成功并回显",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/save，入参 {\"name\": \"ZZTEST29医院A\", \"code\": \"ZZTEST29-001\", \"address\": \"ZZTEST29地址改\", \"phoneNumber\": \"023-123456…",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功且详情显示新地址"
+      ],
+      "trace": "F-HOSP-03",
+      "status": "通过",
+      "actual": "POST /medicalAuthorizedHospital/save {\"name\": \"ZZTEST29医院A\", \"code\": \"ZZTEST29-001\", \"address\": \"ZZTEST29地址改\", \"phoneNumber\": \"023-12345678\", \"authorizedPerson\": \"admin\", \"authorizedBegin… → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0；详情地址=ZZTEST29地址改",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:36",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "7c2e6186d75faf79968df6dab0bbdd1e"
+    },
+    {
+      "id": "TC-HOSP-017",
+      "title": "删除存在关联科室的医院应被禁止",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/remove/18，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示存在关联数据/仅允许停用"
+      ],
+      "trace": "R-HOSP-11/AC-HOSP-05",
+      "status": "未通过",
+      "actual": "POST /medicalAuthorizedHospital/remove/18  → HTTP 200, success=True, code=SUCCESS, message=「删除成功！」，total=0；关联科室id=32",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:42",
+      "bugId": "22",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "926bd919a53b45da9648b83815cc5f08"
+    },
+    {
+      "id": "TC-HOSP-018",
+      "title": "删除无关联数据的临时医院成功",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/remove/24，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "删除成功且按名称复查 0 条"
+      ],
+      "trace": "F-HOSP-05",
+      "status": "通过",
+      "actual": "POST /medicalAuthorizedHospital/remove/24  → HTTP 200, success=True, code=SUCCESS, message=「删除成功！」，total=0；新增id=24",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:50",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "ae8029e712eca810da6b0718def932d2"
+    },
+    {
+      "id": "TC-HOSP-019",
+      "title": "删除不存在医院返回失败提示",
+      "module": "医院管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/remove/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示医院不存在"
+      ],
+      "trace": "F-HOSP-05",
+      "status": "未通过",
+      "actual": "POST /medicalAuthorizedHospital/remove/999999  → HTTP 200, success=False, code=fail, message=「删除失败！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:52",
+      "bugId": "23",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "035a8f07c15c561d72aa3aa88601139d"
+    },
+    {
+      "id": "TC-HOSP-020",
+      "title": "未登录访问医院列表被拦截",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "不携带 Authorization 头"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/list，入参 {\"currentPage\": 1, \"pageSize\": 20}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且 token 为空/未登录提示"
+      ],
+      "trace": "F-HOSP-01",
+      "status": "通过",
+      "actual": "POST /medicalAuthorizedHospital/list {\"currentPage\": 1, \"pageSize\": 20} → HTTP 200, success=False, code=LOGIN_ERROR, message=「token为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:54",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "51b1b212c19eac8bd3b17316f0501328"
+    },
+    {
+      "id": "TC-HOSP-021",
+      "title": "非法令牌访问医院列表被拦截",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "携带非法 token"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/list，入参 {\"currentPage\": 1, \"pageSize\": 20}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示 token 失效"
+      ],
+      "trace": "F-HOSP-01",
+      "status": "通过",
+      "actual": "POST /medicalAuthorizedHospital/list {\"currentPage\": 1, \"pageSize\": 20} → HTTP 200, success=False, code=LOGIN_ERROR, message=「token失效，请重新登录」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:56",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "9ec1c08ec0475a52c46a131a5bad3173"
+    },
+    {
+      "id": "TC-HOSP-022",
+      "title": "医院列表 pageSize=-1 应拒绝",
+      "module": "医院管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalAuthorizedHospital/list，入参 {\"currentPage\": 1, \"pageSize\": -1}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示分页参数非法"
+      ],
+      "trace": "F-HOSP-01",
+      "status": "未通过",
+      "actual": "POST /medicalAuthorizedHospital/list {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=7，返回7条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:32:58",
+      "bugId": "24",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "cfc1520f5db22a9c7c3fd55661844115"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 22 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 22 个 / 标题 22 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值：P0/P1/P2"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值：功能/异常/权限/边界"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "执行前状态均为未执行；本文件已按 2026-12-29 实测回写为通过/未通过"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "覆盖功能点：F-HOSP-01, F-HOSP-02, F-HOSP-03, F-HOSP-04, F-HOSP-05"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "覆盖规则/验收：AC-HOSP-01, AC-HOSP-02, AC-HOSP-03, AC-HOSP-04, AC-HOSP-05, AC-HOSP-06, R-HOSP-01, R-HOSP-02, R-HOSP"
+    }
+  ]
+}

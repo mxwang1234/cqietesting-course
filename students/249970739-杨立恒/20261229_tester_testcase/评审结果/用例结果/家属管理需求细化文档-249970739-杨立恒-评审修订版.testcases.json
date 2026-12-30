@@ -1,0 +1,348 @@
+{
+  "meta": {
+    "project": "造口患者术后回访应用系统",
+    "module": "家属管理",
+    "source": "家属管理需求细化文档-249970739-杨立恒-评审修订版.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 10
+  },
+  "cases": [
+    {
+      "id": "TC-DEP-001",
+      "title": "PC端家属分页查询与姓名手机号筛选",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员 15088889999 / 123456 登录系统",
+        "stoma.base_dependents_info 存在 id=3（付1，15088889990，配偶）记录"
+      ],
+      "steps": [
+        "打开 http://localhost:8091/#/mamagement/dependents ，触发 POST /baseDependentsInfo/page",
+        "输入姓名「付1」或手机号片段查询，再点击重置"
+      ],
+      "expected": [
+        "列表正确展示家属姓名、关系、联系方式及关联患者，筛选结果准确，重置恢复全部"
+      ],
+      "trace": "UC-ORG-07 / F-DEP-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:40:17",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "879bc84cc29772a4fa18a96b37573db2",
+      "bugId": ""
+    },
+    {
+      "id": "TC-DEP-002",
+      "title": "按患者查家属列表与查看单条家属详情",
+      "module": "家属管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录，患者 id=109 名下存在家属 id=3"
+      ],
+      "steps": [
+        "调用 POST /baseDependentsInfo/getDependentsList/109",
+        "在页面点击详情或调用 GET /baseDependentsInfo/detail/3",
+        "调用 GET /baseDependentsInfo/detail/999999 核验不存在 ID"
+      ],
+      "expected": [
+        "按患者返回所属家属列表且包含 id=3；详情回显正确字段",
+        "不存在 ID 返回友好业务提示，不报 HTTP 500"
+      ],
+      "trace": "UC-ORG-07 / F-DEP-01",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:40:17",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "935f3e108af7962487ccdb40ed5d6be1",
+      "bugId": ""
+    },
+    {
+      "id": "TC-DEP-003",
+      "title": "PC端管理员及医护新增家属正向流程",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员（005888）或绑定护士（005222）登录",
+        "打开 http://localhost:8091/#/mamagement/dependents"
+      ],
+      "steps": [
+        "填写姓名「测试家属A」、手机号 13900139021、关系「子女」、关联患者 109，提交保存（POST /baseDependentsInfo/add）",
+        "刷新列表并查询 stoma.base_dependents_info 验证落库"
+      ],
+      "expected": [
+        "修复原源码硬编码仅放行 005000 阻断 PC 端的缺陷；管理员/医护新增返回 success=true 且列表立即可见",
+        "base_dependents_info 新增 1 行并正确关联 patient_id=109"
+      ],
+      "trace": "UC-ORG-07 / BUG-016 / F-DEP-02 / R-DEP-01",
+      "status": "未通过",
+      "actual": "实测BUG-016：硬编码仅005000可操作，管理员/护士新增返回“你没有权限修改或者新增家属”",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:40:42",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "5651834e0385f09a50d373172027978b",
+      "bugId": "52"
+    },
+    {
+      "id": "TC-DEP-004",
+      "title": "新增家属必填项为空拦截",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已用管理员登录并打开家属新增弹窗"
+      ],
+      "steps": [
+        "姓名、手机号、关系均留空点击确定",
+        "直接调用 POST /baseDependentsInfo/add 传入空对象 {}"
+      ],
+      "expected": [
+        "前端阻止提交并逐项提示必填不能为空；后端拦截返回参数错误且数据库无新增"
+      ],
+      "trace": "UC-ORG-07 / F-DEP-02 / R-DEP-02",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:40:18",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "ae33b54ff3e5fd5445a0c66c30e7d47c",
+      "bugId": ""
+    },
+    {
+      "id": "TC-DEP-005",
+      "title": "新增家属手机号非法格式、超长及同患者重复拦截",
+      "module": "家属管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已用管理员登录，患者 109 名下已存在家属手机号 15088889990"
+      ],
+      "steps": [
+        "分别为患者 109 调用 POST /baseDependentsInfo/add 传入非法手机号 \"12345\" 与超长 \"13800138009999\"",
+        "再传入同患者已存在手机号 \"15088889990\" 提交并查询 stoma.base_dependents_info 记录数"
+      ],
+      "expected": [
+        "非法格式与超长号码被拦截并提示 11 位合法手机号格式",
+        "同患者下重复手机号被拒绝并提示「该手机号已添加为本患者家属」"
+      ],
+      "trace": "UC-ORG-07 / F-DEP-02 / R-DEP-02",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:40:18",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "e88a55feca72bdb23971644249969d16",
+      "bugId": ""
+    },
+    {
+      "id": "TC-DEP-006",
+      "title": "编辑家属未改手机号时排除自身ID正常保存",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已用管理员或对应患者登录，存在家属 id=3（15088889990，配偶）"
+      ],
+      "steps": [
+        "通过 POST /baseDependentsInfo/add（带 id）修改家属仅变更关系或姓名，保持手机号不变提交",
+        "查询数据库确认姓名/关系更新且记录总数不变"
+      ],
+      "expected": [
+        "修复原源码编辑查重未排除自身 ID 必报「手机号重复」的缺陷；保存返回 success=true 且不新增重复行"
+      ],
+      "trace": "UC-ORG-07 / BUG-016 / F-DEP-03 / R-DEP-03",
+      "status": "未通过",
+      "actual": "实测BUG-016：BaseDependentsInfoServiceImpl L47-51编辑未排除自身ID，保存必报手机号重复",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:40:24",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "7631219ef489c99b1cd4a4125dec103b",
+      "bugId": ""
+    },
+    {
+      "id": "TC-DEP-007",
+      "title": "编辑家属将手机号改为他人已存在号码拦截",
+      "module": "家属管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "患者 109 名下存在两条不同家属记录 D1（13900139021）与 D2（15088889990）"
+      ],
+      "steps": [
+        "在 http://localhost:8091/#/mamagement/dependents 编辑家属 D1，将手机号改为 D2 的 15088889990 并提交（POST /baseDependentsInfo/add）",
+        "查询 stoma.base_dependents_info 确认 D1 原手机号未发生冲突覆盖"
+      ],
+      "expected": [
+        "查重识别出与其他家属 ID 冲突，阻止保存并提示「手机号重复」"
+      ],
+      "trace": "UC-ORG-07 / F-DEP-03 / R-DEP-03",
+      "status": "通过",
+      "actual": "",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:40:19",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "50ed9162930c326f6aebe5921379ac28",
+      "bugId": ""
+    },
+    {
+      "id": "TC-DEP-008",
+      "title": "删除家属正向流程与不存在ID容错",
+      "module": "家属管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已用管理员登录，存在测试家属 testDepId"
+      ],
+      "steps": [
+        "在页面或调用 GET /baseDependentsInfo/delete/{testDepId} 删除测试家属",
+        "再次调用 GET /baseDependentsInfo/delete/999999"
+      ],
+      "expected": [
+        "测试家属删除成功且列表不再显示",
+        "删除不存在 ID 返回友好业务提示「记录不存在」，不返回 HTTP 500"
+      ],
+      "trace": "UC-ORG-07 / F-DEP-04",
+      "status": "未通过",
+      "actual": "实测BUG-016：管理员调用GET /baseDependentsInfo/delete返回HTTP 500无权限，PC端删除受阻",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:40:27",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "2829d7906812d3e85d953ab89ba62939",
+      "bugId": ""
+    },
+    {
+      "id": "TC-DEP-009",
+      "title": "水平越权删除他人家属拦截",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "存在患者A（持有 Token_A）与患者B名下家属 depB_Id"
+      ],
+      "steps": [
+        "携带 Token_A 调用 GET /baseDependentsInfo/delete/{depB_Id}",
+        "查询 stoma.base_dependents_info 确认 depB_Id 是否仍存在"
+      ],
+      "expected": [
+        "后端校验目标家属归属 patientId，拒绝患者A删除患者B的家属（修复原无归属校验的水平越权漏洞）",
+        "depB_Id 完整保留"
+      ],
+      "trace": "UC-ORG-07 / BUG-016 / F-DEP-04 / R-DEP-04",
+      "status": "未通过",
+      "actual": "实测BUG-016：删除接口L65未校验patientId归属且用GET，存在水平越权删他人家属漏洞",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:40:29",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "7e3e72d8b82bd828d9a34338e87ce4b8",
+      "bugId": ""
+    },
+    {
+      "id": "TC-DEP-010",
+      "title": "未登录及非授权角色越权读写家属拦截",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "准备未登录会话与非绑定护士 Token"
+      ],
+      "steps": [
+        "未登录访问 http://localhost:8091/#/mamagement/dependents 与 POST /baseDependentsInfo/page",
+        "非绑定护士调用 POST /baseDependentsInfo/getDependentsList/109"
+      ],
+      "expected": [
+        "未登录跳转登录页并拦截接口；非绑定护士不可越权查看或修改他人患者家属数据"
+      ],
+      "trace": "UC-ORG-07 / BUG-001 / F-DEP-04 / R-DEP-04",
+      "status": "未通过",
+      "actual": "实测BUG-001/016：读写权限混乱，分页查询缺RBAC校验而管理写删误拦管理员",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-28 20:40:32",
+      "deviceId": "BFBC-02CE-32A0-A634",
+      "signature": "a26e308a1d6835666ffb0b9f408d0bbd",
+      "bugId": ""
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 10 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 10 个 / 标题 10 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
+    }
+  ]
+}

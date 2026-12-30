@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>科市管理需求细化文档.md 评审报告</title>
+<style>
+:root{
+  --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0;
+  --card:#f6f8fa; --green:#1a7f37; --amber:#9a6700; --red:#cf222e;
+  --blue:#0969da; --orange:#bc4c00; --gray:#6e7781;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  font-size:16px;line-height:1.75;}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 30px 80px;}
+header.top{border-bottom:3px solid var(--blue);padding-bottom:14px;margin-bottom:18px;}
+h1{font-size:28px;margin:0 0 6px;}
+.sub{color:var(--muted);font-size:15px;}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);
+  padding:10px 0;margin-bottom:20px;z-index:9;}
+nav a{display:inline-block;margin:0 12px 0 0;color:var(--blue);text-decoration:none;font-size:15px;}
+nav a:hover{text-decoration:underline;}
+section{margin:0 0 34px;scroll-margin-top:60px;}
+h2{font-size:22px;margin:0 0 14px;padding-left:10px;border-left:5px solid var(--blue);}
+h3{font-size:18px;margin:20px 0 8px;}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:15px;
+  table-layout:fixed;word-break:break-word;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--card);font-weight:600;}
+.badge{display:inline-block;padding:3px 12px;border-radius:14px;color:#fff;font-size:15px;font-weight:600;}
+.pass{background:var(--green)} .conditional{background:var(--amber)} .reject{background:var(--red)}
+.sev{display:inline-block;padding:1px 9px;border-radius:10px;color:#fff;font-size:14px;}
+.sev-阻断{background:var(--red)} .sev-严重{background:var(--orange)}
+.sev-一般{background:var(--blue)} .sev-建议{background:var(--gray)}
+code{background:#eef1f4;padding:1px 6px;border-radius:4px;font-size:14px;}
+blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:15px;}
+.kpi{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 6px;}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:10px 16px;min-width:130px;}
+.kpi b{display:block;font-size:24px;}
+.bar{background:#eaeef2;border-radius:6px;height:12px;overflow:hidden;}
+.bar span{display:block;height:100%;background:var(--blue);}
+.ok{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);
+  padding:10px 14px;border-radius:6px;margin:10px 0;font-size:15px;}
+.diff{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+  overflow:auto;font-size:13px;line-height:1.65;font-family:Consolas,"Courier New",monospace;}
+.diff-add{display:block;background:#e6ffec;color:#116329;}
+.diff-del{display:block;background:#ffebe9;color:#cf222e;}
+.diff-hunk{display:block;color:#0969da;font-weight:600;}
+.diff-ctx{display:block;color:#59636e;}
+details summary{cursor:pointer;font-weight:600;color:var(--blue);margin:10px 0;}
+@media print{nav{display:none} section{page-break-inside:avoid} body{font-size:14px}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>科市管理需求细化文档.md 需求评审报告</h1>
+<div class="sub">模块：组织管理 ｜ 评审日期：2026-12-28 ｜ 评审工具：requirement-review 规则引擎</div>
+</header>
+<nav>
+<a href="#summary">评审结论</a>
+<a href="#diff">前后对比</a>
+<a href="#scores">六维评分</a>
+<a href="#stats">问题分布</a>
+<a href="#findings">问题清单</a>
+<a href="#highlights">需求质量亮点</a>
+<a href="#revision">需求说明修订结果</a>
+<a href="#selfcheck">自校验结果</a>
+<a href="#basis">评审依据</a>
+</nav>
+<section id="summary"><h2>评审结论</h2>
+<p>结论：<span class="badge pass">通过</span> ｜ 总分：<b>100.0</b> / 100</p>
+<div class="kpi">
+<div><b>0</b>阻断</div>
+<div><b>0</b>严重</div>
+<div><b>0</b>一般</div>
+<div><b>0</b>建议</div>
+</div>
+<div class="note">科市管理需求细化文档.md 共 0 条问题（阻断 0、严重 0、一般 0、建议 0）。未发现阻断与严重问题，可用于测试设计。</div>
+</section>
+<section id="diff"><h2>与上次评审对比</h2>
+<p>已检测到上次评审报告，以下为本次评审与上次评审的前后对比。</p>
+<table><tr><th style="width:22%">指标</th><th>上次评审</th><th>本次评审</th><th>变化</th></tr>
+<tr><td>结论</td><td>退回修改</td><td>通过</td><td>已变化</td></tr>
+<tr><td>总分</td><td>65.9</td><td>100.0</td><td>+34.1</td></tr>
+<tr><td>问题总数</td><td>14</td><td>0</td><td>-14</td></tr>
+<tr><td>阻断</td><td>0</td><td>0</td><td>+0</td></tr>
+<tr><td>严重</td><td>10</td><td>0</td><td>-10</td></tr>
+<tr><td>一般</td><td>2</td><td>0</td><td>-2</td></tr>
+<tr><td>建议</td><td>2</td><td>0</td><td>-2</td></tr>
+</table>
+<h3>已解决问题（上次有、本次无，共 14 条）</h3>
+<table><tr><th style="width:24%">规则编号</th><th>上次问题与影响</th></tr>
+<tr><td>RQ-STRUCT-01</td><td>缺少模块范围与边界说明，无法判断哪些功能属于本模块</td></tr>
+<tr><td>RQ-STRUCT-04</td><td>缺少字段表，字段级校验、边界值与等价类无法设计</td></tr>
+<tr><td>RQ-STRUCT-05</td><td>没有独立的异常与边界章节，测试只能覆盖正向流程</td></tr>
+<tr><td>RQ-STRUCT-06</td><td>业务规则未编号，规则无法被用例与缺陷引用</td></tr>
+<tr><td>RQ-STRUCT-07</td><td>缺少角色权限与数据范围说明，越权类用例无从设计</td></tr>
+<tr><td>RQ-STRUCT-09</td><td>没有可观察的验收标准，需求是否完成无法判定</td></tr>
+<tr><td>RQ-STRUCT-12</td><td>未声明跨模块依赖，联动类用例必然遗漏</td></tr>
+<tr><td>RQ-SEC-01</td><td>安全措施不足，仅命中：敏感操作二次确认</td></tr>
+<tr><td>RQ-UNV-01</td><td>提到性能但没有任何数字指标，性能测试无法设计</td></tr>
+<tr><td>RQ-DATA-03</td><td>提到唯一性但未写唯一范围与判重口径</td></tr>
+<tr><td>RQ-FUNC-02</td><td>存在启用/停用状态但未定义状态流转与生效时点</td></tr>
+<tr><td>RQ-AMB-01</td><td>模糊词「完善」缺少量化判据，共 1 处，测试无法判断是否达标</td></tr>
+<tr><td>RQ-STRUCT-10</td><td>版本与变更信息不完整，缺少：版本、变更记录</td></tr>
+<tr><td>RQ-AMB-04</td><td>文档使用 UC/FR/Q 等代号但无术语表，外部读者无法准确理解</td></tr>
+</table>
+<h3>新增问题（上次无、本次有，共 0 条）</h3>
+<div class="note">没有新增问题。</div>
+<h3>仍存在的问题（两次评审都有，共 0 条）</h3>
+<div class="note">上次的问题已全部解决。</div>
+<h3>需求文档 md 修改对比</h3>
+<details><summary>查看需求文档 md 逐行修改明细（新增 194 行，删除 47 行）</summary><pre class="diff"><span class="diff-ctx">--- 上次评审版本</span>
+<span class="diff-ctx">+++ 本次评审版本</span>
+<span class="diff-hunk">@@ -1,54 +1,201 @@</span>
+<span class="diff-del">-# UC-ORG-02 - 科室管理</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 基本信息</span>
+<span class="diff-add">+# 科室管理需求细化文档</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> | 项目 | 内容 |</span>
+<span class="diff-ctx"> |---|---|</span>
+<span class="diff-del">-| 用例编号 | UC-ORG-02 |</span>
+<span class="diff-del">-| 用例名称 | 科室管理 |</span>
+<span class="diff-add">+| 需求编号 | UC-ORG-02 |</span>
+<span class="diff-add">+| 需求名称 | 科室管理 |</span>
+<span class="diff-ctx"> | 所属模块 | 组织管理 |</span>
+<span class="diff-ctx"> | 优先级 | 高 |</span>
+<span class="diff-ctx"> | 编写人 | 249971134-吴子安 |</span>
+<span class="diff-ctx"> | 编写日期 | 2026-12-22 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 前置条件</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 科室负责人已登录系统，并具备科室管理权限。</span>
+<span class="diff-del">-- 当前登录人所属医院存在可操作科室；存在在职、岗位为护士长的本院用户用于选择负责人。</span>
+<span class="diff-del">-- 已准备无引用科室、有引用（医护/患者）科室及不存在科室的测试数据。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 测试步骤</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-1. 进入“组织管理-科室管理”页面，查看科室列表（所属医院、科室名称、编码、负责人、状态、操作）与分页、总数。</span>
+<span class="diff-del">-2. 按科室名称模糊查询、按状态筛选，点击查询；点击“重置”。</span>
+<span class="diff-del">-3. 点击“新增”，验证空名称/纯空格、超长名称、非法编码、重复名称/重复编码（含首尾空格、大小写差异）；填写合法信息（所属医院自动带出不可改、科室名称、编码、负责人、简介、状态）提交。</span>
+<span class="diff-del">-4. 编辑已有科室，回显原值，修改名称/编码/负责人/简介并保存；验证保留自身原名/原编码可保存。</span>
+<span class="diff-del">-5. 对科室执行停用并确认，再重新启用。</span>
+<span class="diff-del">-6. 对无引用科室执行删除；对有护士长/医护/患者引用的科室执行删除；删除不存在的科室。</span>
+<span class="diff-del">-7. 查看科室详情。</span>
+<span class="diff-del">-8. 使用其他医院账号跨院查询、新增、编辑、删除科室。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 预期结果</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-1. 列表六列展示完整，分页与总数正确，默认按创建时间倒序；无数据有空状态；仅展示当前登录人所属医院科室。</span>
+<span class="diff-del">-2. 名称模糊查询与状态筛选结果准确，查询后回到第 1 页；重置恢复全量列表。</span>
+<span class="diff-del">-3. 名称为空/纯空格/超长、编码非法、名称或编码重复均被拦截并提示到字段；合法保存成功，列表刷新并提示“操作成功”。</span>
+<span class="diff-del">-4. 编辑正确回显；修改后列表与详情同步；自身原名/原编码不被误判重复。</span>
+<span class="diff-del">-5. 停用需二次确认（文案含科室名称与影响说明），停用后下拉不可选、历史数据可查；重新启用恢复可选；启停记日志。</span>
+<span class="diff-del">-6. 无引用科室删除成功；有引用被拦截并只提示一条业务原因“科室下存在医护人员（或患者），不能删除，请改为停用”；删除不存在科室提示“该科室不存在或已被删除”。</span>
+<span class="diff-del">-7. 详情只读展示所属医院、名称、编码、负责人、简介、状态、创建时间/更新人。</span>
+<span class="diff-del">-8. 跨院查询/新增/编辑/删除均被拒绝并记录日志，前端不展示他院数据。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 实际结果</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 未执行</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 备注</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 异常分支：E1 科室编码重复，系统提示错误；必填缺失、名称为空/纯空格、编码非法、超长输入阻止保存；删除有引用科室拦截并提示停用；不存在数据提示“该科室不存在或已被删除”。</span>
+<span class="diff-del">-- 业务规则：同院名称唯一、同院编码唯一（默认同院唯一，待确认是否全平台唯一）；名称/编码保存前 trim，编码转大写；所有入口按登录人 hospital_id 强制过滤，跨院一律拒绝并记日志；停用不删除数据，停用科室不可用于新增医护/患者；有引用不可删；错误提示唯一出口；唯一索引兜底并发；增改启停删记录操作人、时间、对象、变更前后值。</span>
+<span class="diff-del">-- 字段：所属医院（只读，登录人医院）、科室名称 varchar(30) 必填、科室编码 varchar(20) 必填（大写字母/数字/下划线）、负责人（选填，在职护士长 user_id）、简介 varchar(200) 选填、状态启用/停用默认启用。</span>
+<span class="diff-del">-- 现状差距：无编码字段且编辑不查重；空串可保存、未 trim、超长报 DB_ERROR；列表不按医院过滤可跨院；负责人无界面入口；无启停；删除保护提示不完善；无简介。</span>
+<span class="diff-del">-- 待澄清：编码是否本期交付、手工/自动及长度；负责人是否必填及护士长认定方式；唯一范围同院或全平台；下线方式以停用为主还是物理删除；菜单开放角色与是否强制按院过滤；初始化测试数据（如 ewqdwd2321312）是否清理重出。</span>
+<span class="diff-del">-- 关联需求：UC-ORG-02 科室管理（《患者术后随访管理系统需求规格说明书》4.2.2）；《科室管理-产品需求》；测试需求 TS_ORG_005～TS_ORG_008。</span>
+<span class="diff-del">-- 说明：按 `templates/20261222/科市管理需求细化文档.md` 模板填写。</span>
+<span class="diff-add">+| 当前版本 | V1.1 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 版本与变更记录</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 版本 | 日期 | 编写人 | 变更记录 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| V1.0 | 2026-12-22 | 249971134-吴子安 | 初稿 |</span>
+<span class="diff-add">+| V1.1 | 2026-12-28 | 249971134-吴子安 | 按评审报告整改：补齐模块范围、术语、功能点、字段表、业务规则编号、异常与边界、权限矩阵、非功能需求、依赖说明、验收标准与待确认清单 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 一、模块概述与范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.1 业务定位</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+维护医院下属科室基础数据，为医护档案、患者档案与随访业务提供科室归属与下拉选项，按登录人所属医院实施数据隔离。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.2 本模块负责</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 本科室列表展示、按名称查询、按状态筛选与重置。</span>
+<span class="diff-add">+- 科室新增、编辑与详情查看。</span>
+<span class="diff-add">+- 科室停用与启用、逻辑删除。</span>
+<span class="diff-add">+- 科室数据按所属医院隔离与操作留痕。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.3 本模块不负责</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 医院基础数据的维护（由医院管理模块负责）。</span>
+<span class="diff-add">+- 护士长账号与岗位信息维护（由用户管理模块与医护模块负责）。</span>
+<span class="diff-add">+- 登录认证、角色权限配置与操作日志存储（由公共模块提供）。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.4 依据与引用</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 《患者术后随访管理系统需求规格说明书》4.2.2。</span>
+<span class="diff-add">+- 《科室管理-产品需求》。</span>
+<span class="diff-add">+- UC-ORG-02 科室管理。</span>
+<span class="diff-add">+- 测试需求 TS_ORG_005～TS_ORG_008。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.5 已知现状偏差（待修复）</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 现状无科室编码字段，编辑时未校验名称与编码重复。</span>
+<span class="diff-add">+- 空字符串可保存，保存前未去除首尾空格。</span>
+<span class="diff-add">+- 科室名称超长时报数据库错误，未做前置长度校验。</span>
+<span class="diff-add">+- 列表未按医院过滤，存在跨院数据展示风险。</span>
+<span class="diff-add">+- 负责人字段无界面入口。</span>
+<span class="diff-add">+- 无停用与启用功能。</span>
+<span class="diff-add">+- 删除保护提示不完整。</span>
+<span class="diff-add">+- 无简介字段。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 二、术语与缩写</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 缩写/术语 | 含义 |</span>
+<span class="diff-add">+|---|---|</span>
+<span class="diff-add">+| UC | 用例（Use Case）编号，如 UC-ORG-02 表示组织管理模块的科室管理用例 |</span>
+<span class="diff-add">+| FR | 功能需求编号 |</span>
+<span class="diff-add">+| TS | 测试需求编号 |</span>
+<span class="diff-add">+| R-DEPT-xx | 本文档业务规则编号 |</span>
+<span class="diff-add">+| AC-DEPT-xx | 本文档验收标准编号 |</span>
+<span class="diff-add">+| E-xx | 异常场景编号 |</span>
+<span class="diff-add">+| Q-xx | 待确认事项编号 |</span>
+<span class="diff-add">+| 同院唯一 | 同一所属医院内不允许重复，不同医院之间允许同名或同编码 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 三、功能点清单</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 功能编号 | 功能名称 | 功能描述 | 参与者 | 优先级 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| FR-DEPT-01 | 科室列表查询 | 展示所属医院、科室名称、编码、负责人、状态、操作，默认按创建时间倒序并分页，支持按名称模糊查询、按状态筛选与重置 | 科室负责人、系统管理员 | 高 | UC-ORG-02 |</span>
+<span class="diff-add">+| FR-DEPT-02 | 新增科室 | 所属医院自动带出，录入科室名称、编码、负责人、简介，校验必填、格式、同院唯一后保存，默认启用 | 科室负责人、系统管理员 | 高 | UC-ORG-02 |</span>
+<span class="diff-add">+| FR-DEPT-03 | 编辑科室 | 回显原值，修改可编辑字段，保留自身名称与编码不判重 | 科室负责人、系统管理员 | 高 | UC-ORG-02 |</span>
+<span class="diff-add">+| FR-DEPT-04 | 停用与启用 | 停用前二次确认，停用后下拉不可选、不可用于新增医护与患者，重新启用后恢复 | 科室负责人、系统管理员 | 中 | UC-ORG-02 |</span>
+<span class="diff-add">+| FR-DEPT-05 | 删除科室 | 无引用科室可逻辑删除，存在护士长、医护、患者引用时阻止删除并提示改为停用 | 科室负责人、系统管理员 | 中 | UC-ORG-02 |</span>
+<span class="diff-add">+| FR-DEPT-06 | 查看科室详情 | 只读展示所属医院、科室名称、科室编码、负责人、简介、状态、创建时间、更新人 | 科室负责人、系统管理员 | 中 | UC-ORG-02 |</span>
+<span class="diff-add">+| FR-DEPT-07 | 医院隔离与操作日志 | 按当前登录人所属医院强制过滤，跨院请求拒绝并记录日志，关键操作留痕 | 系统管理员 | 高 | UC-ORG-02 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 四、字段与校验</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 字段 | 必填 | 类型/长度 | 校验规则/格式 | 默认值 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 科室 ID | —（系统生成） | 整数 | 全局唯一，不可修改 | 系统生成 | 系统生成 |</span>
+<span class="diff-add">+| 所属医院 | 是（系统带出） | 引用医院 ID | 取当前登录人所属医院，只读不可修改；跨院数据不返回 | 当前登录人所属医院 | 系统带出 |</span>
+<span class="diff-add">+| 科室名称 | 是 | 文本，≤30 字符 | 非空，首尾去空格；同院唯一，判重忽略首尾空格与大小写；超长拦截 | 无 | 用户录入 |</span>
+<span class="diff-add">+| 科室编码 | 是 | 文本，≤20 字符 | 仅限大写字母、数字、下划线；保存前去除首尾空格并转大写；同院唯一 | 无 | 用户录入 |</span>
+<span class="diff-add">+| 负责人 | 否（是否必填待确认 Q-02） | 下拉单选 | 仅可选本院在职且岗位为护士长的用户，停用用户不可选 | 空 | 用户数据 |</span>
+<span class="diff-add">+| 简介 | 否 | 文本，≤200 字符 | 超过 200 字符时拦截保存 | 空 | 用户录入 |</span>
+<span class="diff-add">+| 状态 | 是（系统维护） | 枚举 | 仅限启用、停用两态，默认启用，流转见 5.1 | 启用 | 系统生成 |</span>
+<span class="diff-add">+| 创建时间 | —（系统生成） | 日期时间，YYYY-MM-DD HH:mm:ss | 保存时自动生成，列表默认按此倒序排列 | 保存时生成 | 系统生成 |</span>
+<span class="diff-add">+| 更新人 | —（系统生成） | 文本 | 记录最近修改操作人，不可手工修改 | 保存时生成 | 系统生成 |</span>
+<span class="diff-add">+| 更新时间 | —（系统生成） | 日期时间，YYYY-MM-DD HH:mm:ss | 记录最近修改时间，不可手工修改 | 保存时生成 | 系统生成 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 五、业务规则</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 规则编号 | 规则名称 | 规则内容 | 关联功能 | 关联异常 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| R-DEPT-01 | 科室名称唯一 | 科室名称在同一医院内同院唯一；判重前去除首尾空格，不区分大小写；编辑时保留自身原名不判重；唯一范围按 Q-03 口径确认，默认为同院唯一，不做全平台全局唯一 | FR-DEPT-02、FR-DEPT-03 | E-02 |</span>
+<span class="diff-add">+| R-DEPT-02 | 科室编码规则 | 科室编码手工录入（是否自动生成按 Q-01 确认）；保存前去除首尾空格并转大写；仅限大写字母、数字、下划线，长度 ≤20 字符；同院唯一；编辑时保留自身原编码不判重 | FR-DEPT-02、FR-DEPT-03 | E-02、E-03 |</span>
+<span class="diff-add">+| R-DEPT-03 | 必填与长度校验 | 科室名称、科室编码必填；纯空格视为空；科室名称 ≤30 字符；科室编码 ≤20 字符；简介 ≤200 字符；超长或非法字符一律拦截 | FR-DEPT-02、FR-DEPT-03 | E-01、E-03 |</span>
+<span class="diff-add">+| R-DEPT-04 | 医院隔离 | 所有入口按当前登录人所属医院强制过滤；跨院查询、新增、编辑、停用、启用、删除一律拒绝并记录日志 | FR-DEPT-01、FR-DEPT-02、FR-DEPT-03、FR-DEPT-07 | E-04 |</span>
+<span class="diff-add">+| R-DEPT-05 | 状态流转 | 状态仅有启用、停用两态，新增默认启用；停用须二次确认，确认文案包含科室名称与影响说明；停用即时生效：停用科室在下拉中不可选，不可用于新增医护与患者，历史数据可查；重新启用后恢复可选；停用不删除数据 | FR-DEPT-04 | E-06 |</span>
+<span class="diff-add">+| R-DEPT-06 | 删除规则 | 删除采用逻辑删除；无引用的科室可删除；存在护士长、医护、患者引用时禁止删除并提示「科室下存在医护人员（或患者），不能删除，请改为停用」；删除不存在的科室提示「该科室不存在或已被删除」；删除后名称与编码复用口径按 Q-04 确认 | FR-DEPT-05 | E-06、E-07、E-08 |</span>
+<span class="diff-add">+| R-DEPT-07 | 负责人规则 | 负责人从本院在职且岗位为护士长的用户中选择；停用用户不可选；是否必填与护士长认定方式按 Q-02 口径执行 | FR-DEPT-02、FR-DEPT-03 | E-05 |</span>
+<span class="diff-add">+| R-DEPT-08 | 列表与查询 | 仅展示当前登录人所属医院科室；默认按创建时间倒序；分页总数准确；无数据时展示空状态；支持按科室名称模糊查询、按状态筛选，重置后回到第 1 页 | FR-DEPT-01 | E-01、E-03 |</span>
+<span class="diff-add">+| R-DEPT-09 | 详情展示 | 详情只读展示所属医院、科室名称、科室编码、负责人、简介、状态、创建时间、更新人 | FR-DEPT-06 | E-08 |</span>
+<span class="diff-add">+| R-DEPT-10 | 操作日志 | 新增、编辑、停用、启用、删除记录操作人、操作时间、操作对象、变更前后值；日志保留 ≥180 天 | FR-DEPT-07 | — |</span>
+<span class="diff-add">+| R-DEPT-11 | 并发兜底 | 同院科室名称与科室编码建立唯一索引；并发保存冲突时返回重复提示，不产生重复数据 | FR-DEPT-02、FR-DEPT-03 | E-02 |</span>
+<span class="diff-add">+| R-DEPT-12 | 错误提示统一出口 | 所有业务错误由统一出口返回明确中文提示，不向前端暴露底层数据库错误 | FR-DEPT-02、FR-DEPT-03、FR-DEPT-05 | E-03、E-08 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 5.1 状态流转</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+状态仅有「启用」「停用」两态，新增默认启用。停用由有权限用户发起并二次确认，确认文案包含科室名称与影响说明；停用即时生效，停用科室在下拉中不可选，不可用于新增医护与患者，历史数据保留可查。重新启用后恢复可选。状态流转的每次变更写入操作日志。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 六、异常与边界</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 异常类别 | 触发条件 | 系统处理 | 提示文案 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| E-01 | 必填为空 | 科室名称、科室编码为空或仅含空格 | 阻止保存并高亮空字段 | 「科室名称不能为空」 |</span>
+<span class="diff-add">+| E-02 | 唯一冲突 | 同院科室名称或科室编码与已有记录重复，含大小写与首尾空格差异 | 阻止保存并提示冲突字段 | 「该科室名称或编码已存在」 |</span>
+<span class="diff-add">+| E-03 | 格式或超长非法 | 科室名称超过 30 字符、科室编码超过 20 字符或含非法字符、简介超过 200 字符 | 阻止保存并提示合法格式与长度 | 「科室编码仅限大写字母、数字、下划线」 |</span>
+<span class="diff-add">+| E-04 | 无权限 | 未登录、跨院访问或无权限账号执行新增、编辑、删除 | 拒绝操作并记录越权日志 | 「无操作权限」 |</span>
+<span class="diff-add">+| E-05 | 依赖不存在或已停用 | 所属医院不存在、已停用或已删除，负责人用户不存在、已停用或非在职护士长 | 禁止选择并阻止保存 | 「所属医院不存在或已停用」 |</span>
+<span class="diff-add">+| E-06 | 重复提交 | 连续点击保存、停用或删除按钮 | 按幂等键防重，返回首次处理结果 | 「请勿重复提交」 |</span>
+<span class="diff-add">+| E-07 | 删除受限 | 待删除科室存在护士长、医护或患者引用 | 拒绝删除并提示改为停用 | 「科室下存在医护人员（或患者），不能删除，请改为停用」 |</span>
+<span class="diff-add">+| E-08 | 记录不存在 | 编辑、详情、停用、删除传入不存在的科室 ID | 返回明确业务提示 | 「该科室不存在或已被删除」 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 七、角色权限与数据范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 操作 | 系统管理员 | 科室负责人 | 普通医护 | 未登录用户 | 数据范围 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 查看科室列表 | 允许 | 允许 | 仅查看本科室 | 拒绝 | 科室负责人为当前登录人所属医院；系统管理员为全部医院（待确认 Q-05） |</span>
+<span class="diff-add">+| 新增科室 | 允许 | 允许 | 拒绝 | 拒绝 | 所属医院由当前登录人带出，不允许跨院 |</span>
+<span class="diff-add">+| 编辑科室 | 允许 | 允许 | 拒绝 | 拒绝 | 仅限本科室所在医院数据 |</span>
+<span class="diff-add">+| 停用与启用 | 允许 | 允许 | 拒绝 | 拒绝 | 仅限本科室所在医院数据 |</span>
+<span class="diff-add">+| 删除科室 | 允许 | 允许 | 拒绝 | 拒绝 | 仅限本科室所在医院数据 |</span>
+<span class="diff-add">+| 查看科室详情 | 允许 | 允许 | 仅查看本科室 | 拒绝 | 本科室或本院数据范围 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 八、非功能需求</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.1 性能</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 科室列表查询：100 并发、10 万条科室数据量下，响应时间 ≤2 秒。</span>
+<span class="diff-add">+- 新增或编辑保存：100 并发下，响应时间 ≤1 秒。</span>
+<span class="diff-add">+- 科室下拉加载：100 并发、1000 条科室数据量下，响应时间 ≤1 秒。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.2 安全</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 未登录访问跳转登录页，登录会话超时时间为 30 分钟。</span>
+<span class="diff-add">+- 越权访问或跨院数据请求一律拒绝并记录审计日志。</span>
+<span class="diff-add">+- 停用、启用、删除三类敏感操作须二次确认。</span>
+<span class="diff-add">+- 全站使用 HTTPS 与 TLS 1.2 及以上版本加密传输。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.3 可靠性与可用性</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 系统可用性 ≥99.9%；数据每日备份 1 次，故障恢复时间 ≤30 分钟；唯一索引确保并发下名称与编码不重复。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.4 兼容性</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 支持 Chrome、Edge 浏览器最近 2 个大版本，页面最小分辨率 1366×768。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.5 可维护性与审计</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+- 操作日志保留 ≥180 天，可按操作人、操作时间、操作对象检索。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 九、依赖与关联模块</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 依赖对象 | 提供方 | 用途 | 依赖不可用时的处理 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| 登录账号与角色权限 | 公共权限模块 | 获取当前登录人与所属医院，校验角色权限 | 未登录跳转登录页；无权限拒绝并记日志 |</span>
+<span class="diff-add">+| 医院基础数据 | 医院管理模块（UC-ORG-01） | 所属医院自动带出，跨院校验，医院停用后不允许新增科室 | 医院不存在或已停用时禁止保存并提示 |</span>
+<span class="diff-add">+| 护士长用户数据 | 用户管理模块（UC-SYS-01）、医护管理模块 | 负责人下拉读取本院在职护士长 | 无可用护士长时负责人留空并提示，负责人必填时阻止保存 |</span>
+<span class="diff-add">+| 医护与患者数据 | 医护管理模块、患者管理模块 | 删除前判断科室是否被引用，停用科室禁止新增医护与患者 | 引用查询不可用时按存在引用处理，拒绝删除 |</span>
+<span class="diff-add">+| 操作日志服务 | 公共日志模块 | 记录新增、编辑、停用、启用、删除日志 | 日志写入失败时记录告警并提示 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十、验收标准</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 验收标准（给定—当—则） | 关联功能与规则 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| AC-DEPT-01 | 给定合法的科室名称、编码、负责人与简介，当提交新增，则保存成功并在列表显示，状态默认为启用 | FR-DEPT-02；R-DEPT-05 |</span>
+<span class="diff-add">+| AC-DEPT-02 | 给定同院科室名称重复或科室名称仅含空格，当提交，则阻止保存并提示；给定编辑时保留自身原名称与原编码，当提交，则保存成功不判重 | FR-DEPT-02、FR-DEPT-03；R-DEPT-01、R-DEPT-02 |</span>
+<span class="diff-add">+| AC-DEPT-03 | 给定科室编码含小写字母与首尾空格，当保存，则自动去除空格并转为大写；给定编码含非法字符或名称超过 30 字符，当保存，则拦截并提示 | FR-DEPT-02、FR-DEPT-03；R-DEPT-02、R-DEPT-03 |</span>
+<span class="diff-add">+| AC-DEPT-04 | 给定存在多家医院科室数据，当本科室用户打开列表，则仅显示本院科室且按创建时间倒序；按名称查询与按状态筛选结果正确，重置回第 1 页 | FR-DEPT-01、FR-DEPT-07；R-DEPT-04、R-DEPT-08 |</span>
+<span class="diff-add">+| AC-DEPT-05 | 给定启用科室，当执行停用并确认，则该科室在下拉不可选，不可用于新增医护与患者，历史数据可查；当重新启用，则恢复可选 | FR-DEPT-04；R-DEPT-05 |</span>
+<span class="diff-add">+| AC-DEPT-06 | 给定无引用科室，当执行删除，则逻辑删除成功；给定存在医护或患者引用的科室，当执行删除，则阻止删除并提示指定文案 | FR-DEPT-05；R-DEPT-06 |</span>
+<span class="diff-add">+| AC-DEPT-07 | 给定跨院查询、新增、编辑或删除请求，当发起，则拒绝并记录越权日志；给定新增成功，则日志可查操作人、时间、对象、变更前后值 | FR-DEPT-07；R-DEPT-04、R-DEPT-10 |</span>
+<span class="diff-add">+| AC-DEPT-08 | 给定已存在科室，当打开详情，则只读展示所属医院、科室名称、编码、负责人、简介、状态、创建时间、更新人 | FR-DEPT-06；R-DEPT-09 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十一、待确认事项</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 待确认事项 | 建议口径 | 确认方 | 是否阻断用例设计 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| Q-01 | 科室编码是否本期交付及手工或自动生成、长度 | 本期交付，手工录入，≤20 字符，大写字母、数字、下划线 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-02 | 负责人是否必填及护士长认定方式 | 选填；负责人仅限本院在职且岗位为护士长的用户 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-03 | 唯一范围采用同院唯一还是全平台唯一 | 采用同院唯一，不做全平台全局唯一校验 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-04 | 下线方式以停用为主还是保留物理删除 | 以停用为主；无引用科室可逻辑删除，删除后名称与编码不复用 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-05 | 菜单开放角色与是否强制按院过滤 | 向系统管理员与科室负责人开放；所有入口按所属医院强制过滤 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-06 | 初始化测试数据（如 ewqdwd2321312）是否清理重出 | 清理现有异常测试数据，按新规则重新初始化 | 产品、测试 | 否 |</span></pre></details>
+</section>
+<section id="scores"><h2>六维评分</h2><table>
+<tr><th>维度</th><th>权重</th><th>得分</th><th>进度</th><th>主要扣分依据</th></tr>
+<tr><td>结构与完整性</td><td>25%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>无歧义与一致性</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可验证与可测试</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>数据与约束</td><td>15%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>非功能与安全</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可追溯与变更受控</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+</table>
+<div class="note">评分只反映可机械判定的问题；人工复核补充的语义问题计入结论与问题清单，不修改脚本分数。</div>
+</section>
+<section id="stats"><h2>问题分布</h2>
+<h3>按级别</h3><table><tr><th>级别</th><th>数量</th><th>占比</th></tr>
+<tr><td><span class="sev sev-阻断">阻断</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-严重">严重</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-一般">一般</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-建议">建议</span></td><td>0</td><td>0%</td></tr>
+</table>
+<h3>按类别</h3><table><tr><th>维度</th><th>数量</th></tr>
+<tr><td>结构与完整性</td><td>0</td></tr>
+<tr><td>无歧义与一致性</td><td>0</td></tr>
+<tr><td>可验证与可测试</td><td>0</td></tr>
+<tr><td>数据与约束</td><td>0</td></tr>
+<tr><td>非功能与安全</td><td>0</td></tr>
+<tr><td>可追溯与变更受控</td><td>0</td></tr>
+</table></section>
+<section id="findings"><h2>问题清单（共 0 条）</h2>
+<table><tr><th style="width:52px">编号</th><th style="width:132px">规则编号</th><th style="width:64px">级别</th><th style="width:58px">行号</th><th>原文证据</th><th>问题与影响</th><th>整改建议</th></tr>
+</table></section>
+<section id="highlights"><h2>需求质量亮点</h2><table>
+<tr><th>检查项</th><th>状态</th><th>说明</th></tr>
+<tr><td>模块范围与边界</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-01</td></tr>
+<tr><td>需求可追溯</td><td class="ok">已具备</td><td>对应规则 RQ-TRACE-01</td></tr>
+<tr><td>异常与边界覆盖</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-05、RQ-FUNC-01</td></tr>
+<tr><td>字段与校验</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-04、RQ-DATA-01、RQ-DATA-02</td></tr>
+<tr><td>非功能需求</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-08、RQ-NFR-01、RQ-UNV-01</td></tr>
+<tr><td>验收标准</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-09</td></tr>
+</table></section>
+<section id="revision"><h2>需求说明修订结果</h2>
+<p>修订版文档：<code>科市管理需求细化文档-评审修订版.md</code></p>
+<h3>已自动补充内容</h3><ul>
+<li>模块范围与边界、依赖说明</li>
+<li>功能点清单（F-RV-xx）与业务规则编号（R-RV-xx）</li>
+<li>字段与校验补充表、异常与边界补充表</li>
+<li>权限与数据范围矩阵、非功能需求补充表、验收标准补充表</li>
+<li>待确认事项清单与评审变更记录</li>
+</ul>
+<h3>需人工确认项</h3><ul>
+<li>产品确认唯一性判重范围与停用生效时点</li>
+<li>开发确认依赖不可用时的提示与降级行为</li>
+<li>测试确认待确认项中标注为阻断用例设计的条目</li>
+</ul>
+</section>
+<section id="selfcheck"><h2>自校验结果</h2><table>
+<tr><th style="width:80px">编号</th><th>检查项</th><th style="width:80px">结果</th><th>说明</th></tr>
+<tr><td>SC-01</td><td>问题要素完整</td><td class="ok">通过</td><td>全部问题含规则/级别/证据/影响/建议</td></tr>
+<tr><td>SC-02</td><td>级别合法</td><td class="ok">通过</td><td>级别取值均在 阻断/严重/一般/建议 内</td></tr>
+<tr><td>SC-03</td><td>统计一致</td><td class="ok">通过</td><td>统计 0 条、清单 0 行</td></tr>
+<tr><td>SC-04</td><td>章节完整</td><td class="ok">通过</td><td>9 个章节齐全</td></tr>
+<tr><td>SC-05</td><td>标签闭合</td><td class="ok">通过</td><td>section 9/9，table 8/8，details 1/1</td></tr>
+<tr><td>SC-06</td><td>无占位残留</td><td class="ok">通过</td><td>未发现未替换标记</td></tr>
+<tr><td>SC-07</td><td>报告文件有效</td><td class="ok">通过</td><td>报告 40667 字节</td></tr>
+<tr><td>SC-08</td><td>修订版已生成</td><td class="ok">通过</td><td>修订版 23172 字节 / 原文 16597 字节</td></tr>
+<tr><td>SC-09</td><td>修订记录存在</td><td class="ok">通过</td><td>含评审变更记录章节</td></tr>
+<tr><td>SC-10</td><td>阻断项清零</td><td class="ok">通过</td><td>修订版重扫阻断项 0 个</td></tr>
+<tr><td>SC-11</td><td>问题收敛</td><td class="ok">通过</td><td>重扫严重项 0 / 原文 0</td></tr>
+<tr><td>SC-12</td><td>待确认标注</td><td class="ok">通过</td><td>自动补充项均带 [待确认]</td></tr>
+</table>
+<p>自校验结论：<b>通过</b></p>
+</section>
+<section id="basis"><h2>评审依据</h2><ul>
+<li>ISO/IEC/IEEE 29148:2018 系统工程—生命周期过程—需求工程（需求质量特征）</li>
+<li>INCOSE Requirements Quality 42 Rules（写作规则：无歧义、可验证、单一条目）</li>
+<li>GB/T 9385-2008 计算机软件需求规格说明规范</li>
+<li>ISO/IEC 25010 系统与软件质量模型（性能、安全、可靠、兼容、可维护）</li>
+<li>ISO/IEC/IEEE 29119 软件测试文档规范（验收标准与用例映射）</li>
+<li>本技能 references/评审规则库.md 中的中文模糊词词典与六级门禁</li>
+</ul></section>
+</div></body></html>

@@ -1,0 +1,595 @@
+{
+  "meta": {
+    "project": "患者术后随访管理系统（造口患者术后回访应用系统）",
+    "module": "科室管理",
+    "source": "科室管理需求细化文档249970721-评审修订版.md",
+    "generatedAt": "2026-12-29",
+    "generator": "testcase-generation",
+    "count": 19,
+    "testset": "20261228",
+    "executionMethod": "接口层实测（网页后端同一套接口）"
+  },
+  "cases": [
+    {
+      "id": "TC-DEPT-001",
+      "title": "科室列表基线查询正常",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalDepartment/page，入参 {\"currentPage\": 1, \"pageSize\": 20}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功，返回基线科室（total≥2）"
+      ],
+      "trace": "F-DEPT-01",
+      "status": "通过",
+      "actual": "POST /medicalDepartment/page {\"currentPage\": 1, \"pageSize\": 20} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=4，返回4条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:00",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "606ce461b15bb07fccb8496d2603c728"
+    },
+    {
+      "id": "TC-DEPT-002",
+      "title": "按科室名称筛选返回目标科室",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalDepartment/page，入参 {\"currentPage\": 1, \"pageSize\": 20, \"name\": \"胃肠外科\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "筛选结果包含目标科室"
+      ],
+      "trace": "F-DEPT-01",
+      "status": "通过",
+      "actual": "POST /medicalDepartment/page {\"currentPage\": 1, \"pageSize\": 20, \"name\": \"胃肠外科\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=1，返回1条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:02",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "a91782d800e7f6af3c3b66d729034aa2"
+    },
+    {
+      "id": "TC-DEPT-003",
+      "title": "按不存在科室名称筛选返回 0 条",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalDepartment/page，入参 {\"currentPage\": 1, \"pageSize\": 20, \"name\": \"ZZTEST29不存在科室\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "查询成功且列表为空"
+      ],
+      "trace": "F-DEPT-01",
+      "status": "通过",
+      "actual": "POST /medicalDepartment/page {\"currentPage\": 1, \"pageSize\": 20, \"name\": \"ZZTEST29不存在科室\"} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:05",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "8ae22f9a02a0417694fcb9c99db5a738"
+    },
+    {
+      "id": "TC-DEPT-004",
+      "title": "查看科室详情成功",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 GET /medicalDepartment/detail/12，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "返回科室名称与所属医院"
+      ],
+      "trace": "F-DEPT-04",
+      "status": "通过",
+      "actual": "GET /medicalDepartment/detail/12  → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:07",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "9fee392e94fcb9d795254c4b2077925c"
+    },
+    {
+      "id": "TC-DEPT-005",
+      "title": "不存在科室详情明确提示科室不存在",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 GET /medicalDepartment/detail/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示科室不存在"
+      ],
+      "trace": "F-DEPT-04",
+      "status": "未通过",
+      "actual": "GET /medicalDepartment/detail/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:09",
+      "bugId": "25",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "d53a01cb0a5456d84452494a99dce83f"
+    },
+    {
+      "id": "TC-DEPT-006",
+      "title": "新增合法科室成功",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalDepartment/save，入参 {\"hospitalId\": 1, \"name\": \"ZZTEST29科室A\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功且按名称可查到新增科室"
+      ],
+      "trace": "F-DEPT-02/AC-DEPT-01",
+      "status": "通过",
+      "actual": "POST /medicalDepartment/save {\"hospitalId\": 1, \"name\": \"ZZTEST29科室A\"} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0；新增科室 id=33",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:13",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "3cd48ff8150fc0ff64e7c5e7b5923792"
+    },
+    {
+      "id": "TC-DEPT-007",
+      "title": "同院同名科室应阻止保存并提示重复",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalDepartment/save，入参 {\"hospitalId\": 1, \"name\": \"ZZTEST29科室A\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示科室名称已存在"
+      ],
+      "trace": "R-DEPT-02/AC-DEPT-02",
+      "status": "通过",
+      "actual": "POST /medicalDepartment/save {\"hospitalId\": 1, \"name\": \"ZZTEST29科室A\"} → HTTP 200, success=False, code=BUSINESS_ERROR, message=「该科室名称重复」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:15",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "ccae144f678be7292034d43db883de4e"
+    },
+    {
+      "id": "TC-DEPT-008",
+      "title": "不同医院下同名科室允许保存",
+      "module": "科室管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalDepartment/save，入参 {\"hospitalId\": 2, \"name\": \"ZZTEST29科室A\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功（唯一范围为同一医院内）"
+      ],
+      "trace": "R-DEPT-02/AC-DEPT-05",
+      "status": "通过",
+      "actual": "POST /medicalDepartment/save {\"hospitalId\": 2, \"name\": \"ZZTEST29科室A\"} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:17",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "f6add22122e9aabb6b8ed3e5d32d0087"
+    },
+    {
+      "id": "TC-DEPT-009",
+      "title": "科室名称为空应阻止并提示",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalDepartment/save，入参 {\"hospitalId\": 1}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示科室名称不能为空"
+      ],
+      "trace": "R-DEPT-01/AC-DEPT-03",
+      "status": "未通过",
+      "actual": "POST /medicalDepartment/save {\"hospitalId\": 1} → HTTP 200, success=False, code=DB_ERROR, message=「数据库错误」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:19",
+      "bugId": "26",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "78281035ac895eca7768b8b85addf6bd"
+    },
+    {
+      "id": "TC-DEPT-010",
+      "title": "科室名称纯空格应拒绝",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalDepartment/save，入参 {\"hospitalId\": 1, \"name\": \"   \"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示名称无效"
+      ],
+      "trace": "R-DEPT-04",
+      "status": "未通过",
+      "actual": "POST /medicalDepartment/save {\"hospitalId\": 1, \"name\": \"   \"} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:21",
+      "bugId": "27",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "d1ada26eb1db3f8e73c29065a8b771be"
+    },
+    {
+      "id": "TC-DEPT-011",
+      "title": "科室名称含脚本标签应拒绝",
+      "module": "科室管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalDepartment/save，入参 {\"hospitalId\": 1, \"name\": \"<script>alert(1)</script>\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并拦截不安全字符"
+      ],
+      "trace": "R-DEPT-04",
+      "status": "未通过",
+      "actual": "POST /medicalDepartment/save {\"hospitalId\": 1, \"name\": \"<script>alert(1)</script>\"} → HTTP 200, success=True, code=SUCCESS, message=「保存成功！」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:23",
+      "bugId": "28",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "8665cc0c8523109ac8bd8c8bed1b4e23"
+    },
+    {
+      "id": "TC-DEPT-012",
+      "title": "所属医院不存在应拒绝",
+      "module": "科室管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalDepartment/save，入参 {\"hospitalId\": 999999, \"name\": \"ZZTEST29科室X\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示医院无效"
+      ],
+      "trace": "R-DEPT-03",
+      "status": "通过",
+      "actual": "POST /medicalDepartment/save {\"hospitalId\": 999999, \"name\": \"ZZTEST29科室X\"} → HTTP 200, success=False, code=BUSINESS_ERROR, message=「当前用户所在医院已经被停用或不存在」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:25",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "2bf9c1a33ffd353e9a8d92b35fce9b30"
+    },
+    {
+      "id": "TC-DEPT-013",
+      "title": "修改科室名称成功并生效",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalDepartment/updateDepartment，入参 {\"id\": 33, \"hospitalId\": 1, \"name\": \"ZZTEST29科室A改\"}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "保存成功且按新名称可查到该科室"
+      ],
+      "trace": "F-DEPT-03/AC-DEPT-06",
+      "status": "通过",
+      "actual": "POST /medicalDepartment/updateDepartment {\"id\": 33, \"hospitalId\": 1, \"name\": \"ZZTEST29科室A改\"} → HTTP 200, success=True, code=SUCCESS, message=「修改成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:29",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "95458473ee01baed5a4c9f1f763f1529"
+    },
+    {
+      "id": "TC-DEPT-014",
+      "title": "修改科室缺少名称应拒绝",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalDepartment/updateDepartment，入参 {\"id\": 33, \"hospitalId\": 1}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示科室名称不能为空"
+      ],
+      "trace": "R-DEPT-01",
+      "status": "未通过",
+      "actual": "POST /medicalDepartment/updateDepartment {\"id\": 33, \"hospitalId\": 1} → HTTP 200, success=True, code=SUCCESS, message=「修改成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:32",
+      "bugId": "29",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "ef94100046fdbaf5c7beb67981bda17c"
+    },
+    {
+      "id": "TC-DEPT-015",
+      "title": "删除存在关联护士的科室应被禁止",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalDepartment/deleteDepartment/37，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且提示存在关联护士/禁止删除"
+      ],
+      "trace": "AC-DEPT-04/R-DEPT-08",
+      "status": "通过",
+      "actual": "POST /medicalDepartment/deleteDepartment/37  → HTTP 200, success=False, code=BUSINESS_ERROR, message=「该科室下存在护士，不能删除科室」；科室id=37 护士用户id=213",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:44",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "ab636b8132d63e37fbf9aaa347377491"
+    },
+    {
+      "id": "TC-DEPT-016",
+      "title": "删除无关联的临时科室成功",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalDepartment/deleteDepartment/33，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "删除成功且按新名称复查 0 条"
+      ],
+      "trace": "F-DEPT-05",
+      "status": "通过",
+      "actual": "POST /medicalDepartment/deleteDepartment/33  → HTTP 200, success=True, code=SUCCESS, message=「删除成功」，total=0",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:48",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "55eb55483374572408723a1111a64837"
+    },
+    {
+      "id": "TC-DEPT-017",
+      "title": "删除不存在科室返回失败提示",
+      "module": "科室管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalDepartment/deleteDepartment/999999，入参 空",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示科室不存在"
+      ],
+      "trace": "F-DEPT-05",
+      "status": "未通过",
+      "actual": "POST /medicalDepartment/deleteDepartment/999999  → HTTP 200, success=False, code=UNKNOWN_ERROR, message=「参数错误：未知异常，请联系客服」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:50",
+      "bugId": "30",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "3fe314d6a824bd1780db1b78bb4f6173"
+    },
+    {
+      "id": "TC-DEPT-018",
+      "title": "未登录访问科室列表被拦截",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "不携带 Authorization 头"
+      ],
+      "steps": [
+        "调用 POST /medicalDepartment/page，入参 {\"currentPage\": 1, \"pageSize\": 20}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 且 token 为空/未登录提示"
+      ],
+      "trace": "F-DEPT-01",
+      "status": "通过",
+      "actual": "POST /medicalDepartment/page {\"currentPage\": 1, \"pageSize\": 20} → HTTP 200, success=False, code=LOGIN_ERROR, message=「token为空」",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:52",
+      "bugId": "",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "4f2737ec72a206546d1619214acf8c8e"
+    },
+    {
+      "id": "TC-DEPT-019",
+      "title": "科室列表 pageSize=-1 应拒绝",
+      "module": "科室管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "管理员账号 admin 已登录被测系统"
+      ],
+      "steps": [
+        "调用 POST /medicalDepartment/page，入参 {\"currentPage\": 1, \"pageSize\": -1}",
+        "读取 HTTP 状态码与响应 JSON（success/code/message/data）",
+        "与需求预期比对并记录实际返回"
+      ],
+      "expected": [
+        "success=false 并提示分页非法"
+      ],
+      "trace": "F-DEPT-01",
+      "status": "未通过",
+      "actual": "POST /medicalDepartment/page {\"currentPage\": 1, \"pageSize\": -1} → HTTP 200, success=True, code=SUCCESS, message=「成功」，total=8，返回8条",
+      "executor": "龙艺云",
+      "executedAt": "2026-12-29 09:33:54",
+      "bugId": "31",
+      "studentId": "249970721",
+      "deviceId": "0963-0158-8EE9-7E39",
+      "signature": "2265e1dd4ec79ed1669608801deac169"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 19 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 19 个 / 标题 19 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值：P0/P1/P2"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值：功能/异常/权限/边界"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "执行前状态均为未执行；本文件已按 2026-12-29 实测回写为通过/未通过"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "覆盖功能点：F-DEPT-01, F-DEPT-02, F-DEPT-03, F-DEPT-04, F-DEPT-05"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "覆盖规则/验收：AC-DEPT-01, AC-DEPT-02, AC-DEPT-03, AC-DEPT-04, AC-DEPT-05, AC-DEPT-06, R-DEPT-01, R-DEPT-02, R-DEPT"
+    }
+  ]
+}

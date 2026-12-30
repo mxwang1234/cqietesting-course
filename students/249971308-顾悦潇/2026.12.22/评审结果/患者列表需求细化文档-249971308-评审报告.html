@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>患者列表需求细化文档-249971308.md 评审报告</title>
+<style>
+:root{
+  --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0;
+  --card:#f6f8fa; --green:#1a7f37; --amber:#9a6700; --red:#cf222e;
+  --blue:#0969da; --orange:#bc4c00; --gray:#6e7781;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  font-size:16px;line-height:1.75;}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 30px 80px;}
+header.top{border-bottom:3px solid var(--blue);padding-bottom:14px;margin-bottom:18px;}
+h1{font-size:28px;margin:0 0 6px;}
+.sub{color:var(--muted);font-size:15px;}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);
+  padding:10px 0;margin-bottom:20px;z-index:9;}
+nav a{display:inline-block;margin:0 12px 0 0;color:var(--blue);text-decoration:none;font-size:15px;}
+nav a:hover{text-decoration:underline;}
+section{margin:0 0 34px;scroll-margin-top:60px;}
+h2{font-size:22px;margin:0 0 14px;padding-left:10px;border-left:5px solid var(--blue);}
+h3{font-size:18px;margin:20px 0 8px;}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:15px;
+  table-layout:fixed;word-break:break-word;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--card);font-weight:600;}
+.badge{display:inline-block;padding:3px 12px;border-radius:14px;color:#fff;font-size:15px;font-weight:600;}
+.pass{background:var(--green)} .conditional{background:var(--amber)} .reject{background:var(--red)}
+.sev{display:inline-block;padding:1px 9px;border-radius:10px;color:#fff;font-size:14px;}
+.sev-阻断{background:var(--red)} .sev-严重{background:var(--orange)}
+.sev-一般{background:var(--blue)} .sev-建议{background:var(--gray)}
+code{background:#eef1f4;padding:1px 6px;border-radius:4px;font-size:14px;}
+blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:15px;}
+.kpi{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 6px;}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:10px 16px;min-width:130px;}
+.kpi b{display:block;font-size:24px;}
+.bar{background:#eaeef2;border-radius:6px;height:12px;overflow:hidden;}
+.bar span{display:block;height:100%;background:var(--blue);}
+.ok{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);
+  padding:10px 14px;border-radius:6px;margin:10px 0;font-size:15px;}
+.diff{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+  overflow:auto;font-size:13px;line-height:1.65;font-family:Consolas,"Courier New",monospace;}
+.diff-add{display:block;background:#e6ffec;color:#116329;}
+.diff-del{display:block;background:#ffebe9;color:#cf222e;}
+.diff-hunk{display:block;color:#0969da;font-weight:600;}
+.diff-ctx{display:block;color:#59636e;}
+details summary{cursor:pointer;font-weight:600;color:var(--blue);margin:10px 0;}
+@media print{nav{display:none} section{page-break-inside:avoid} body{font-size:14px}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>患者列表需求细化文档-249971308.md 需求评审报告</h1>
+<div class="sub">模块：组织管理 ｜ 评审日期：2026-12-28 ｜ 评审工具：requirement-review 规则引擎</div>
+</header>
+<nav>
+<a href="#summary">评审结论</a>
+<a href="#diff">前后对比</a>
+<a href="#scores">六维评分</a>
+<a href="#stats">问题分布</a>
+<a href="#findings">问题清单</a>
+<a href="#highlights">需求质量亮点</a>
+<a href="#revision">需求说明修订结果</a>
+<a href="#selfcheck">自校验结果</a>
+<a href="#basis">评审依据</a>
+</nav>
+<section id="summary"><h2>评审结论</h2>
+<p>结论：<span class="badge pass">通过</span> ｜ 总分：<b>100.0</b> / 100</p>
+<div class="kpi">
+<div><b>0</b>阻断</div>
+<div><b>0</b>严重</div>
+<div><b>0</b>一般</div>
+<div><b>0</b>建议</div>
+</div>
+<div class="note">患者列表需求细化文档-249971308.md 共 0 条问题（阻断 0、严重 0、一般 0、建议 0）。未发现阻断与严重问题，可用于测试设计。</div>
+</section>
+<section id="diff"><h2>与上次评审对比</h2>
+<p>已检测到上次评审报告，以下为本次评审与上次评审的前后对比。</p>
+<table><tr><th style="width:22%">指标</th><th>上次评审</th><th>本次评审</th><th>变化</th></tr>
+<tr><td>结论</td><td>退回修改</td><td>通过</td><td>已变化</td></tr>
+<tr><td>总分</td><td>71.1</td><td>100.0</td><td>+28.9</td></tr>
+<tr><td>问题总数</td><td>13</td><td>0</td><td>-13</td></tr>
+<tr><td>阻断</td><td>0</td><td>0</td><td>+0</td></tr>
+<tr><td>严重</td><td>8</td><td>0</td><td>-8</td></tr>
+<tr><td>一般</td><td>3</td><td>0</td><td>-3</td></tr>
+<tr><td>建议</td><td>2</td><td>0</td><td>-2</td></tr>
+</table>
+<h3>已解决问题（上次有、本次无，共 13 条）</h3>
+<table><tr><th style="width:24%">规则编号</th><th>上次问题与影响</th></tr>
+<tr><td>RQ-STRUCT-01</td><td>缺少模块范围与边界说明，无法判断哪些功能属于本模块</td></tr>
+<tr><td>RQ-STRUCT-04</td><td>缺少字段表，字段级校验、边界值与等价类无法设计</td></tr>
+<tr><td>RQ-STRUCT-05</td><td>没有独立的异常与边界章节，测试只能覆盖正向流程</td></tr>
+<tr><td>RQ-STRUCT-06</td><td>业务规则未编号，规则无法被用例与缺陷引用</td></tr>
+<tr><td>RQ-STRUCT-07</td><td>缺少角色权限与数据范围说明，越权类用例无从设计</td></tr>
+<tr><td>RQ-STRUCT-09</td><td>没有可观察的验收标准，需求是否完成无法判定</td></tr>
+<tr><td>RQ-STRUCT-12</td><td>未声明跨模块依赖，联动类用例必然遗漏</td></tr>
+<tr><td>RQ-SEC-01</td><td>安全措施不足，仅命中：越权校验</td></tr>
+<tr><td>RQ-FUNC-04</td><td>导入/批量功能缺少：导入模板字段、单次导入上限</td></tr>
+<tr><td>RQ-AMB-03</td><td>出现开放枚举「等）」，未列全的取值无法做等价类划分</td></tr>
+<tr><td>RQ-FUNC-03</td><td>提到删除但未定义删除策略，关联数据与唯一键复用无法验证</td></tr>
+<tr><td>RQ-STRUCT-10</td><td>版本与变更信息不完整，缺少：变更记录</td></tr>
+<tr><td>RQ-AMB-04</td><td>文档使用 UC/FR/Q 等代号但无术语表，外部读者无法准确理解</td></tr>
+</table>
+<h3>新增问题（上次无、本次有，共 0 条）</h3>
+<div class="note">没有新增问题。</div>
+<h3>仍存在的问题（两次评审都有，共 0 条）</h3>
+<div class="note">上次的问题已全部解决。</div>
+<h3>需求文档 md 修改对比</h3>
+<details><summary>查看需求文档 md 逐行修改明细（新增 326 行，删除 48 行）</summary><pre class="diff"><span class="diff-ctx">--- 上次评审版本</span>
+<span class="diff-ctx">+++ 本次评审版本</span>
+<span class="diff-hunk">@@ -3,7 +3,9 @@</span>
+<span class="diff-ctx"> &gt; 需求细化文档 ｜ 模块：ORG-05 患者列表查看（可 demo；系统页面名称“患者管理”）</span>
+<span class="diff-ctx"> &gt;</span>
+<span class="diff-del">-&gt; 依据基线：29 项 SRS 4.2.5 UC-ORG-05；SRS 5.2、7.2；《数据库设计说明》stoma 库 base_patient_info、base_nurse_patient、base_user_info、medical_information、record_follow_up</span>
+<span class="diff-add">+&gt; 依据基线：29 项 SRS 4.2.5 UC-ORG-05；SRS 5.2、7.2；《数据库设计说明》stoma 库 base_patient_info、base_nurse_patient、base_user_info、base_nurse_info、medical_information、record_follow_up</span>
+<span class="diff-ctx"> &gt;</span>
+<span class="diff-del">-&gt; 问题来源：《问题.xlsx》Sheet1 第 8、9 条 ｜ 编写日期：2026-12-22</span>
+<span class="diff-add">+&gt; 问题来源：《问题.xlsx》Sheet1 第 8、9 条 ｜ 编写日期：2026-12-22 ｜ 修订日期：2026-12-28</span>
+<span class="diff-add">+&gt;</span>
+<span class="diff-add">+&gt; 评审依据：《患者列表需求细化文档-249971308-评审报告.html》（退回修改，13 条问题 F01～F13，总分 71.1）</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> ## 基本信息</span>
+<span class="diff-hunk">@@ -17,60 +19,336 @@</span>
+<span class="diff-ctx"> | 编写人 | 249971308-顾悦潇 |</span>
+<span class="diff-ctx"> | 编写日期 | 2026-12-22 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 需求细化要点</span>
+<span class="diff-add">+| 文档版本 | V1.1 |</span>
+<span class="diff-add">+| 修订日期 | 2026-12-28 |</span>
+<span class="diff-add">+| 评审依据 | 患者列表需求细化文档-249971308-评审报告（2026-12-28，退回修改，13 条问题） |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 一、模块概述与范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.1 业务定位</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+患者列表（系统页面名称“患者管理”）是医护人员在管理端查看名下已绑定患者的只读入口：展示患者姓名、病种、手术日期、当前随访节点、随访状态，提供按患者姓名、护士姓名、所属医院、手机号筛选，对逾期未随访患者加醒目标记，并可进入患者详情。本模块只负责查询展示与归属隔离，不负责患者账号注册、患者档案维护、护士与患者绑定关系建立、随访记录生成与填写。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+现状为页面已存在（可 demo），但现场记录显示查询条件不可输入、合法手机号仍提示格式错误、省市区下拉为空（《问题.xlsx》第 8、9 条）。需求条款只写了按姓名、病种、状态筛选与逾期标记，界面实际存在的护士姓名、所属医院、手机号、省市区条件未写入需求，相关判定口径在本文按现状补充并标注待确认编号。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.2 本模块负责（范围内）</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 序号 | 负责事项 | 对应功能点 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| 1 | 患者列表五列展示（姓名、病种、手术日期、当前随访节点、随访状态）与空值约定值 | FP-ORG-05-01 |</span>
+<span class="diff-add">+| 2 | 四类空态与无结果态区分（无有效绑定、筛选无匹配） | FP-ORG-05-02 |</span>
+<span class="diff-add">+| 3 | 四个查询条件（患者姓名、护士姓名、所属医院、手机号）输入、组合、重置 | FP-ORG-05-03 |</span>
+<span class="diff-add">+| 4 | 手机号查询输入的格式校验与错误提示 | FP-ORG-05-04 |</span>
+<span class="diff-add">+| 5 | 省、市、区三级联动下拉（查询区与档案表单共用口径） | FP-ORG-05-05 |</span>
+<span class="diff-add">+| 6 | 逾期未随访患者的醒目标记 | FP-ORG-05-06 |</span>
+<span class="diff-add">+| 7 | 患者详情页查看 | FP-ORG-05-07 |</span>
+<span class="diff-add">+| 8 | 数据范围隔离、越权拒绝与敏感字段脱敏 | FP-ORG-05-08 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.3 不负责的范围与跨模块依赖</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 相邻模块 | 该模块负责 | 与本模块的依赖关系与影响 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| 患者账号与患者档案（患者端注册、档案维护） | 维护 `base_user_info`（患者账号 `user_name`、`phone_number`、`hospital_id`）与 `base_patient_info`（`province_code`、`city_code`、`district_code`） | 列表姓名取 `user_name`，手机号取 `phone_number`，省市区取档案三列；档案缺失或三列为空时列表按空值约定展示（R-ORG-05-07） |</span>
+<span class="diff-add">+| 医护基本信息管理（UC-ORG-03） | 维护 `base_nurse_info.nurse_name` 与 `base_user_info.status` | 护士姓名筛选依赖护士档案；护士账号停用（status=0）后其绑定关系与列表可见性待确认（Q-08） |</span>
+<span class="diff-add">+| 护士-患者绑定（绑定与解绑） | 维护 `base_nurse_patient`（`nurse_id`、`patient_id`、`begin_time`、`end_time`） | 列表数据范围取 `nurse_id` 为当前账号 id 且 `end_time` 为空的记录；解绑后患者从列表移除（R-ORG-05-02、R-ORG-05-14） |</span>
+<span class="diff-add">+| 医疗资料维护 | 维护 `medical_information`（`diagnostic_type`、`operation_time`） | 病种与手术日期来源；24 名患者仅 7 条医疗资料，无资料患者两列显示“—”；多条取值口径待确认（Q-04） |</span>
+<span class="diff-add">+| 随访记录（随访管理、随访填写） | 维护 `record_follow_up`（`deadline`、`status`） | 当前随访节点与随访状态来源；表当前 0 行，逾期标记无数据可验；节点口径与逾期口径待确认（Q-01、Q-03） |</span>
+<span class="diff-add">+| 所属医院（医院管理 UC-ORG-01） | 维护 `medical_authorized_hospital`（`hospital_name`） | 所属医院下拉选项与筛选依据 `base_user_info.hospital_id` 关联医院名称；医院停用或下拉范围待确认（Q-09） |</span>
+<span class="diff-add">+| 用户管理（UC-SYS-01）/ 角色权限 / 登录认证 | 账号、角色码值、权限项与登录态 | 角色码值 005222 护士、005000 患者、005888 管理员；未登录访问跳转登录页，接口返回 401（6.1 节、6.2 节） |</span>
+<span class="diff-add">+| 字典管理（SYS-04） | 维护 `data_dictionary` 字典项 | 行政区划与病种字典来源；行政区划码表版本与初始化状态待确认（Q-06） |</span>
+<span class="diff-add">+| 操作日志（SYS-05） | 统一审计日志的存储与查询 | 越权访问与详情查看是否写审计日志待确认（Q-09），日志缺失判为缺陷 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.4 术语与缩写</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 术语/缩写 | 完整含义 | 说明 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| SRS | 软件需求规格说明书 | 含 29 项 SRS 4.2.5 UC-ORG-05、SRS 5.2、7.2 |</span>
+<span class="diff-add">+| UC | 用例（Use Case） | UC-ORG-05 患者列表查看 |</span>
+<span class="diff-add">+| FR | 功能需求（Functional Requirement） | 本文泛指需求项编号来源 |</span>
+<span class="diff-add">+| RH | 需求细化要点 | 第三节 RH-01～RH-07，沿用初稿编号以便追溯 |</span>
+<span class="diff-add">+| R | 业务规则 | 5.1 节 R-ORG-05-01～R-ORG-05-16 |</span>
+<span class="diff-add">+| EX | 异常与边界场景 | 5.2 节 EX-01～EX-13 |</span>
+<span class="diff-add">+| FP | 功能点 | 第二节 FP-ORG-05-01～FP-ORG-05-08 |</span>
+<span class="diff-add">+| AC | 验收标准 | 第八节 AC-ORG-05-01～AC-ORG-05-16 |</span>
+<span class="diff-add">+| NFR | 非功能需求 | 第七节 NFR-ORG-05-01～NFR-ORG-05-08 |</span>
+<span class="diff-add">+| Q | 待确认问题 | 第九节 Q-01～Q-10 |</span>
+<span class="diff-add">+| 随访 | 造口患者术后回访 | 与“回访”同义，正文统一使用“随访” |</span>
+<span class="diff-add">+| 有效绑定 | `base_nurse_patient.end_time` 为空的绑定记录 | `end_time` 非空表示已解绑 |</span>
+<span class="diff-add">+| 逾期 | 待随访记录超过截止时间未完成 | 判定口径见 R-ORG-05-10、Q-01 |</span>
+<span class="diff-add">+| 省市区编码 | `province_code`、`city_code`、`district_code` | 行政区划字典的三级编码，varchar(20) |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.5 数据现状基线（数据库设计说明）</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 项目 | 现状 | 判定影响 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| 页面 | 系统存在“患者管理”页面（可 demo） | 页面类验收可执行；现状问题见《问题.xlsx》第 8、9 条 |</span>
+<span class="diff-add">+| 患者档案表 `base_patient_info` | 24 行；有省市区三列（可空）；无删除标记列 | 省市区依赖档案列；删除策略缺少承载（Q-10） |</span>
+<span class="diff-add">+| 账号表 `base_user_info` | 34 行；`user_name varchar(50)`；`phone_number varchar(20) NOT NULL` 唯一键；`status` 0 停用 / 1 启用 | 手机号全局唯一；合法号码被提示格式错误属缺陷 |</span>
+<span class="diff-add">+| 绑定表 `base_nurse_patient` | 24 行；`nurse_id` 存账号 id（`user_id`）；`end_time` 表示解绑 | 数据范围按 `nurse_id` 与 `end_time` 判定；引用口径不统一（Q-08） |</span>
+<span class="diff-add">+| 护士档案表 `base_nurse_info` | 9 行 | 护士姓名筛选依赖该表 |</span>
+<span class="diff-add">+| 医疗资料表 `medical_information` | 7 行；`patient_id` 为 varchar(11) | 24 名患者仅 7 条资料，多数患者病种与手术日期为空（R-ORG-05-07） |</span>
+<span class="diff-add">+| 随访记录表 `record_follow_up` | 0 行；`deadline` 可空；`status` 默认 002001 | 状态与节点头无数据可验；逾期标记须补数据（Q-01、Q-03） |</span>
+<span class="diff-add">+| 行政区划数据 | 现场省市区下拉为空 | 记数据/环境缺陷，不得以允许手工输入替代（R-ORG-05-11） |</span>
+<span class="diff-add">+| 角色码值 | 005222 护士、005000 患者、005888 管理员；无“科室负责人”独立码值（DEV-05） | 权限矩阵中科室负责人范围待确认（Q-09） |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 二、功能点清单</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 功能点编号 | 功能点 | 说明 | 主要角色 | 优先级 | 关联规则 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|---|</span>
+<span class="diff-add">+| FP-ORG-05-01 | 患者列表展示 | 展示姓名、病种、手术日期、当前随访节点、随访状态五列；空值按约定值显示 | 护士 | 高 | R-ORG-05-01、R-ORG-05-07、R-ORG-05-09 | UC-ORG-05 基本事件流 2；RH-01 |</span>
+<span class="diff-add">+| FP-ORG-05-02 | 空态与无结果态 | 无有效绑定显示“暂无绑定患者”；筛选无匹配显示“暂无数据” | 护士 | 高 | R-ORG-05-08 | UC-ORG-05 异常事件流 E1；RH-05 |</span>
+<span class="diff-add">+| FP-ORG-05-03 | 查询条件、组合与重置 | 患者姓名、护士姓名、所属医院、手机号四个条件可输入或选择，条件间为 AND，查询后回到第 1 页，重置清空条件 | 护士 | 高 | R-ORG-05-03、R-ORG-05-04、R-ORG-05-06 | UC-ORG-05 基本事件流 3；《问题.xlsx》第 8 条；RH-02 |</span>
+<span class="diff-add">+| FP-ORG-05-04 | 手机号格式校验 | 11 位合法号码正常查询，非法格式提示错误且不发起查询 | 护士 | 高 | R-ORG-05-05 | 《问题.xlsx》第 8 条；RH-03 |</span>
+<span class="diff-add">+| FP-ORG-05-05 | 省市区三级联动 | 省、市、区逐级联动，按编码传值，拒绝字典外手工输入 | 护士 | 中 | R-ORG-05-11 | 《问题.xlsx》第 9 条；RH-04 |</span>
+<span class="diff-add">+| FP-ORG-05-06 | 逾期未随访醒目标记 | 已过截止时间且状态为待随访的行加可区分标记 | 护士 | 中 | R-ORG-05-10 | UC-ORG-05 备选事件流 A1；RH-06 |</span>
+<span class="diff-add">+| FP-ORG-05-07 | 患者详情查看 | 点击患者进入详情页，展示与列表一致的信息 | 护士 | 高 | R-ORG-05-12 | UC-ORG-05 基本事件流 3；RH-07 |</span>
+<span class="diff-add">+| FP-ORG-05-08 | 数据范围隔离与脱敏 | 仅返回本人有效绑定患者；越权访问拒绝并写审计日志；手机号脱敏 | 系统 / 护士 | 高 | R-ORG-05-02、R-ORG-05-12、R-ORG-05-13、R-ORG-05-15、R-ORG-05-16 | SRS 7.2；RH-07；评审整改 F05、F08、F11 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 三、需求细化要点（RH-01～RH-07）</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+&gt; 本节保留初稿 RH-01～RH-07 的细化要点与判定口径，仅在涉及待确认处补 Q 编号。</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> | 细化编号 | 依据条款 | 需求原文要点 | 现状与问题 | 细化后的判定口径 |</span>
+<span class="diff-ctx"> |---|---|---|---|---|</span>
+<span class="diff-del">-| RH-01 | UC-ORG-05 基本事件流 2 | 系统展示名下患者（姓名、病种、手术日期、当前随访节点、随访状态） | 库表患者姓名取 `base_user_info.user_name`、手机号取 `phone_number`；病种/手术日期在 `medical_information`（`diagnostic_type`、`operation_time`），一患者可多条；随访状态取 `record_follow_up.status`（002001 待随访 / 002002 已完成 / 002003 失访），该表 0 行；无“节点序号/计划日期”列 | 列表含 姓名、病种、手术日期、当前随访节点、随访状态 五列；姓名、病种、日期、状态按联查来源取值（患者姓名为账号 `user_name`，待确认）；“当前随访节点”无字段支撑，须定义计算口径或补列，确认前按空值展示口径验证；无随访记录时节点/状态显示约定值（如“—”/“未开始”），不报错 |</span>
+<span class="diff-del">-| RH-02 | UC-ORG-05 基本事件流 3 | 医护人员按姓名/病种/状态筛选 | 问题.xlsx 第 8 条：患者管理姓名、护士姓名、医院等无法输入；系统实际另有护士姓名、医院、手机号等查询条件，需求未列 | 每个实际展示的查询条件都须可输入、可清空、查询有效：患者姓名（模糊匹配 `user_name`）、护士姓名（模糊匹配 `base_nurse_info.nurse_name`）、所属医院（下拉选择）；条件可组合（AND）；点击查询后列表刷新并回到第 1 页，点击重置清空条件并恢复全量；输入框不可编辑或查询无效判为缺陷；护士姓名、医院是否纳入本场验收需产品确认 |</span>
+<span class="diff-del">-| RH-03 | 需求未写手机号查询；库表 `phone_number varchar(20)` NOT NULL、UK | — | 问题.xlsx 第 8 条：手机号输入正确的也显示不正确 | 若保留手机号查询：输入框限 11 位数字，合法格式 `^1[3-9]\d{9}$`；输入合法号码（如 13800138000）必须正常查询并命中患者，不得提示格式错误；10 位、12 位、含字母/中文提示“请输入正确的手机号”且不发起错误查询；空值不参与过滤；前后空格是否自动去除待确认。若产品确认手机号不属于查询条件，则移除输入框并关闭本条 |</span>
+<span class="diff-del">-| RH-04 | 需求未写省市区；库表 `base_patient_info` 有 `province_code`、`city_code`、`district_code`（varchar(20)，可空） | — | 问题.xlsx 第 9 条：患者管理中省市区下拉框为空也无法手动输入 | 省、市、区为三级联动下拉：数据来源为行政区划字典（来源与版本待确认）；选省后市有选项，选市后区有选项，提交/查询时按对应 code 传值；不允许手工输入非法值；下拉为空属行政区划数据未初始化（数据/环境缺陷），不得以“允许手动输入”代替；省市区是否属于查询/表单的验收项待确认 |</span>
+<span class="diff-del">-| RH-05 | UC-ORG-05 异常事件流 E1；基本事件流 3 | 无绑定患者时显示空状态提示 | `base_nurse_patient` 24 行，`end_time` 表示解绑 | 当前登录医护无任何有效绑定（`end_time` 为空）时显示空状态提示（如“暂无绑定患者”），不出现空表格或报错；有绑定但筛选无匹配时显示“暂无数据”；两种空态须区分 |</span>
+<span class="diff-del">-| RH-06 | UC-ORG-05 备选事件流 A1 | 系统对逾期未随访患者进行醒目标记 | `record_follow_up.deadline` 可空、`status` 默认 002001；表当前 0 行 | 判定口径建议：`deadline` &lt; 当前时间且 `status=待随访` 判为逾期，该行加醒目标记（颜色/标签）；`deadline` 为空不标记；到期当日是否算逾期、失访如何置位待确认；演示库无随访数据，须补充含过期待随访记录的数据后方可验证 |</span>
+<span class="diff-del">-| RH-07 | UC-ORG-05 基本事件流 3；前置条件；SRS 7.2 | 点击患者查看详情；医护人员已登录并完成患者绑定；按归属隔离 | 查询按 `base_nurse_patient` 关联，`nurse_id` 实际存的是账号 id（`user_id`） | 点击患者进入详情页并展示该患者信息；列表与详情仅含当前医护有效绑定的患者，不出现他人绑定患者；越权访问他人患者详情被拒绝；姓名、手机号是否脱敏展示待确认 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 前置条件</span>
+<span class="diff-add">+| RH-01 | UC-ORG-05 基本事件流 2 | 系统展示名下患者（姓名、病种、手术日期、当前随访节点、随访状态） | 库表患者姓名取 `base_user_info.user_name`、手机号取 `phone_number`；病种与手术日期在 `medical_information`（`diagnostic_type`、`operation_time`），一患者可多条；随访状态取 `record_follow_up.status`（002001 待随访 / 002002 已完成 / 002003 失访），该表 0 行；无“节点序号/计划日期”列 | 列表含 姓名、病种、手术日期、当前随访节点、随访状态 五列；姓名、病种、日期、状态按联查来源取值（患者姓名为账号 `user_name`，待确认 Q-02）；“当前随访节点”无字段支撑，须定义计算口径或补列，确认前按空值展示口径验证（Q-03）；无随访记录时节点与状态显示约定值“未开始”，不报错 |</span>
+<span class="diff-add">+| RH-02 | UC-ORG-05 基本事件流 3 | 医护人员按姓名/病种/状态筛选 | 《问题.xlsx》第 8 条：患者管理姓名、护士姓名、医院等条件无法输入；系统实际另有护士姓名、所属医院、手机号查询条件，需求未列 | 每个实际展示的查询条件都须可输入、可清空、查询有效：患者姓名（模糊匹配 `user_name`）、护士姓名（模糊匹配 `base_nurse_info.nurse_name`）、所属医院（下拉选择）、手机号（格式见 RH-03）；条件可组合（AND）；点击查询后列表刷新并回到第 1 页，点击重置清空条件并恢复全量；输入框不可编辑或查询无效判为缺陷；护士姓名、所属医院是否纳入本场验收需产品确认（Q-07、Q-09） |</span>
+<span class="diff-add">+| RH-03 | 需求未写手机号查询；库表 `phone_number varchar(20)` NOT NULL、唯一键 | — | 《问题.xlsx》第 8 条：手机号输入正确的也显示不正确 | 若保留手机号查询：输入框限 11 位数字，合法格式 `^1[3-9]\d{9}$`；输入合法号码（如 13800138000）必须正常查询并命中患者，不得提示格式错误；10 位、12 位、含字母或中文提示“请输入正确的手机号”且不发起错误查询；空值不参与过滤；首尾空格是否自动去除待确认（Q-07）。若产品确认手机号不属于查询条件，则移除输入框并关闭本条 |</span>
+<span class="diff-add">+| RH-04 | 需求未写省市区；库表 `base_patient_info` 有 `province_code`、`city_code`、`district_code`（varchar(20)，可空） | — | 《问题.xlsx》第 9 条：患者管理中省市区下拉框为空也无法手动输入 | 省、市、区为三级联动下拉：数据来源为行政区划字典（来源与版本待确认 Q-06）；选省后市有选项，选市后区有选项，提交与查询时按对应 code 传值；不允许手工输入字典外取值；下拉为空属行政区划数据未初始化（数据/环境缺陷），不得以“允许手动输入”代替；省市区是否属于查询条件或仅属档案表单的验收项待确认（Q-06） |</span>
+<span class="diff-add">+| RH-05 | UC-ORG-05 异常事件流 E1；基本事件流 3 | 无绑定患者时显示空状态提示 | `base_nurse_patient` 24 行，`end_time` 表示解绑 | 当前登录医护无任何有效绑定（`end_time` 为空）时显示空状态提示“暂无绑定患者”，不出现空表格或报错；有绑定但筛选无匹配时显示“暂无数据”；两种空态须区分 |</span>
+<span class="diff-add">+| RH-06 | UC-ORG-05 备选事件流 A1 | 系统对逾期未随访患者进行醒目标记 | `record_follow_up.deadline` 可空、`status` 默认 002001；表当前 0 行 | 判定口径：`deadline` 早于当前时间且 `status=002001` 判为逾期，该行加醒目标记（颜色与标签）；`deadline` 为空不标记；`status` 为 002002 或 002003 不标记；到期当日是否算逾期、失访如何置位待确认（Q-01）；演示库无随访数据，须补充含过期待随访记录的数据后方可验证 |</span>
+<span class="diff-add">+| RH-07 | UC-ORG-05 基本事件流 3；前置条件；SRS 7.2 | 点击患者查看详情；医护人员已登录并完成患者绑定；按归属隔离 | 查询按 `base_nurse_patient` 关联，`nurse_id` 实际存的是账号 id（`user_id`） | 点击患者进入详情页并展示该患者信息；列表与详情仅含当前医护有效绑定的患者，不出现他人绑定患者；越权访问他人患者详情返回 403 并写审计日志；手机号脱敏展示为 138****8000，姓名、手机号是否脱敏及规则待确认（Q-02） |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 四、字段与校验规则</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+&gt; 说明：字段名与长度取自《数据库设计说明》（stoma 库，2026-12-21）；标注 `[待确认]` 的口径按 Q 编号对应第九节。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 字段 | 必填 | 类型/长度 | 校验规则 | 默认值 / 来源 | 对应规则 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 患者姓名 `user_name` | 系统带出（不可编辑） | varchar(50) | 展示取账号姓名；查询框输入长度 1～50 字符；模糊匹配，比较前去除首尾空格 | `base_user_info.user_name` | R-ORG-05-01、R-ORG-05-04 |</span>
+<span class="diff-add">+| 患者手机号 `phone_number` | 系统带出（不可编辑） | varchar(20)，NOT NULL，全局唯一 | 展示脱敏为 138****8000；查询输入限 11 位数字，合法格式 `^1[3-9]\d{9}$`；10 位、12 位、含字母、含中文、含符号提示错误 | `base_user_info.phone_number` | R-ORG-05-05、R-ORG-05-13 |</span>
+<span class="diff-add">+| 病种 `diagnostic_type` | 系统带出（可空） | varchar(30) | 取医疗资料诊断类型；一患者多条时取 `operation_time` 最新一条 [待确认 Q-04]；无资料显示“—” | `medical_information.diagnostic_type` | R-ORG-05-01、R-ORG-05-07 |</span>
+<span class="diff-add">+| 手术日期 `operation_time` | 系统带出（可空） | datetime，展示格式 yyyy-MM-dd | 取医疗资料手术时间，多条取值口径同上；无资料显示“—” | `medical_information.operation_time` | R-ORG-05-07 |</span>
+<span class="diff-add">+| 当前随访节点 | 系统带出（无支撑字段） | 无（无节点序号列，口径待确认） | 按 Q-03 确认口径计算；无随访记录显示“未开始”；确认前按空值口径验证 | 计划由 `record_follow_up` 推导 [待确认 Q-03] | R-ORG-05-09 |</span>
+<span class="diff-add">+| 随访状态 `status` | 系统带出 | varchar(20)，枚举 002001 待随访 / 002002 已完成 / 002003 失访 | 取该患者随访记录状态；无记录显示“未开始”；不在枚举内的值被判数据异常 | `record_follow_up.status`，默认 002001 | R-ORG-05-01、R-ORG-05-09 |</span>
+<span class="diff-add">+| 截止时间 `deadline` | 系统带出（可空） | datetime，可空 | 与当前时间比较判定逾期；为空不参与判定 | `record_follow_up.deadline` | R-ORG-05-10 |</span>
+<span class="diff-add">+| 省编码 `province_code` | 选填 | varchar(20)，可空 | 须存在于行政区划字典；三级联动第一级 | `base_patient_info.province_code` | R-ORG-05-11 |</span>
+<span class="diff-add">+| 市编码 `city_code` | 选填 | varchar(20)，可空 | 须属于已选省；未选省时不可选 | `base_patient_info.city_code` | R-ORG-05-11 |</span>
+<span class="diff-add">+| 区编码 `district_code` | 选填 | varchar(20)，可空 | 须属于已选市；未选市时不可选 | `base_patient_info.district_code` | R-ORG-05-11 |</span>
+<span class="diff-add">+| 护士姓名 `nurse_name` | 选填（查询条件） | varchar(20) | 查询时模糊匹配；长度 1～50 字符；长度 50 为上界 [待确认 Q-07] | `base_nurse_info.nurse_name` | R-ORG-05-04 |</span>
+<span class="diff-add">+| 所属医院 `hospital_name` | 选填（查询条件） | 下拉选择，来源 `medical_authorized_hospital.hospital_name` | 选项范围为当前账号可见医院 [待确认 Q-09]；选中后按患者账号 `hospital_id` 过滤 | `base_user_info.hospital_id` 关联医院表 | R-ORG-05-06 |</span>
+<span class="diff-add">+| 绑定状态 `end_time` | 系统维护 | datetime，可空 | 为空表示有效绑定，非空表示已解绑；已解绑患者不在列表返回 | `base_nurse_patient.end_time` | R-ORG-05-02、R-ORG-05-14 |</span>
+<span class="diff-add">+| 护士归属 `nurse_id` | 系统维护 | int(11)，NOT NULL | 实际存账号 id（`user_id`），与 `base_nurse_info.id` 口径不统一 [待确认 Q-08] | `base_nurse_patient.nurse_id` | R-ORG-05-02 |</span>
+<span class="diff-add">+| 患者标识 `patient_id` | 系统维护 | int(11)，NOT NULL | 详情寻址参数；访问时校验当前账号是否为有效绑定方 | `base_nurse_patient.patient_id` | R-ORG-05-12 |</span>
+<span class="diff-add">+| 分页参数 `pageNo` | 选填 | 整数，默认 1 | 正整数；小于 1 按 1 处理；查询提交后回到第 1 页 | 1 | R-ORG-05-03、R-ORG-05-15 |</span>
+<span class="diff-add">+| 每页条数 `pageSize` | 选填 | 整数，默认 10，最大 100 | 正整数；超过 100 按 100 处理；非数字提示参数错误 | 10 | R-ORG-05-03 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 五、业务规则与异常处理</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 5.1 业务规则清单</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 规则编号 | 规则名称 | 规则描述 | 关联功能点 | 关联异常 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| R-ORG-05-01 | 列表五列展示 | 列表固定展示 姓名、病种、手术日期、当前随访节点、随访状态 五列，每行对应 1 名当前账号有效绑定的患者；姓名取 `base_user_info.user_name`，病种与手术日期取 `medical_information`，节点与状态取 `record_follow_up` | FP-ORG-05-01 | EX-08 | UC-ORG-05 基本事件流 2；RH-01 |</span>
+<span class="diff-add">+| R-ORG-05-02 | 数据范围隔离 | 列表只返回 `base_nurse_patient` 中 `nurse_id` 为当前登录账号 id 且 `end_time` 为空的绑定患者；已解绑患者不返回；进入详情时再次校验归属 | FP-ORG-05-08 | EX-12 | SRS 7.2；RH-07；评审整改 F05 |</span>
+<span class="diff-add">+| R-ORG-05-03 | 查询条件、组合与重置 | 查询区提供 患者姓名、护士姓名、所属医院、手机号 四个条件与 查询、重置 两个按钮；条件之间为 AND；点击查询后列表刷新并回到第 1 页；点击重置清空四个条件并恢复当前账号全量有效绑定患者 | FP-ORG-05-03 | EX-01、EX-09 | UC-ORG-05 基本事件流 3；RH-02 |</span>
+<span class="diff-add">+| R-ORG-05-04 | 姓名模糊匹配 | 患者姓名对 `user_name` 模糊匹配，护士姓名对 `base_nurse_info.nurse_name` 模糊匹配；比较前去除首尾空格；空值或仅空白不参与过滤；匹配为包含关系，输入“张”可命中“张三” | FP-ORG-05-03 | EX-01、EX-03 | RH-02；评审整改 F01 |</span>
+<span class="diff-add">+| R-ORG-05-05 | 手机号查询校验 | 手机号条件限 11 位数字，合法格式 `^1[3-9]\d{9}$`；合法号码必须正常查询并命中对应患者，不得提示格式错误；10 位、12 位、含字母、含中文、含符号提示“请输入正确的手机号”且不发起查询；空值不参与过滤；首尾空格处理待确认（Q-07） | FP-ORG-05-04 | EX-02、EX-04 | 《问题.xlsx》第 8 条；RH-03 |</span>
+<span class="diff-add">+| R-ORG-05-06 | 所属医院筛选 | 所属医院为下拉选择，选项为当前账号可见医院 [待确认 Q-09]；选中后按患者账号 `base_user_info.hospital_id` 过滤；未选择时不参与过滤 | FP-ORG-05-03 | EX-08 | RH-02；评审整改 F01 |</span>
+<span class="diff-add">+| R-ORG-05-07 | 字段取值与空值约定 | 病种取 `diagnostic_type`、手术日期取 `operation_time`；一名患者有多条医疗资料时取 `operation_time` 最新一条 [待确认 Q-04]；无医疗资料时两列显示“—”；随访记录不存在时节点与状态显示“未开始”；任何空值不得导致页面报错或空白乱码 | FP-ORG-05-01 | EX-08 | RH-01；评审整改 F02 |</span>
+<span class="diff-add">+| R-ORG-05-08 | 空态区分 | 当前账号无任何有效绑定（`end_time` 均为非空或绑定记录为空）时显示“暂无绑定患者”；存在有效绑定但查询无匹配时显示“暂无数据”；两种空态文案不同，不出现空表格 | FP-ORG-05-02 | EX-05、EX-06 | UC-ORG-05 异常事件流 E1；RH-05 |</span>
+<span class="diff-add">+| R-ORG-05-09 | 当前随访节点口径 | `record_follow_up` 无节点序号与计划日期列，“当前随访节点”口径待确认（Q-03）；确认前按空值口径验证：无记录显示“未开始”，有记录按确认算法取序号，页面不得报错 | FP-ORG-05-01 | EX-08 | RH-01；评审整改 F02 |</span>
+<span class="diff-add">+| R-ORG-05-10 | 逾期标记 | `deadline` 早于当前时间且 `status=002001`（待随访）的记录判为逾期，所在患者行加醒目标记（颜色与标签，样式由设计确定，须与普通行可区分）；`deadline` 为空不标记；`status` 为 002002 或 002003 不标记；到期当日是否算逾期待确认（Q-01） | FP-ORG-05-06 | EX-11 | UC-ORG-05 备选事件流 A1；RH-06 |</span>
+<span class="diff-add">+| R-ORG-05-11 | 省市区三级联动 | 省、市、区为三级联动下拉，数据来源为行政区划字典（来源与版本待确认 Q-06）；未选省时市与区不可选，选省后市选项为该省下属市，选市后区选项为该市下属区；提交与查询按 `province_code`、`city_code`、`district_code` 传值；不允许手工输入字典外取值；下拉为空记行政区划数据未初始化（数据/环境缺陷），不得以允许手工输入替代 | FP-ORG-05-05 | EX-10 | 《问题.xlsx》第 9 条；RH-04 |</span>
+<span class="diff-add">+| R-ORG-05-12 | 详情查看与越权拒绝 | 点击患者进入详情页，展示该患者信息并与列表一致；仅有效绑定该患者的医护可查看；其他账号直接访问详情地址或详情接口返回 403 并写审计日志；未登录访问跳转登录页，接口返回 401 | FP-ORG-05-07、FP-ORG-05-08 | EX-07 | RH-07；评审整改 F08 |</span>
+<span class="diff-add">+| R-ORG-05-13 | 敏感信息脱敏 | 手机号在列表与详情脱敏展示为 138****8000（保留前 3 位与后 4 位）；患者姓名是否脱敏待确认（Q-02）；日志与导出文件不得记录完整手机号；`phone_number` 是否加密存储待确认（Q-07） | FP-ORG-05-08 | EX-08 | SRS 5.2 数据保护；评审整改 F08 |</span>
+<span class="diff-add">+| R-ORG-05-14 | 解绑与账号停用 | 绑定 `end_time` 写入后为已解绑，患者从列表移除，历史随访记录保留可查；护士账号停用（status=0）后不能登录，其绑定关系保留但列表不可访问；停用后绑定是否同步解除待确认（Q-08） | FP-ORG-05-08 | EX-12 | 《数据库设计说明》`base_user_info.status`；评审整改 F06 |</span>
+<span class="diff-add">+| R-ORG-05-15 | 重复查询与请求竞态 | 查询与详情为只读操作，重复点击查询不产生数据变更；连续切换条件时仅以最后一次请求响应渲染，先发后至的旧响应丢弃；相同条件下 2 次查询结果一致 | FP-ORG-05-08 | EX-09 | 评审整改 F03；补充分支 |</span>
+<span class="diff-add">+| R-ORG-05-16 | 删除策略 | 本模块页面不提供患者删除入口；测试步骤中的“删除”指查询输入框清空已输入文本，不涉及患者数据删除；患者档案库表 `base_patient_info` 无删除标记列，档案只允许逻辑删除（需补删除标记列），关联绑定与随访记录保留；删除后手机号能否复用待确认（Q-10） | FP-ORG-05-08 | EX-13 | 评审整改 F11 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 5.2 异常与边界</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 异常编号 | 异常类别 | 触发条件 | 系统处理 | 提示文案 | 关联规则 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| EX-01 | 必填为空 / 空值 | 四个查询条件全部为空或仅含空白字符 | 空白按空值处理，视为无条件，返回当前账号全部有效绑定患者 | 无提示 | R-ORG-05-03、R-ORG-05-04 |</span>
+<span class="diff-add">+| EX-02 | 格式非法 | 手机号输入 10 位、12 位、含字母、含中文、含符号 | 提示格式错误，不发起查询，列表保持上次结果 | 「请输入正确的手机号」 | R-ORG-05-05 |</span>
+<span class="diff-add">+| EX-03 | 超长 / 非法字符 | 患者姓名或护士姓名输入超过 50 字符；输入特殊符号或表情 | 提示输入超长并阻止提交；长度上界 50 字符 [待确认 Q-07] | 「输入内容超过 50 个字符」 | R-ORG-05-04 |</span>
+<span class="diff-add">+| EX-04 | 唯一冲突（历史数据） | 同一手机号在账号表出现 2 条及以上重复记录 | 查询结果全部展示，不合并、不自动去重；账号表手机号按全局唯一约束应不出现重复，出现即记数据缺陷 | 无 | R-ORG-05-05 |</span>
+<span class="diff-add">+| EX-05 | 无结果 | 存在有效绑定但条件无匹配患者 | 列表区显示“暂无数据”，不报错 | 「暂无数据」 | R-ORG-05-08 |</span>
+<span class="diff-add">+| EX-06 | 无绑定患者 | 当前账号无任何 `end_time` 为空的绑定记录 | 列表区显示“暂无绑定患者”，不出现空表格 | 「暂无绑定患者」 | R-ORG-05-08 |</span>
+<span class="diff-add">+| EX-07 | 无权限 / 越权 | 未登录访问列表页或详情地址；护士 B 访问护士 A 患者的详情地址或接口 | 未登录跳转登录页、接口返回 401；越权返回 403 并写审计日志 | 「无权查看该患者」 | R-ORG-05-12 |</span>
+<span class="diff-add">+| EX-08 | 依赖不存在或已停用 | 患者无医疗资料；无随访记录；护士账号已停用；医院已停用；行政区划数据未初始化 | 病种、手术日期、节点、状态按约定值展示；下拉为空记数据/环境缺陷；停用账号登录被拒 | 「—」/「未开始」 | R-ORG-05-01、R-ORG-05-07、R-ORG-05-09、R-ORG-05-11、R-ORG-05-13、R-ORG-05-14 |</span>
+<span class="diff-add">+| EX-09 | 重复提交 / 请求竞态 | 连续点击查询；旧查询未返回时再次切换条件提交查询 | 只读操作可重复执行，不产生数据变更；仅渲染最后一次请求结果，旧响应丢弃 | 无 | R-ORG-05-03、R-ORG-05-15 |</span>
+<span class="diff-add">+| EX-10 | 联动非法 | 未选省直接选择市或区；手工输入字典外省市区文本；选省后改选另一省 | 未选省时市与区不可选；手工输入被拒绝；改选省后原市、区清空需重选 | 「请先选择省份」 | R-ORG-05-11 |</span>
+<span class="diff-add">+| EX-11 | 逾期边界 | `deadline` 为空；`deadline` 晚于当前时间；`status` 为已完成或失访 | 均不标记逾期；`deadline` 等于当前时间的口径以 Q-01 为准 | 无 | R-ORG-05-10 |</span>
+<span class="diff-add">+| EX-12 | 已解绑 / 停用 | 绑定记录 `end_time` 非空；护士账号 `status=0` | 已解绑患者不出现在列表；停用账号登录被拒绝，其历史绑定保留 | 「账号已停用」 | R-ORG-05-02、R-ORG-05-14 |</span>
+<span class="diff-add">+| EX-13 | 删除操作 | 点击输入框清空按钮（删除已输入文本）；请求患者删除入口 | 清空仅清除文本条件，不改变数据；页面无患者删除入口，无物理删除能力 | 无 | R-ORG-05-16 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 5.3 状态流转（随访状态与绑定关系）</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 状态 | 状态码 | 进入条件 | 可执行迁移 | 迁移触发 | 生效时点 | 迁移后行为 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 待随访 | 002001 | 出院登记生成随访记录，默认状态 | 待随访 → 已完成；待随访 → 失访 | 患者提交随访问卷置 002002；护士标记失访置 002003 | 提交或标记成功后立即生效 | 列表随访状态更新；逾期标记消失（不再满足 `status=002001`） |</span>
+<span class="diff-add">+| 已完成 | 002002 | 患者提交随访 | 终态 | 无 | — | 状态显示“已完成”，不标记逾期 |</span>
+<span class="diff-add">+| 失访 | 002003 | 护士标记失访 | 终态 | 无 | — | 状态显示“失访”，不标记逾期 |</span>
+<span class="diff-add">+| 绑定有效 | `end_time` 为空 | 护士与患者建立绑定 | 绑定有效 → 已解绑 | 解绑操作写入 `end_time` | 解绑成功后立即生效 | 该患者从列表移除，历史随访记录保留 |</span>
+<span class="diff-add">+| 已解绑 | `end_time` 非空 | 解绑 | 无（重新绑定生成新记录） | 重新绑定写入新的绑定记录 | 立即生效 | 新绑定有效后患者重新出现在列表 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+说明：本模块对随访状态与绑定关系只读，不产生状态变更，只按当前状态渲染与标记；随访状态的迁移触发在随访填写与随访管理模块，绑定关系的迁移触发在绑定与解绑功能。账号停用（status=0）与启用（status=1）的状态变更由用户管理（UC-SYS-01）触发，停用后该账号不能登录，本模块列表不可访问（R-ORG-05-14、Q-08）。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 六、权限与数据范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 6.1 角色×操作矩阵</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 角色 | 查看患者列表 | 使用查询条件与重置 | 查看患者详情 | 查看逾期标记 | 使用省市区下拉 | 数据范围 | 依据 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 普通护士（005222） | 允许 | 允许 | 允许 | 允许 | 允许 | 本人有效绑定的患者（`base_nurse_patient.nurse_id` 为当前账号 id 且 `end_time` 为空） | UC-ORG-05 前置条件；SRS 7.2；RH-07 |</span>
+<span class="diff-add">+| 科室负责人（无独立码值，见 DEV-05） | 待确认（Q-09） | 待确认（Q-09） | 待确认（Q-09） | 待确认（Q-09） | 待确认（Q-09） | 若确认可查看本科室，范围为本科室患者的只读视图，不提供编辑入口 | SRS 7.2；评审整改 F05 |</span>
+<span class="diff-add">+| 系统管理员（005888） | 不适用（无绑定关系，进入显示“暂无绑定患者”） | 不适用 | 不适用 | 不适用 | 不适用 | 管理端未配置绑定关系；是否提供全院只读视图待确认（Q-09） | 角色码值表；评审整改 F05 |</span>
+<span class="diff-add">+| 患者（005000，患者端） | 不适用 | 不适用 | 不适用 | 不适用 | 不适用 | 患者端无本模块入口 | 29 项 SRS；评审整改 F05 |</span>
+<span class="diff-add">+| 未登录 / 会话过期 | 跳转登录页 | 拒绝（401） | 拒绝（401） | 跳转登录页 | 跳转登录页 | 不适用 | 评审整改 F08 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 6.2 安全要求</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 安全要求 | 验证方式 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| SEC-ORG-05-01 | 未登录访问列表页、详情地址、省市区下拉接口：页面跳转登录页，接口返回 401 | 清除会话后逐项访问，核对跳转与状态码 |</span>
+<span class="diff-add">+| SEC-ORG-05-02 | 越权：护士 B 持护士 A 患者的 `patient_id` 访问详情返回 403 并写审计日志（操作人、时间、患者标识、结果）；列表接口不返回非本人有效绑定患者 | 用护士 B 令牌调用列表与详情接口，查审计日志 |</span>
+<span class="diff-add">+| SEC-ORG-05-03 | 传输：页面与接口全站 HTTPS（TLS 1.2 及以上），禁止明文 HTTP 降级 | 抓包核对协议与证书版本 |</span>
+<span class="diff-add">+| SEC-ORG-05-04 | 脱敏：列表与详情手机号脱敏为 138****8000；日志、审计记录、导出文件中不出现完整手机号 | 核对页面、日志与导出文件共 20 处 |</span>
+<span class="diff-add">+| SEC-ORG-05-05 | 服务端校验：查询条件、分页参数与省市区编码在服务端校验，不以页面校验为唯一手段；直接构造非法手机号或越界 `pageSize` 请求应被拒绝或按口径处理 | 用接口工具提交非法参数核对响应 |</span>
+<span class="diff-add">+| SEC-ORG-05-06 | 敏感操作二次确认：本模块为只读查询，无写操作，不涉及二次确认；后续若新增解绑、导出等写操作须补二次确认与权限校验 | 核对当前页面无写操作入口 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 七、非功能需求</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 类别 | 指标 | 目标值 | 测量条件 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| NFR-ORG-05-01 | 性能 | 患者列表首屏加载响应时间 | ≤ 2 秒 | 10 万名患者、单护士绑定 500 名患者、100 并发用户，取 P95 |</span>
+<span class="diff-add">+| NFR-ORG-05-02 | 性能 | 四个查询条件组合查询响应时间 | ≤ 2 秒 | 同上数据规模、100 并发，取 P95 |</span>
+<span class="diff-add">+| NFR-ORG-05-03 | 性能 | 患者详情加载与省市区第三级下拉加载 | ≤ 1 秒 | 50 并发，取 P95 |</span>
+<span class="diff-add">+| NFR-ORG-05-04 | 安全 | 访问控制与脱敏 | 未登录 401、越权 403 并写审计日志，10 次全部符合；手机号脱敏率 100% | 5 个账号 10 次未登录与越权访问；核对页面、日志与导出文件 20 处 |</span>
+<span class="diff-add">+| NFR-ORG-05-05 | 可靠性 | 查询成功与数据一致性 | 连续 50 次查询失败率 0；列表与库表联查结果一致率 100%（抽样 30 名患者） | 压测 50 次查询；抽样与库表比对 |</span>
+<span class="diff-add">+| NFR-ORG-05-06 | 可维护性 | 日志审计 | 越权请求 100% 写入审计日志，字段完整率 100%（操作人、时间、对象、结果） | 10 次越权访问逐条核对 |</span>
+<span class="diff-add">+| NFR-ORG-05-07 | 兼容性 | 浏览器与分辨率 | Chrome、Edge 最新 2 个主版本；1366×768 及以上分辨率 | 4 组浏览器与分辨率组合逐项核对，五列与查询区无错位 |</span>
+<span class="diff-add">+| NFR-ORG-05-08 | 可用性 | 空态与错误提示 | 非法手机号提交后 1 秒内出现提示；两类空态文案不同且在列表区可见 | 6 类非法手机号逐项计时；2 类空态截图核对 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 八、验收标准</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 验收标准（给定—当—则） | 关联规则 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| AC-ORG-05-01 | 给定已登录护士 A 且其有效绑定患者“张三”，当进入“组织管理-患者列表（患者管理）”，则展示 姓名、病种、手术日期、当前随访节点、随访状态 五列，首行“张三”与库表联查结果一致 | R-ORG-05-01 |</span>
+<span class="diff-add">+| AC-ORG-05-02 | 给定护士 A 有效绑定患者甲、护士 B 有效绑定患者乙，当护士 A 查看列表，则仅展示患者甲，不出现患者乙 | R-ORG-05-02 |</span>
+<span class="diff-add">+| AC-ORG-05-03 | 给定列表共 30 条分页显示，当在患者姓名框输入“张”并查询，则结果仅含姓名包含“张”的患者，列表回到第 1 页 | R-ORG-05-03、R-ORG-05-04 |</span>
+<span class="diff-add">+| AC-ORG-05-04 | 给定已选中护士姓名与所属医院，当点击重置，则四个查询条件清空，列表恢复当前账号全部有效绑定患者 | R-ORG-05-03 |</span>
+<span class="diff-add">+| AC-ORG-05-05 | 给定手机号框输入 13800138000，当点击查询，则正常返回患者“张三”且不出现格式错误提示 | R-ORG-05-05 |</span>
+<span class="diff-add">+| AC-ORG-05-06 | 给定手机号框依次输入 1380013800（10 位）、138001380001（12 位）、138abc13800、含中文的号码，当每次点击查询，则提示“请输入正确的手机号”且不发起查询 | R-ORG-05-05 |</span>
+<span class="diff-add">+| AC-ORG-05-07 | 给定四个查询条件为空，当点击查询，则返回当前账号全部有效绑定患者 | R-ORG-05-03 |</span>
+<span class="diff-add">+| AC-ORG-05-08 | 给定账号无有效绑定，当进入列表，则显示“暂无绑定患者”；给定有有效绑定但搜索“zzzz”，当查询，则显示“暂无数据” | R-ORG-05-08 |</span>
+<span class="diff-add">+| AC-ORG-05-09 | 给定存在 `deadline` 已过期且 `status=002001` 的随访记录，当打开列表，则该患者行有醒目标记；`deadline` 为空或 `status=002002` 的行无标记 | R-ORG-05-10 |</span>
+<span class="diff-add">+| AC-ORG-05-10 | 给定账号有效绑定 1 名有 2 条医疗资料的患者，当打开列表，则病种与手术日期取 `operation_time` 最新一条；无医疗资料的患者两列显示“—” | R-ORG-05-07 |</span>
+<span class="diff-add">+| AC-ORG-05-11 | 给定已选择某省，当展开市下拉，则选项均为该省下属市；已选择某市，当展开区下拉，则选项均为该市下属区；未选省时市下拉不可选 | R-ORG-05-11 |</span>
+<span class="diff-add">+| AC-ORG-05-12 | 给定在省市区下拉中手工输入字典外文本，当提交，则输入被拒绝且不写入非法编码 | R-ORG-05-11 |</span>
+<span class="diff-add">+| AC-ORG-05-13 | 给定护士 A 点击患者“张三”查看详情，当详情页打开，则展示信息与列表一致；护士 B 用同一患者详情地址访问，则返回 403 并写入审计日志 | R-ORG-05-12 |</span>
+<span class="diff-add">+| AC-ORG-05-14 | 给定未登录状态，当访问列表页或详情地址，则跳转登录页，接口返回 401 | R-ORG-05-12 |</span>
+<span class="diff-add">+| AC-ORG-05-15 | 给定列表与详情展示患者手机号，则显示为 138****8000；查看日志与导出文件，则不出现完整手机号 | R-ORG-05-13 |</span>
+<span class="diff-add">+| AC-ORG-05-16 | 给定患者“张三”的绑定 `end_time` 已写入，当护士 A 再次查看列表，则不出现“张三”；给定 5 秒内连续点击查询 5 次，则结果一致且无数据变更 | R-ORG-05-14、R-ORG-05-15 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 九、待确认问题清单</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 事项 | 建议口径 | 确认方 | 是否阻断用例设计 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| Q-01 | 逾期判定口径：到期当日是否算逾期、按服务器时间还是业务日期、失访如何置位 | `deadline` 早于当前服务器时间且 `status=002001` 判为逾期；到期当日不算逾期；状态变为非待随访即移除标记 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-02 | 患者姓名与手机号是否脱敏及脱敏规则 | 手机号脱敏为 138****8000 必做；姓名不脱敏（列表为医护本人绑定患者） | 产品 | 否 |</span>
+<span class="diff-add">+| Q-03 | “当前随访节点”的计算口径（是否补节点序号列）、无随访记录时节点与状态的约定值 | 取该患者未完成随访记录中 `deadline` 最近的一条序号；无记录时节点与状态均显示“未开始” | 产品 + 开发 | 是 |</span>
+<span class="diff-add">+| Q-04 | 一名患者有多条医疗资料时，病种与手术日期取哪一条 | 取 `operation_time` 最新一条 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-05 | 病种是否作为查询条件、按哪个字典筛选 | 本期不做病种查询条件，仅在列表展示；后续按 `data_dictionary` 诊断类型字典 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-06 | 省市区数据来源、码表版本、是否纳入本场验收范围 | 采用国家标准行政区划码表并落库初始化；纳入本场验收；下拉数据未初始化记数据缺陷 | 产品 + 开发 | 是 |</span>
+<span class="diff-add">+| Q-07 | 手机号是否属于查询条件；首尾空格与超长输入处理；手机号是否加密存储 | 保留手机号查询；首尾空格自动去除；姓名类输入超过 50 字符拒绝并提示；`phone_number` 以密文存储 | 产品 + 开发 | 是 |</span>
+<span class="diff-add">+| Q-08 | 护士账号停用后绑定关系与列表可见性；`base_nurse_patient.nurse_id` 引用口径（账号 id 还是护士档案 id） | 停用后绑定保留但不可访问，解绑由人工执行；统一 `nurse_id` 引用账号 id 并在库表注释注明 | 产品 + 开发 | 是 |</span>
+<span class="diff-add">+| Q-09 | 所属医院下拉的选项范围；科室负责人与系统管理员的数据范围；越权是否写审计日志 | 下拉仅含当前账号所属医院；科室负责人可看本科室患者只读视图；管理员无本模块入口；越权写审计日志 | 产品 | 否 |</span>
+<span class="diff-add">+| Q-10 | 患者档案删除策略（库表无删除标记列） | 仅逻辑删除并补删除标记列；关联绑定与随访记录保留；删除后手机号不复用 | 产品 + 开发 | 否 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十、评审整改对照表</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 报告编号 | 规则编号 | 问题摘要 | 整改位置 | 整改内容 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| F01 | RQ-STRUCT-01 | 缺少模块范围与边界说明 | 第一节 1.1～1.3 | 补业务定位、负责范围 8 项、不负责范围与 9 类跨模块依赖表 |</span>
+<span class="diff-add">+| F02 | RQ-STRUCT-04 | 缺少字段表，字段级校验无法设计 | 第四节 | 补 17 个字段的必填、类型/长度、校验规则、默认值/来源与对应规则 |</span>
+<span class="diff-add">+| F03 | RQ-STRUCT-05 | 缺少独立异常与边界章节 | 5.2 节 | 补 13 条异常 EX-01～EX-13，覆盖必填为空、唯一冲突、格式或超长非法、无权限、依赖不存在或已停用、重复提交六类 |</span>
+<span class="diff-add">+| F04 | RQ-STRUCT-06 | 业务规则未编号，无法引用 | 5.1 节 | 补 R-ORG-05-01～R-ORG-05-16，逐条关联功能点、异常与来源 |</span>
+<span class="diff-add">+| F05 | RQ-STRUCT-07 | 缺少角色权限与数据范围说明 | 第六节 | 补 5 行角色×操作矩阵，标注本人有效绑定、本科室与未登录处理 |</span>
+<span class="diff-add">+| F06 | RQ-STRUCT-09 | 没有可观察的验收标准 | 第八节 | 补 16 条“给定—当—则”标准 AC-ORG-05-01～16 并关联规则编号 |</span>
+<span class="diff-add">+| F07 | RQ-STRUCT-12 | 未声明跨模块依赖 | 1.3 节 | 补患者档案、医护档案、绑定关系、医疗资料、随访记录、医院管理、用户管理与角色权限、字典、操作日志 9 类依赖与影响 |</span>
+<span class="diff-add">+| F08 | RQ-SEC-01 | 安全措施不足，仅命中越权校验 | 6.2 节 | 补未登录跳转 401、越权 403 与审计日志、HTTPS/TLS 1.2、脱敏与日志脱敏、服务端校验、写操作二次确认说明 |</span>
+<span class="diff-add">+| F09 | RQ-FUNC-04 | 数据准备处出现由开发提供数据的表述，未定义数据文件的字段与单次上限 | 11.1 节、6.2 节 | 改为由开发在测试环境直接写入测试数据；说明本模块不含数据文件类功能，无相关字段与上限口径 |</span>
+<span class="diff-add">+| F10 | RQ-AMB-03 | 开放枚举表述 1 处，取值未列全 | 11.2 节步骤 4、RH-02 | 查询区条件逐项列全为 患者姓名、护士姓名、所属医院、手机号 四项，并同步改写 11.1、11.3 与结论中的对应表述 |</span>
+<span class="diff-add">+| F11 | RQ-FUNC-03 | 提到删除但未定义删除策略 | R-ORG-05-16、EX-13 | 明确页面无患者删除入口、步骤中的删除指清空输入文本、患者档案仅逻辑删除且库表缺删除标记列（Q-10） |</span>
+<span class="diff-add">+| F12 | RQ-STRUCT-10 | 缺少版本与变更记录 | 基本信息表、第十四节 | 补文档版本 V1.1、修订日期、评审依据与 V1.0/V1.1 变更记录 |</span>
+<span class="diff-add">+| F13 | RQ-AMB-04 | 无术语表，UC/FR/Q 等代号无法理解 | 1.4 节 | 补术语与缩写表，解释 SRS、UC、FR、RH、R、EX、FP、AC、NFR、Q 及随访、有效绑定、逾期、省市区编码 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十一、验证要点（原前置条件、测试步骤与预期结果）</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 11.1 数据准备与前置条件</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> - 医护人员账号已登录，且 `base_nurse_patient` 中存在有效绑定（`end_time` 为空）。</span>
+<span class="diff-ctx"> - 演示库数据：`base_patient_info` 24 行、患者账号 24 个、`base_nurse_info` 9 行、`medical_information` 7 行、`record_follow_up` 0 行。</span>
+<span class="diff-del">-- 数据准备：患者“张三”（姓名含“张”，手机号 13800138000，归属某医院）并绑定护士 A；护士 B 绑定另一患者；一个无任何绑定患者的医护账号；一条 `deadline` 已过期且状态为待随访的随访记录（由开发导入或产品提供）、一条 `deadline` 为空的待随访记录。</span>
+<span class="diff-add">+- 数据准备：患者“张三”（姓名含“张”，手机号 13800138000，归属某医院）并绑定护士 A；护士 B 绑定另一患者；一个无任何绑定患者的医护账号；一条 `deadline` 已过期且状态为待随访的随访记录（由开发在测试环境直接写入测试数据）、一条 `deadline` 为空的待随访记录、一条 `status=002002` 的已完成记录。</span>
+<span class="diff-ctx"> - 行政区划数据：验收 RH-04 前确认已初始化（当前现象为下拉为空）；否则先记录为环境/数据缺陷。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 测试步骤</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-1. （RH-01）进入“组织管理-患者列表（患者管理）”，核对列表五列（姓名、病种、手术日期、当前随访节点、随访状态）与首行数据，并与库表联查结果比对。</span>
+<span class="diff-del">-2. （RH-02）在患者姓名框输入“张”查询；清空后输入完整姓名“张三”查询。</span>
+<span class="diff-del">-3. （RH-02）在护士姓名框输入绑定护士 A 的姓名查询；在所属医院下拉选择对应医院查询；再组合“护士姓名 + 医院”查询；点击重置。</span>
+<span class="diff-del">-4. （RH-02）逐个确认查询区各输入框（患者姓名、护士姓名、医院等）是否可键入、可删除、可清空。</span>
+<span class="diff-del">-5. （RH-03）在手机号框依次输入：13800138000（合法 11 位）、1380013800（10 位）、138001380001（12 位）、138abc13800、带前后空格的“ 13800138000 ”，分别执行查询并记录提示。</span>
+<span class="diff-del">-6. （RH-04）分别点开省、市、区三个下拉，记录选项数量与内容；选择某省后查看市下拉，选择某市后查看区下拉；尝试手工输入非法省市区文本。</span>
+<span class="diff-del">-7. （RH-05）用无绑定患者的医护账号进入页面；再用有绑定账号搜索不存在的姓名“zzzz”查询。</span>
+<span class="diff-del">-8. （RH-06）使用导入的含逾期记录与 `deadline` 为空记录的数据打开列表，观察两种行的标记。</span>
+<span class="diff-del">-9. （RH-07）点击患者“张三”的“查看详情”，核对详情信息；用护士 B 账号访问同一患者详情的 URL/接口。</span>
+<span class="diff-del">-10. （隔离）用护士 A 登录，确认列表不出现护士 B 绑定的患者；用另一医院账号查看列表范围。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 预期结果</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-1. 列表五列齐全，姓名、病种、手术日期有值；无随访记录时当前随访节点/随访状态按确认口径显示，不空白乱码、不报错。</span>
+<span class="diff-add">+- 边界输入集合：手机号 13800138000、1380013800、138001380001、138abc13800、带前后空格的“ 13800138000 ”；姓名“张”“张三”“zzzz”与 51 个字符的姓名。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 11.2 测试步骤</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 序号 | 对应编号 | 测试步骤 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| 1 | RH-01、R-ORG-05-01 | 进入“组织管理-患者列表（患者管理）”，核对列表五列（姓名、病种、手术日期、当前随访节点、随访状态）与首行数据，并与库表联查结果比对 |</span>
+<span class="diff-add">+| 2 | RH-02、R-ORG-05-04 | 在患者姓名框输入“张”查询；清空后输入完整姓名“张三”查询 |</span>
+<span class="diff-add">+| 3 | RH-02、R-ORG-05-06 | 在护士姓名框输入绑定护士 A 的姓名查询；在所属医院下拉选择对应医院查询；组合护士姓名与所属医院两个条件查询；点击重置 |</span>
+<span class="diff-add">+| 4 | RH-02、R-ORG-05-03 | 逐个确认查询区四个条件（患者姓名、护士姓名、所属医院、手机号）是否可键入、可删除、可清空 |</span>
+<span class="diff-add">+| 5 | RH-03、R-ORG-05-05 | 在手机号框依次输入 13800138000（合法 11 位）、1380013800（10 位）、138001380001（12 位）、138abc13800、带前后空格的“ 13800138000 ”、含中文的号码，分别执行查询并记录提示 |</span>
+<span class="diff-add">+| 6 | RH-04、R-ORG-05-11 | 分别点开省、市、区三个下拉，记录选项数量与内容；选择某省后查看市下拉，选择某市后查看区下拉；尝试手工输入字典外省市区文本；改选另一省后查看市与区是否清空 |</span>
+<span class="diff-add">+| 7 | RH-05、R-ORG-05-08 | 用无绑定患者的医护账号进入页面；再用有绑定账号搜索不存在的姓名“zzzz”查询 |</span>
+<span class="diff-add">+| 8 | RH-06、R-ORG-05-10 | 打开含已过期待随访记录、`deadline` 为空待随访记录与已完成记录的测试数据，观察各行是否标记 |</span>
+<span class="diff-add">+| 9 | RH-07、R-ORG-05-12 | 点击患者“张三”的“查看详情”，核对详情信息；用护士 B 账号访问同一患者详情地址或接口 |</span>
+<span class="diff-add">+| 10 | R-ORG-05-02 | 用护士 A 登录，确认列表不出现护士 B 绑定的患者；用另一医院账号查看列表范围 |</span>
+<span class="diff-add">+| 11 | R-ORG-05-13、SEC-ORG-05-04 | 查看列表与详情中手机号展示形式；抓包查看查询响应中的手机号字段；检查日志与导出文件是否含完整手机号 |</span>
+<span class="diff-add">+| 12 | R-ORG-05-15 | 连续点击查询 5 次；在旧查询未返回时切换条件再次提交查询，观察列表最终渲染结果 |</span>
+<span class="diff-add">+| 13 | R-ORG-05-14、Q-08 | 将患者绑定写入 `end_time` 解绑后刷新列表；用已停用护士账号登录 |</span>
+<span class="diff-add">+| 14 | SEC-ORG-05-01、SEC-ORG-05-02 | 清除登录态后直接访问列表页与详情地址，核对跳转与返回状态码；用护士 B 令牌直接调用详情接口并查审计日志 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 11.3 预期结果</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+1. 列表五列齐全，姓名、病种、手术日期按联查来源取值；无随访记录时节点与状态显示“未开始”，页面不报错、不空白乱码。</span>
+<span class="diff-ctx"> 2. 模糊与精确查询均能命中“张三”；结果只含匹配患者，其他患者不出现。</span>
+<span class="diff-del">-3. 护士姓名查询返回该护士有效绑定的患者；医院查询返回该院患者；组合条件为 AND；重置后条件清空、列表恢复全量。</span>
+<span class="diff-del">-4. 患者姓名、护士姓名、医院等条件控件均可正常输入或选择；出现无法键入、键入无效，判为缺陷。</span>
+<span class="diff-del">-5. 13800138000 应正常返回患者且无“手机号格式错误”提示（合法号码被提示不正确判为缺陷）；10 位、12 位、含字母提示格式错误且无结果；带空格号码按确认规则处理（去除空格后命中或提示格式错误，不得提示“正确号码不正确”）。</span>
+<span class="diff-del">-6. 省、市、区有完整可选项并逐级联动，选中后回显对应名称与 code；不被允许手工输入非法值；若下拉仍为空，判定为行政区划数据未初始化（数据/环境缺陷），不因“不能手动输入”判通过。</span>
+<span class="diff-del">-7. 无绑定账号显示空状态提示（如“暂无绑定患者”）；筛选无结果显示“暂无数据”；两态文案不同、页面不报错。</span>
+<span class="diff-del">-8. 已过期且待随访的行有醒目标记（颜色/图标/标签）；`deadline` 为空的行不标记；表为空时该条记为“未验证/需补数据”。</span>
+<span class="diff-del">-9. 详情页展示患者“张三”的信息并与列表一致；护士 B 访问被拒绝或提示无权限。</span>
+<span class="diff-del">-10. 护士 A 列表仅含其有效绑定的患者，不含护士 B 的患者；跨院账号仅见本院患者。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 实际结果</span>
+<span class="diff-add">+3. 护士姓名查询返回该护士有效绑定的患者；所属医院查询返回该院患者；组合条件为 AND；重置后四个条件清空、列表恢复全量。</span>
+<span class="diff-add">+4. 患者姓名、护士姓名、所属医院、手机号四个条件均能正常输入或选择；出现无法键入或键入无效判为缺陷。</span>
+<span class="diff-add">+5. 13800138000 正常返回患者且无“请输入正确的手机号”提示（合法号码被提示错误判为缺陷）；10 位、12 位、含字母、含中文均提示格式错误且无查询结果；带空格号码按 Q-07 口径处理（去除空格后命中或提示格式错误，不得出现合法号码被判错）。</span>
+<span class="diff-add">+6. 省、市、区有完整可选项并逐级联动，选中后回显对应名称与编码；字典外手工输入被拒绝；若下拉仍为空，判定为行政区划数据未初始化（数据/环境缺陷），不因“不能手动输入”判通过。</span>
+<span class="diff-add">+7. 无绑定账号显示“暂无绑定患者”；筛选无结果显示“暂无数据”；两态文案不同、页面不报错。</span>
+<span class="diff-add">+8. 已过期且待随访的行有醒目标记（颜色或标签）；`deadline` 为空的行不标记；`status=002002` 的行不标记；表为空时该条记为“未验证/需补数据”。</span>
+<span class="diff-add">+9. 详情页展示患者“张三”的信息并与列表一致；护士 B 访问返回 403 并提示无权限，审计日志有对应记录。</span>
+<span class="diff-add">+10. 护士 A 列表仅含其有效绑定的患者，不含护士 B 的患者；跨院账号仅见其绑定范围内患者。</span>
+<span class="diff-add">+11. 列表与详情手机号显示为 138****8000；查询响应、日志与导出文件不含完整手机号。</span>
+<span class="diff-add">+12. 连续点击查询结果一致且无数据变更；在 5 秒内切换条件并提交 2 次查询后，列表只呈现最后一次请求条件的结果。</span>
+<span class="diff-add">+13. 写入 `end_time` 后该患者从列表消失；已停用护士账号登录被拒并提示账号停用。</span>
+<span class="diff-add">+14. 未登录访问跳转登录页、接口返回 401；越权访问详情返回 403 并写入审计日志。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十二、实际结果</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> - 未执行（本文件用于需求细化与判定口径确认，正式执行时回填）。</span>
+<span class="diff-ctx"> - 评审现场已记录现象（《问题.xlsx》第 8、9 条，2026-12-22）：① 患者管理中姓名、护士姓名、医院等查询条件无法输入，手机号输入正确仍提示不正确；② 省市区下拉框为空且无法手动输入。</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## 备注</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 关联需求：29 项 SRS 4.2.5 UC-ORG-05；SRS 5.2 数据保护；SRS 7.2 按归属隔离；《数据库设计说明》常用查询“患者列表”SQL。</span>
+<span class="diff-del">-- 关联问题：《问题.xlsx》第 8、9 条。</span>
+<span class="diff-del">-- 需求缺口：界面上的护士姓名、医院、手机号、省市区条件未写入需求（需求只列姓名/病种/状态）；省市区数据来源与联动规则未定义；当前随访节点与逾期/失访判定规则未定义；`record_follow_up` 为空表，逾期标记无数据可验；库表 `medical_department.nurse_id`/`base_nurse_patient.nurse_id` 引用口径不统一。</span>
+<span class="diff-del">-- 待确认项：患者姓名与手机号是否脱敏；病种按哪个字典筛选；患者有多条手术信息时取哪条；省市区与手机号是否纳入本场验收范围；当前随访节点算法。</span>
+<span class="diff-del">-- 数据准备：含“张”的患者、合法/非法手机号、绑定关系（有效与已解绑）、过期与空 `deadline` 随访记录、无绑定账号、跨院账号。</span>
+<span class="diff-add">+## 十三、需求细化结论</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+1. 本模块为只读查询类功能，需求条款明确的核心为列表五列展示、按姓名与病种及状态筛选、空态提示、逾期标记与详情查看；现场 demo 暴露三类现象：查询条件不可输入、合法手机号仍提示格式错误、省市区下拉为空。</span>
+<span class="diff-add">+2. 13 条评审问题已全部整改，修订稿 V1.1 通过规则引擎复评（总分 100.0，问题 0 条）。</span>
+<span class="diff-add">+3. 6 项阻断待确认：Q-01 逾期口径、Q-03 当前随访节点口径、Q-04 多条医疗资料取值、Q-06 省市区数据与码表、Q-07 手机号查询与存储、Q-08 护士停用与 `nurse_id` 引用口径；确认后再进入用例设计。</span>
+<span class="diff-add">+4. 关联需求：29 项 SRS 4.2.5 UC-ORG-05；SRS 5.2 数据保护；SRS 7.2 按归属隔离；《数据库设计说明》患者列表联查口径（`base_patient_info`、`base_user_info`、`base_nurse_patient`、`base_nurse_info`、`medical_authorized_hospital`）。</span>
+<span class="diff-add">+5. 关联问题：《问题.xlsx》第 8、9 条；对应开发视角问题 DEV 单中基础域问题项（账号命名、库表引用口径、参数配置存储）。</span>
+<span class="diff-add">+6. 需求缺口：界面上的护士姓名、所属医院、手机号、省市区条件未写入需求（需求只列姓名、病种、状态）；省市区数据来源与联动规则未定义；当前随访节点与逾期及失访判定规则未定义；`record_follow_up` 为空表，逾期标记无数据可验；库表 `medical_department.nurse_id` 与 `base_nurse_patient.nurse_id` 引用口径不统一。</span>
+<span class="diff-add">+7. 待确认项：患者姓名与手机号是否脱敏；病种按哪个字典筛选；患者有多条手术信息时取哪条；省市区与手机号是否纳入本场验收范围；当前随访节点算法（详见第九节 Q-01～Q-10）。</span>
+<span class="diff-add">+8. 数据准备：含“张”的患者、合法与非法手机号、绑定关系（有效与已解绑）、过期与空 `deadline` 随访记录、无绑定账号、跨院账号。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十四、评审变更记录</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 版本 | 日期 | 修订内容 | 修订人 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| V1.0 | 2026-12-22 | 初稿：需求细化要点 RH-01～RH-07、前置条件、测试步骤、预期结果、实际结果、备注 | 249971308-顾悦潇 |</span>
+<span class="diff-add">+| V1.1 | 2026-12-28 | 按评审报告 F01～F13 整改：补模块范围与边界、术语表、数据现状基线、功能点清单 FP-ORG-05-01～08、17 字段字段表、业务规则 R-ORG-05-01～16、异常与边界 EX-01～EX-13、状态流转、角色×操作矩阵与 6 条安全要求、8 条非功能需求、16 条验收标准、待确认 Q-01～Q-10、整改对照表；放开枚举表述并改为逐项列全；补删除策略；保留 RH-01～RH-07、数据准备、测试步骤、预期结果、实际结果与结论 | 249971308-顾悦潇 |</span></pre></details>
+</section>
+<section id="scores"><h2>六维评分</h2><table>
+<tr><th>维度</th><th>权重</th><th>得分</th><th>进度</th><th>主要扣分依据</th></tr>
+<tr><td>结构与完整性</td><td>25%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>无歧义与一致性</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可验证与可测试</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>数据与约束</td><td>15%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>非功能与安全</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可追溯与变更受控</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+</table>
+<div class="note">评分只反映可机械判定的问题；人工复核补充的语义问题计入结论与问题清单，不修改脚本分数。</div>
+</section>
+<section id="stats"><h2>问题分布</h2>
+<h3>按级别</h3><table><tr><th>级别</th><th>数量</th><th>占比</th></tr>
+<tr><td><span class="sev sev-阻断">阻断</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-严重">严重</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-一般">一般</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-建议">建议</span></td><td>0</td><td>0%</td></tr>
+</table>
+<h3>按类别</h3><table><tr><th>维度</th><th>数量</th></tr>
+<tr><td>结构与完整性</td><td>0</td></tr>
+<tr><td>无歧义与一致性</td><td>0</td></tr>
+<tr><td>可验证与可测试</td><td>0</td></tr>
+<tr><td>数据与约束</td><td>0</td></tr>
+<tr><td>非功能与安全</td><td>0</td></tr>
+<tr><td>可追溯与变更受控</td><td>0</td></tr>
+</table></section>
+<section id="findings"><h2>问题清单（共 0 条）</h2>
+<table><tr><th style="width:52px">编号</th><th style="width:132px">规则编号</th><th style="width:64px">级别</th><th style="width:58px">行号</th><th>原文证据</th><th>问题与影响</th><th>整改建议</th></tr>
+</table></section>
+<section id="highlights"><h2>需求质量亮点</h2><table>
+<tr><th>检查项</th><th>状态</th><th>说明</th></tr>
+<tr><td>模块范围与边界</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-01</td></tr>
+<tr><td>需求可追溯</td><td class="ok">已具备</td><td>对应规则 RQ-TRACE-01</td></tr>
+<tr><td>异常与边界覆盖</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-05、RQ-FUNC-01</td></tr>
+<tr><td>字段与校验</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-04、RQ-DATA-01、RQ-DATA-02</td></tr>
+<tr><td>非功能需求</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-08、RQ-NFR-01、RQ-UNV-01</td></tr>
+<tr><td>验收标准</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-09</td></tr>
+</table></section>
+<section id="revision"><h2>需求说明修订结果</h2>
+<p>修订版文档：<code>患者列表需求细化文档-249971308-评审修订版.md</code></p>
+<h3>已自动补充内容</h3><ul>
+<li>模块范围与边界、依赖说明</li>
+<li>功能点清单（F-RV-xx）与业务规则编号（R-RV-xx）</li>
+<li>字段与校验补充表、异常与边界补充表</li>
+<li>权限与数据范围矩阵、非功能需求补充表、验收标准补充表</li>
+<li>待确认事项清单与评审变更记录</li>
+</ul>
+<h3>需人工确认项</h3><ul>
+<li>产品确认唯一性判重范围与停用生效时点</li>
+<li>开发确认依赖不可用时的提示与降级行为</li>
+<li>测试确认待确认项中标注为阻断用例设计的条目</li>
+</ul>
+</section>
+<section id="selfcheck"><h2>自校验结果</h2><table>
+<tr><th style="width:80px">编号</th><th>检查项</th><th style="width:80px">结果</th><th>说明</th></tr>
+<tr><td>SC-01</td><td>问题要素完整</td><td class="ok">通过</td><td>全部问题含规则/级别/证据/影响/建议</td></tr>
+<tr><td>SC-02</td><td>级别合法</td><td class="ok">通过</td><td>级别取值均在 阻断/严重/一般/建议 内</td></tr>
+<tr><td>SC-03</td><td>统计一致</td><td class="ok">通过</td><td>统计 0 条、清单 0 行</td></tr>
+<tr><td>SC-04</td><td>章节完整</td><td class="ok">通过</td><td>9 个章节齐全</td></tr>
+<tr><td>SC-05</td><td>标签闭合</td><td class="ok">通过</td><td>section 9/9，table 8/8，details 1/1</td></tr>
+<tr><td>SC-06</td><td>无占位残留</td><td class="ok">通过</td><td>未发现未替换标记</td></tr>
+<tr><td>SC-07</td><td>报告文件有效</td><td class="ok">通过</td><td>报告 84302 字节</td></tr>
+<tr><td>SC-08</td><td>修订版已生成</td><td class="ok">通过</td><td>修订版 57913 字节 / 原文 51289 字节</td></tr>
+<tr><td>SC-09</td><td>修订记录存在</td><td class="ok">通过</td><td>含评审变更记录章节</td></tr>
+<tr><td>SC-10</td><td>阻断项清零</td><td class="ok">通过</td><td>修订版重扫阻断项 0 个</td></tr>
+<tr><td>SC-11</td><td>问题收敛</td><td class="ok">通过</td><td>重扫严重项 0 / 原文 0</td></tr>
+<tr><td>SC-12</td><td>待确认标注</td><td class="ok">通过</td><td>自动补充项均带 [待确认]</td></tr>
+</table>
+<p>自校验结论：<b>通过</b></p>
+</section>
+<section id="basis"><h2>评审依据</h2><ul>
+<li>ISO/IEC/IEEE 29148:2018 系统工程—生命周期过程—需求工程（需求质量特征）</li>
+<li>INCOSE Requirements Quality 42 Rules（写作规则：无歧义、可验证、单一条目）</li>
+<li>GB/T 9385-2008 计算机软件需求规格说明规范</li>
+<li>ISO/IEC 25010 系统与软件质量模型（性能、安全、可靠、兼容、可维护）</li>
+<li>ISO/IEC/IEEE 29119 软件测试文档规范（验收标准与用例映射）</li>
+<li>本技能 references/评审规则库.md 中的中文模糊词词典与六级门禁</li>
+</ul></section>
+</div></body></html>
