@@ -50,7 +50,7 @@ req-review-suite/
 
 - Python 3.8+（脚本只用标准库，无需 pip 安装）
 - JDK 11+（构建插件用，本机为 JDK 25，`--release 11` 编译）
-- PyCharm 2021.2.x（插件 `since-build 212`；更高版本需改 `plugin.xml` 的 `until-build` 后重编）
+- PyCharm 2021.2 及以上均可（插件 `since-build 212`、`until-build="999.*"`，兼容 2024+ / 2026.3 的 263.* 等新版本）
 - 不需要 gradle、不需要联网
 
 ## 快速开始
@@ -103,7 +103,7 @@ cd plugin/pycharm-testcase-runner
 powershell -ExecutionPolicy Bypass -File build.ps1   # 或：bash build.sh
 ```
 
-- 可用环境变量覆盖：`JDK_HOME`、`PYCHARM_LIB`（默认指向本机 JDK 25 与 PyCharm 2021.2.1 的 `lib`）
+- 可用环境变量覆盖：`JDK_HOME`、`PYCHARM_LIB`（默认自动查找本机 JDK 与已安装的 PyCharm 的 `lib`，本机为 JDK 25 + PyCharm 2021.2.1）
 - 安装：PyCharm → Settings → Plugins → 齿轮 → Install Plugin from Disk… → 选 `dist/pycharm-testcase-runner.jar` → 重启（jar 不用解压，直接选它）
 - 配置：Settings → 测试用例执行与禅道（禅道地址、账号、密码、产品ID、模块ID）
 - 禅道调用：`POST /api.php/v1/tokens` 取 token → `POST /api.php/v1/products/{产品ID}/bugs` 提缺陷
