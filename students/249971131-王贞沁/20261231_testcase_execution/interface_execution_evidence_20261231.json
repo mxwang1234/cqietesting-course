@@ -1,0 +1,1304 @@
+{
+  "startedAt": "2026-12-31 10:38:00",
+  "baseUrl": "http://127.0.0.1:8080",
+  "login": {
+    "httpStatus": 200,
+    "elapsedMs": 125,
+    "success": true,
+    "tokenPrefix": "eyJhbGciOiJIUzI1NiJ9.eyJ...",
+    "rawBody": "{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":{\"userId\":1,\"openid\":null,\"token\":\"eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI5MDcwMTI2ZDY2ZDQ0YWU5OTgzZjdmOTUzZTk1ZGFkZSIsInN1YiI6IntcImlkXCI6MSxcInVzZXJJZFwiOjF9IiwiaXNzIjoiZ2N4eSIsImlhdCI6MTc5ODY4NDY4MCwiZXhwIjoxODAxMjc2NjgwfQ.af4fZDAikdkTTnlBAsyWatHxLMuXB7IUEXI4i6CmyMk\",\"id\":1,\"role\":\"005888\",\"headUrl\":null,\"recordId\":null}}",
+    "error": ""
+  },
+  "results": [
+    {
+      "id": "TC-API-001",
+      "title": "手机号登录-正常调用",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/baseUserInfo/login",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": {
+        "loginType": "010002",
+        "phoneNumber": "15088889999",
+        "password": "123456"
+      },
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data.token 非空、data.userId=1、data.role=005888",
+      "httpStatus": 200,
+      "elapsedMs": 30,
+      "responseJson": {
+        "success": true,
+        "code": "SUCCESS",
+        "message": "成功",
+        "total": 0,
+        "data": {
+          "userId": 1,
+          "openid": null,
+          "token": "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiIyOWU3ZmQzODdkMWM0OTYzYmJmNDczMjk0ZDVlMWRjZSIsInN1YiI6IntcImlkXCI6MSxcInVzZXJJZFwiOjF9IiwiaXNzIjoiZ2N4eSIsImlhdCI6MTc5ODY4NDY4MCwiZXhwIjoxODAxMjc2NjgwfQ.O8CRkN31pAdxEuqrvJmgWr3zor24bU9OQlljhIjqxps",
+          "id": 1,
+          "role": "005888",
+          "headUrl": null,
+          "recordId": null
+        }
+      },
+      "responseRaw": "{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":{\"userId\":1,\"openid\":null,\"token\":\"eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiIyOWU3ZmQzODdkMWM0OTYzYmJmNDczMjk0ZDVlMWRjZSIsInN1YiI6IntcImlkXCI6MSxcInVzZXJJZFwiOjF9IiwiaXNzIjoiZ2N4eSIsImlhdCI6MTc5ODY4NDY4MCwiZXhwIjoxODAxMjc2NjgwfQ.O8CRkN31pAdxEuqrvJmgWr3zor24bU9OQlljhIjqxps\",\"id\":1,\"role\":\"005888\",\"headUrl\":null,\"recordId\":null}}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-002",
+      "title": "手机号登录-业务校验异常",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/baseUserInfo/login",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": {
+        "loginType": "010002",
+        "phoneNumber": "15088889999",
+        "password": "000000"
+      },
+      "expectedBody": "success=false、code=BUSINESS_ERROR、message=密码错误；不返回 token",
+      "httpStatus": 200,
+      "elapsedMs": 18,
+      "responseJson": {
+        "success": false,
+        "code": "BUSINESS_ERROR",
+        "message": "密码错误"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"BUSINESS_ERROR\", \"message\":\"密码错误\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-003",
+      "title": "手机号登录-必填参数缺失",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/baseUserInfo/login",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": {
+        "loginType": "010002",
+        "phoneNumber": "15088889999"
+      },
+      "expectedBody": "success=false、code=BUSINESS_ERROR、message=密码不能为空；不返回 token",
+      "httpStatus": 200,
+      "elapsedMs": 15,
+      "responseJson": {
+        "success": false,
+        "code": "BUSINESS_ERROR",
+        "message": "密码不能为空"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"BUSINESS_ERROR\", \"message\":\"密码不能为空\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-004",
+      "title": "手机号登录-必填参数缺失",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/baseUserInfo/login",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": {
+        "loginType": "010002",
+        "phoneNumber": "",
+        "password": "123456"
+      },
+      "expectedBody": "success=false、code=BUSINESS_ERROR、message=用户未注册；不返回 token",
+      "httpStatus": 200,
+      "elapsedMs": 14,
+      "responseJson": {
+        "success": false,
+        "code": "BUSINESS_ERROR",
+        "message": "用户未注册"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"BUSINESS_ERROR\", \"message\":\"用户未注册\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-005",
+      "title": "手机号登录-边界与非法值异常",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/baseUserInfo/login",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": {
+        "loginType": "010002",
+        "phoneNumber": "abc",
+        "password": "123456"
+      },
+      "expectedBody": "success=false、code=BUSINESS_ERROR、message=用户未注册；不返回 token、无 5xx",
+      "httpStatus": 200,
+      "elapsedMs": 12,
+      "responseJson": {
+        "success": false,
+        "code": "BUSINESS_ERROR",
+        "message": "用户未注册"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"BUSINESS_ERROR\", \"message\":\"用户未注册\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-006",
+      "title": "手机号登录-参数非法",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/baseUserInfo/login",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": {
+        "loginType": "999999",
+        "phoneNumber": "15088889999",
+        "password": "123456"
+      },
+      "expectedBody": "success=false、code=UNKNOWN_ERROR、message=参数错误：未知异常，请联系客服；不返回 token",
+      "httpStatus": 200,
+      "elapsedMs": 43,
+      "responseJson": {
+        "success": false,
+        "code": "UNKNOWN_ERROR",
+        "message": "参数错误：未知异常，请联系客服"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"UNKNOWN_ERROR\", \"message\":\"参数错误：未知异常，请联系客服\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-007",
+      "title": "获取当前用户信息-正常调用",
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/baseUserInfo/getMyInfo",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI..."
+      },
+      "requestBody": null,
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data.name=admin、data.userId=1、data.headUrl=upload/header1.jpg",
+      "httpStatus": 200,
+      "elapsedMs": 17,
+      "responseJson": {
+        "success": true,
+        "code": "SUCCESS",
+        "message": "成功",
+        "total": 0,
+        "data": {
+          "name": "admin",
+          "userId": 1,
+          "headUrl": "upload/header1.jpg",
+          "qrcodeUrl": null
+        }
+      },
+      "responseRaw": "{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":{\"name\":\"admin\",\"userId\":1,\"headUrl\":\"upload/header1.jpg\",\"qrcodeUrl\":null}}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-008",
+      "title": "获取当前用户信息-鉴权缺失异常",
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/baseUserInfo/getMyInfo",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": null,
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data 不返回用户信息",
+      "httpStatus": 200,
+      "elapsedMs": 3,
+      "responseJson": {
+        "success": false,
+        "code": "LOGIN_ERROR",
+        "message": "token为空"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"LOGIN_ERROR\", \"message\":\"token为空\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-009",
+      "title": "获取当前用户信息-token 失效异常",
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/baseUserInfo/getMyInfo",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": "invalid.token.here"
+      },
+      "requestBody": null,
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token失效，请重新登录；data 不返回用户信息",
+      "httpStatus": 200,
+      "elapsedMs": 19,
+      "responseJson": {
+        "success": false,
+        "code": "LOGIN_ERROR",
+        "message": "token失效，请重新登录"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"LOGIN_ERROR\", \"message\":\"token失效，请重新登录\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-010",
+      "title": "用户分页列表-正常调用",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/baseUserInfo/page",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI..."
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=true、code=SUCCESS、message=成功、total=1；data 为数组且长度 ≥1，含 userName=admin、phoneNumber=15088889999、role=005888",
+      "httpStatus": 200,
+      "elapsedMs": 23,
+      "responseJson": {
+        "success": true,
+        "code": "SUCCESS",
+        "message": "成功",
+        "total": 1,
+        "data": [
+          {
+            "id": "1",
+            "openId": null,
+            "userName": "admin",
+            "hospitalId": 1,
+            "hospitalName": "重庆医科大学附属第一医院",
+            "phoneNumber": "15088889999",
+            "role": "005888",
+            "roleName": "管理员",
+            "status": true,
+            "headUrl": "upload/header1.jpg"
+          }
+        ]
+      },
+      "responseRaw": "{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":1,\"data\":[{\"id\":\"1\",\"openId\":null,\"userName\":\"admin\",\"hospitalId\":1,\"hospitalName\":\"重庆医科大学附属第一医院\",\"phoneNumber\":\"15088889999\",\"role\":\"005888\",\"roleName\":\"管理员\",\"status\":true,\"headUrl\":\"upload/header1.jpg\"}]}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-011",
+      "title": "用户分页列表-鉴权缺失异常",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/baseUserInfo/page",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data 不返回列表",
+      "httpStatus": 200,
+      "elapsedMs": 4,
+      "responseJson": {
+        "success": false,
+        "code": "LOGIN_ERROR",
+        "message": "token为空"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"LOGIN_ERROR\", \"message\":\"token为空\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-012",
+      "title": "用户分页列表-必填参数缺失",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/baseUserInfo/page",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI..."
+      },
+      "requestBody": {},
+      "expectedBody": "success=false、code=PARAM_FORMAT_ERROR、message 指出缺少 currentPage/pageSize；不返回列表",
+      "httpStatus": 200,
+      "elapsedMs": 35,
+      "responseJson": {
+        "success": false,
+        "code": "UNKNOWN_ERROR",
+        "message": "参数错误：未知异常，请联系客服"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"UNKNOWN_ERROR\", \"message\":\"参数错误：未知异常，请联系客服\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-013",
+      "title": "用户分页列表-边界与非法值异常",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/baseUserInfo/page",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI..."
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": -1
+      },
+      "expectedBody": "success=false、code=PARAM_FORMAT_ERROR、message=参数格式错误；不返回列表",
+      "httpStatus": 200,
+      "elapsedMs": 17,
+      "responseJson": {
+        "success": true,
+        "code": "SUCCESS",
+        "message": "成功",
+        "total": 0,
+        "data": [
+          {
+            "id": "1",
+            "openId": null,
+            "userName": "admin",
+            "hospitalId": 1,
+            "hospitalName": "重庆医科大学附属第一医院",
+            "phoneNumber": "15088889999",
+            "role": "005888",
+            "roleName": "管理员",
+            "status": true,
+            "headUrl": "upload/header1.jpg"
+          }
+        ]
+      },
+      "responseRaw": "{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":[{\"id\":\"1\",\"openId\":null,\"userName\":\"admin\",\"hospitalId\":1,\"hospitalName\":\"重庆医科大学附属第一医院\",\"phoneNumber\":\"15088889999\",\"role\":\"005888\",\"roleName\":\"管理员\",\"status\":true,\"headUrl\":\"upload/header1.jpg\"}]}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-014",
+      "title": "授权医院分页-正常调用",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/medicalAuthorizedHospital/page",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI..."
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=true、code=SUCCESS、message=成功、total=2；data 长度 ≥2，含 name=重庆医科大学附属第一医院、phoneNumber=023-68811360",
+      "httpStatus": 200,
+      "elapsedMs": 43,
+      "responseJson": {
+        "success": true,
+        "code": "SUCCESS",
+        "message": "成功",
+        "total": 2,
+        "data": [
+          {
+            "id": "1",
+            "parentId": "0",
+            "sort": 0,
+            "parentName": null,
+            "code": "000-001",
+            "name": "重庆医科大学附属第一医院",
+            "logoUrl": "upload/bf2f333f9cae4b989e9d55bbcf5d4a8d.png",
+            "phoneNumber": "023-68811360",
+            "address": "重庆市渝中区袁家岗友谊路1号",
+            "authorized": 1,
+            "link": "http://www.cq12320.cn/",
+            "authorizedBeginTime": "2024-02-22 12:00:00",
+            "authorizedEndTime": "2069-02-22 12:00:00",
+            "authorizedPerson": "admin",
+            "createTime": "2024-02-22 15:24:31"
+          },
+          {
+            "id": "2",
+            "parentId": "0",
+            "sort": 0,
+            "parentName": null,
+            "code": "000-001",
+            "name": "重庆医科大学附属第二人民医院",
+            "logoUrl": "upload/c3e0334558fb444882d05ebe4482e30a.png",
+            "phoneNumber": "023-63693138",
+            "address": "重庆市渝中区临江路74号",
+            "authorized": 2,
+            "link": "https://www.sahcqmu.com/",
+            "authorizedBeginTime": "2024-07-01 12:00:00",
+            "authorizedEndTime": "2024-07-31 12:00:00",
+            "authorizedPerson": "admin",
+            "createTime": "2024-07-15 14:24:09"
+          }
+        ]
+      },
+      "responseRaw": "{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":2,\"data\":[{\"id\":\"1\",\"parentId\":\"0\",\"sort\":0,\"parentName\":null,\"code\":\"000-001\",\"name\":\"重庆医科大学附属第一医院\",\"logoUrl\":\"upload/bf2f333f9cae4b989e9d55bbcf5d4a8d.png\",\"phoneNumber\":\"023-68811360\",\"address\":\"重庆市渝中区袁家岗友谊路1号\",\"authorized\":1,\"link\":\"http://www.cq12320.cn/\",\"authorizedBeginTime\":\"2024-02-22 12:00:00\",\"authorizedEndTime\":\"2069-02-22 12:00:00\",\"authorizedPerson\":\"admin\",\"createTime\":\"2024-02-22 15:24:31\"},{\"id\":\"2\",\"parentId\":\"0\",\"sort\":0,\"parentName\":null,\"code\":\"000-001\",\"name\":\"重庆医科大学附属第二人民医院\",\"logoUrl\":\"upload/c3e0334558fb444882d05ebe4482e30a.png\",\"phoneNumber\":\"023-63693138\",\"address\":\"重庆市渝中区临江路74号\",\"authorized\":2,\"link\":\"https://www.sahcqmu.com/\",\"authorizedBeginTime\":\"2024-07-01 12:00:00\",\"authorizedEndTime\":\"2024-07-31 12:00:00\",\"authorizedPerson\":\"admin\",\"createTime\":\"2024-07-15 14:24:09\"}]}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-015",
+      "title": "授权医院分页-鉴权缺失异常",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/medicalAuthorizedHospital/page",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data 不返回列表",
+      "httpStatus": 200,
+      "elapsedMs": 17,
+      "responseJson": {
+        "success": false,
+        "code": "LOGIN_ERROR",
+        "message": "token为空"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"LOGIN_ERROR\", \"message\":\"token为空\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-016",
+      "title": "医院下拉列表-正常调用",
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/medicalAuthorizedHospital/ddlist",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI..."
+      },
+      "requestBody": null,
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为数组且长度 ≥2，含 id=1,name=重庆医科大学附属第一医院、id=2,name=重庆医科大学附属第二人民医院",
+      "httpStatus": 200,
+      "elapsedMs": 25,
+      "responseJson": {
+        "success": true,
+        "code": "SUCCESS",
+        "message": "成功",
+        "total": 0,
+        "data": [
+          {
+            "id": 1,
+            "name": "重庆医科大学附属第一医院",
+            "pid": null
+          },
+          {
+            "id": 2,
+            "name": "重庆医科大学附属第二人民医院",
+            "pid": null
+          }
+        ]
+      },
+      "responseRaw": "{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":[{\"id\":1,\"name\":\"重庆医科大学附属第一医院\",\"pid\":null},{\"id\":2,\"name\":\"重庆医科大学附属第二人民医院\",\"pid\":null}]}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-017",
+      "title": "医院下拉列表-鉴权缺失异常",
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/medicalAuthorizedHospital/ddlist",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": null,
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data 不返回列表",
+      "httpStatus": 200,
+      "elapsedMs": 6,
+      "responseJson": {
+        "success": false,
+        "code": "LOGIN_ERROR",
+        "message": "token为空"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"LOGIN_ERROR\", \"message\":\"token为空\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-018",
+      "title": "医院下拉列表-正常调用",
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/noauth/ddlist",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": null,
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为数组且长度 ≥2，含 id=1,name=重庆医科大学附属第一医院",
+      "httpStatus": 200,
+      "elapsedMs": 10,
+      "responseJson": {
+        "success": true,
+        "code": "SUCCESS",
+        "message": "成功",
+        "total": 0,
+        "data": [
+          {
+            "id": 1,
+            "name": "重庆医科大学附属第一医院",
+            "pid": null
+          },
+          {
+            "id": 2,
+            "name": "重庆医科大学附属第二人民医院",
+            "pid": null
+          }
+        ]
+      },
+      "responseRaw": "{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":[{\"id\":1,\"name\":\"重庆医科大学附属第一医院\",\"pid\":null},{\"id\":2,\"name\":\"重庆医科大学附属第二人民医院\",\"pid\":null}]}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-019",
+      "title": "医院下拉列表-免登录-无效 token",
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/noauth/ddlist",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": "invalid.token.here"
+      },
+      "requestBody": null,
+      "expectedBody": "success=true、code=SUCCESS；不因无效 token 拒绝免登录接口",
+      "httpStatus": 200,
+      "elapsedMs": 9,
+      "responseJson": {
+        "success": true,
+        "code": "SUCCESS",
+        "message": "成功",
+        "total": 0,
+        "data": [
+          {
+            "id": 1,
+            "name": "重庆医科大学附属第一医院",
+            "pid": null
+          },
+          {
+            "id": 2,
+            "name": "重庆医科大学附属第二人民医院",
+            "pid": null
+          }
+        ]
+      },
+      "responseRaw": "{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":[{\"id\":1,\"name\":\"重庆医科大学附属第一医院\",\"pid\":null},{\"id\":2,\"name\":\"重庆医科大学附属第二人民医院\",\"pid\":null}]}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-020",
+      "title": "科室分页查询-正常调用",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/medicalDepartment/findDepartmentByPage",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI..."
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data.totalCount=2、data.list 长度 ≥2，含 id=12,name=胃肠外科",
+      "httpStatus": 200,
+      "elapsedMs": 28,
+      "responseJson": {
+        "success": true,
+        "code": "SUCCESS",
+        "message": "成功",
+        "total": 0,
+        "data": {
+          "page": 1,
+          "totalCount": 2,
+          "pageSize": 10,
+          "list": [
+            {
+              "id": 12,
+              "name": "胃肠外科",
+              "hospitalId": 1,
+              "hospitalName": "重庆医科大学附属第一医院",
+              "nurseId": null,
+              "nurseName": null
+            },
+            {
+              "id": 13,
+              "name": "ewqdwd2321312",
+              "hospitalId": 1,
+              "hospitalName": "重庆医科大学附属第一医院",
+              "nurseId": null,
+              "nurseName": null
+            }
+          ]
+        }
+      },
+      "responseRaw": "{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":{\"page\":1,\"totalCount\":2,\"pageSize\":10,\"list\":[{\"id\":12,\"name\":\"胃肠外科\",\"hospitalId\":1,\"hospitalName\":\"重庆医科大学附属第一医院\",\"nurseId\":null,\"nurseName\":null},{\"id\":13,\"name\":\"ewqdwd2321312\",\"hospitalId\":1,\"hospitalName\":\"重庆医科大学附属第一医院\",\"nurseId\":null,\"nurseName\":null}]}}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-021",
+      "title": "科室分页查询-鉴权缺失异常",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/medicalDepartment/findDepartmentByPage",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "httpStatus": 200,
+      "elapsedMs": 30,
+      "responseJson": {
+        "success": false,
+        "code": "LOGIN_ERROR",
+        "message": "token为空"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"LOGIN_ERROR\", \"message\":\"token为空\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-022",
+      "title": "护士分页列表-正常调用",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/baseNurseInfo/page",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI..."
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为数组（当前库无护士数据，返回空数组）",
+      "httpStatus": 200,
+      "elapsedMs": 21,
+      "responseJson": {
+        "success": true,
+        "code": "SUCCESS",
+        "message": "成功",
+        "total": 0,
+        "data": []
+      },
+      "responseRaw": "{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":[]}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-023",
+      "title": "护士分页列表-鉴权缺失异常",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/baseNurseInfo/page",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "httpStatus": 200,
+      "elapsedMs": 6,
+      "responseJson": {
+        "success": false,
+        "code": "LOGIN_ERROR",
+        "message": "token为空"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"LOGIN_ERROR\", \"message\":\"token为空\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-024",
+      "title": "患者分页列表-正常调用",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/basePatientInfo/page",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI..."
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为数组（当前登录用户未关联患者，返回空数组）",
+      "httpStatus": 200,
+      "elapsedMs": 25,
+      "responseJson": {
+        "success": true,
+        "code": "SUCCESS",
+        "message": "成功",
+        "total": 0,
+        "data": []
+      },
+      "responseRaw": "{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":[]}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-025",
+      "title": "患者分页列表-鉴权缺失异常",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/basePatientInfo/page",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "httpStatus": 200,
+      "elapsedMs": 2,
+      "responseJson": {
+        "success": false,
+        "code": "LOGIN_ERROR",
+        "message": "token为空"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"LOGIN_ERROR\", \"message\":\"token为空\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-026",
+      "title": "家属分页列表-正常调用",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/baseDependentsInfo/page",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI..."
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为数组且长度 ≥1，含 id=3,name=付1,relation=配偶,patientId=109",
+      "httpStatus": 200,
+      "elapsedMs": 29,
+      "responseJson": {
+        "success": true,
+        "code": "SUCCESS",
+        "message": "成功",
+        "total": 1,
+        "data": [
+          {
+            "currentPage": null,
+            "pageSize": null,
+            "id": 3,
+            "phoneNumber": "15088889990",
+            "name": "付1",
+            "relation": "配偶",
+            "patientId": 109,
+            "patientName": null
+          }
+        ]
+      },
+      "responseRaw": "{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":1,\"data\":[{\"currentPage\":null,\"pageSize\":null,\"id\":3,\"phoneNumber\":\"15088889990\",\"name\":\"付1\",\"relation\":\"配偶\",\"patientId\":109,\"patientName\":null}]}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-027",
+      "title": "家属分页列表-鉴权缺失异常",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/baseDependentsInfo/page",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "httpStatus": 200,
+      "elapsedMs": 5,
+      "responseJson": {
+        "success": false,
+        "code": "LOGIN_ERROR",
+        "message": "token为空"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"LOGIN_ERROR\", \"message\":\"token为空\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-028",
+      "title": "问卷分页查询-正常调用",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/recordTemplate/queryTemplate",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI..."
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data.totalCount=7、data.list 长度 ≥1，含 title=OAI-20量表",
+      "httpStatus": 200,
+      "elapsedMs": 42,
+      "responseJson": {
+        "success": true,
+        "code": "SUCCESS",
+        "message": "成功",
+        "total": 0,
+        "data": {
+          "page": 1,
+          "totalCount": 7,
+          "pageSize": 10,
+          "list": [
+            {
+              "id": "1771866699482660864",
+              "title": "OAI-20量表",
+              "desc": "OAI-20量表",
+              "type": "003001",
+              "nurseName": "admin"
+            },
+            {
+              "id": "1773558628339548160",
+              "title": "结直肠癌幸存者社会疏离感测评量表",
+              "desc": "结直肠癌幸存者社会疏离感测评量表",
+              "type": "003001",
+              "nurseName": "admin"
+            },
+            {
+              "id": "1773562742263906304",
+              "title": "患者积极度量表(PAM)",
+              "desc": "患者积极度量表(PAM)",
+              "type": "003001",
+              "nurseName": "admin"
+            },
+            {
+              "id": "1810250708025475072",
+              "title": "抑郁自评量表试",
+              "desc": "抑郁自评",
+              "type": "003001",
+              "nurseName": "admin"
+            },
+            {
+              "id": "1905085146785251328",
+              "title": "造瘘病人自我护理能力评价表",
+              "desc": "量表包括７个条目，每个条目采用４级评分法评分（０分～３分），０分表示病人完全依赖护士进行护理，１分表示病人参与到造瘘的护理但需要护士的协助，２分表示病人需要护士的口头指导完成造瘘护理，３分表示病人能独立进行造瘘的护理。总分０分～２１分，得分越高，病人造瘘自我护理能力越高。该量表为他评量表，由专业护士对病人造瘘的护理技能进行评估。",
+              "type": "003001",
+              "nurseName": "admin"
+            },
+            {
+              "id": "1905098763479941120",
+              "title": "中文版肠造口渗漏负担评估量表",
+              "desc": "情绪影响、日常及社会活动、应对和控制情况",
+              "type": "003001",
+              "nurseName": "admin"
+            },
+            {
+              "id": "1905137081819201536",
+              "title": "一般资料问卷调查内容",
+              "desc": "一般资料问卷调查内容",
+              "type": "003001",
+              "nurseName": "admin"
+            }
+          ]
+        }
+      },
+      "responseRaw": "{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":{\"page\":1,\"totalCount\":7,\"pageSize\":10,\"list\":[{\"id\":\"1771866699482660864\",\"title\":\"OAI-20量表\",\"desc\":\"OAI-20量表\",\"type\":\"003001\",\"nurseName\":\"admin\"},{\"id\":\"1773558628339548160\",\"title\":\"结直肠癌幸存者社会疏离感测评量表\",\"desc\":\"结直肠癌幸存者社会疏离感测评量表\",\"type\":\"003001\",\"nurseName\":\"admin\"},{\"id\":\"1773562742263906304\",\"title\":\"患者积极度量表(PAM)\",\"desc\":\"患者积极度量表(PAM)\",\"type\":\"003001\",\"nurseName\":\"admin\"},{\"id\":\"1810250708025475072\",\"title\":\"抑郁自评量表试\",\"desc\":\"抑郁自评\",\"type\":\"003001\",\"nurseName\":\"admin\"},{\"id\":\"1905085146785251328\",\"title\":\"造瘘病人自我护理能力评价表\",\"desc\":\"量表包括７个条目，每个条目采用４级评分法评分（０分～３分），０分表示病人完全依赖护士进行护理，１分表示病人参与到造瘘的护理但需要护士的协助，２分表示病人需要护士的口头指导完成造瘘护理，３分表示病人能独立进行造瘘的护理。总分０分～２１分，得分越高，病人造瘘自我护理能力越高。该量表为他评量表，由专业护士对病人造瘘的护理技能进行评估。\",\"type\":\"003001\",\"nurseName\":\"admin\"},{\"id\":\"1905098763479941120\",\"title\":\"中文版肠造口渗漏负担评估量表\",\"desc\":\"情绪影响、日常及社会活动、应对和控制情况\",\"type\":\"003001\",\"nurseName\":\"admin\"},{\"id\":\"1905137081819201536\",\"title\":\"一般资料问卷调查内容\",\"desc\":\"一般资料问卷调查内容\",\"type\":\"003001\",\"nurseName\":\"admin\"}]}}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-029",
+      "title": "问卷分页查询-鉴权缺失异常",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/recordTemplate/queryTemplate",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "httpStatus": 200,
+      "elapsedMs": 5,
+      "responseJson": {
+        "success": false,
+        "code": "LOGIN_ERROR",
+        "message": "token为空"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"LOGIN_ERROR\", \"message\":\"token为空\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-030",
+      "title": "题目分页查询-正常调用",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/recordProblem/queryBaseProblemByPage",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI..."
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data.totalCount=91、data.list 长度 ≥1，含 description=体重（kg）",
+      "httpStatus": 200,
+      "elapsedMs": 35,
+      "responseJson": {
+        "success": true,
+        "code": "SUCCESS",
+        "message": "成功",
+        "total": 0,
+        "data": {
+          "page": 1,
+          "totalCount": 91,
+          "pageSize": 10,
+          "list": [
+            {
+              "id": "1917864583406682112",
+              "description": "体重（kg）",
+              "questionType": "008002"
+            },
+            {
+              "id": "1917864420780933120",
+              "description": "年龄（岁）",
+              "questionType": "008002"
+            },
+            {
+              "id": "1916698540353126400",
+              "description": "1.\t对造口的反应",
+              "questionType": "008001"
+            },
+            {
+              "id": "1916698170134495232",
+              "description": "身高（cm）",
+              "questionType": "008002"
+            },
+            {
+              "id": "1916067294186962944",
+              "description": "常居住地一周最高气温（摄氏度）",
+              "questionType": "008002"
+            },
+            {
+              "id": "1916066522678296576",
+              "description": "是否使用造口产品（如防漏膏、造口腹带等）",
+              "questionType": "008001"
+            },
+            {
+              "id": "1916065031083130880",
+              "description": "是否进行术前造口定位",
+              "questionType": "008001"
+            },
+            {
+              "id": "1916060807515471872",
+              "description": "性别",
+              "questionType": "008001"
+            },
+            {
+              "id": "1915299485911744512",
+              "description": "气温",
+              "questionType": "008002"
+            },
+            {
+              "id": "1905096489005350912",
+              "description": "当您想到造口袋或造口可能发生渗漏时，它对您应对能力影响如何？我像往常一样和朋友见面。",
+              "questionType": "008001"
+            }
+          ]
+        }
+      },
+      "responseRaw": "{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":{\"page\":1,\"totalCount\":91,\"pageSize\":10,\"list\":[{\"id\":\"1917864583406682112\",\"description\":\"体重（kg）\",\"questionType\":\"008002\"},{\"id\":\"1917864420780933120\",\"description\":\"年龄（岁）\",\"questionType\":\"008002\"},{\"id\":\"1916698540353126400\",\"description\":\"1.\\t对造口的反应\",\"questionType\":\"008001\"},{\"id\":\"1916698170134495232\",\"description\":\"身高（cm）\",\"questionType\":\"008002\"},{\"id\":\"1916067294186962944\",\"description\":\"常居住地一周最高气温（摄氏度）\",\"questionType\":\"008002\"},{\"id\":\"1916066522678296576\",\"description\":\"是否使用造口产品（如防漏膏、造口腹带等）\",\"questionType\":\"008001\"},{\"id\":\"1916065031083130880\",\"description\":\"是否进行术前造口定位\",\"questionType\":\"008001\"},{\"id\":\"1916060807515471872\",\"description\":\"性别\",\"questionType\":\"008001\"},{\"id\":\"1915299485911744512\",\"description\":\"气温\",\"questionType\":\"008002\"},{\"id\":\"1905096489005350912\",\"description\":\"当您想到造口袋或造口可能发生渗漏时，它对您应对能力影响如何？我像往常一样和朋友见面。\",\"questionType\":\"008001\"}]}}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-031",
+      "title": "题目分页查询-鉴权缺失异常",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/recordProblem/queryBaseProblemByPage",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "httpStatus": 200,
+      "elapsedMs": 7,
+      "responseJson": {
+        "success": false,
+        "code": "LOGIN_ERROR",
+        "message": "token为空"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"LOGIN_ERROR\", \"message\":\"token为空\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-032",
+      "title": "知识分页查询-正常调用",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/knowledgePush/queryByPage",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI..."
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data.totalCount=4、data.list 长度 ≥1，含 id=2,title=造口袋正确佩戴的方法和技巧：揭除﹣检查﹣戴,reading=37",
+      "httpStatus": 200,
+      "elapsedMs": 105,
+      "responseJson": {
+        "success": true,
+        "code": "SUCCESS",
+        "message": "成功",
+        "total": 0,
+        "data": {
+          "page": 1,
+          "totalCount": 4,
+          "pageSize": 10,
+          "list": [
+            {
+              "id": 2,
+              "title": "造口袋正确佩戴的方法和技巧：揭除﹣检查﹣戴",
+              "imageUrl": null,
+              "publisherName": "admin",
+              "reading": 37,
+              "attention": 0,
+              "status": "000002",
+              "createTime": "2024-07-17 12:15:41",
+              "fileurl": "upload/1a00cf71f72b403c99aa092012510f75.jpg"
+            },
+            {
+              "id": 3,
+              "title": "患者的皮肤护理",
+              "imageUrl": null,
+              "publisherName": "admin",
+              "reading": 23,
+              "attention": 0,
+              "status": "000002",
+              "createTime": "2024-07-17 12:16:20",
+              "fileurl": "upload/a8b405adc29c4f9cabceff9f43062c05.png"
+            },
+            {
+              "id": 4,
+              "title": "肠造口患者须知-分类及护理",
+              "imageUrl": null,
+              "publisherName": "admin",
+              "reading": 22,
+              "attention": 0,
+              "status": "000002",
+              "createTime": "2024-07-17 15:17:42",
+              "fileurl": "upload/3d76f0bfc45d4c3198c0dc072348d5f6.jpg"
+            },
+            {
+              "id": 5,
+              "title": "造口人士的饮食禁忌",
+              "imageUrl": null,
+              "publisherName": "admin",
+              "reading": 37,
+              "attention": 0,
+              "status": "000002",
+              "createTime": "2024-07-17 17:34:21",
+              "fileurl": "upload/47a2587b32ea492eb157a7b8fe35e851.png"
+            }
+          ]
+        }
+      },
+      "responseRaw": "{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":{\"page\":1,\"totalCount\":4,\"pageSize\":10,\"list\":[{\"id\":2,\"title\":\"造口袋正确佩戴的方法和技巧：揭除﹣检查﹣戴\",\"imageUrl\":null,\"publisherName\":\"admin\",\"reading\":37,\"attention\":0,\"status\":\"000002\",\"createTime\":\"2024-07-17 12:15:41\",\"fileurl\":\"upload/1a00cf71f72b403c99aa092012510f75.jpg\"},{\"id\":3,\"title\":\"患者的皮肤护理\",\"imageUrl\":null,\"publisherName\":\"admin\",\"reading\":23,\"attention\":0,\"status\":\"000002\",\"createTime\":\"2024-07-17 12:16:20\",\"fileurl\":\"upload/a8b405adc29c4f9cabceff9f43062c05.png\"},{\"id\":4,\"title\":\"肠造口患者须知-分类及护理\",\"imageUrl\":null,\"publisherName\":\"admin\",\"reading\":22,\"attention\":0,\"status\":\"000002\",\"createTime\":\"2024-07-17 15:17:42\",\"fileurl\":\"upload/3d76f0bfc45d4c3198c0dc072348d5f6.jpg\"},{\"id\":5,\"title\":\"造口人士的饮食禁忌\",\"imageUrl\":null,\"publisherName\":\"admin\",\"reading\":37,\"attention\":0,\"status\":\"000002\",\"createTime\":\"2024-07-17 17:34:21\",\"fileurl\":\"upload/47a2587b32ea492eb157a7b8fe35e851.png\"}]}}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-033",
+      "title": "知识分页查询-鉴权缺失异常",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/knowledgePush/queryByPage",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "httpStatus": 200,
+      "elapsedMs": 22,
+      "responseJson": {
+        "success": false,
+        "code": "LOGIN_ERROR",
+        "message": "token为空"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"LOGIN_ERROR\", \"message\":\"token为空\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-034",
+      "title": "活动分页查询-正常调用",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/activeInfo/queryByPage",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI..."
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为分页对象含 page=1、pageSize=10、totalCount、list 字段",
+      "httpStatus": 200,
+      "elapsedMs": 78,
+      "responseJson": {
+        "success": true,
+        "code": "SUCCESS",
+        "message": "成功",
+        "total": 0,
+        "data": {
+          "page": 1,
+          "totalCount": 1,
+          "pageSize": 10,
+          "list": [
+            {
+              "id": 7,
+              "title": "“胃”您守护，健康“肠”伴——打造“五心”精品护理",
+              "publisherName": "admin",
+              "reading": 22,
+              "attention": 0,
+              "status": "000002",
+              "beginTime": "2024-07-01 00:00:00",
+              "endTime": "2024-07-31 00:00:00",
+              "personNumber": 100,
+              "createTime": null,
+              "fileurl": "upload/751034ca80e54afe81d736ce07ee8e7a.png",
+              "imageUploadResultDto": null
+            }
+          ]
+        }
+      },
+      "responseRaw": "{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":{\"page\":1,\"totalCount\":1,\"pageSize\":10,\"list\":[{\"id\":7,\"title\":\"“胃”您守护，健康“肠”伴——打造“五心”精品护理\",\"publisherName\":\"admin\",\"reading\":22,\"attention\":0,\"status\":\"000002\",\"beginTime\":\"2024-07-01 00:00:00\",\"endTime\":\"2024-07-31 00:00:00\",\"personNumber\":100,\"createTime\":null,\"fileurl\":\"upload/751034ca80e54afe81d736ce07ee8e7a.png\",\"imageUploadResultDto\":null}]}}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-035",
+      "title": "活动分页查询-鉴权缺失异常",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/activeInfo/queryByPage",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "httpStatus": 200,
+      "elapsedMs": 5,
+      "responseJson": {
+        "success": false,
+        "code": "LOGIN_ERROR",
+        "message": "token为空"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"LOGIN_ERROR\", \"message\":\"token为空\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-036",
+      "title": "随访记录分页查询-正常调用",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/recordFollowUp/queryBasicRecordByPage",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI..."
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data.page=1、data.pageSize=10、data.list 为数组（当前库为空数组）",
+      "httpStatus": 200,
+      "elapsedMs": 31,
+      "responseJson": {
+        "success": true,
+        "code": "SUCCESS",
+        "message": "成功",
+        "total": 0,
+        "data": {
+          "page": 1,
+          "totalCount": 0,
+          "pageSize": 10,
+          "list": []
+        }
+      },
+      "responseRaw": "{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":{\"page\":1,\"totalCount\":0,\"pageSize\":10,\"list\":[]}}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-037",
+      "title": "随访记录分页查询-鉴权缺失异常",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/recordFollowUp/queryBasicRecordByPage",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": {
+        "currentPage": 1,
+        "pageSize": 10
+      },
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "httpStatus": 200,
+      "elapsedMs": 17,
+      "responseJson": {
+        "success": false,
+        "code": "LOGIN_ERROR",
+        "message": "token为空"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"LOGIN_ERROR\", \"message\":\"token为空\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-038",
+      "title": "手术信息查询-正常调用",
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/medicalInformation/getOperationInfo?patientId=109",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI..."
+      },
+      "requestBody": null,
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为手术信息对象（含手术相关字段）",
+      "httpStatus": 200,
+      "elapsedMs": 31,
+      "responseJson": {
+        "success": false,
+        "code": "UNKNOWN_ERROR",
+        "message": "参数错误：未知异常，请联系客服"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"UNKNOWN_ERROR\", \"message\":\"参数错误：未知异常，请联系客服\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    },
+    {
+      "id": "TC-API-039",
+      "title": "手术信息查询-鉴权缺失异常",
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/medicalInformation/getOperationInfo?patientId=109",
+      "requestHeaders": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "requestBody": null,
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "httpStatus": 200,
+      "elapsedMs": 12,
+      "responseJson": {
+        "success": false,
+        "code": "LOGIN_ERROR",
+        "message": "token为空"
+      },
+      "responseRaw": "{\"success\":false, \"code\":\"LOGIN_ERROR\", \"message\":\"token为空\"}",
+      "error": "",
+      "executedAt": "2026-12-31 10:38:00"
+    }
+  ],
+  "finishedAt": "2026-12-31 10:38:00"
+}

@@ -1,0 +1,1417 @@
+{
+  "meta": {
+    "project": "造口访问系统",
+    "module": "用户接口文档",
+    "source": "造口患者术后回访应用系统-接口测试用例-249971131-王贞沁.md",
+    "generatedAt": "2026-12-31",
+    "generator": "performance-test (generate-and-evaluate)",
+    "apiDocs": "",
+    "modules": [
+      "用户接口文档"
+    ],
+    "count": 39
+  },
+  "cases": [
+    {
+      "id": "TC-API-001",
+      "title": "手机号登录-正常调用",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "存在可登录用户 15088889999 / 123456",
+        "登录类型码 010002"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"123456\"}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data.token 非空、data.userId=1、data.role=005888"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=True，code=SUCCESS，message=成功；data为对象：{\"userId\":1,\"id\":1,\"role\":\"005888\",\"headUrl\":null,\"token\":\"非空\"}。token非空，userId=1，role=005888。符合预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"123456\"}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data.token 非空、data.userId=1、data.role=005888",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "51871d405b1b185f25f3e20b24c67def"
+    },
+    {
+      "id": "TC-API-002",
+      "title": "手机号登录-业务校验异常",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "存在可登录用户 15088889999 / 123456",
+        "登录类型码 010002"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"000000\"}"
+      ],
+      "expected": [
+        "success=false、code=BUSINESS_ERROR、message=密码错误",
+        "不返回 token"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=BUSINESS_ERROR，message=密码错误；data为空。符合登录异常场景预期，且未返回 token。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"000000\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=BUSINESS_ERROR、message=密码错误；不返回 token",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "6eb2a4ff2b58430565c48e539b2103aa"
+    },
+    {
+      "id": "TC-API-003",
+      "title": "手机号登录-必填参数缺失",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "存在可登录用户 15088889999 / 123456",
+        "登录类型码 010002"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\"}"
+      ],
+      "expected": [
+        "success=false、code=BUSINESS_ERROR、message=密码不能为空",
+        "不返回 token"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=BUSINESS_ERROR，message=密码不能为空；data为空。符合登录异常场景预期，且未返回 token。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=BUSINESS_ERROR、message=密码不能为空；不返回 token",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "1852cf0e422c60f81e5674a16bfc7a14"
+    },
+    {
+      "id": "TC-API-004",
+      "title": "手机号登录-必填参数缺失",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "存在可登录用户 15088889999 / 123456",
+        "登录类型码 010002"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"010002\",\"phoneNumber\":\"\",\"password\":\"123456\"}"
+      ],
+      "expected": [
+        "success=false、code=BUSINESS_ERROR、message=用户未注册",
+        "不返回 token"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=BUSINESS_ERROR，message=用户未注册；data为空。符合登录异常场景预期，且未返回 token。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"010002\",\"phoneNumber\":\"\",\"password\":\"123456\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=BUSINESS_ERROR、message=用户未注册；不返回 token",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "7e07ecbc2688cdbd6d62dbbd5aad6099"
+    },
+    {
+      "id": "TC-API-005",
+      "title": "手机号登录-边界与非法值异常",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "存在可登录用户 15088889999 / 123456",
+        "登录类型码 010002"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"010002\",\"phoneNumber\":\"abc\",\"password\":\"123456\"}"
+      ],
+      "expected": [
+        "success=false、code=BUSINESS_ERROR、message=用户未注册",
+        "不返回 token、无 5xx"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=BUSINESS_ERROR，message=用户未注册；data为空。符合登录异常场景预期，且未返回 token。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"010002\",\"phoneNumber\":\"abc\",\"password\":\"123456\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=BUSINESS_ERROR、message=用户未注册；不返回 token、无 5xx",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "32340b1ec33f157436cff4b8280859f8"
+    },
+    {
+      "id": "TC-API-006",
+      "title": "手机号登录-参数非法",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "存在可登录用户 15088889999 / 123456",
+        "登录类型码 010002"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"999999\",\"phoneNumber\":\"15088889999\",\"password\":\"123456\"}"
+      ],
+      "expected": [
+        "success=false、code=UNKNOWN_ERROR、message=参数错误：未知异常，请联系客服",
+        "不返回 token"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=UNKNOWN_ERROR，message=参数错误：未知异常，请联系客服；data为空。符合登录异常场景预期，且未返回 token。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"999999\",\"phoneNumber\":\"15088889999\",\"password\":\"123456\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=UNKNOWN_ERROR、message=参数错误：未知异常，请联系客服；不返回 token",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "5bb7dd82e284fe720757c70aca37e4ec"
+    },
+    {
+      "id": "TC-API-007",
+      "title": "获取当前用户信息-正常调用",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "先调用 TC-API-001 取得有效 token",
+        "Authorization 直接放 token，不加 Bearer"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/getMyInfo",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data.name=admin、data.userId=1、data.headUrl=upload/header1.jpg"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=True，code=SUCCESS，message=成功；data为对象：{\"userId\":1,\"name\":\"admin\",\"headUrl\":\"upload/header1.jpg\"}。name=admin，userId=1，headUrl=upload/header1.jpg。符合预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/getMyInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data.name=admin、data.userId=1、data.headUrl=upload/header1.jpg",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "e59fc30952a9351221c4c6a291d0e8db"
+    },
+    {
+      "id": "TC-API-008",
+      "title": "获取当前用户信息-鉴权缺失异常",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求不传 Authorization 请求头（不做登录）"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/getMyInfo",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空",
+        "data 不返回用户信息"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=LOGIN_ERROR，message=token为空；data为空。符合未传 Authorization 时的预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/getMyInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data 不返回用户信息",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "2bbfdba28518629317dd59292359b341"
+    },
+    {
+      "id": "TC-API-009",
+      "title": "获取当前用户信息-token 失效异常",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求头传伪造 token Authorization: invalid.token.here"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/getMyInfo",
+        "请求头部：Content-Type: application/json<br>Authorization: invalid.token.here",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token失效，请重新登录",
+        "data 不返回用户信息"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=LOGIN_ERROR，message=token失效，请重新登录；data为空。符合伪造 token 被拒绝的预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/getMyInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: invalid.token.here",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token失效，请重新登录；data 不返回用户信息",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "506f8520e4ebd65ab520807431b35a9d"
+    },
+    {
+      "id": "TC-API-010",
+      "title": "用户分页列表-正常调用",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已取得有效 token",
+        "库中存在用户 admin（id=1）"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功、total=1",
+        "data 为数组且长度 ≥1，含 userName=admin、phoneNumber=15088889999、role=005888"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=True，code=SUCCESS，message=成功；data为数组，长度1，首条{\"id\":\"1\",\"userName\":\"admin\",\"phoneNumber\":\"15088889999\",\"role\":\"005888\"}。total=1，列表含 admin/15088889999/005888。符合预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功、total=1；data 为数组且长度 ≥1，含 userName=admin、phoneNumber=15088889999、role=005888",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "223c1d9bd56699ed30eb2e89bbd12728"
+    },
+    {
+      "id": "TC-API-011",
+      "title": "用户分页列表-鉴权缺失异常",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求不传 Authorization 请求头（不做登录）"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/page",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空",
+        "data 不返回列表"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=LOGIN_ERROR，message=token为空；data为空。符合未传 Authorization 时的预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data 不返回列表",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "bf0a1d9d514e411372e112fb49e30db4"
+    },
+    {
+      "id": "TC-API-012",
+      "title": "用户分页列表-必填参数缺失",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已取得有效 token",
+        "库中存在用户 admin（id=1）"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=false、code=PARAM_FORMAT_ERROR、message 指出缺少 currentPage/pageSize",
+        "不返回列表"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "实测：HTTP 200，success=false，code=UNKNOWN_ERROR，message=参数错误：未知异常，请联系客服，data为空。预期应返回 PARAM_FORMAT_ERROR 并提示缺少 currentPage/pageSize；实际未返回参数格式错误，而是未知异常。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=PARAM_FORMAT_ERROR、message 指出缺少 currentPage/pageSize；不返回列表",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "a36d86b00114ea61805a1676e7abb6ff"
+    },
+    {
+      "id": "TC-API-013",
+      "title": "用户分页列表-边界与非法值异常",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已取得有效 token",
+        "库中存在用户 admin（id=1）"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":-1}"
+      ],
+      "expected": [
+        "success=false、code=PARAM_FORMAT_ERROR、message=参数格式错误",
+        "不返回列表"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "实测：HTTP 200，success=true，code=SUCCESS，message=成功，顶层total=0，data为长度1的数组且含 admin 用户。预期 pageSize=-1 应返回 PARAM_FORMAT_ERROR/参数格式错误且不返回列表；实际仍查询并返回用户数据，分页边界校验缺失。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":-1}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=PARAM_FORMAT_ERROR、message=参数格式错误；不返回列表",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "9b1ab35a60da30b62630a5c553ecc77b"
+    },
+    {
+      "id": "TC-API-014",
+      "title": "授权医院分页-正常调用",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已取得有效 token",
+        "授权医院表存在 2 条数据"
+      ],
+      "steps": [
+        "请求：POST /medicalAuthorizedHospital/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功、total=2",
+        "data 长度 ≥2，含 name=重庆医科大学附属第一医院、phoneNumber=023-68811360"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=True，code=SUCCESS，message=成功；data为数组，长度2，首条{\"id\":\"1\",\"name\":\"重庆医科大学附属第一医院\",\"phoneNumber\":\"023-68811360\"}。total=2，首条为重庆医科大学附属第一医院，电话023-68811360。符合预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功、total=2；data 长度 ≥2，含 name=重庆医科大学附属第一医院、phoneNumber=023-68811360",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "14e2919f92a5fceedd06f391cbe836fa"
+    },
+    {
+      "id": "TC-API-015",
+      "title": "授权医院分页-鉴权缺失异常",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求不传 Authorization 请求头（不做登录）"
+      ],
+      "steps": [
+        "请求：POST /medicalAuthorizedHospital/page",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空",
+        "data 不返回列表"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=LOGIN_ERROR，message=token为空；data为空。符合未传 Authorization 时的预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data 不返回列表",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "3fa5aa8ec72503a0d5b8a08b2fc1ae9a"
+    },
+    {
+      "id": "TC-API-016",
+      "title": "医院下拉列表-正常调用",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已取得有效 token",
+        "授权医院表存在 2 条数据"
+      ],
+      "steps": [
+        "请求：GET /medicalAuthorizedHospital/ddlist",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 为数组且长度 ≥2，含 id=1,name=重庆医科大学附属第一医院、id=2,name=重庆医科大学附属第二人民医院"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=True，code=SUCCESS，message=成功；data为数组，长度2，首条{\"id\":1,\"name\":\"重庆医科大学附属第一医院\"}。下拉含 id=1、id=2 两家医院。符合预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/ddlist",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为数组且长度 ≥2，含 id=1,name=重庆医科大学附属第一医院、id=2,name=重庆医科大学附属第二人民医院",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "bca68bc57f46c9621eca9fc149c96eb3"
+    },
+    {
+      "id": "TC-API-017",
+      "title": "医院下拉列表-鉴权缺失异常",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求不传 Authorization 请求头（不做登录）"
+      ],
+      "steps": [
+        "请求：GET /medicalAuthorizedHospital/ddlist",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空",
+        "data 不返回列表"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=LOGIN_ERROR，message=token为空；data为空。符合未传 Authorization 时的预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/ddlist",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data 不返回列表",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "2d379050b2aff8605b61150e86fc9b58"
+    },
+    {
+      "id": "TC-API-018",
+      "title": "医院下拉列表-正常调用",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "无需登录 token",
+        "医院表存在 2 条数据"
+      ],
+      "steps": [
+        "请求：GET /noauth/ddlist",
+        "请求头部：Content-Type: application/json（无需 Authorization）",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 为数组且长度 ≥2，含 id=1,name=重庆医科大学附属第一医院"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=True，code=SUCCESS，message=成功；data为数组，长度2，首条{\"id\":1,\"name\":\"重庆医科大学附属第一医院\"}。下拉含 id=1、id=2 两家医院。符合预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/noauth/ddlist",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json（无需 Authorization）",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为数组且长度 ≥2，含 id=1,name=重庆医科大学附属第一医院",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "fb7fa1cc0d6b3963069be03812fac728"
+    },
+    {
+      "id": "TC-API-019",
+      "title": "医院下拉列表-免登录-无效 token",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "免登录接口，请求头带无效 token Authorization: invalid.token.here"
+      ],
+      "steps": [
+        "请求：GET /noauth/ddlist",
+        "请求头部：Content-Type: application/json<br>Authorization: invalid.token.here",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS",
+        "不因无效 token 拒绝免登录接口"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=True，code=SUCCESS，message=成功；data为数组，长度2，首条{\"id\":1,\"name\":\"重庆医科大学附属第一医院\"}。免登录接口未因无效 Authorization 被拒绝，符合预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/noauth/ddlist",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: invalid.token.here",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS；不因无效 token 拒绝免登录接口",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "87f7ac536935c01f09ecb25ff982490a"
+    },
+    {
+      "id": "TC-API-020",
+      "title": "科室分页查询-正常调用",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已取得有效 token",
+        "科室表存在 2 条数据"
+      ],
+      "steps": [
+        "请求：POST /medicalDepartment/findDepartmentByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data.totalCount=2、data.list 长度 ≥2，含 id=12,name=胃肠外科"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=True，code=SUCCESS，message=成功；data为分页对象：page=1，pageSize=10，totalCount=2，list长度=2。totalCount=2，列表含 id=12、name=胃肠外科。符合预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/medicalDepartment/findDepartmentByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data.totalCount=2、data.list 长度 ≥2，含 id=12,name=胃肠外科",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "8eab82df1dd07d064a19faab147c8dec"
+    },
+    {
+      "id": "TC-API-021",
+      "title": "科室分页查询-鉴权缺失异常",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求不传 Authorization 请求头（不做登录）"
+      ],
+      "steps": [
+        "请求：POST /medicalDepartment/findDepartmentByPage",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=LOGIN_ERROR，message=token为空；data为空。符合未传 Authorization 时的预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/medicalDepartment/findDepartmentByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "9d21df215442e21c5178c38aa4f88a1c"
+    },
+    {
+      "id": "TC-API-022",
+      "title": "护士分页列表-正常调用",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已取得有效 token",
+        "后端 8080 已启动"
+      ],
+      "steps": [
+        "请求：POST /baseNurseInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 为数组（当前库无护士数据，返回空数组）"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=True，code=SUCCESS，message=成功；data为空数组。当前账号下返回空数组。符合预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/baseNurseInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为数组（当前库无护士数据，返回空数组）",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "19da13ac9bf127b3b3f205995f5470c7"
+    },
+    {
+      "id": "TC-API-023",
+      "title": "护士分页列表-鉴权缺失异常",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求不传 Authorization 请求头（不做登录）"
+      ],
+      "steps": [
+        "请求：POST /baseNurseInfo/page",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=LOGIN_ERROR，message=token为空；data为空。符合未传 Authorization 时的预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/baseNurseInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "dc0b44e8431f19d4bfb016f4cc0f62db"
+    },
+    {
+      "id": "TC-API-024",
+      "title": "患者分页列表-正常调用",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已取得有效 token",
+        "后端 8080 已启动"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 为数组（当前登录用户未关联患者，返回空数组）"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=True，code=SUCCESS，message=成功；data为空数组。当前账号下返回空数组。符合预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为数组（当前登录用户未关联患者，返回空数组）",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "24f438993d49bd8fa505a1d916129bbf"
+    },
+    {
+      "id": "TC-API-025",
+      "title": "患者分页列表-鉴权缺失异常",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求不传 Authorization 请求头（不做登录）"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/page",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=LOGIN_ERROR，message=token为空；data为空。符合未传 Authorization 时的预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "7ebf12179c6d90b587c1a003f383cf60"
+    },
+    {
+      "id": "TC-API-026",
+      "title": "家属分页列表-正常调用",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已取得有效 token",
+        "家属表存在 1 条数据（id=3）"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 为数组且长度 ≥1，含 id=3,name=付1,relation=配偶,patientId=109"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=True，code=SUCCESS，message=成功；data为数组，长度1，首条{\"id\":3,\"name\":\"付1\",\"phoneNumber\":\"15088889990\",\"relation\":\"配偶\",\"patientId\":109,\"pageSize\":null}。id=3、name=付1、relation=配偶、patientId=109。符合预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为数组且长度 ≥1，含 id=3,name=付1,relation=配偶,patientId=109",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "5a24d50e0b04dcb254c039c1d4fc56ef"
+    },
+    {
+      "id": "TC-API-027",
+      "title": "家属分页列表-鉴权缺失异常",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求不传 Authorization 请求头（不做登录）"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/page",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=LOGIN_ERROR，message=token为空；data为空。符合未传 Authorization 时的预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "734828521d62ac0dd37e250aad089cd5"
+    },
+    {
+      "id": "TC-API-028",
+      "title": "问卷分页查询-正常调用",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已取得有效 token",
+        "问卷模板表存在 7 条数据"
+      ],
+      "steps": [
+        "请求：POST /recordTemplate/queryTemplate",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data.totalCount=7、data.list 长度 ≥1，含 title=OAI-20量表"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=True，code=SUCCESS，message=成功；data为分页对象：page=1，pageSize=10，totalCount=7，list长度=7。totalCount=7，列表含 OAI-20量表。符合预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/recordTemplate/queryTemplate",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data.totalCount=7、data.list 长度 ≥1，含 title=OAI-20量表",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "6a04f3e445e5fb996ae4729943fb079c"
+    },
+    {
+      "id": "TC-API-029",
+      "title": "问卷分页查询-鉴权缺失异常",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求不传 Authorization 请求头（不做登录）"
+      ],
+      "steps": [
+        "请求：POST /recordTemplate/queryTemplate",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=LOGIN_ERROR，message=token为空；data为空。符合未传 Authorization 时的预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/recordTemplate/queryTemplate",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "0ab7e386d1c0c8da6401beec95249626"
+    },
+    {
+      "id": "TC-API-030",
+      "title": "题目分页查询-正常调用",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已取得有效 token",
+        "题目表存在 91 条数据"
+      ],
+      "steps": [
+        "请求：POST /recordProblem/queryBaseProblemByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data.totalCount=91、data.list 长度 ≥1，含 description=体重（kg）"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=True，code=SUCCESS，message=成功；data为分页对象：page=1，pageSize=10，totalCount=91，list长度=10。totalCount=91，列表含 description=体重（kg）。符合预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/recordProblem/queryBaseProblemByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data.totalCount=91、data.list 长度 ≥1，含 description=体重（kg）",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "c5eef643008e128858853988705a8d18"
+    },
+    {
+      "id": "TC-API-031",
+      "title": "题目分页查询-鉴权缺失异常",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求不传 Authorization 请求头（不做登录）"
+      ],
+      "steps": [
+        "请求：POST /recordProblem/queryBaseProblemByPage",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=LOGIN_ERROR，message=token为空；data为空。符合未传 Authorization 时的预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/recordProblem/queryBaseProblemByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "7df7740c0c176c15ca4b1d62e3f39379"
+    },
+    {
+      "id": "TC-API-032",
+      "title": "知识分页查询-正常调用",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已取得有效 token",
+        "知识推送表存在 4 条数据"
+      ],
+      "steps": [
+        "请求：POST /knowledgePush/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data.totalCount=4、data.list 长度 ≥1，含 id=2,title=造口袋正确佩戴的方法和技巧：揭除﹣检查﹣戴,reading=37"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=True，code=SUCCESS，message=成功；data为分页对象：page=1，pageSize=10，totalCount=4，list长度=4。id=2 标题匹配，reading=37。符合预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/knowledgePush/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data.totalCount=4、data.list 长度 ≥1，含 id=2,title=造口袋正确佩戴的方法和技巧：揭除﹣检查﹣戴,reading=37",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "cc0fed8c23f817bf238012c8e956188e"
+    },
+    {
+      "id": "TC-API-033",
+      "title": "知识分页查询-鉴权缺失异常",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求不传 Authorization 请求头（不做登录）"
+      ],
+      "steps": [
+        "请求：POST /knowledgePush/queryByPage",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=LOGIN_ERROR，message=token为空；data为空。符合未传 Authorization 时的预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/knowledgePush/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "fbc0886e40e9e9dc4f7e0298fc6cab32"
+    },
+    {
+      "id": "TC-API-034",
+      "title": "活动分页查询-正常调用",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已取得有效 token",
+        "活动表存在 1 条数据"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 为分页对象含 page=1、pageSize=10、totalCount、list 字段"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=True，code=SUCCESS，message=成功；data为分页对象：page=1，pageSize=10，totalCount=1，list长度=1。分页对象完整，totalCount=1，list长度=1。符合预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/activeInfo/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为分页对象含 page=1、pageSize=10、totalCount、list 字段",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "371265c05a45f9ce565cbb5733e84f1a"
+    },
+    {
+      "id": "TC-API-035",
+      "title": "活动分页查询-鉴权缺失异常",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求不传 Authorization 请求头（不做登录）"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/queryByPage",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=LOGIN_ERROR，message=token为空；data为空。符合未传 Authorization 时的预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/activeInfo/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "a10735720804904b62c2d9d82c096971"
+    },
+    {
+      "id": "TC-API-036",
+      "title": "随访记录分页查询-正常调用",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已取得有效 token",
+        "后端 8080 已启动"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryBasicRecordByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data.page=1、data.pageSize=10、data.list 为数组（当前库为空数组）"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=True，code=SUCCESS，message=成功；data为分页对象：page=1，pageSize=10，totalCount=0，list长度=0。page=1、pageSize=10、totalCount=0、list=[]。符合预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryBasicRecordByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data.page=1、data.pageSize=10、data.list 为数组（当前库为空数组）",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "c8449cd75b7fc2b6fc7c3e2a810e38fc"
+    },
+    {
+      "id": "TC-API-037",
+      "title": "随访记录分页查询-鉴权缺失异常",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求不传 Authorization 请求头（不做登录）"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryBasicRecordByPage",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=LOGIN_ERROR，message=token为空；data为空。符合未传 Authorization 时的预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryBasicRecordByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "17a2a751847e9e9af1c50026ad185b75"
+    },
+    {
+      "id": "TC-API-038",
+      "title": "手术信息查询-正常调用",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已取得有效 token",
+        "手术信息表存在 patient_id=109 的记录"
+      ],
+      "steps": [
+        "请求：GET /medicalInformation/getOperationInfo",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：Query：patientId=109（Swagger 将该参数标为 in=path, required=true，但路径 /medicalInformation/getOperationInfo 无 {patientId} 占位符，见 D-03）"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 为手术信息对象（含手术相关字段）"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "实测：按用例 Query 方式请求 GET /medicalInformation/getOperationInfo?patientId=109，HTTP 200，success=false，code=UNKNOWN_ERROR，message=参数错误：未知异常，请联系客服，data为空。预期 success=true 并返回手术信息对象；实际未返回手术信息。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/medicalInformation/getOperationInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "Query：patientId=109（Swagger 将该参数标为 in=path, required=true，但路径 /medicalInformation/getOperationInfo 无 {patientId} 占位符，见 D-03）",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为手术信息对象（含手术相关字段）",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "3fcaf1ce2c8001cce3c842c5f44d0c3f"
+    },
+    {
+      "id": "TC-API-039",
+      "title": "手术信息查询-鉴权缺失异常",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求不传 Authorization 请求头（不做登录）"
+      ],
+      "steps": [
+        "请求：GET /medicalInformation/getOperationInfo",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：Query：patientId=109（同上带参方式）"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "实测：HTTP 200，success=False，code=LOGIN_ERROR，message=token为空；data为空。符合未传 Authorization 时的预期。",
+      "executor": "王贞沁",
+      "executedAt": "2026-12-31 10:38:00",
+      "bugId": "",
+      "apiPath": "/medicalInformation/getOperationInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "Query：patientId=109（同上带参方式）",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971131",
+      "deviceId": "2145-122C-505B-B608",
+      "signature": "7c0b15e9436fba5c6e8bc956dc56899b"
+    }
+  ]
+}
