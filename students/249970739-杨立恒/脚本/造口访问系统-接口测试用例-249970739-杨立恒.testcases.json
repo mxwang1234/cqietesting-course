@@ -1,0 +1,3331 @@
+{
+  "meta": {
+    "project": "造口访问系统",
+    "module": "多模块（共 19 个）",
+    "source": "造口访问系统-接口测试用例-249970739-杨立恒.md",
+    "generatedAt": "2026-12-31",
+    "generator": "performance-test (generate-and-evaluate)",
+    "apiDocs": "http://localhost:8080/v2/api-docs",
+    "modules": [
+      "不需要登录接口文档",
+      "用户接口文档",
+      "管理员端接口文档",
+      "数据字典接口文档",
+      "医疗授权医院接口文档",
+      "科室管理",
+      "护士信息接口文档",
+      "患者接口文档",
+      "家属管理",
+      "医疗信息接口文档",
+      "随访问卷问题表",
+      "随访问卷模板",
+      "护士五期问卷配置",
+      "随访记录模块接口文档",
+      "宣教知识模板模块接口文档",
+      "宣教模块",
+      "知识推送接口文档",
+      "活动接口文档",
+      "问诊推送文档接口"
+    ],
+    "count": 90
+  },
+  "cases": [
+    {
+      "id": "TC-API-001",
+      "title": "免登录获取医院下拉列表",
+      "module": "不需要登录接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "无需登录 token"
+      ],
+      "steps": [
+        "请求：GET /noauth/ddlist",
+        "请求头部：Content-Type: application/json（免鉴权或故意不传 Authorization）",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为医院数组（2 条），含「重庆医科大学附属第一医院」，每项含 id、name 字段"
+      ],
+      "trace": "/noauth/ddlist",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为医院数组（2 条），含「重庆医科大学附属第一医院」，每项含 id、name 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:15",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "124d9c6882a639df2ed01b5248d705e6",
+      "bugId": "",
+      "apiPath": "/noauth/ddlist",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json（免鉴权或故意不传 Authorization）",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为医院数组（2 条），含「重庆医科大学附属第一医院」，每项含 id、name 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-002",
+      "title": "免登录按类型获取医保字典(016)",
+      "module": "不需要登录接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已完成医保字典 016 重复编码修复",
+        "无需登录 token"
+      ],
+      "steps": [
+        "请求：GET /noauth/getDictionaryByType?t=016",
+        "请求头部：Content-Type: application/json（免鉴权或故意不传 Authorization）",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为 4 条数组，编码 01/02/03/04 依次对应自费、职工医保、居民医保、新农合"
+      ],
+      "trace": "/noauth/getDictionaryByType?t=016",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为 4 条数组，编码 01/02/03/04 依次对应自费、职工医保、居民医保、新农合",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:16",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "98c57cf1ad710e9d0e0e4d4a608a9ad8",
+      "bugId": "",
+      "apiPath": "/noauth/getDictionaryByType?t=016",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json（免鉴权或故意不传 Authorization）",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为 4 条数组，编码 01/02/03/04 依次对应自费、职工医保、居民医保、新农合",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-003",
+      "title": "免登录按类型获取角色字典(005)",
+      "module": "不需要登录接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已完成患者角色码 005333→005000 修复",
+        "无需登录 token"
+      ],
+      "steps": [
+        "请求：GET /noauth/getDictionaryByType?t=005",
+        "请求头部：Content-Type: application/json（免鉴权或故意不传 Authorization）",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为 4 条数组，其中「患者」的 code 为 005000（不再是脏码 005333）"
+      ],
+      "trace": "/noauth/getDictionaryByType?t=005",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为 4 条数组，其中「患者」的 code 为 005000（不再是脏码 005333）",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:16",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "55ddb5fabd988c5d1f09b9b2011e5d67",
+      "bugId": "",
+      "apiPath": "/noauth/getDictionaryByType?t=005",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json（免鉴权或故意不传 Authorization）",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为 4 条数组，其中「患者」的 code 为 005000（不再是脏码 005333）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-004",
+      "title": "免登录查询不存在的字典类型",
+      "module": "不需要登录接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "无需登录 token"
+      ],
+      "steps": [
+        "请求：GET /noauth/getDictionaryByType?t=999",
+        "请求头部：Content-Type: application/json（免鉴权或故意不传 Authorization）",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为空数组 []，无 5xx 异常"
+      ],
+      "trace": "/noauth/getDictionaryByType?t=999",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为空数组 []，无 5xx 异常",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:17",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "8baa93221d7cdc64c3a8a635babfdf4c",
+      "bugId": "",
+      "apiPath": "/noauth/getDictionaryByType?t=999",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json（免鉴权或故意不传 Authorization）",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为空数组 []，无 5xx 异常",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-005",
+      "title": "免登录字典接口缺少参数t",
+      "module": "不需要登录接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "无需登录 token"
+      ],
+      "steps": [
+        "请求：GET /noauth/getDictionaryByType",
+        "请求头部：Content-Type: application/json（免鉴权或故意不传 Authorization）",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false 、 code=UNKNOWN_ERROR 、 message=参数错误：未知异常，请联系客服",
+        "data 为 null，无 5xx 异常"
+      ],
+      "trace": "/noauth/getDictionaryByType",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=UNKNOWN_ERROR 、message=参数错误：未知异常，请联系客服；data 为 null，无 5xx 异常",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:17",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "dced5d982025d67c8b0793267ff752c0",
+      "bugId": "",
+      "apiPath": "/noauth/getDictionaryByType",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json（免鉴权或故意不传 Authorization）",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=UNKNOWN_ERROR 、 message=参数错误：未知异常，请联系客服 ；data 为 null，无 5xx 异常",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-006",
+      "title": "管理员手机号密码正常登录",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "存在管理员账号 15088889999 / 123456（loginType=010002）"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json（免鉴权或故意不传 Authorization）",
+        "请求参数：{\"loginType\": \"010002\", \"phoneNumber\": \"15088889999\", \"password\": \"123456\"}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data.token 非空，data.userId=1，data.role=005888",
+        "不回显明文密码"
+      ],
+      "trace": "/baseUserInfo/login",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data.token 非空，data.userId=1，data.role=005888；不回显明文密码",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:18",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "0912bcdb089dfcea90c56c4e1fb102c7",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（免鉴权或故意不传 Authorization）",
+      "requestParams": "{\"loginType\": \"010002\", \"phoneNumber\": \"15088889999\", \"password\": \"123456\"}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data.token 非空，data.userId=1，data.role=005888；不回显明文密码",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-007",
+      "title": "护士手机号密码正常登录",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已补齐演示护士账号 13800000105 / 123456"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json（免鉴权或故意不传 Authorization）",
+        "请求参数：{\"loginType\": \"010002\", \"phoneNumber\": \"13800000105\", \"password\": \"123456\"}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data.token 非空，data.userId=105，data.role=005222",
+        "不回显明文密码"
+      ],
+      "trace": "/baseUserInfo/login",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data.token 非空，data.userId=105，data.role=005222；不回显明文密码",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:18",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "bacdaf6920cc03fd8834796387e996a2",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（免鉴权或故意不传 Authorization）",
+      "requestParams": "{\"loginType\": \"010002\", \"phoneNumber\": \"13800000105\", \"password\": \"123456\"}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data.token 非空，data.userId=105，data.role=005222；不回显明文密码",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-008",
+      "title": "手机号登录密码错误拒绝",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "管理员手机号已注册"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json（免鉴权或故意不传 Authorization）",
+        "请求参数：{\"loginType\": \"010002\", \"phoneNumber\": \"15088889999\", \"password\": \"wrong_pwd\"}"
+      ],
+      "expected": [
+        "success=false 、 code=BUSINESS_ERROR 、 message=密码错误",
+        "data 为 null，不签发 token"
+      ],
+      "trace": "/baseUserInfo/login",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=BUSINESS_ERROR 、message=密码错误；data 为 null，不签发 token",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:19",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "a2c10c27efd85982a0d55527fd8619b6",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（免鉴权或故意不传 Authorization）",
+      "requestParams": "{\"loginType\": \"010002\", \"phoneNumber\": \"15088889999\", \"password\": \"wrong_pwd\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=BUSINESS_ERROR 、 message=密码错误 ；data 为 null，不签发 token",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-009",
+      "title": "手机号登录缺少密码必填项",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求体故意省略 password"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json（免鉴权或故意不传 Authorization）",
+        "请求参数：{\"loginType\": \"010002\", \"phoneNumber\": \"15088889999\"}"
+      ],
+      "expected": [
+        "success=false 、 code=BUSINESS_ERROR 、 message=密码不能为空",
+        "data 为 null，不签发 token"
+      ],
+      "trace": "/baseUserInfo/login",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=BUSINESS_ERROR 、message=密码不能为空；data 为 null，不签发 token",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:19",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "e0c98cd5e9e5862c049a973187540d1b",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（免鉴权或故意不传 Authorization）",
+      "requestParams": "{\"loginType\": \"010002\", \"phoneNumber\": \"15088889999\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=BUSINESS_ERROR 、 message=密码不能为空 ；data 为 null，不签发 token",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-010",
+      "title": "手机号登录传入非数字字符",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "phoneNumber 传入非数字 abc"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json（免鉴权或故意不传 Authorization）",
+        "请求参数：{\"loginType\": \"010002\", \"phoneNumber\": \"abc\", \"password\": \"123456\"}"
+      ],
+      "expected": [
+        "success=false 、 code=BUSINESS_ERROR 、 message=用户未注册",
+        "data 为 null，不签发 token，无 5xx"
+      ],
+      "trace": "/baseUserInfo/login",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=BUSINESS_ERROR 、message=用户未注册；data 为 null，不签发 token，无 5xx",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:20",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "8179090e4bda4e4642cde91b35a96b07",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（免鉴权或故意不传 Authorization）",
+      "requestParams": "{\"loginType\": \"010002\", \"phoneNumber\": \"abc\", \"password\": \"123456\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=BUSINESS_ERROR 、 message=用户未注册 ；data 为 null，不签发 token，无 5xx",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-011",
+      "title": "患者角色禁止手机号登录",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已补齐演示患者账号 13900000109（role=005000）"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json（免鉴权或故意不传 Authorization）",
+        "请求参数：{\"loginType\": \"010002\", \"phoneNumber\": \"13900000109\", \"password\": \"123456\"}"
+      ],
+      "expected": [
+        "success=false 、 code=BUSINESS_ERROR 、 message=你不能手机号登录",
+        "data 为 null，不签发 token"
+      ],
+      "trace": "/baseUserInfo/login",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=BUSINESS_ERROR 、message=你不能手机号登录；data 为 null，不签发 token",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:20",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "8cacbef04ae9a3b0955bb61f3a8a86a6",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（免鉴权或故意不传 Authorization）",
+      "requestParams": "{\"loginType\": \"010002\", \"phoneNumber\": \"13900000109\", \"password\": \"123456\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=BUSINESS_ERROR 、 message=你不能手机号登录 ；data 为 null，不签发 token",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-012",
+      "title": "登录类型码非法拒绝登录",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "loginType 传入非法值 999999"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json（免鉴权或故意不传 Authorization）",
+        "请求参数：{\"loginType\": \"999999\", \"phoneNumber\": \"15088889999\", \"password\": \"123456\"}"
+      ],
+      "expected": [
+        "success=false 、 code=UNKNOWN_ERROR 、 message=参数错误：未知异常，请联系客服",
+        "data 为 null，无 5xx"
+      ],
+      "trace": "/baseUserInfo/login",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=UNKNOWN_ERROR 、message=参数错误：未知异常，请联系客服；data 为 null，无 5xx",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:21",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "dadc67050c5976723e61e804f0a6f163",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（免鉴权或故意不传 Authorization）",
+      "requestParams": "{\"loginType\": \"999999\", \"phoneNumber\": \"15088889999\", \"password\": \"123456\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=UNKNOWN_ERROR 、 message=参数错误：未知异常，请联系客服 ；data 为 null，无 5xx",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-013",
+      "title": "携带有效token查询当前用户信息",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "已调用登录接口取得管理员有效 token"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/getMyInfo",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data.name=admin，data.userId=1，data.headUrl 非空"
+      ],
+      "trace": "/baseUserInfo/getMyInfo",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data.name=admin，data.userId=1，data.headUrl 非空",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:21",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "acccbf1d769fb85231aae10733b82d85",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/getMyInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data.name=admin，data.userId=1，data.headUrl 非空",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-014",
+      "title": "未携带token查询当前用户信息",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求中故意不传 Authorization 请求头"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/getMyInfo",
+        "请求头部：Content-Type: application/json（免鉴权或故意不传 Authorization）",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false 、 code=LOGIN_ERROR 、 message=token为空",
+        "data 为 null，不返回任何用户信息"
+      ],
+      "trace": "/baseUserInfo/getMyInfo",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=LOGIN_ERROR 、message=token为空；data 为 null，不返回任何用户信息",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:22",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "3279c31e6038328f4c648d8777d39f27",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/getMyInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json（免鉴权或故意不传 Authorization）",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=LOGIN_ERROR 、 message=token为空 ；data 为 null，不返回任何用户信息",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-015",
+      "title": "携带无效token查询当前用户信息",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "Authorization 传入伪造值 invalid.token.here"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/getMyInfo",
+        "请求头部：Content-Type: application/json<br>Authorization: invalid.token.here",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false 、 code=LOGIN_ERROR 、 message=token失效，请重新登录",
+        "data 为 null，不返回任何用户信息"
+      ],
+      "trace": "/baseUserInfo/getMyInfo",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=LOGIN_ERROR 、message=token失效，请重新登录；data 为 null，不返回任何用户信息",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:22",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "1514e4839cadaf54b6a926ab19b1d18d",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/getMyInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: invalid.token.here",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=LOGIN_ERROR 、 message=token失效，请重新登录 ；data 为 null，不返回任何用户信息",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-016",
+      "title": "管理员分页查询用户列表",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "账号基线已补齐至 35 条"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（当前页 10 条），元素含 id、userName、phoneNumber、role"
+      ],
+      "trace": "/baseUserInfo/page",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（当前页 10 条），元素含 id、userName、phoneNumber、role",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:23",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "ca1a232b24be355d841e33093e2b787f",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（当前页 10 条），元素含 id、userName、phoneNumber、role",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-017",
+      "title": "未携带token分页查询用户列表",
+      "module": "用户接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求不传 Authorization"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/page",
+        "请求头部：Content-Type: application/json（免鉴权或故意不传 Authorization）",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10}"
+      ],
+      "expected": [
+        "success=false 、 code=LOGIN_ERROR 、 message=token为空",
+        "data 为 null，不泄露用户数据"
+      ],
+      "trace": "/baseUserInfo/page",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=LOGIN_ERROR 、message=token为空；data 为 null，不泄露用户数据",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:40",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "15079e5de6d6220a153c0a0d38ae7554",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（免鉴权或故意不传 Authorization）",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10}",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=LOGIN_ERROR 、 message=token为空 ；data 为 null，不泄露用户数据",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-018",
+      "title": "查询管理员用户详情(id=1)",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "存在 userId=1"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/detail/1",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为对象，含 id、openId、userName、hospitalId、hospitalName 字段"
+      ],
+      "trace": "/baseUserInfo/detail/1",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为对象，含 id、openId、userName、hospitalId、hospitalName 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:41",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "e68756cb9c27c220ca912b2691c9da97",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/detail/1",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为对象，含 id、openId、userName、hospitalId、hospitalName 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-019",
+      "title": "获取管理员列表(admin/list)",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/admin/list",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（当前基准共 1 条），元素含 id、userName 字段"
+      ],
+      "trace": "/baseUserInfo/admin/list",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（当前基准共 1 条），元素含 id、userName 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:41",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "e382c02a354985b56f3266deaa1079de",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/admin/list",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（当前基准共 1 条），元素含 id、userName 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-020",
+      "title": "按角色获取护士下拉列表(ddlist/2)",
+      "module": "用户接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "已补齐 10 名护士账号"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/ddlist/2",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（10 条），对应 role=005222 护士账号"
+      ],
+      "trace": "/baseUserInfo/ddlist/2",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（10 条），对应 role=005222 护士账号",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:42",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "8fc92346d39946660d6c546d23244a74",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/ddlist/2",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（10 条），对应 role=005222 护士账号",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-021",
+      "title": "管理员条件分页查询护士列表",
+      "module": "管理员端接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "库含 10 名 005222 护士账号"
+      ],
+      "steps": [
+        "请求：POST /baseAdmin/queryNurseList",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为分页对象，totalCount=10，list 数组元素含 userId、userName、status"
+      ],
+      "trace": "/baseAdmin/queryNurseList",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为分页对象，totalCount=10，list 数组元素含 userId、userName、status",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:42",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "ae952658d0c3736a5bda1f63eff25570",
+      "bugId": "",
+      "apiPath": "/baseAdmin/queryNurseList",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为分页对象，totalCount=10，list 数组元素含 userId、userName、status",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-022",
+      "title": "管理员查询全量用户列表(list)",
+      "module": "管理员端接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "库含 35 条用户账号"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/list",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（共 35 条：1 管理员 + 10 护士 + 24 患者）"
+      ],
+      "trace": "/baseUserInfo/list",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（共 35 条：1 管理员 + 10 护士 + 24 患者）",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:43",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "8cc6b3a5402846f828d53c3277f3e472",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/list",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（共 35 条：1 管理员 + 10 护士 + 24 患者）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-023",
+      "title": "管理员查询护士详情(id=105)",
+      "module": "管理员端接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "存在护士 userId=105"
+      ],
+      "steps": [
+        "请求：POST /baseAdmin/getDetail/105",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为对象，含 userName、phoneNumber、age、sex、position 字段"
+      ],
+      "trace": "/baseAdmin/getDetail/105",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为对象，含 userName、phoneNumber、age、sex、position 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:43",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "dffd1fd1e1e3942f3c45829c070e7b0f",
+      "bugId": "",
+      "apiPath": "/baseAdmin/getDetail/105",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为对象，含 userName、phoneNumber、age、sex、position 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-024",
+      "title": "管理员查询不存在护士详情",
+      "module": "管理员端接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "ID 999999 不存在"
+      ],
+      "steps": [
+        "请求：POST /baseAdmin/getDetail/999999",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false 、 code=BUSINESS_ERROR 、 message=该护士不存在",
+        "data 为 null，无 5xx"
+      ],
+      "trace": "/baseAdmin/getDetail/999999",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=BUSINESS_ERROR 、message=该护士不存在；data 为 null，无 5xx",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:17:44",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "06359e9c221bbc01b0cc1bfcd8340a80",
+      "bugId": "",
+      "apiPath": "/baseAdmin/getDetail/999999",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=BUSINESS_ERROR 、 message=该护士不存在 ；data 为 null，无 5xx",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-025",
+      "title": "修改密码旧密码错误被拦截",
+      "module": "管理员端接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/UpdatePassword",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"oldPwd\": \"wrong_old\", \"newPwd\": \"New123456\", \"confirmPwd\": \"New123456\"}"
+      ],
+      "expected": [
+        "success=false 、 code=BUSINESS_ERROR 、 message=旧密码错误",
+        "data 为 null，管理员密码未被篡改"
+      ],
+      "trace": "/baseUserInfo/UpdatePassword",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=BUSINESS_ERROR 、message=旧密码错误；data 为 null，管理员密码未被篡改",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:01",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "15279a9b38a132c16330778627262659",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/UpdatePassword",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"oldPwd\": \"wrong_old\", \"newPwd\": \"New123456\", \"confirmPwd\": \"New123456\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=BUSINESS_ERROR 、 message=旧密码错误 ；data 为 null，管理员密码未被篡改",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-026",
+      "title": "核验前端调用的deleteByIds不存在",
+      "module": "管理员端接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "app.js 仍调用该路径"
+      ],
+      "steps": [
+        "请求：POST /baseAdmin/deleteByIds",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"ids\": [999]}"
+      ],
+      "expected": [
+        "HTTP 404，JSON 含 status=404、error=Not Found、path=/baseAdmin/deleteByIds",
+        "实测确认前端调用接口缺失，需登记缺陷"
+      ],
+      "trace": "/baseAdmin/deleteByIds",
+      "status": "未通过",
+      "actual": "实测缺陷：HTTP 404 Not Found，path=/baseAdmin/deleteByIds；前端 app.js 调用的接口后端未实现，已复现",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:46:17",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "6e23d00c9d6b77ac27641c367866bda8",
+      "bugId": "67",
+      "apiPath": "/baseAdmin/deleteByIds",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"ids\": [999]}",
+      "statusCode": "404",
+      "expectedBody": "HTTP 404，JSON 含 status=404、error=Not Found、path=/baseAdmin/deleteByIds；实测确认前端调用接口缺失，需登记缺陷",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-027",
+      "title": "查询全部数据字典类型",
+      "module": "数据字典接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token"
+      ],
+      "steps": [
+        "请求：GET /dataDictionary/getAllDictionaryType",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（当前基准共 20 条），元素含 code、message 字段"
+      ],
+      "trace": "/dataDictionary/getAllDictionaryType",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（当前基准共 20 条），元素含 code、message 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:03",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "4d3455121da0e1c6ffd77f1a3768b9be",
+      "bugId": "",
+      "apiPath": "/dataDictionary/getAllDictionaryType",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（当前基准共 20 条），元素含 code、message 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-028",
+      "title": "查询全部数据字典项",
+      "module": "数据字典接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token"
+      ],
+      "steps": [
+        "请求：GET /dataDictionary/getAllDictionary",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为对象，含 099、011、012、013、014 字段"
+      ],
+      "trace": "/dataDictionary/getAllDictionary",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为对象，含 099、011、012、013、014 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:03",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "5a1b256445738c91baead91c51844fa1",
+      "bugId": "",
+      "apiPath": "/dataDictionary/getAllDictionary",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为对象，含 099、011、012、013、014 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-029",
+      "title": "按类型查询医保字典(016)",
+      "module": "数据字典接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "新农合编码已修为 04"
+      ],
+      "steps": [
+        "请求：GET /dataDictionary/getDictionaryByType?t=016",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为 4 条数组，code 为 01、02、03、04"
+      ],
+      "trace": "/dataDictionary/getDictionaryByType?t=016",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为 4 条数组，code 为 01、02、03、04",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:04",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "013a51e7f3042e8891d6cb75245e4b65",
+      "bugId": "",
+      "apiPath": "/dataDictionary/getDictionaryByType?t=016",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为 4 条数组，code 为 01、02、03、04",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-030",
+      "title": "按类型查询随访周期字典(019)",
+      "module": "数据字典接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "冲突脏项 10_6 已停用"
+      ],
+      "steps": [
+        "请求：GET /dataDictionary/getDictionaryByType?t=019",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为 6 条数组，不含已停用脏项 10_6"
+      ],
+      "trace": "/dataDictionary/getDictionaryByType?t=019",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为 6 条数组，不含已停用脏项 10_6",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:04",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "59469d25933067e4c82f1f42e952c4c7",
+      "bugId": "",
+      "apiPath": "/dataDictionary/getDictionaryByType?t=019",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为 6 条数组，不含已停用脏项 10_6",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-031",
+      "title": "新增数据字典缺失描述参数",
+      "module": "数据字典接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "desc 为空"
+      ],
+      "steps": [
+        "请求：POST /dataDictionary/addDataDictionary",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"typeCode\": \"016\", \"desc\": \"\"}"
+      ],
+      "expected": [
+        "success=false 、 code=INVALID_PARAM 、 message=字典项描述不能为空",
+        "data 为 null，不入库"
+      ],
+      "trace": "/dataDictionary/addDataDictionary",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=INVALID_PARAM 、message=字典项描述不能为空；data 为 null，不入库",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:05",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "92d88ca05c40021dfdc158d80e59accc",
+      "bugId": "",
+      "apiPath": "/dataDictionary/addDataDictionary",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"typeCode\": \"016\", \"desc\": \"\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=INVALID_PARAM 、 message=字典项描述不能为空 ；data 为 null，不入库",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-032",
+      "title": "鉴权获取医院下拉列表",
+      "module": "医疗授权医院接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token"
+      ],
+      "steps": [
+        "请求：GET /medicalAuthorizedHospital/ddlist",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（2 条），含重医附一院与重医附二院"
+      ],
+      "trace": "/medicalAuthorizedHospital/ddlist",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（2 条），含重医附一院与重医附二院",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:05",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "6c34d3aa1faf7b8044b9b7d673e33332",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/ddlist",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（2 条），含重医附一院与重医附二院",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-033",
+      "title": "获取医院父级属性选项",
+      "module": "医疗授权医院接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token"
+      ],
+      "steps": [
+        "请求：GET /medicalAuthorizedHospital/options",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为 null 且不泄露敏感数据"
+      ],
+      "trace": "/medicalAuthorizedHospital/options",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为 null 且不泄露敏感数据",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:06",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "8759de0a97c651da1dad2e5bddc982ae",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/options",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为 null 且不泄露敏感数据",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-034",
+      "title": "分页查询授权医院列表",
+      "module": "医疗授权医院接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "医院 2 编码已修为 000-002"
+      ],
+      "steps": [
+        "请求：POST /medicalAuthorizedHospital/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（当前基准共 2 条），元素含 id、parentId、sort、parentName 字段"
+      ],
+      "trace": "/medicalAuthorizedHospital/page",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（当前基准共 2 条），元素含 id、parentId、sort、parentName 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:06",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "f3fe5c7e030eb6be80eedda5ac0f55a2",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（当前基准共 2 条），元素含 id、parentId、sort、parentName 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-035",
+      "title": "按名称筛选授权医院列表",
+      "module": "医疗授权医院接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token"
+      ],
+      "steps": [
+        "请求：POST /medicalAuthorizedHospital/list",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10, \"name\": \"第一医院\"}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（当前基准共 1 条），元素含 id、parentId、sort、parentName 字段"
+      ],
+      "trace": "/medicalAuthorizedHospital/list",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（当前基准共 1 条），元素含 id、parentId、sort、parentName 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:07",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "8aff3fcbc661e774ad288b3ab02b6659",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/list",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10, \"name\": \"第一医院\"}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（当前基准共 1 条），元素含 id、parentId、sort、parentName 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-036",
+      "title": "查询授权医院详情(id=1)",
+      "module": "医疗授权医院接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "存在医院 id=1"
+      ],
+      "steps": [
+        "请求：GET /medicalAuthorizedHospital/detail/1",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为对象，含 id、parentId、sort、parentName、code 字段"
+      ],
+      "trace": "/medicalAuthorizedHospital/detail/1",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为对象，含 id、parentId、sort、parentName、code 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:07",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "a658c0ad21e5a038a2d27025ddd7b8fd",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/detail/1",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为对象，含 id、parentId、sort、parentName、code 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-037",
+      "title": "查询不存在授权医院详情",
+      "module": "医疗授权医院接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "ID 999999 不存在"
+      ],
+      "steps": [
+        "请求：GET /medicalAuthorizedHospital/detail/999999",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false 、 code=UNKNOWN_ERROR 、 message=参数错误：未知异常，请联系客服",
+        "data 为 null，无 5xx"
+      ],
+      "trace": "/medicalAuthorizedHospital/detail/999999",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=UNKNOWN_ERROR 、message=参数错误：未知异常，请联系客服；data 为 null，无 5xx",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:08",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "a3f14506a76598091df14215b6555439",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/detail/999999",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=UNKNOWN_ERROR 、 message=参数错误：未知异常，请联系客服 ；data 为 null，无 5xx",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-038",
+      "title": "分页查询科室列表(脏数据已清)",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "已删除脏科室 id=13"
+      ],
+      "steps": [
+        "请求：POST /medicalDepartment/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（仅 1 条），id=12，name=胃肠外科"
+      ],
+      "trace": "/medicalDepartment/page",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（仅 1 条），id=12，name=胃肠外科",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:08",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "c6c1bdb472ee394730784eeac46e6ce0",
+      "bugId": "",
+      "apiPath": "/medicalDepartment/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（仅 1 条），id=12，name=胃肠外科",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-039",
+      "title": "查询全量科室列表",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token"
+      ],
+      "steps": [
+        "请求：POST /medicalDepartment/list",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（当前基准共 1 条），元素含 id、name、hospitalId、hospitalName 字段"
+      ],
+      "trace": "/medicalDepartment/list",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（当前基准共 1 条），元素含 id、name、hospitalId、hospitalName 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:24",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "f946be2e64eabb60b672ff75dd2cf4bc",
+      "bugId": "",
+      "apiPath": "/medicalDepartment/list",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（当前基准共 1 条），元素含 id、name、hospitalId、hospitalName 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-040",
+      "title": "按医院ID获取科室下拉列表",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "医院 id=1 存在"
+      ],
+      "steps": [
+        "请求：GET /medicalDepartment/ddlist/1",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（当前基准共 1 条），元素含 id、name、pid 字段"
+      ],
+      "trace": "/medicalDepartment/ddlist/1",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（当前基准共 1 条），元素含 id、name、pid 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:24",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "6641b89265e6042830b4dbcb787dc4ed",
+      "bugId": "",
+      "apiPath": "/medicalDepartment/ddlist/1",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（当前基准共 1 条），元素含 id、name、pid 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-041",
+      "title": "GET查询胃肠外科详情(id=12)",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "存在科室 id=12"
+      ],
+      "steps": [
+        "请求：GET /medicalDepartment/detail/12",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为对象，含 id、name、hospitalId、hospitalName、nurseId 字段"
+      ],
+      "trace": "/medicalDepartment/detail/12",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为对象，含 id、name、hospitalId、hospitalName、nurseId 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:25",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "e9181088ddac8a045abea6152faf8854",
+      "bugId": "",
+      "apiPath": "/medicalDepartment/detail/12",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为对象，含 id、name、hospitalId、hospitalName、nurseId 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-042",
+      "title": "POST查询科室详情(findDepartment)",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "存在科室 id=12"
+      ],
+      "steps": [
+        "请求：POST /medicalDepartment/findDepartment/12",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为对象，含 id、name、hospitalId、hospitalName、nurseId 字段"
+      ],
+      "trace": "/medicalDepartment/findDepartment/12",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为对象，含 id、name、hospitalId、hospitalName、nurseId 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:25",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "3dd2c250b0970a364d6a47a6517bb7c3",
+      "bugId": "",
+      "apiPath": "/medicalDepartment/findDepartment/12",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为对象，含 id、name、hospitalId、hospitalName、nurseId 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-043",
+      "title": "护士角色查询本院科室列表",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得护士 13800000105 有效 token"
+      ],
+      "steps": [
+        "请求：POST /medicalDepartment/listByNurse",
+        "请求头部：Content-Type: application/json<br>Authorization: <护士有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（当前基准共 1 条），元素含 id、name、hospitalId、nurseId 字段"
+      ],
+      "trace": "/medicalDepartment/listByNurse",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（当前基准共 1 条），元素含 id、name、hospitalId、nurseId 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:26",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "7a810d26e071ce402d93a89ce614e6df",
+      "bugId": "",
+      "apiPath": "/medicalDepartment/listByNurse",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <护士有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（当前基准共 1 条），元素含 id、name、hospitalId、nurseId 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-044",
+      "title": "管理员分页查询护士列表",
+      "module": "护士信息接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "已补齐护士账号并回填 nurse_name"
+      ],
+      "steps": [
+        "请求：POST /baseNurseInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 20}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（7 条），每条 nurseName 非空，含 nurseId、userId、hospitalName"
+      ],
+      "trace": "/baseNurseInfo/page",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（7 条），每条 nurseName 非空，含 nurseId、userId、hospitalName",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:26",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "08c418463fd7ee7a04044727ffa46dda",
+      "bugId": "",
+      "apiPath": "/baseNurseInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 20}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（7 条），每条 nurseName 非空，含 nurseId、userId、hospitalName",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-045",
+      "title": "护士端获取医院下拉列表",
+      "module": "护士信息接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token"
+      ],
+      "steps": [
+        "请求：GET /baseNurseInfo/ddlist",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（当前基准共 1 条），元素含 id、userId、name 字段"
+      ],
+      "trace": "/baseNurseInfo/ddlist",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（当前基准共 1 条），元素含 id、userId、name 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:27",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "b87534fba660ac92c97ae40be9097879",
+      "bugId": "",
+      "apiPath": "/baseNurseInfo/ddlist",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（当前基准共 1 条），元素含 id、userId、name 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-046",
+      "title": "查询护士详情(userId=105)",
+      "module": "护士信息接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "存在护士 userId=105"
+      ],
+      "steps": [
+        "请求：GET /baseNurseInfo/detail/105",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为对象，含 userId=105、nurseName=护士105、hospitalName"
+      ],
+      "trace": "/baseNurseInfo/detail/105",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为对象，含 userId=105、nurseName=护士105、hospitalName",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:27",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "45ada9c57342804561ac1f6aa825432c",
+      "bugId": "",
+      "apiPath": "/baseNurseInfo/detail/105",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为对象，含 userId=105、nurseName=护士105、hospitalName",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-047",
+      "title": "查询不存在护士详情(999999)",
+      "module": "护士信息接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "ID 999999 不存在"
+      ],
+      "steps": [
+        "请求：GET /baseNurseInfo/detail/999999",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false 、 code=UNKNOWN_ERROR 、 message=参数错误：未知异常，请联系客服",
+        "data 为 null，无 5xx"
+      ],
+      "trace": "/baseNurseInfo/detail/999999",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=UNKNOWN_ERROR 、message=参数错误：未知异常，请联系客服；data 为 null，无 5xx",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:28",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "c2e61529f27ee099e5f67959a4edcd25",
+      "bugId": "",
+      "apiPath": "/baseNurseInfo/detail/999999",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=UNKNOWN_ERROR 、 message=参数错误：未知异常，请联系客服 ；data 为 null，无 5xx",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-048",
+      "title": "护士账号查询关联患者列表",
+      "module": "护士信息接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得护士 13800000105 有效 token"
+      ],
+      "steps": [
+        "请求：POST /baseNurseInfo/queryList",
+        "请求头部：Content-Type: application/json<br>Authorization: <护士有效token>",
+        "请求参数：{\"current\": 1, \"pageSize\": 10}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为分页对象，含 page、pageSize、totalCount=0 与 list 数组（当前页 0 条）"
+      ],
+      "trace": "/baseNurseInfo/queryList",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为分页对象，含 page、pageSize、totalCount=0 与 list 数组（当前页 0 条）",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:28",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "661790acdc8a851f28d828e2d99cfc9e",
+      "bugId": "",
+      "apiPath": "/baseNurseInfo/queryList",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <护士有效token>",
+      "requestParams": "{\"current\": 1, \"pageSize\": 10}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为分页对象，含 page、pageSize、totalCount=0 与 list 数组（当前页 0 条）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-049",
+      "title": "查询不存在科室详情(999999)",
+      "module": "护士信息接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "科室 ID 999999 不存在"
+      ],
+      "steps": [
+        "请求：GET /medicalDepartment/detail/999999",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false 、 code=UNKNOWN_ERROR 、 message=参数错误：未知异常，请联系客服",
+        "data 为 null，无 5xx"
+      ],
+      "trace": "/medicalDepartment/detail/999999",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=UNKNOWN_ERROR 、message=参数错误：未知异常，请联系客服；data 为 null，无 5xx",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:29",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "9ae9a31da7466641430b929e868351f5",
+      "bugId": "",
+      "apiPath": "/medicalDepartment/detail/999999",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=UNKNOWN_ERROR 、 message=参数错误：未知异常，请联系客服 ；data 为 null，无 5xx",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-050",
+      "title": "管理员分页查询患者列表",
+      "module": "患者接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "已补齐 24 个患者账号"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 30}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（共 24 条），每条含 id、userId、userName、hospitalName"
+      ],
+      "trace": "/basePatientInfo/page",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（共 24 条），每条含 id、userId、userName、hospitalName",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:29",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "8b9bd398797ef231d7bcc51ddc77512a",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 30}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（共 24 条），每条含 id、userId、userName、hospitalName",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-051",
+      "title": "按当前用户分页查关联患者",
+      "module": "患者接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/queryPatientByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为分页对象，含 page、pageSize、totalCount=0 与 list 数组（当前页 0 条）"
+      ],
+      "trace": "/basePatientInfo/queryPatientByPage",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为分页对象，含 page、pageSize、totalCount=0 与 list 数组（当前页 0 条）",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:30",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "9c9ae29df589df212b143bf008cf588d",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/queryPatientByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为分页对象，含 page、pageSize、totalCount=0 与 list 数组（当前页 0 条）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-052",
+      "title": "通过患者userId获取绑定信息(109)",
+      "module": "患者接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "存在患者 userId=109"
+      ],
+      "steps": [
+        "请求：GET /basePatientInfo/getBingDingInfo/109",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为对象，含 patientId、patientName 字段"
+      ],
+      "trace": "/basePatientInfo/getBingDingInfo/109",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为对象，含 patientId、patientName 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:30",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "0576453eebe610833fbdc815708f7670",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/getBingDingInfo/109",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为对象，含 patientId、patientName 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-053",
+      "title": "核验患者详情接口异常返回",
+      "module": "患者接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "存在患者档案 id=42"
+      ],
+      "steps": [
+        "请求：GET /basePatientInfo/detail/42",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false 、 code=UNKNOWN_ERROR 、 message=参数错误：未知异常，请联系客服",
+        "data 为 null（后端已知异常，应登记缺陷）"
+      ],
+      "trace": "/basePatientInfo/detail/42",
+      "status": "未通过",
+      "actual": "实测缺陷：HTTP 200，success=false，code=UNKNOWN_ERROR，message=参数错误：未知异常，请联系客服；患者档案 id=42 查询异常",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:45:21",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "e00b7c52982a9bf21b67a0e4626738ad",
+      "bugId": "66",
+      "apiPath": "/basePatientInfo/detail/42",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=UNKNOWN_ERROR 、 message=参数错误：未知异常，请联系客服 ；data 为 null（后端已知异常，应登记缺陷）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-054",
+      "title": "未携带token查询患者分页",
+      "module": "患者接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "请求头不传 Authorization"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/page",
+        "请求头部：Content-Type: application/json（免鉴权或故意不传 Authorization）",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10}"
+      ],
+      "expected": [
+        "success=false 、 code=LOGIN_ERROR 、 message=token为空",
+        "data 为 null，不泄露患者隐私数据"
+      ],
+      "trace": "/basePatientInfo/page",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=LOGIN_ERROR 、message=token为空；data 为 null，不泄露患者隐私数据",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:47",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "10b060aedd14eca657aaba00ddb2d3c2",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（免鉴权或故意不传 Authorization）",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10}",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=LOGIN_ERROR 、 message=token为空 ；data 为 null，不泄露患者隐私数据",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-055",
+      "title": "分页查询家属列表",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "库含 1 条家属记录"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（1 条），含 id=3、name=付1、patientId=109"
+      ],
+      "trace": "/baseDependentsInfo/page",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（1 条），含 id=3、name=付1、patientId=109",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:47",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "1beb9a8daff1003d18e818547918e761",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（1 条），含 id=3、name=付1、patientId=109",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-056",
+      "title": "查询家属详情(id=3)",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "存在家属 id=3"
+      ],
+      "steps": [
+        "请求：GET /baseDependentsInfo/detail/3",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为对象，含 id、patientId、phoneNumber、name、relation 字段"
+      ],
+      "trace": "/baseDependentsInfo/detail/3",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为对象，含 id、patientId、phoneNumber、name、relation 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:48",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "099ac14a52080bf73a9193f0be629158",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/detail/3",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为对象，含 id、patientId、phoneNumber、name、relation 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-057",
+      "title": "按患者userId获取家属列表(109)",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "存在患者 userId=109"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/getDependentsList/109",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（当前基准共 1 条），元素含 id、phoneNumber、name、relation 字段"
+      ],
+      "trace": "/baseDependentsInfo/getDependentsList/109",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（当前基准共 1 条），元素含 id、phoneNumber、name、relation 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:48",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "a4a975eda079b838d6a72f951e2ac8b7",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/getDependentsList/109",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（当前基准共 1 条），元素含 id、phoneNumber、name、relation 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-058",
+      "title": "管理员调用添加家属被权限拦截",
+      "module": "家属管理",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员 token（非患者角色 005000）"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/add",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"patientId\": 109, \"name\": \"测试家属\", \"phoneNumber\": \"13700001234\", \"relation\": \"配偶\"}"
+      ],
+      "expected": [
+        "success=false 、 code=BUSINESS_ERROR 、 message=你没有权限修改或者新增家属",
+        "data 为 null，不入库"
+      ],
+      "trace": "/baseDependentsInfo/add",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=BUSINESS_ERROR 、message=你没有权限修改或者新增家属；data 为 null，不入库",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:49",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "c420291db1ff3565885a5ad8dc32db38",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/add",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"patientId\": 109, \"name\": \"测试家属\", \"phoneNumber\": \"13700001234\", \"relation\": \"配偶\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=BUSINESS_ERROR 、 message=你没有权限修改或者新增家属 ；data 为 null，不入库",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-059",
+      "title": "查询患者手术医疗信息(109)",
+      "module": "医疗信息接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "患者 109 含手术记录"
+      ],
+      "steps": [
+        "请求：GET /medicalInformation/getOperationInfo/109",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为对象，含 id、patientId、patientName、nurseName、diagnosticType 字段"
+      ],
+      "trace": "/medicalInformation/getOperationInfo/109",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为对象，含 id、patientId、patientName、nurseName、diagnosticType 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:50",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "c8b69099fcc3f7ba3432e176e8646fd6",
+      "bugId": "",
+      "apiPath": "/medicalInformation/getOperationInfo/109",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为对象，含 id、patientId、patientName、nurseName、diagnosticType 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-060",
+      "title": "查询不存在患者的手术信息",
+      "module": "医疗信息接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "患者 999999 不存在"
+      ],
+      "steps": [
+        "请求：GET /medicalInformation/getOperationInfo/999999",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false 、 code=BUSINESS_ERROR 、 message=手术信息尚未录入",
+        "data 为 null，无 5xx"
+      ],
+      "trace": "/medicalInformation/getOperationInfo/999999",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=BUSINESS_ERROR 、message=手术信息尚未录入；data 为 null，无 5xx",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:50",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "eb1614afb3b627ce74cd0ccb330c3a60",
+      "bugId": "",
+      "apiPath": "/medicalInformation/getOperationInfo/999999",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=BUSINESS_ERROR 、 message=手术信息尚未录入 ；data 为 null，无 5xx",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-061",
+      "title": "录入手术信息日期格式异常拦截",
+      "module": "医疗信息接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token"
+      ],
+      "steps": [
+        "请求：POST /medicalInformation/inputMedicalInfo",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"patientId\": 109, \"diagnosticType\": \"01\", \"operationType\": \"01\", \"ostomyType\": \"03\", \"operationTime\": \"2026-12-01 10:00:00\"}"
+      ],
+      "expected": [
+        "success=false 、 code=PARAM_FORMAT_ERROR 、 message=参数格式错误",
+        "data 为 null，无 5xx"
+      ],
+      "trace": "/medicalInformation/inputMedicalInfo",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=PARAM_FORMAT_ERROR 、message=参数格式错误；data 为 null，无 5xx",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:51",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "787d6cb382d4c838912ffd27cd31a3a7",
+      "bugId": "",
+      "apiPath": "/medicalInformation/inputMedicalInfo",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"patientId\": 109, \"diagnosticType\": \"01\", \"operationType\": \"01\", \"ostomyType\": \"03\", \"operationTime\": \"2026-12-01 10:00:00\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=PARAM_FORMAT_ERROR 、 message=参数格式错误 ；data 为 null，无 5xx",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-062",
+      "title": "分页查询随访问卷题目",
+      "module": "随访问卷问题表",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "库含 91 条题目"
+      ],
+      "steps": [
+        "请求：POST /recordProblem/queryBaseProblemByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为分页对象，含 page、pageSize、totalCount=91 与 list 数组（当前页 10 条）"
+      ],
+      "trace": "/recordProblem/queryBaseProblemByPage",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为分页对象，含 page、pageSize、totalCount=91 与 list 数组（当前页 10 条）",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:51",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "621d624c23326f9469afd76dfdb0d085",
+      "bugId": "",
+      "apiPath": "/recordProblem/queryBaseProblemByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为分页对象，含 page、pageSize、totalCount=91 与 list 数组（当前页 10 条）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-063",
+      "title": "查询所有问卷题目基本信息",
+      "module": "随访问卷问题表",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "请求体传 {}"
+      ],
+      "steps": [
+        "请求：POST /recordProblem/all",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（91 条），元素含 id、description、questionType"
+      ],
+      "trace": "/recordProblem/all",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（91 条），元素含 id、description、questionType",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:52",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "2d7c43ab64095a4372e3fc2713e63e26",
+      "bugId": "",
+      "apiPath": "/recordProblem/all",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（91 条），元素含 id、description、questionType",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-064",
+      "title": "查询单题详情及选项列表",
+      "module": "随访问卷问题表",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "存在题目 1771720827360903168"
+      ],
+      "steps": [
+        "请求：POST /recordProblem/queryDetailProblem/1771720827360903168",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为对象，含 id、description、questionType、optionsList 字段"
+      ],
+      "trace": "/recordProblem/queryDetailProblem/1771720827360903168",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为对象，含 id、description、questionType、optionsList 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:52",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "39bef8c5c8df2dc9c5a4855388cfff1d",
+      "bugId": "",
+      "apiPath": "/recordProblem/queryDetailProblem/1771720827360903168",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为对象，含 id、description、questionType、optionsList 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-065",
+      "title": "新增题目缺失题干描述",
+      "module": "随访问卷问题表",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "description 为空"
+      ],
+      "steps": [
+        "请求：POST /recordProblem/addProblem",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"description\": \"\", \"questionType\": \"008001\", \"list\": []}"
+      ],
+      "expected": [
+        "success=false 、 code=INVALID_PARAM 、 message=问题描述不能为空",
+        "data 为 null，不入库"
+      ],
+      "trace": "/recordProblem/addProblem",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=INVALID_PARAM 、message=问题描述不能为空；data 为 null，不入库",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:53",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "3665e576487445870bb1321af498dd23",
+      "bugId": "",
+      "apiPath": "/recordProblem/addProblem",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"description\": \"\", \"questionType\": \"008001\", \"list\": []}",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=INVALID_PARAM 、 message=问题描述不能为空 ；data 为 null，不入库",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-066",
+      "title": "删除已被问卷关联的题目",
+      "module": "随访问卷问题表",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "题目已被 OAI-20 量表关联"
+      ],
+      "steps": [
+        "请求：POST /recordProblem/deleteProblem/1771720827360903168",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false 、 code=BUSINESS_ERROR 、 message=该问题被问卷关联，无法删除",
+        "data 为 null，题目未被删除"
+      ],
+      "trace": "/recordProblem/deleteProblem/1771720827360903168",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=BUSINESS_ERROR 、message=该问题被问卷关联，无法删除；data 为 null，题目未被删除",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:18:53",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "324dbd65ab45ba75ceb2d7f8b6b89e0b",
+      "bugId": "",
+      "apiPath": "/recordProblem/deleteProblem/1771720827360903168",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=BUSINESS_ERROR 、 message=该问题被问卷关联，无法删除 ；data 为 null，题目未被删除",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-067",
+      "title": "分页查询全部随访问卷模板",
+      "module": "随访问卷模板",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "库含 7 份模板"
+      ],
+      "steps": [
+        "请求：POST /recordTemplate/queryTemplate",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为分页对象，含 page、pageSize、totalCount=7 与 list 数组（当前页 7 条）"
+      ],
+      "trace": "/recordTemplate/queryTemplate",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为分页对象，含 page、pageSize、totalCount=7 与 list 数组（当前页 7 条）",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:10",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "d51736e16e932e3c2cab78e12cf8c525",
+      "bugId": "",
+      "apiPath": "/recordTemplate/queryTemplate",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为分页对象，含 page、pageSize、totalCount=7 与 list 数组（当前页 7 条）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-068",
+      "title": "按当前用户分页查询问卷模板",
+      "module": "随访问卷模板",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token"
+      ],
+      "steps": [
+        "请求：POST /recordTemplate/queryTemplateByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为分页对象，含 page、pageSize、totalCount=7 与 list 数组（当前页 7 条）"
+      ],
+      "trace": "/recordTemplate/queryTemplateByPage",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为分页对象，含 page、pageSize、totalCount=7 与 list 数组（当前页 7 条）",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:11",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "83fad3ce85add25cdc219bab4da508d6",
+      "bugId": "",
+      "apiPath": "/recordTemplate/queryTemplateByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为分页对象，含 page、pageSize、totalCount=7 与 list 数组（当前页 7 条）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-069",
+      "title": "查询OAI-20量表完整详情",
+      "module": "随访问卷模板",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "存在模板 1771866699482660864"
+      ],
+      "steps": [
+        "请求：POST /recordTemplate/queryTemplateById/1771866699482660864",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为对象，含 templateId、title、desc、type、nurseName 字段"
+      ],
+      "trace": "/recordTemplate/queryTemplateById/1771866699482660864",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为对象，含 templateId、title、desc、type、nurseName 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:11",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "ab8975e699279736c4d4e6708173045a",
+      "bugId": "",
+      "apiPath": "/recordTemplate/queryTemplateById/1771866699482660864",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为对象，含 templateId、title、desc、type、nurseName 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-070",
+      "title": "新增问卷模板标题为空被拒绝",
+      "module": "随访问卷模板",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "title 为空串"
+      ],
+      "steps": [
+        "请求：POST /recordTemplate/addTemplate",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"title\": \"\", \"desc\": \"测试描述\", \"type\": \"003002\", \"problemList\": []}"
+      ],
+      "expected": [
+        "success=false 、 code=INVALID_PARAM 、 message=问卷标题不能为空,请选择至少一个问题",
+        "data 为 null，不入库"
+      ],
+      "trace": "/recordTemplate/addTemplate",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=INVALID_PARAM 、message=问卷标题不能为空,请选择至少一个问题；data 为 null，不入库",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:12",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "ba7b04c143fa63af6eb2b3cf4dc54d77",
+      "bugId": "",
+      "apiPath": "/recordTemplate/addTemplate",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"title\": \"\", \"desc\": \"测试描述\", \"type\": \"003002\", \"problemList\": []}",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=INVALID_PARAM 、 message=问卷标题不能为空,请选择至少一个问题 ；data 为 null，不入库",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-071",
+      "title": "查询不存在问卷模板ID",
+      "module": "随访问卷模板",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "模板 ID 999999 不存在"
+      ],
+      "steps": [
+        "请求：POST /recordTemplate/queryTemplateById/999999",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false 、 code=BUSINESS_ERROR 、 message=该记录模板不存在",
+        "data 为 null，无 5xx"
+      ],
+      "trace": "/recordTemplate/queryTemplateById/999999",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=BUSINESS_ERROR 、message=该记录模板不存在；data 为 null，无 5xx",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:12",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "29a15c3e0592c4f8d94d9a9c40906d97",
+      "bugId": "",
+      "apiPath": "/recordTemplate/queryTemplateById/999999",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=BUSINESS_ERROR 、 message=该记录模板不存在 ；data 为 null，无 5xx",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-072",
+      "title": "管理员查询自动发放五期问卷",
+      "module": "护士五期问卷配置",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token"
+      ],
+      "steps": [
+        "请求：POST /fiveSheets/findFiveSheet",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为空数组 []"
+      ],
+      "trace": "/fiveSheets/findFiveSheet",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为空数组 []",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:13",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "7da7b9529bf47cf6ee6f99b661a78bef",
+      "bugId": "",
+      "apiPath": "/fiveSheets/findFiveSheet",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为空数组 []",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-073",
+      "title": "护士查询已配置五期问卷",
+      "module": "护士五期问卷配置",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得护士 13800000105 有效 token",
+        "已完成护士账号补齐"
+      ],
+      "steps": [
+        "请求：POST /fiveSheets/findFiveSheet2/",
+        "请求头部：Content-Type: application/json<br>Authorization: <护士有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（27 条），含 templateId、nurseId、week 等字段"
+      ],
+      "trace": "/fiveSheets/findFiveSheet2/",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（27 条），含 templateId、nurseId、week 等字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:13",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "bd7ac6d56c099a07faa262a9ab06de83",
+      "bugId": "",
+      "apiPath": "/fiveSheets/findFiveSheet2/",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <护士有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（27 条），含 templateId、nurseId、week 等字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-074",
+      "title": "分页查询随访记录基础信息",
+      "module": "随访记录模块接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryBasicRecordByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为分页对象，含 page、pageSize、totalCount=0 与 list 数组（当前页 0 条）"
+      ],
+      "trace": "/recordFollowUp/queryBasicRecordByPage",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为分页对象，含 page、pageSize、totalCount=0 与 list 数组（当前页 0 条）",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:14",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "9539b190a6132bbb8a5b73512cbd5a57",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryBasicRecordByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为分页对象，含 page、pageSize、totalCount=0 与 list 数组（当前页 0 条）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-075",
+      "title": "按患者ID分页查询随访记录",
+      "module": "随访记录模块接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "patientId=109"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryFollowUpByPatientId",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10, \"patientId\": 109}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为分页对象，含 page、pageSize、totalCount=0 与 list 数组（当前页 0 条）"
+      ],
+      "trace": "/recordFollowUp/queryFollowUpByPatientId",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为分页对象，含 page、pageSize、totalCount=0 与 list 数组（当前页 0 条）",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:14",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "a02ae26f80ffb820a49d6e5e77b0cd32",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryFollowUpByPatientId",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10, \"patientId\": 109}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为分页对象，含 page、pageSize、totalCount=0 与 list 数组（当前页 0 条）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-076",
+      "title": "GET查询不存在随访记录详情",
+      "module": "随访记录模块接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "随访记录 999999 不存在"
+      ],
+      "steps": [
+        "请求：GET /recordFollowUp/queryRecordById/999999",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false 、 code=BUSINESS_ERROR 、 message=随访记录不存在",
+        "data 为 null，无 5xx"
+      ],
+      "trace": "/recordFollowUp/queryRecordById/999999",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=BUSINESS_ERROR 、message=随访记录不存在；data 为 null，无 5xx",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:15",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "98f8e378194f16011a157fc5cfe90450",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryRecordById/999999",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=BUSINESS_ERROR 、 message=随访记录不存在 ；data 为 null，无 5xx",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-077",
+      "title": "查询随访患者基本信息(109)",
+      "module": "随访记录模块接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "存在患者 109"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryFollowUpPatient/109",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为对象，含 patientId、name、type、phone、createTime 字段"
+      ],
+      "trace": "/recordFollowUp/queryFollowUpPatient/109",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为对象，含 patientId、name、type、phone、createTime 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:15",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "c814202babcd820d0a8989de7285129b",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryFollowUpPatient/109",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为对象，含 patientId、name、type、phone、createTime 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-078",
+      "title": "分页查询出院宣教模板列表",
+      "module": "宣教知识模板模块接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "传入 type=006001、status=007001"
+      ],
+      "steps": [
+        "请求：POST /missionTemplateContent/getListMission",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10, \"type\": \"006001\", \"status\": \"007001\"}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为空数组 []"
+      ],
+      "trace": "/missionTemplateContent/getListMission",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为空数组 []",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:16",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "4caac9c04c6b1fdd37b95932cbc7e5ed",
+      "bugId": "",
+      "apiPath": "/missionTemplateContent/getListMission",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10, \"type\": \"006001\", \"status\": \"007001\"}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为空数组 []",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-079",
+      "title": "新增宣教模板标题为空拦截",
+      "module": "宣教知识模板模块接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "title 为空串"
+      ],
+      "steps": [
+        "请求：POST /missionTemplateContent/createMission",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"title\": \"\", \"content\": \"测试内容\", \"type\": \"006001\"}"
+      ],
+      "expected": [
+        "success=false 、 code=DB_ERROR 、 message=数据库错误",
+        "data 为 null，不入库"
+      ],
+      "trace": "/missionTemplateContent/createMission",
+      "status": "未通过",
+      "actual": "实测缺陷：HTTP 200，success=false，code=DB_ERROR，message=数据库错误；空标题未做前置参数校验直接触发数据库异常",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:43:32",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "40aa557fa7c845e454f9b8e4c7321deb",
+      "bugId": "65",
+      "apiPath": "/missionTemplateContent/createMission",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"title\": \"\", \"content\": \"测试内容\", \"type\": \"006001\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=DB_ERROR 、 message=数据库错误 ；data 为 null，不入库",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-080",
+      "title": "查询全部宣教内容列表",
+      "module": "宣教模块",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token"
+      ],
+      "steps": [
+        "请求：GET /missionPatientInfo/getAllMission",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为空数组 []"
+      ],
+      "trace": "/missionPatientInfo/getAllMission",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为空数组 []",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:33",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "39a5609e1af5a4148e1aa86061f602d5",
+      "bugId": "",
+      "apiPath": "/missionPatientInfo/getAllMission",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为空数组 []",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-081",
+      "title": "查询首页未完成宣教列表",
+      "module": "宣教模块",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token"
+      ],
+      "steps": [
+        "请求：GET /missionPatientInfo/getListMission",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为空数组 []"
+      ],
+      "trace": "/missionPatientInfo/getListMission",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为空数组 []",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:33",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "ed576dc4442736d5489e5ee0cff5edad",
+      "bugId": "",
+      "apiPath": "/missionPatientInfo/getListMission",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为空数组 []",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-082",
+      "title": "分页查询护理宣教知识列表",
+      "module": "知识推送接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "库含 4 篇宣教文章"
+      ],
+      "steps": [
+        "请求：POST /knowledgePush/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为分页对象，含 page、pageSize、totalCount=4 与 list 数组（当前页 4 条）"
+      ],
+      "trace": "/knowledgePush/queryByPage",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为分页对象，含 page、pageSize、totalCount=4 与 list 数组（当前页 4 条）",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:34",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "9bc8d13c1de4d188efca20ddef55cbff",
+      "bugId": "",
+      "apiPath": "/knowledgePush/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为分页对象，含 page、pageSize、totalCount=4 与 list 数组（当前页 4 条）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-083",
+      "title": "查询宣教知识详情(id=2)",
+      "module": "知识推送接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "存在文章 id=2"
+      ],
+      "steps": [
+        "请求：GET /knowledgePush/selectKnowledgeById/2",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为对象，含 id、title、content、publisherId、publisherName 字段"
+      ],
+      "trace": "/knowledgePush/selectKnowledgeById/2",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为对象，含 id、title、content、publisherId、publisherName 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:34",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "0865534dbd9720cf6ed0f7a7a1b8128b",
+      "bugId": "",
+      "apiPath": "/knowledgePush/selectKnowledgeById/2",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为对象，含 id、title、content、publisherId、publisherName 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-084",
+      "title": "新增宣教知识正文为空被拦截",
+      "module": "知识推送接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "content 为空串"
+      ],
+      "steps": [
+        "请求：POST /knowledgePush/addKnowledge",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"title\": \"空正文测试\", \"content\": \"\", \"fileurl\": \"\"}"
+      ],
+      "expected": [
+        "success=false 、 code=INVALID_PARAM 、 message=推送的内容不能为空",
+        "data 为 null，不入库"
+      ],
+      "trace": "/knowledgePush/addKnowledge",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=INVALID_PARAM 、message=推送的内容不能为空；data 为 null，不入库",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:35",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "9863f5a067ce0aaa2d984767d0a11a91",
+      "bugId": "",
+      "apiPath": "/knowledgePush/addKnowledge",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"title\": \"空正文测试\", \"content\": \"\", \"fileurl\": \"\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=INVALID_PARAM 、 message=推送的内容不能为空 ；data 为 null，不入库",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-085",
+      "title": "查询不存在宣教知识文章",
+      "module": "知识推送接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "文章 ID 999999 不存在"
+      ],
+      "steps": [
+        "请求：GET /knowledgePush/selectKnowledgeById/999999",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false 、 code=BUSINESS_ERROR 、 message=该文章不存在",
+        "data 为 null，无 5xx"
+      ],
+      "trace": "/knowledgePush/selectKnowledgeById/999999",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=BUSINESS_ERROR 、message=该文章不存在；data 为 null，无 5xx",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:35",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "005289ce84801144208d648946790135",
+      "bugId": "",
+      "apiPath": "/knowledgePush/selectKnowledgeById/999999",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=BUSINESS_ERROR 、 message=该文章不存在 ；data 为 null，无 5xx",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-086",
+      "title": "分页查询公益活动列表",
+      "module": "活动接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "库含 1 条公益活动"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：{\"currentPage\": 1, \"pageSize\": 10}"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为分页对象，含 page、pageSize、totalCount=1 与 list 数组（当前页 1 条）"
+      ],
+      "trace": "/activeInfo/queryByPage",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为分页对象，含 page、pageSize、totalCount=1 与 list 数组（当前页 1 条）",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:36",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "b9c838c6ce99f782d1cc8a22b5d280ed",
+      "bugId": "",
+      "apiPath": "/activeInfo/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "{\"currentPage\": 1, \"pageSize\": 10}",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为分页对象，含 page、pageSize、totalCount=1 与 list 数组（当前页 1 条）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-087",
+      "title": "查询公益活动详情(id=7)",
+      "module": "活动接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "存在活动 id=7"
+      ],
+      "steps": [
+        "请求：GET /activeInfo/selectKnowledgeById/7",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为对象，含 id、content、beginTime、endTime、personNumber 字段"
+      ],
+      "trace": "/activeInfo/selectKnowledgeById/7",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为对象，含 id、content、beginTime、endTime、personNumber 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:36",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "a9cbb974ae25e3d5419903bd24ffa8cc",
+      "bugId": "",
+      "apiPath": "/activeInfo/selectKnowledgeById/7",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为对象，含 id、content、beginTime、endTime、personNumber 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-088",
+      "title": "首页展示最新五条公益活动",
+      "module": "活动接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/homePageDisplayActive",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为数组（当前基准共 1 条），元素含 id、content、cover、reading 字段"
+      ],
+      "trace": "/activeInfo/homePageDisplayActive",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为数组（当前基准共 1 条），元素含 id、content、cover、reading 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:37",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "c2cfccfe2f10e82d2f5c56debbcece07",
+      "bugId": "",
+      "apiPath": "/activeInfo/homePageDisplayActive",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为数组（当前基准共 1 条），元素含 id、content、cover、reading 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-089",
+      "title": "按ID查询图文咨询记录(id=4)",
+      "module": "问诊推送文档接口",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "存在记录 id=4"
+      ],
+      "steps": [
+        "请求：GET /chatConsultationRecord/queryById/4",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true 、 code=SUCCESS 、 message=成功",
+        "data 为对象，含 id、patientId、patientName、nurseId、nurseName 字段"
+      ],
+      "trace": "/chatConsultationRecord/queryById/4",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=true 、code=SUCCESS 、message=成功；data 为对象，含 id、patientId、patientName、nurseId、nurseName 字段",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:37",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "f6b842bc02e0c5fb16b7e1522bcfe7db",
+      "bugId": "",
+      "apiPath": "/chatConsultationRecord/queryById/4",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true 、 code=SUCCESS 、 message=成功 ；data 为对象，含 id、patientId、patientName、nurseId、nurseName 字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-API-090",
+      "title": "查询不存在图文咨询记录",
+      "module": "问诊推送文档接口",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得管理员有效 token",
+        "记录 ID 999999 不存在"
+      ],
+      "steps": [
+        "请求：GET /chatConsultationRecord/queryById/999999",
+        "请求头部：Content-Type: application/json<br>Authorization: <管理员有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false 、 code=BUSINESS_ERROR 、 message=留言不存在",
+        "data 为 null，无 5xx"
+      ],
+      "trace": "/chatConsultationRecord/queryById/999999",
+      "status": "通过",
+      "actual": "本地 8080 实测：HTTP 200，success=false 、code=BUSINESS_ERROR 、message=留言不存在；data 为 null，无 5xx",
+      "executor": "杨立恒",
+      "studentId": "249970739",
+      "executedAt": "2026-12-31 10:19:38",
+      "deviceId": "24D0-3D9F-7F57-732C",
+      "signature": "538455912e65b24e5e151456acf709b0",
+      "bugId": "",
+      "apiPath": "/chatConsultationRecord/queryById/999999",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <管理员有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false 、 code=BUSINESS_ERROR 、 message=留言不存在 ；data 为 null，无 5xx",
+      "caseTemplate": "接口测试用例设计模板"
+    }
+  ]
+}

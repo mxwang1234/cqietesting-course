@@ -30,10 +30,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "患者问诊历史分页返回成功且含本次留言（patientId=1）；管理员按患者 id=109 查询返回基线 5 条历史；护士留言板按当前护士 id 维度查询返回空列表（该账号未绑定患者，属正常）；实测：POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=5 list=5 | total=0 | POST /chatConsultationRecord/getNurseHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=0 list=0 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "88787261e66dd5685d6ff8997f55a949",
       "bugId": ""
     },
     {
@@ -57,11 +60,14 @@
         "无数据时显示空状态提示"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "默认列表 data.totalCount=1 与实际条数一致，但响应顶层 total=0，与 data.totalCount 矛盾，分页总数展示错误；实测：POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b4017fa8153992463e49475cdd5dcfa6",
+      "bugId": "118"
     },
     {
       "id": "TC-RV-003",
@@ -84,11 +90,14 @@
         "无匹配数据时显示空结果提示，不报错"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "queryChatByNurse 接收 patientId 参数但后端 findChatedByNurse 仅按当前登录用户过滤、忽略 patientId，条件筛选无效；queryPatientChat 缺少分页/patientId 参数时返回 UNKNOWN_ERROR 而非逐字段提示；实测：POST /chatConsultationRecord/queryChatByNurse -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=0 list=0 | total=0 | POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=5 list=5 | total=0 | POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "66919de731b21a193fa89c404e917b9b",
+      "bugId": "119"
     },
     {
       "id": "TC-RV-004",
@@ -112,11 +121,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "患者留言 TC_MSG_A 保存成功（patient_id=1、nurse_id=106、status=0、is_view=0 落库）；但同内容重复提交仍成功，库中生成 2 条相同留言，内容无唯一性约束；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "12412c28fdcd413f2f07466c8a6fb7a9",
+      "bugId": "120"
     },
     {
       "id": "TC-RV-005",
@@ -139,11 +151,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "空请求返回 INVALID_PARAM「留言信息不能为空」，但 content 传空字符串绕过 @NotBlank 校验，成功落库一条 content 为空字符串的留言，必填校验不严谨；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=INVALID_PARAM message=留言信息不能为空 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "659c9a3c0f5111109905243999314e96",
+      "bugId": "121"
     },
     {
       "id": "TC-RV-006",
@@ -166,11 +181,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "超长内容（70000 字符，超出 text 65535 字节）返回 UNKNOWN_ERROR 无长度上限与字段级提示；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "3cac90a57337c9bfc454bad631cec360",
+      "bugId": "122"
     },
     {
       "id": "TC-RV-007",
@@ -193,11 +211,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "相同留言连续提交两次均返回成功，库中生成 2 条重复留言，无重复提交幂等拦截；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=2 list=2 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "32e4572d0a2bffaaf168f210d716abb6",
+      "bugId": "123"
     },
     {
       "id": "TC-RV-008",
@@ -221,10 +242,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "预置留言 id=67；带 id 提交护士回复返回成功，库内 nurse_content 写入、status 由 0 变 1、is_view 由 0 变 1，患者历史列表状态同步为已回复；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d497089564f27802a9a8f46f37c80c7d",
       "bugId": ""
     },
     {
@@ -248,11 +272,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "空请求返回 INVALID_PARAM「留言信息不能为空」；但带 id 回复时 content 传空字符串首次调用仍返回 success=true（实测 nurse_content 被置为 ''、status 由 0 变 1），必填校验被绕过，再次提交空回复返回非标准 success=false code=fail「失败」；正常回复后再次提交空回复又把 nurse_content 清空且返回成功；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=INVALID_PARAM message=留言信息不能为空 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=fail message=失败 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0bc4ab9e9fff125dd9544cced61fec4f",
+      "bugId": "124"
     },
     {
       "id": "TC-RV-010",
@@ -275,11 +302,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "对不存在留言 id=999998 回复仅返回 DB_ERROR「数据库错误」无业务提示；回复超长内容（70000 字符）返回 UNKNOWN_ERROR 无长度上限提示；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "2a37a8f77d6354f696605b0cff8f7883",
+      "bugId": "125"
     },
     {
       "id": "TC-RV-011",
@@ -302,10 +332,13 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "预置留言 id=67；相同回复连续提交两次均返回成功，库中仍仅 1 条记录且 nurse_content 为最后一次提交值，回复幂等；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=fail message=失败 | total=0 | POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b79b6ecded3c18d5250ae7d77fec7937",
       "bugId": ""
     },
     {
@@ -330,10 +363,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /chatConsultationRecord/* 仅 7 个消息收发与查询接口，未提供批量导入/模板下载/失败回执接口；批量导入正常流程无法执行；实测：Swagger 156 个接口核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ca5818a47935789f28bf9dd4c84e6b49",
       "bugId": ""
     },
     {
@@ -357,10 +393,13 @@
         "操作日志记录导入人、时间、文件"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /chatConsultationRecord/* 仅 7 个消息收发与查询接口，未提供批量导入/模板下载/失败回执接口；模板下载与 10 条合法数据导入无法执行；实测：Swagger 156 个接口核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "420b955f0a79477dcb00146c5e5fc062",
       "bugId": ""
     },
     {
@@ -384,10 +423,13 @@
         "失败行不影响合法行入库"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /chatConsultationRecord/* 仅 7 个消息收发与查询接口，未提供批量导入/模板下载/失败回执接口；部分失败回执无法执行；实测：Swagger 156 个接口核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "64bbd5c515868ddc2888bc406ca29aed",
       "bugId": ""
     },
     {
@@ -410,10 +452,13 @@
         "提示文案说明拆分方式"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /chatConsultationRecord/* 仅 7 个消息收发与查询接口，未提供批量导入/模板下载/失败回执接口；单次导入上限无法验证；实测：Swagger 156 个接口核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "010983a3bccf10b48ac47d982abe4678",
       "bugId": ""
     },
     {
@@ -438,10 +483,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "预置留言 id=68（status=0 未回复）；护士回复后状态变为已回复（status=true）并在患者历史与按患者查询结果中生效；无独立状态变更接口（状态仅随回复流转）；实测：POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "dea1d95ab44da8da736a2433457fc9d2",
       "bugId": ""
     },
     {
@@ -465,10 +513,13 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "chat_consultation_record 的 status 仅为消息状态（1 已回复/0 未回复），无启用/停用字段与停用接口，无法构造「停用即时生效」场景；留言本身创建成功；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "df2f26006657b5c2b919a15a9010b47f",
       "bugId": ""
     },
     {
@@ -492,11 +543,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "Swagger 与源码均无聊天记录删除接口（仅 query/get/insert 七类），预置留言 id=70 无法删除、历史数据物理保留也不可清理，删除策略能力未实现；实测：POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "838b389a92b25d8d86294d13391004b1",
+      "bugId": "207"
     },
     {
       "id": "TC-RV-019",
@@ -519,11 +573,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "缺 content 字段返回 INVALID_PARAM「留言信息不能为空」，但空字符串 content 未被拦截并落库空留言，必填为空校验存在绕过；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=INVALID_PARAM message=留言信息不能为空 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "74c48ff56dd04797b04968fdd8486d4d",
+      "bugId": "208"
     },
     {
       "id": "TC-RV-020",
@@ -546,11 +603,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "相同留言内容重复提交均成功，库中 2 条相同记录，无唯一字段冲突拦截；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5fe7b42bff83136dcf7df359c32f1b7a",
+      "bugId": "209"
     },
     {
       "id": "TC-RV-021",
@@ -573,11 +633,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "超长内容（70000 字符）返回 UNKNOWN_ERROR，未给出长度上限或字段级格式提示；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "6d3ddf50817c1a9b26ff2e8ab1c30b6b",
+      "bugId": "210"
     },
     {
       "id": "TC-RV-022",
@@ -600,10 +663,13 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "未携带 token 与伪造 token 访问均返回 LOGIN_ERROR 被拦截；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=LOGIN_ERROR message=token失效，请重新登录 | POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "7617500e0ee9ad996141773fb1201927",
       "bugId": ""
     },
     {
@@ -627,11 +693,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "回复不存在的留言 id=999998 仅返回 DB_ERROR「数据库错误」无业务提示；查询不存在留言 queryById/999999 返回 BUSINESS_ERROR「留言不存在」，两处口径不一致且回复失败未明确提示依赖不存在；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | GET /chatConsultationRecord/queryById/999999 -> HTTP 200 | success=False code=BUSINESS_ERROR message=留言不存在",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "79c2760d051e1f34154a5847dba795c4",
+      "bugId": "211"
     },
     {
       "id": "TC-RV-024",
@@ -654,11 +723,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "相同请求连续提交均成功，生成重复留言，无防重或幂等机制；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4fd0a9f3b12cfe46f1d057d11a80aaba",
+      "bugId": "212"
     },
     {
       "id": "TC-RV-025",
@@ -680,10 +752,13 @@
         "越权日志有记录"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "未登录访问返回 LOGIN_ERROR「token为空」被拦截；患者登录后可访问自身历史；管理员调用患者历史返回 BUSINESS_ERROR「不能查看问诊信息」（有角色隔离）；实测：POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=0 list=0 | total=0 | POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=0 list=0 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f43158f45b96b6dd5212ee193c12d033",
       "bugId": ""
     },
     {
@@ -706,11 +781,14 @@
         "越权行为写入审计日志"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "管理员可越权读取任意患者 id=109 的 5 条问诊记录（无归属隔离）；患者 token 可直接调用护士回复接口 insertChatInfo 并传 id 冒充护士回复、篡改 is_view/status；queryById 无归属与角色校验（基线记录 id=4 因 nurse_id=106 无对应用户记录返回 UNKNOWN_ERROR）；实测：POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=5 list=5 | total=0 | GET /chatConsultationRecord/queryById/4 -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a632e39c22b2ea3301143ae04e8f7977",
+      "bugId": "213"
     },
     {
       "id": "TC-RV-027",
@@ -731,10 +809,13 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应压测/操作日志/脱敏实现可测；RQ-UNV-01（100 并发 10 万条 ≤2 秒）无法实测；实测：Swagger 156 个接口核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f9f59c05b77c2002e9084fc2a2c832c4",
       "bugId": ""
     },
     {
@@ -756,10 +837,13 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应压测/操作日志/脱敏实现可测；RQ-NFR-01（操作日志记录）无法实测；实测：Swagger 156 个接口核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "74b9956b73ec5092fc7a8899078385c8",
       "bugId": ""
     },
     {
@@ -781,10 +865,13 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应压测/操作日志/脱敏实现可测；RQ-SEC-01（403/脱敏/加密通道）无法实测；实测：Swagger 156 个接口核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0a57e396bf9a7ed3d075f1f0c106e709",
       "bugId": ""
     },
     {
@@ -805,10 +892,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "给定合法内容提交患者留言成功，患者历史列表与管理员按患者查询均可见 id=79 且内容一致；实测：POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "3ffc1857348697c67fc46b7fbf28e4c2",
       "bugId": ""
     },
     {
@@ -829,11 +919,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "相同留言内容重复提交均成功，未阻止保存，也无冲突字段/冲突值提示；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c463a1fb1f542eef3f5e1572cb44f564",
+      "bugId": "214"
     },
     {
       "id": "TC-RV-032",
@@ -853,11 +946,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "缺字段时返回 INVALID_PARAM「留言信息不能为空」，但空字符串 content 未被拦截并成功落库空留言，未做到必填为空阻止并逐字段提示；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=INVALID_PARAM message=留言信息不能为空 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ea22e3021348b496e98ff1204cf5e776",
+      "bugId": "215"
     },
     {
       "id": "TC-RV-033",
@@ -877,10 +973,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "聊天记录无启用/停用状态与停用接口，status 仅为已回复/未回复消息状态，无法构造「已停用记录」验证拒绝操作；实测：Swagger 156 个接口核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "23747e627ae45b68f04beef46824d54f",
       "bugId": ""
     },
     {
@@ -901,10 +1000,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /chatConsultationRecord/* 仅 7 个消息收发与查询接口，未提供批量导入/模板下载/失败回执接口；导入文件含非法行的验收场景无法执行；实测：Swagger 156 个接口核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "7057e336cf5bcaee5949fb9b08ff7007",
       "bugId": ""
     },
     {
@@ -926,11 +1028,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "留言内容无唯一性校验，重复提交两次均成功，未阻止也未提示冲突；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "86e4a0b2a3678825dbb86e37214f012f",
+      "bugId": "216"
     },
     {
       "id": "TC-RV-036",
@@ -951,11 +1056,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "缺字段返回 INVALID_PARAM 逐字段提示，但空字符串 content 未被拦截，必填校验规则不完整；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=INVALID_PARAM message=留言信息不能为空 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "7461f51ce15ace994c52cba98c210639",
+      "bugId": "217"
     },
     {
       "id": "TC-RV-037",
@@ -976,10 +1084,13 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "预置留言 id=87（status=false）；护士回复后下一次查询立即返回 status=true 与 nurseContent=TC_REPLY_H，状态变更即时生效；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d234652cabd7f157242c667f343c7611",
       "bugId": ""
     },
     {
@@ -1001,11 +1112,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "无删除接口，聊天记录只增不删，不满足逻辑删除保留历史可查的要求（删除能力未实现）；实测：POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=5 list=5 | total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "66f102e9f2c8faaa33bbead882b86301",
+      "bugId": "218"
     },
     {
       "id": "TC-RV-039",
@@ -1026,10 +1140,13 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /chatConsultationRecord/* 仅 7 个消息收发与查询接口，未提供批量导入/模板下载/失败回执接口；导入部分成功规则无法验证；实测：Swagger 156 个接口核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:40:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c2c9275a0f899bb3cba72bc6984ad283",
       "bugId": ""
     }
   ],

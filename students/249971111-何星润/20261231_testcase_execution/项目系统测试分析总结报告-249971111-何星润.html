@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目系统测试分析总结报告 · 造口患者术后回访应用系统 · 249971111 何星润</title>
+<style>
+  :root{
+    --ink:#1B2733; --muted:#65758B; --line:#E2E8F0; --bg:#F4F6F9;
+    --blue:#1F6FEB; --blue-bg:#EAF1FE; --red:#D64545; --red-bg:#FDECEC;
+    --amber:#B26B00; --amber-bg:#FFF4E0; --green:#1F8A5B; --green-bg:#E8F6EE;
+    --purple:#6B4FBB; --purple-bg:#F0ECFB;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:0 0 64px; background:var(--bg); color:var(--ink);
+    font:14px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px}
+  header.cover{
+    background:linear-gradient(135deg,#17293F 0%,#1F3F63 55%,#1F6FEB 100%);
+    color:#fff; padding:44px 0 38px; margin-bottom:26px;
+  }
+  .eyebrow{font-size:12px; letter-spacing:.22em; opacity:.72; text-transform:uppercase}
+  h1{font-size:30px; line-height:1.35; margin:10px 0 6px; font-weight:700; letter-spacing:-.01em}
+  .sub{font-size:15px; opacity:.86}
+  .cover-meta{display:flex; flex-wrap:wrap; gap:26px; margin-top:22px; font-size:13px; opacity:.9}
+  .cover-meta b{display:block; font-weight:600; font-size:14px; opacity:1}
+  .verdict{
+    display:inline-flex; align-items:center; gap:8px; margin-top:22px;
+    background:rgba(214,69,69,.18); border:1px solid rgba(255,120,120,.55);
+    padding:7px 15px; border-radius:999px; font-size:13px; font-weight:600;
+  }
+  .verdict i{width:7px; height:7px; border-radius:50%; background:#FF8080; display:block}
+  section.card{background:#fff; border:1px solid var(--line); border-radius:8px; padding:26px 28px; margin-bottom:20px}
+  h2{font-size:19px; margin:0 0 4px; letter-spacing:-.01em}
+  h2 .num{color:var(--blue); font-weight:700; margin-right:8px}
+  .h2sub{color:var(--muted); font-size:12.5px; margin:0 0 18px}
+  h3{font-size:15px; margin:26px 0 10px; padding-left:10px; border-left:3px solid var(--blue)}
+  h3:first-of-type{margin-top:14px}
+  p{margin:9px 0}
+  ul,ol{margin:9px 0; padding-left:22px}
+  li{margin:5px 0}
+  code{font-family:"Cascadia Mono",Consolas,monospace; font-size:12.5px; background:#F1F4F8; padding:1px 5px; border-radius:3px; color:#334155}
+  .kpis{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:6px 0 20px}
+  .kpi{background:#fff; border:1px solid var(--line); border-radius:7px; padding:15px 16px}
+  .kpi .lbl{font-size:12px; color:var(--muted)}
+  .kpi .val{font-size:26px; font-weight:700; letter-spacing:-.02em; margin-top:2px}
+  .kpi .note{font-size:11.5px; color:var(--muted); margin-top:2px}
+  .kpi.red .val{color:var(--red)} .kpi.amber .val{color:var(--amber)}
+  .kpi.blue .val{color:var(--blue)} .kpi.green .val{color:var(--green)}
+  table{width:100%; border-collapse:collapse; margin:12px 0; font-size:13px}
+  th,td{border-bottom:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top}
+  th{background:#F7F9FC; font-weight:600; font-size:12.5px; color:#3E4C5E; white-space:nowrap}
+  td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
+  tbody tr:hover{background:#FBFCFE}
+  .bar{position:relative; height:16px; background:#EDF1F6; border-radius:3px; overflow:hidden; min-width:90px}
+  .bar span{position:absolute; left:0; top:0; bottom:0; display:block; border-radius:3px; background:#37A06B}
+  .bar.fail span{background:#D65C5C} .bar.skip span{background:#B7C2D0}
+  .tag{display:inline-block; padding:1px 7px; border-radius:3px; font-size:11.5px; font-weight:600; line-height:1.7; white-space:nowrap}
+  .t-p1{background:var(--red-bg); color:var(--red)} .t-p2{background:var(--amber-bg); color:var(--amber)}
+  .t-p3{background:var(--blue-bg); color:var(--blue)} .t-p4{background:#EEF1F5; color:var(--muted)}
+  .t-ai{background:var(--purple-bg); color:var(--purple)} .t-ok{background:var(--green-bg); color:var(--green)}
+  .callout{border-left:3px solid var(--blue); background:#F7FAFF; padding:12px 16px; border-radius:0 5px 5px 0; margin:16px 0}
+  .callout.warn{border-color:var(--amber); background:#FFFBF2}
+  .callout.bad{border-color:var(--red); background:#FFF7F7}
+  .callout .ttl{font-weight:600; font-size:13px; margin-bottom:4px}
+  .callout p{margin:4px 0; font-size:13px; color:#3D4B5C}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .box{border:1px solid var(--line); border-radius:7px; padding:14px 16px; background:#FCFDFE}
+  .box h4{margin:0 0 8px; font-size:13.5px}
+  .box ul{margin:6px 0 0; padding-left:20px}
+  .box li{font-size:12.8px; margin:4px 0}
+  .flow{display:flex; align-items:stretch; margin:16px 0; flex-wrap:wrap}
+  .step{flex:1 1 150px; min-width:150px; background:#F7F9FC; border:1px solid var(--line); padding:12px 13px}
+  .step:first-child{border-radius:6px 0 0 6px} .step:last-child{border-radius:0 6px 6px 0}
+  .step + .step{border-left:none}
+  .step .n{font-size:11px; color:var(--blue); font-weight:700; letter-spacing:.08em}
+  .step .t{font-weight:600; font-size:13px; margin:3px 0}
+  .step .d{font-size:12px; color:var(--muted); line-height:1.6}
+  footer{color:var(--muted); font-size:12px; text-align:center; margin-top:26px; line-height:1.9}
+  .appendix{font-size:12.5px}
+  .appendix td.id{font-variant-numeric:tabular-nums; color:var(--muted)}
+  @media print{
+    body{background:#fff; padding:0}
+    header.cover{background:#17293F !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    section.card{break-inside:avoid; margin-bottom:14px}
+    .bar span,.tag{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  }
+  @media (max-width:820px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .grid2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="eyebrow">Project Test Analysis Report</div>
+    <h1>造口患者术后回访应用系统<br>系统测试分析总结报告</h1>
+    <div class="sub">基于 665 条用例执行结果与 54 条禅道缺陷的分析、归因与改进建议</div>
+    <div class="cover-meta">
+      <div><b>何星润</b>学号 249971111</div>
+      <div><b>测试工程师</b>质量保障部 · 测试组</div>
+      <div><b>2026-12-31</b>报告日期</div>
+      <div><b>V1.2</b>被测系统版本</div>
+    </div>
+    <div class="verdict"><i></i>总体结论：不通过，不具备验收与发布条件</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="kpis">
+    <div class="kpi blue"><div class="lbl">用例总数 / 执行率</div><div class="val">665</div><div class="note">14 个模块文件，执行率 100%</div></div>
+    <div class="kpi red"><div class="lbl">通过率</div><div class="val">24.1%</div><div class="note">通过 160 / 未通过 382 / 跳过 123</div></div>
+    <div class="kpi amber"><div class="lbl">有效缺陷</div><div class="val">54</div><div class="note">全部处于激活待修复，修复率 0%</div></div>
+    <div class="kpi red"><div class="lbl">P1 致命缺陷</div><div class="val">3</div><div class="note">越权 1 条 · 核心功能必然失败 2 条</div></div>
+    <div class="kpi blue"><div class="lbl">接口用例（12-31 补测）</div><div class="val">96</div><div class="note">19 个接口，通过率 62.5%</div></div>
+  </div>
+
+  <section class="card">
+    <h2><span class="num">01</span>报告概述</h2>
+    <p class="h2sub">测试范围、依据、环境与执行方式</p>
+    <table>
+      <tr><th style="width:110px">测试对象</th><td>造口患者术后回访应用系统 V1.2（Web 端 + 接口层），覆盖用户、科室、医院、家属、护士、患者、手术信息、随访记录、调查问卷、宣教知识、公益活动、人工咨询共 14 个业务模块</td></tr>
+      <tr><th>测试依据</th><td>16 份《需求细化文档（评审修订版）》，按模块生成 14 份 <code>.testcases.json</code>，共 665 条用例：功能 326、异常 226、边界 43、权限 28、性能 42</td></tr>
+      <tr><th>测试方式</th><td>功能测试（正常流程）、异常测试（非法输入、异常分支）、边界测试（长度与取值边界）、权限测试（角色越权与数据隔离）、性能验证（统计、列表分页、字典读取）；<b>并于 12-31 补做接口专项测试</b>：依据接口文档生成 19 个接口共 96 条接口用例，覆盖正常入参、参数缺失、参数格式非法、越权访问、空请求体等场景，配套 JMeter 脚本 2 份</td></tr>
+      <tr><th>执行环境</th><td>Windows 10 工作站 + PyCharm「测试用例执行器」插件（设备号 922E-10BD-11FF-3C1C）；被测系统部署于本机 Apache + MySQL；缺陷记录于本地禅道（产品：造口患者术后回访应用系统，产品 ID 1）</td></tr>
+      <tr><th>执行窗口</th><td>第一轮功能/异常/边界/权限：2026-12-29 11:02:51 — 11:49:44，665 条全部给出结论；第二轮接口专项：2026-12-31，96 条接口用例执行完毕（60 通过 / 34 不通过 / 2 阻塞）</td></tr>
+      <tr><th>缺陷来源</th><td>禅道「测试 → Bug → 由我创建」，按 <code>openedBy = 249971111</code> 统计得 54 条，其中 44 条被用例反向引用（359 条用例挂靠缺陷号），8 条为用例失败壳记录，2 条为执行中发现的新增问题</td></tr>
+    </table>
+    <div class="callout bad">
+      <div class="ttl">核心结论</div>
+      <p><b>本轮测试判定为不通过。</b>665 条用例通过率仅 24.1%，382 条未通过用例收敛出 54 条有效缺陷且修复率为 0；其中 3 条 P1 缺陷直接阻断主流程（宣教知识、公益活动新增必然失败，人工咨询核心接口不可用），并存在护士角色越权操作管理员账号与患者数据的严重越权漏洞。</p>
+      <p>12-31 补做的<b>接口专项测试进一步印证并细化了这一结论</b>：96 条接口用例通过率 62.5%，5 个接口在正常入参下直接返回 HTTP 500，4 条越权访问未被拦截，家属新增对管理员与医护一律拒绝。问题不局限于页面层，<b>后端接口层本身不可用</b>。系统当前状态不具备验收与发布条件。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">02</span>测试执行结果分析</h2>
+    <p class="h2sub">总体分布 → 按测试类型 → 按业务模块</p>
+
+    <h3>2.1 总体执行分布</h3>
+    <table>
+      <thead><tr><th style="width:120px">结果</th><th class="num">数量</th><th class="num">占比</th><th>分布</th></tr></thead>
+      <tbody>
+        <tr><td>通过</td><td class="num">160</td><td class="num">24.1%</td><td><div class="bar"><span style="width:24.1%"></span></div></td></tr>
+        <tr><td>未通过</td><td class="num">382</td><td class="num">57.4%</td><td><div class="bar fail"><span style="width:57.4%"></span></div></td></tr>
+        <tr><td>跳过</td><td class="num">123</td><td class="num">18.5%</td><td><div class="bar skip"><span style="width:18.5%"></span></div></td></tr>
+        <tr><td><b>合计</b></td><td class="num"><b>665</b></td><td class="num"><b>100%</b></td><td>执行率 100%，无未执行项</td></tr>
+      </tbody>
+    </table>
+    <p>跳过用例集中在两类：一是性能用例（29 条）因压测工具与独立压测环境未就绪无法执行；二是依赖上游数据前置的链式用例（如「先建档再录入手术」）在上游步骤失败后按规则跳过（94 条）。这意味着<b>123 条用例的实际功能有效性尚未得到验证</b>，修复后必须回到本轮未通过用例上做全量回归。</p>
+    <h3>2.2 按测试类型分析</h3>
+    <table>
+      <thead><tr><th>测试类型</th><th class="num">用例数</th><th class="num">通过</th><th class="num">未通过</th><th class="num">跳过</th><th class="num">通过率</th><th>判断</th></tr></thead>
+      <tbody>
+        <tr><td>功能测试</td><td class="num">326</td><td class="num">89</td><td class="num">201</td><td class="num">36</td><td class="num">27.3%</td><td>主流程大面积失败</td></tr>
+        <tr><td>异常测试</td><td class="num">226</td><td class="num">44</td><td class="num">135</td><td class="num">47</td><td class="num">19.5%</td><td>异常处理基本未实现</td></tr>
+        <tr><td>边界测试</td><td class="num">43</td><td class="num">0</td><td class="num">33</td><td class="num">10</td><td class="num">0%</td><td>边界约束全线失守</td></tr>
+        <tr><td>权限测试</td><td class="num">28</td><td class="num">14</td><td class="num">13</td><td class="num">1</td><td class="num">50.0%</td><td>半数角色鉴权缺失</td></tr>
+        <tr><td>性能验证</td><td class="num">42</td><td class="num">13</td><td class="num">0</td><td class="num">29</td><td class="num">—</td><td>数据不足，待补测</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn">
+      <div class="ttl">数据里最值得注意的一点</div>
+      <p><b>边界测试通过率为 0。</b>43 条边界用例没有一条通过，且未通过全部指向同一类问题——服务端缺少长度、格式、取值约束，非法数据可直接入库。这不是零散的编码失误，而是<b>整个后端缺少统一的参数校验层</b>，属于架构级缺陷，逐条修补无法收敛。</p>
+    </div>
+    <h3>2.3 按业务模块分析</h3>
+    <table>
+      <thead><tr><th>业务模块</th><th class="num">用例</th><th class="num">通过</th><th class="num">未通过</th><th class="num">跳过</th><th class="num">通过率</th><th class="num">缺陷</th><th>分布</th></tr></thead>
+      <tbody>
+        <tr><td>医院管理</td><td class="num">44</td><td class="num">20</td><td class="num">16</td><td class="num">8</td><td class="num">45.5%</td><td class="num">8</td><td><div class="bar"><span style="width:45.5%"></span></div></td></tr>
+        <tr><td>用户管理</td><td class="num">44</td><td class="num">16</td><td class="num">24</td><td class="num">4</td><td class="num">36.4%</td><td class="num">8</td><td><div class="bar"><span style="width:36.4%"></span></div></td></tr>
+        <tr><td>科室管理</td><td class="num">44</td><td class="num">15</td><td class="num">24</td><td class="num">5</td><td class="num">34.1%</td><td class="num">6</td><td><div class="bar"><span style="width:34.1%"></span></div></td></tr>
+        <tr><td>调查问卷管理</td><td class="num">49</td><td class="num">16</td><td class="num">28</td><td class="num">5</td><td class="num">32.7%</td><td class="num">4</td><td><div class="bar"><span style="width:32.7%"></span></div></td></tr>
+        <tr><td>患者管理</td><td class="num">47</td><td class="num">13</td><td class="num">26</td><td class="num">8</td><td class="num">27.7%</td><td class="num">5</td><td><div class="bar"><span style="width:27.7%"></span></div></td></tr>
+        <tr><td>患者基本信息管理</td><td class="num">49</td><td class="num">12</td><td class="num">26</td><td class="num">11</td><td class="num">24.5%</td><td class="num">—</td><td><div class="bar"><span style="width:24.5%"></span></div></td></tr>
+        <tr><td>随访记录管理</td><td class="num">50</td><td class="num">12</td><td class="num">27</td><td class="num">11</td><td class="num">24.0%</td><td class="num">3</td><td><div class="bar"><span style="width:24%"></span></div></td></tr>
+        <tr><td>护士管理</td><td class="num">46</td><td class="num">11</td><td class="num">26</td><td class="num">9</td><td class="num">23.9%</td><td class="num">6</td><td><div class="bar"><span style="width:23.9%"></span></div></td></tr>
+        <tr><td>手术信息管理</td><td class="num">49</td><td class="num">9</td><td class="num">32</td><td class="num">8</td><td class="num">18.4%</td><td class="num">4</td><td><div class="bar"><span style="width:18.4%"></span></div></td></tr>
+        <tr><td>公益活动发布</td><td class="num">50</td><td class="num">9</td><td class="num">32</td><td class="num">9</td><td class="num">18.0%</td><td class="num">2</td><td><div class="bar"><span style="width:18%"></span></div></td></tr>
+        <tr><td>录入手术信息</td><td class="num">51</td><td class="num">9</td><td class="num">34</td><td class="num">8</td><td class="num">17.6%</td><td class="num">—</td><td><div class="bar"><span style="width:17.6%"></span></div></td></tr>
+        <tr><td>宣教知识管理</td><td class="num">49</td><td class="num">7</td><td class="num">36</td><td class="num">6</td><td class="num">14.3%</td><td class="num">3</td><td><div class="bar"><span style="width:14.3%"></span></div></td></tr>
+        <tr><td>家属管理</td><td class="num">43</td><td class="num">6</td><td class="num">17</td><td class="num">20</td><td class="num">14.0%</td><td class="num">4</td><td><div class="bar"><span style="width:14%"></span></div></td></tr>
+        <tr><td>人工咨询</td><td class="num">50</td><td class="num">5</td><td class="num">34</td><td class="num">11</td><td class="num">10.0%</td><td class="num">1</td><td><div class="bar"><span style="width:10%"></span></div></td></tr>
+      </tbody>
+    </table>
+    <p>14 个模块<b>无一达标</b>（验收线按 90% 计）。通过率最高的医院管理也只有 45.5%，最低的人工咨询仅 10%——其核心接口「发起咨询」抛未知异常、会话详情返回 500，整条业务链无法走通。</p>
+    <p>值得注意的是：<b>缺陷数与未通过用例数并不成正比</b>。手术信息两个模块合计 66 条未通过，却只收敛出 4 条缺陷；人工咨询 34 条未通过仅 1 条缺陷。这说明这些模块的失败高度同源，是同一个接口故障导致大量用例连带失败，而非几十个彼此独立的问题。第 4.2 节用「收敛比」量化了这一点。</p>
+  </section>
+  <section class="card">
+    <h2><span class="num">03</span>接口测试专项分析</h2>
+    <p class="h2sub">12-31 补测：19 个接口、96 条接口用例，逐接口执行结果与失效模式</p>
+
+    <h3>3.1 接口测试执行总览</h3>
+    <p>接口专项测试依据接口文档生成 19 个接口的 96 条用例，覆盖正常入参、参数缺失、参数格式非法、越权访问、空请求体、边界取值六类场景，全部于 2026-12-31 执行完毕：<b>通过 60 条、不通过 34 条、阻塞 2 条，通过率 62.5%</b>。相比功能测试 24.1% 的通过率，接口层明显更好，但仍远低于验收线，且失败集中在三类致命问题上。</p>
+
+    <table>
+      <thead><tr><th style="width:74px">编号</th><th style="width:200px">接口路径</th><th class="num">用例</th><th class="num">通过</th><th class="num">不通过</th><th class="num">阻塞</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td>API001</td><td><code>/basePatientInfo/page</code></td><td class="num">13</td><td class="num">9</td><td class="num">4</td><td class="num">0</td><td><span class="tag t-p2">分页与筛选失效</span></td></tr>
+        <tr><td>API002</td><td><code>/basePatientInfo/queryPatientByPage</code></td><td class="num">5</td><td class="num">4</td><td class="num">1</td><td class="num">0</td><td><span class="tag t-p2">姓名筛选报参数格式错</span></td></tr>
+        <tr><td>API003</td><td><code>/basePatientInfo/detail/{id}</code></td><td class="num">6</td><td class="num">3</td><td class="num">3</td><td class="num">0</td><td><span class="tag t-p1">正常路径 500 · 越权</span></td></tr>
+        <tr><td>API004</td><td><code>/basePatientInfo/save</code></td><td class="num">4</td><td class="num">3</td><td class="num">1</td><td class="num">0</td><td><span class="tag t-p2">空体暴露 DB_ERROR</span></td></tr>
+        <tr><td>API005</td><td><code>/basePatientInfo/remove/{id}</code></td><td class="num">5</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td><span class="tag t-ok">全部通过</span></td></tr>
+        <tr><td>API006</td><td><code>/baseDependentsInfo/page</code></td><td class="num">7</td><td class="num">4</td><td class="num">3</td><td class="num">0</td><td><span class="tag t-p2">姓名筛选未生效</span></td></tr>
+        <tr><td>API007</td><td><code>/baseDependentsInfo/add</code></td><td class="num">6</td><td class="num">3</td><td class="num">3</td><td class="num">0</td><td><span class="tag t-p1">新增一律被拒，功能不可用</span></td></tr>
+        <tr><td>API008</td><td><code>/baseDependentsInfo/detail/{id}</code></td><td class="num">6</td><td class="num">5</td><td class="num">1</td><td class="num">0</td><td><span class="tag t-p1">越权读取成功</span></td></tr>
+        <tr><td>API009</td><td><code>/baseDependentsInfo/delete/{id}</code></td><td class="num">5</td><td class="num">2</td><td class="num">1</td><td class="num">2</td><td><span class="tag t-p1">正常路径 500 · 2 条阻塞</span></td></tr>
+        <tr><td>API010</td><td><code>/baseDependentsInfo/getDependentsList/{id}</code></td><td class="num">6</td><td class="num">5</td><td class="num">1</td><td class="num">0</td><td><span class="tag t-p1">越权查询他人患者</span></td></tr>
+        <tr><td>API011</td><td><code>/basePatientInfo/list</code></td><td class="num">5</td><td class="num">3</td><td class="num">2</td><td class="num">0</td><td><span class="tag t-p1">正常调用即报未知异常</span></td></tr>
+        <tr><td>API012</td><td><code>/basePatientInfo/getBasePatientInfoById</code></td><td class="num">3</td><td class="num">0</td><td class="num">3</td><td class="num">0</td><td><span class="tag t-p1">正常路径 500</span></td></tr>
+        <tr><td>API013</td><td><code>/basePatientInfo/getPatientInfoById</code></td><td class="num">3</td><td class="num">0</td><td class="num">3</td><td class="num">0</td><td><span class="tag t-p1">正常路径 500</span></td></tr>
+        <tr><td>API014</td><td><code>/basePatientInfo/getBingDingInfo/{patientId}</code></td><td class="num">4</td><td class="num">3</td><td class="num">1</td><td class="num">0</td><td><span class="tag t-p2">不存在患者仍返回数据</span></td></tr>
+        <tr><td>API015</td><td><code>/basePatientInfo/getQrCode</code></td><td class="num">3</td><td class="num">0</td><td class="num">3</td><td class="num">0</td><td><span class="tag t-p1">正常路径 500</span></td></tr>
+        <tr><td>API016</td><td><code>/basePatientInfo/getLink</code></td><td class="num">3</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td><span class="tag t-p1">预约链接取不到</span></td></tr>
+        <tr><td>API017</td><td><code>/basePatientInfo/confirmEducation</code></td><td class="num">4</td><td class="num">2</td><td class="num">2</td><td class="num">0</td><td><span class="tag t-p1">确认宣教流程不可用</span></td></tr>
+        <tr><td>API018</td><td><code>/basePatientInfo/updateUserInfo</code></td><td class="num">4</td><td class="num">3</td><td class="num">1</td><td class="num">0</td><td><span class="tag t-p2">入参 DTO 与文档不一致</span></td></tr>
+        <tr><td>API019</td><td><code>/basePatientInfo/removes</code></td><td class="num">4</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td><span class="tag t-ok">全部通过</span></td></tr>
+        <tr><td colspan="2"><b>合计 19 个接口</b></td><td class="num"><b>96</b></td><td class="num"><b>60</b></td><td class="num"><b>34</b></td><td class="num"><b>2</b></td><td>通过率 <b>62.5%</b></td></tr>
+      </tbody>
+    </table>
+    <p>按模块看：<b>患者列表 13 个接口 62 条用例</b>（通过 38、不通过 24），<b>家属管理 6 个接口 34 条用例</b>（通过 22、不通过 10、阻塞 2）。19 个接口中只有 <code>/remove/{id}</code> 与 <code>/removes</code> 两个删除类接口全部通过，其余 17 个接口均存在失败用例。</p>
+    <h3>3.2 五个接口在正常入参下直接返回 HTTP 500</h3>
+    <table>
+      <thead><tr><th style="width:88px">用例</th><th style="width:250px">接口</th><th>实测现象</th></tr></thead>
+      <tbody>
+        <tr><td>TC-API003-001</td><td><code>POST /basePatientInfo/detail/{id}</code></td><td>查询一个<b>确实存在的患者</b>，实测 HTTP 500，未返回 success/code/data 业务结构</td></tr>
+        <tr><td>TC-API009-001</td><td><code>/baseDependentsInfo/delete/{id}</code></td><td>删除自建测试家属，实测 HTTP 500，服务端异常</td></tr>
+        <tr><td>TC-API012-001</td><td><code>/basePatientInfo/getBasePatientInfoById</code></td><td>正常获取患者修改前信息，实测 HTTP 500，未返回患者信息</td></tr>
+        <tr><td>TC-API013-001</td><td><code>/basePatientInfo/getPatientInfoById</code></td><td>正常获取患者基本信息页数据，实测 HTTP 500</td></tr>
+        <tr><td>TC-API015-001</td><td><code>/basePatientInfo/getQrCode</code></td><td>正常获取患者二维码与 ID，实测 HTTP 500，未返回二维码数据</td></tr>
+      </tbody>
+    </table>
+    <p>这 5 个接口的共同点是：<b>入参合法、数据存在、角色有权限，仍然 500</b>。这类失败与「参数校验缺失」性质不同——它不是校验没做，而是执行路径本身抛了未捕获异常。接口测试把范围收窄到了具体方法，开发可以直接定位，不必再从页面一步步复现。</p>
+
+    <h3>3.3 越权访问在接口层被完整复现</h3>
+    <p>功能测试阶段已经判定越权是系统性问题，接口测试以「107 号医护访问 106 名下患者」为固定攻击面做了验证，<b>4 条用例全部通过复现</b>：</p>
+    <ul>
+      <li><b>TC-API008-006</b>：107 号医护调用 <code>/baseDependentsInfo/detail/{id}</code>，成功读取 106 名下患者 109 的家属详情（success=true），未拦截。</li>
+      <li><b>TC-API010-006</b>：调用 <code>/getDependentsList/{patientId}</code> 传入他人患者 ID，成功返回该患者的家属列表。</li>
+      <li><b>TC-API003-006</b>：107 号医护访问 106 名下患者 42 未被拦截；更严重的是 <b>107、105 均可通过分页接口看到全部 24 名患者</b>，说明列表层完全没有按医院/医护维度做数据隔离。</li>
+      <li><b>TC-API012-002 / 003</b>：用不存在的患者 ID 与非法 ID 请求，分别返回「操作越权」和直接跳过类型校验——不仅越权未拦，错误语义还把「数据不存在」说成「越权」，误导排查方向。</li>
+    </ul>
+    <div class="callout bad">
+      <div class="ttl">接口测试给出的最关键结论</div>
+      <p>越权不是某个页面的按钮没藏起来，而是<b>接口本身不校验数据归属</b>——任何人拿到 token 直接调接口就能跨医院读他人患者与家属数据。这与功能测试中护士越权重置管理员密码（#67）、越权建档（#86）属同一根因，因此修复必须在网关或拦截器层统一实现，逐接口加判断必然遗漏。</p>
+    </div>
+    <h3>3.4 参数校验与错误码：两类问题在接口层暴露得最清楚</h3>
+    <table>
+      <thead><tr><th style="width:150px">问题类型</th><th>典型用例与实测</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>分页与筛选失效</td>
+          <td>页码请求第 99 页（总页数仅 3 页），仍返回 10 条等同于第 1 页的数据（TC-API001-005）；<code>pageSize=0</code> 未拦截也未纠正为默认值（TC-API001-010）；按入院时间筛选、按患者姓名筛选、按家属姓名筛选<b>三种筛选条件全部不生效</b>（TC-API001-006 / API002-003 / API006-003），其中姓名条件更直接报 <code>PARAM_FORMAT_ERROR</code></td>
+        </tr>
+        <tr>
+          <td>必填与格式校验缺失</td>
+          <td>缺 <code>currentPage</code> 只返回「未知异常，请联系客服」，而非必填提示（TC-API001-008）；空请求体保存患者暴露 <code>DB_ERROR</code>（TC-API004-001）；<code>patientId=abc</code> 未做类型校验、直接进业务逻辑（TC-API013-003 / API015-003）</td>
+        </tr>
+        <tr>
+          <td>错误码语义错乱</td>
+          <td>同一个「参数错误」在不同接口分别表现为 <code>UNKNOWN_ERROR</code>、<code>PARAM_FORMAT_ERROR</code>、<code>BUSINESS_ERROR</code>、<code>DB_ERROR</code>、裸 HTTP 500 五种；「患者不存在」被报成「操作越权」（TC-API012-002）；查询不存在患者反而返回 success=true 且有数据（TC-API014-002）</td>
+        </tr>
+        <tr>
+          <td>业务逻辑不可用</td>
+          <td>家属新增对管理员与医护<b>一律</b>返回「你没有权限修改或者新增家属」，自建患者同样被拒（TC-API007-005），直接导致 2 条删除用例阻塞；确认宣教对自建患者返回「当前患者不存在」（TC-API017-001）；患者信息修改按文档构造入参返回 <code>PARAM_FORMAT_ERROR</code>，说明<b>接口实现与接口文档不一致</b>（TC-API018-001）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>3.5 与功能测试结论的相互印证</h3>
+    <p>接口测试的价值不只是多测了 96 条用例，而是<b>把功能测试的现象收敛到了具体方法</b>。两轮测试在四个根因上完全一致：</p>
+    <table>
+      <thead><tr><th style="width:180px">根因</th><th style="width:220px">功能测试证据</th><th>接口测试证据</th></tr></thead>
+      <tbody>
+        <tr><td>越权控制缺失</td><td>#67 #86 #88 #93 #104 等 10 条</td><td>TC-API003-006/008-006/010-006 复现成功，且发现列表层无数据隔离</td></tr>
+        <tr><td>异常处理不统一</td><td>#61 #74 #78 #84 等 14 条「未知异常/500」</td><td>5 个接口正常路径 500，5 种错误码混用</td></tr>
+        <tr><td>参数校验缺失</td><td>边界用例通过率 0%，#59 #65 #79 #85 等 8 条</td><td>pageSize=0、patientId=abc、空请求体均未拦截</td></tr>
+        <tr><td>查询条件失效</td><td>#63 #69 #75 #81 等 5 条</td><td>入院时间、患者姓名、家属姓名三类筛选全不生效</td></tr>
+      </tbody>
+    </table>
+    <p>也就是说，<b>两轮独立测试指向同一组根因</b>，说明这些问题不是偶发个例，而是开发阶段缺失统一的基础设施（鉴权、校验、异常处理、查询构造）。这一判断直接决定了改进方案应落在公共层（见第 6 章改进项 2、3）。</p>
+
+    <h3>3.6 接口测试的遗留动作</h3>
+    <div class="grid2">
+      <div class="box">
+        <h4>待补登缺陷</h4>
+        <ul>
+          <li>接口测试 34 条不通过<b>尚未在禅道登记</b>，截至本报告生成时缺陷库仍为 54 条</li>
+          <li>其中 5 个接口 500、3 条越权、家属新增不可用应登记为 P1/P2</li>
+          <li>建议按接口一处一单，标题带 <code>【模块】接口路径</code>，避免再次产生「用例壳」缺陷</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>性能测试现状</h4>
+        <ul>
+          <li>已产出 50 条性能用例（患者列表、家属管理各 25 条），当前状态均为<b>未执行</b></li>
+          <li>已产出 JMeter 脚本 2 份：<code>接口测试脚本-患者列表.jmx</code>、<code>接口测试脚本-家属管理.jmx</code></li>
+          <li>尚无压测结果文件（.jtl），TPS、响应时间、错误率均未采集，不能据此判定性能达标</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">04</span>缺陷分析</h2>
+    <p class="h2sub">规模、严重程度、状态、模块分布与根因分类</p>
+
+    <h3>4.1 缺陷规模与严重程度</h3>
+    <table>
+      <thead><tr><th style="width:110px">严重程度</th><th class="num">数量</th><th class="num">占比</th><th>典型缺陷</th><th style="width:120px">处置要求</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag t-p1">1 级 致命</span></td><td class="num">3</td><td class="num">5.6%</td><td>#67 护士越权重置管理员密码；#97 宣教新增必然失败；#99 公益新增必然失败</td><td>发布前必须清零</td></tr>
+        <tr><td><span class="tag t-p2">2 级 严重</span></td><td class="num">22</td><td class="num">40.7%</td><td>#86 越权建档、#101 人工咨询核心接口不可用、#84 患者详情 500</td><td>发布前必须清零</td></tr>
+        <tr><td><span class="tag t-p3">3 级 一般</span></td><td class="num">28</td><td class="num">51.9%</td><td>#77 护士列表未知异常、#92 问卷标题无唯一性校验</td><td>可随版本修复</td></tr>
+        <tr><td><span class="tag t-p4">4 级 轻微</span></td><td class="num">1</td><td class="num">1.9%</td><td>#57 医院管理编辑正常流程执行未通过</td><td>可延后</td></tr>
+      </tbody>
+    </table>
+    <div class="grid2">
+      <div class="box">
+        <h4>缺陷状态与归属</h4>
+        <ul>
+          <li>状态：<b>54 条全部为「激活」</b>，已解决 0、已关闭 0，<b>修复率 0%</b></li>
+          <li>类型：<b>54 条全部登记为「代码错误」</b>，无需求、界面、性能、安全分类</li>
+          <li>归属模块：<b>54 条的「所属模块」字段全部为 0（未填写）</b></li>
+          <li>提出日期：12-28 提出 1 条，12-29 集中提出 53 条</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>缺陷密度</h4>
+        <ul>
+          <li>按用例算：54 / 665 = <b>8.1%</b>（每 12 条用例产出 1 条缺陷）</li>
+          <li>按未通过用例算：54 / 382 = <b>14.1%</b>（约 7 条失败用例收敛为 1 条缺陷）</li>
+          <li>按模块算：平均 <b>3.9 条/模块</b>，最高 8 条（医院管理、用户管理）</li>
+          <li>P1 + P2 合计 25 条，<b>占 46.3%</b>——近一半缺陷属严重及以上</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>4.2 缺陷按模块分布与收敛比</h3>
+    <table>
+      <thead><tr><th>模块</th><th class="num">缺陷数</th><th class="num">其中 P1/P2</th><th class="num">未通过用例</th><th class="num">收敛比</th><th>分布</th></tr></thead>
+      <tbody>
+        <tr><td>医院管理</td><td class="num">8</td><td class="num">2</td><td class="num">16</td><td class="num">2.0</td><td><div class="bar fail"><span style="width:100%"></span></div></td></tr>
+        <tr><td>用户管理</td><td class="num">8</td><td class="num">4</td><td class="num">24</td><td class="num">3.0</td><td><div class="bar fail"><span style="width:100%"></span></div></td></tr>
+        <tr><td>科室管理</td><td class="num">6</td><td class="num">2</td><td class="num">24</td><td class="num">4.0</td><td><div class="bar fail"><span style="width:75%"></span></div></td></tr>
+        <tr><td>护士管理</td><td class="num">6</td><td class="num">2</td><td class="num">26</td><td class="num">4.3</td><td><div class="bar fail"><span style="width:75%"></span></div></td></tr>
+        <tr><td>患者管理 + 患者基本信息</td><td class="num">5</td><td class="num">4</td><td class="num">52</td><td class="num">10.4</td><td><div class="bar fail"><span style="width:62.5%"></span></div></td></tr>
+        <tr><td>手术信息 + 录入手术信息</td><td class="num">4</td><td class="num">3</td><td class="num">66</td><td class="num">16.5</td><td><div class="bar fail"><span style="width:50%"></span></div></td></tr>
+        <tr><td>家属管理</td><td class="num">4</td><td class="num">1</td><td class="num">17</td><td class="num">4.3</td><td><div class="bar fail"><span style="width:50%"></span></div></td></tr>
+        <tr><td>调查问卷管理</td><td class="num">4</td><td class="num">2</td><td class="num">28</td><td class="num">7.0</td><td><div class="bar fail"><span style="width:50%"></span></div></td></tr>
+        <tr><td>随访记录管理</td><td class="num">3</td><td class="num">3</td><td class="num">27</td><td class="num">9.0</td><td><div class="bar fail"><span style="width:37.5%"></span></div></td></tr>
+        <tr><td>宣教知识管理</td><td class="num">3</td><td class="num">2</td><td class="num">36</td><td class="num">12.0</td><td><div class="bar fail"><span style="width:37.5%"></span></div></td></tr>
+        <tr><td>公益活动发布</td><td class="num">2</td><td class="num">1</td><td class="num">32</td><td class="num">16.0</td><td><div class="bar fail"><span style="width:25%"></span></div></td></tr>
+        <tr><td>人工咨询</td><td class="num">1</td><td class="num">1</td><td class="num">34</td><td class="num">34.0</td><td><div class="bar fail"><span style="width:12.5%"></span></div></td></tr>
+      </tbody>
+    </table>
+    <p>「收敛比」= 未通过用例数 ÷ 缺陷数，反映该模块失败的同源程度。<b>人工咨询 34:1、手术信息 16.5:1、公益活动 16:1</b> 属于典型的单点故障放大——一个接口不可用，整条链路上的用例全部失败，这类模块修复投入产出比最高；而医院管理 2:1 说明失败分散，需要逐条排查。</p>
+    <h3>4.3 缺陷根因分类</h3>
+    <table>
+      <thead><tr><th style="width:190px">根因类别</th><th class="num">条数</th><th class="num">占比</th><th>缺陷编号</th></tr></thead>
+      <tbody>
+        <tr><td>异常处理与错误码不统一</td><td class="num">14</td><td class="num">25.9%</td><td>#61 #62 #66 #70 #72 #74 #77 #78 #83 #84 #94 #96 #101 #103</td></tr>
+        <tr><td>越权与权限控制缺失</td><td class="num">10</td><td class="num">18.5%</td><td>#52 #53 #60 #67 #73 #80 #86 #88 #93 #104</td></tr>
+        <tr><td>功能完整性缺失</td><td class="num">9</td><td class="num">16.7%</td><td>#64 #71 #76 #82 #87 #91 #95 #98 #100</td></tr>
+        <tr><td>参数校验与约束缺失</td><td class="num">8</td><td class="num">14.8%</td><td>#59 #65 #79 #85 #89 #90 #92 #102</td></tr>
+        <tr><td>用例失败壳（未定位）</td><td class="num">6</td><td class="num">11.1%</td><td>#51 #54 #55 #56 #57 #58</td></tr>
+        <tr><td>查询与列表逻辑错误</td><td class="num">5</td><td class="num">9.3%</td><td>#63 #68 #69 #75 #81</td></tr>
+        <tr><td>DTO / 持久化赋值缺失</td><td class="num">2</td><td class="num">3.7%</td><td>#97 #99</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <div class="ttl">必须点明：缺陷库本身也存在质量缺陷</div>
+      <p>54 条缺陷里，<b>8 条（14.8%）是把失败用例原样转成缺陷</b>（#51 #52 #53 #54 #55 #56 #57 #58，标题形如「【TC-RV-026】权限-越权访问他人数据被拒绝 执行未通过_20261229」）。这类记录不含接口、入参、期望/实际对比，开发拿到手无法直接定位，等于把定位成本转移给了开发。</p>
+      <p>同时，54 条缺陷的<b>「所属模块」字段全部为空</b>，导致无法按模块统计密度、无法按模块派工，也让禅道的模块筛选与图表失效。这是需要立即纠正的过程问题，而不属于产品问题。</p>
+    </div>
+  </section>
+  <section class="card">
+    <h2><span class="num">05</span>缺陷根因深度分析</h2>
+    <p class="h2sub">从 54 条缺陷反推系统性问题，而非逐条描述现象</p>
+
+    <h3>5.1 越权漏洞是系统性的，不是偶发的</h3>
+    <p>10 条越权缺陷覆盖 6 个模块，呈现同一模式：<b>后端只校验「是否登录」，不校验「是否有权做这件事」</b>。具体是三层越权的叠加：</p>
+    <ul>
+      <li><b>功能级越权</b>：护士角色可新增/删除用户、重置管理员密码（#67）、可新增删除科室（#60）、可新增删除护士档案（#80）。这些操作本应仅管理员可用。</li>
+      <li><b>数据级越权</b>：护士可为任意患者建档（#86）、为未关联患者录入手术信息并修改他人患者记录（#88）、为未关联患者发布随访（#104）、删除他人问卷（#93）。缺少「数据归属」这一维度校验。</li>
+      <li><b>逻辑反转</b>：#93 问卷删除权限判断写反——护士能删他人问卷，管理员反而删不了护士的问卷。这是典型的鉴权分支写反，说明权限代码没有单元测试覆盖。</li>
+    </ul>
+    <p>根因指向<b>缺少统一的鉴权切入点</b>（注解/拦截器/网关策略），权限判断散落在各 Service 内部且写法不一。这类缺陷不可能靠逐个接口打补丁收敛，必须补一层统一鉴权才能根治。</p>
+
+    <h3>5.2 参数校验缺位导致边界测试全线失守</h3>
+    <p>边界用例通过率为 0，与 8 条「参数校验缺失」缺陷互为印证：<b>5 位手机号可建档且默认密码为空</b>（#65）、<b>12 位手机号与不存在的科室均可保存</b>（#79）、<b>空科室名可入库</b>（#59）、<b>同一患者可重复录入多条手术记录、患者不存在也能写脏数据</b>（#89）。这些不是界面限制不住，而是后端完全没有 <code>@Valid</code> 或等价校验框架。<b>后果不只是显示问题：脏数据一旦入库，后续统计、随访、报表全部失真，清洗成本极高。</b></p>
+    <h3>5.3 异常处理没有统一规范，掩盖了真实错误</h3>
+    <p>14 条缺陷表现为「未知异常」「HTTP 500 空响应」，其中多个接口连异常语义都不对：<b>查询不存在的科室返回 500</b>（#61）、<b>护士详情接口对存在与不存在的 id 都返回 500</b>（#78）、<b>删除家属对非患者角色返回 500 空响应</b>（#74）、<b>保存接口未传 hospitalId 却提示「医院已停用」</b>（#64）。这类问题最大的危害不是报错本身，而是<b>掩盖了根因</b>——测试只能看到 500，拿不到有效错误信息，定位被迫中断，也无法判断是前端传参问题还是后端逻辑问题。</p>
+
+    <h3>5.4 两条「必然失败」暴露的是同一处 DTO 缺陷</h3>
+    <p>#97 与 #99 的报错完全同构：<code>CreateOrUpdateMissionDto</code> 与活动 DTO 缺少 <code>status</code>、<code>create_user_id</code>、<code>publisher</code> 字段，而数据库中这几列为 <code>NOT NULL</code>，服务端新增时既没赋默认值也无框架填充，于是触发 <code>DB_ERROR</code>。<b>两条缺陷一个根因：缺少统一的审计字段自动填充机制</b>（如 MyBatis-Plus 的 <code>MetaObjectHandler</code>）。修复应在公共层一次性解决，而不是在两个 Service 里各补一行赋值——否则第三个模块还会再犯。</p>
+
+    <h3>5.5 功能缺口集中在「批量、状态、删除」三类</h3>
+    <p>9 条功能缺失缺陷呈现明显共性，几乎都缺同样的三样东西：<b>批量导入</b>（#64 #76 #82 #87 #91）、<b>逻辑删除</b>（#76 #82 #87 #100）、<b>业务状态模型</b>（#71 登录锁定策略、#95 问卷草稿/发布/停用、#100 公益审核与名额、#98 宣教状态变更）。这说明需求文档中的非功能要求（数据安全、可运维性、状态机）在开发阶段被系统性忽略，只实现了增删改查主干。<b>删除一律用物理删除</b>尤其危险——患者与随访数据被真删后无法追溯，医疗场景下不可接受。</p>
+  </section>
+  <section class="card">
+    <h2><span class="num">06</span>测试分析总结要点</h2>
+    <p class="h2sub">质量评价、过程问题与改进项</p>
+
+    <h3>6.1 质量评价</h3>
+    <table>
+      <thead><tr><th style="width:130px">维度</th><th style="width:88px">评价</th><th>依据</th></tr></thead>
+      <tbody>
+        <tr><td>功能完整性</td><td><span class="tag t-p1">不合格</span></td><td>14 个模块通过率均低于 46%；9 条功能缺失缺陷；宣教、公益新增 100% 失败</td></tr>
+        <tr><td>数据准确性</td><td><span class="tag t-p1">不合格</span></td><td>列表重复返回（33 条返回 66 条，#68）、字段错配、total 恒为 0、跨医院数据串号</td></tr>
+        <tr><td>权限与安全</td><td><span class="tag t-p1">不合格</span></td><td>10 条越权缺陷，含重置管理员密码、跨患者写数据；登录无失败锁定（#71）</td></tr>
+        <tr><td>异常健壮性</td><td><span class="tag t-p1">不合格</span></td><td>14 条异常处理缺陷，裸 500 与「未知异常」为主，错误码无体系</td></tr>
+        <tr><td>接口质量</td><td><span class="tag t-p1">不合格</span></td><td>19 个接口 96 条用例通过率 62.5%；5 个接口正常路径 500；家属新增对管理员与医护一律拒绝；入参与接口文档不一致（API018）</td></tr>
+        <tr><td>易用性与提示</td><td><span class="tag t-p2">待改进</span></td><td>提示文案错位（#102）、误导性提示（#64）、无变更却提示保存失败（#70）</td></tr>
+        <tr><td>性能</td><td><span class="tag t-p3">数据不足</span></td><td>42 条性能用例仅执行 13 条，29 条因环境缺失跳过，未采集 TPS/响应时间/错误率</td></tr>
+      </tbody>
+    </table>
+    <h3>6.2 测试过程自身的问题</h3>
+    <div class="grid2">
+      <div class="box">
+        <h4>缺陷记录不规范</h4>
+        <ul>
+          <li>8 条以用例编号命名的「失败壳」缺陷，缺少接口、入参、报文对比</li>
+          <li>「所属模块」字段 100% 未填，模块统计与派工失效</li>
+          <li>类型字段 100% 填「代码错误」，未区分安全、性能、需求缺失</li>
+          <li>严重程度与影响不完全匹配：#52/#53 属越权却定 2 级，与 #67 的 1 级不一致</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>执行与环境</h4>
+        <ul>
+          <li>665 条用例 47 分钟完成，平均 4.2 秒/条，以接口批量验证为主，未做界面层点击复核</li>
+          <li>123 条跳过中 29 条为性能环境缺失、94 条为上游失败连带跳过，实际覆盖 542 条</li>
+          <li>缺陷库与用例库未做双向关联校验，#51–#58 的壳缺陷与具体缺陷重复计数</li>
+          <li>单轮执行即出结论，无修复后回归记录，缺陷状态全部停留在「激活」</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>6.3 改进项（按优先级）</h3>
+    <table>
+      <thead><tr><th class="num" style="width:44px">序</th><th>改进项</th><th style="width:120px">责任方</th><th style="width:112px">完成节点</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>修复 3 条 P1：权限漏洞 #67、宣教新增 #97、公益新增 #99</td><td>开发负责人</td><td>2027-01-02</td></tr>
+        <tr><td class="num">2</td><td>补统一鉴权层，覆盖用户/科室/护士/患者/手术/随访/问卷 7 个模块的写操作</td><td>后端架构</td><td>2027-01-02</td></tr>
+        <tr><td class="num">3</td><td>引入统一参数校验（必填/长度/格式/唯一性）与全局异常处理、错误码规范</td><td>后端架构</td><td>2027-01-05</td></tr>
+        <tr><td class="num">4</td><td>修复审计字段自动填充（status / create_user_id / update_user_id / publisher）</td><td>开发负责人</td><td>2027-01-02</td></tr>
+        <tr><td class="num">5</td><td>修复 5 个正常路径 500 的接口（患者详情、家属删除、患者修改前信息、基本信息页、二维码）与家属新增被拒问题</td><td>开发负责人</td><td>2027-01-02</td></tr>
+        <tr><td class="num">6</td><td>将接口测试 34 条不通过按「一处一单」补登禅道，标题带接口路径，避免再产生用例壳缺陷</td><td>测试组</td><td>2027-01-02</td></tr>
+        <tr><td class="num">7</td><td>规范缺陷记录：必填所属模块、拆分壳缺陷、按根因归并重复项</td><td>测试组</td><td>2027-01-04</td></tr>
+        <tr><td class="num">8</td><td>搭建压测环境，执行 50 条性能用例（含 2 份 JMeter 脚本）并采集 TPS / 响应时间 / 错误率</td><td>测试组 + 运维</td><td>2027-01-06</td></tr>
+        <tr><td class="num">9</td><td>P1/P2 修复后对 382 条未通过用例 + 34 条接口不通过用例全量回归，并补跑 94 条连带跳过用例</td><td>测试组</td><td>修复后 1 个工作日</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h2><span class="num">07</span>AI 赋能缺陷分析</h2>
+    <p class="h2sub">本轮实际使用的 AI 环节、方法与人工复核结论</p>
+
+    <p>本轮测试从用例生成到缺陷归因均由 AI 深度参与，形成了一条可复用的流水线。<b>功能测试的 665 条用例由需求文档生成，12-31 接口测试的 96 条用例由接口文档生成</b>，两者都附带用例质量评价报告。需要强调：<b>AI 承担的是「结构化、聚类、归因推断」这类可被复核的工作，缺陷是否成立、严重程度如何定级仍由人工确认</b>。</p>
+
+    <div class="flow">
+      <div class="step"><div class="n">STEP 1</div><div class="t">用例生成</div><div class="d">需求文档 → 665 条功能用例；接口文档 → 96 条接口用例</div></div>
+      <div class="step"><div class="n">STEP 2</div><div class="t">执行回写</div><div class="d">接口批量验证，状态/时间/缺陷号回写用例，359 条挂靠缺陷</div></div>
+      <div class="step"><div class="n">STEP 3</div><div class="t">缺陷聚类</div><div class="d">54 条按标题语义与现象聚类为 7 类根因</div></div>
+      <div class="step"><div class="n">STEP 4</div><div class="t">根因推断</div><div class="d">提取报错关键词（DB_ERROR / 500 / 未知异常）反推机制</div></div>
+      <div class="step"><div class="n">STEP 5</div><div class="t">回归选择</div><div class="d">按模块聚合失败用例，收敛回归集与优先级</div></div>
+    </div>
+    <h3>7.1 AI 在缺陷分析中的四项具体产出</h3>
+    <table>
+      <thead><tr><th style="width:132px">产出</th><th>AI 做了什么</th><th style="width:210px">人工复核结论</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="tag t-ai">缺陷语义聚类</span></td>
+          <td>对 54 条缺陷标题做模块前缀与关键词抽取，自动归并出「异常处理 14 / 越权 10 / 功能缺失 9 / 校验缺失 8 / 查询逻辑 5 / DTO 赋值 2 / 用例壳 6」七类，并识别出 #97 与 #99 属同一 DTO 缺陷模式。</td>
+          <td>分类可直接用于派工；#97/#99 合并为一项修复任务，减少一次重复开发。</td>
+        </tr>
+        <tr>
+          <td><span class="tag t-ai">缺陷库质量检测</span></td>
+          <td>扫描全部缺陷字段，标记出「所属模块为空 54 条」「类型全为代码错误 54 条」「标题含用例编号 8 条」「与已归类根因重复 6 条」四类库质量问题。</td>
+          <td>本轮最有价值的 AI 输出——发现缺陷库本身不可用于统计，需先整改再谈度量。</td>
+        </tr>
+        <tr>
+          <td><span class="tag t-ai">同源失败识别</span></td>
+          <td>以「模块 → 未通过用例数 ÷ 缺陷数」计算收敛比，识别出人工咨询 34:1、手术信息 16.5:1、公益 16:1 属单点故障放大，与医院管理 2:1 的分散型失败区分开。</td>
+          <td>据此确定修复顺序：先修放大型（1 个接口换 30+ 用例通过），再逐条排查分散型。</td>
+        </tr>
+        <tr>
+          <td><span class="tag t-ai">根因机制推断</span></td>
+          <td>从 #97/#99 的 <code>DB_ERROR</code> 与字段名推断「DTO 缺字段 + DB NOT NULL + 无自动填充」三段链条；从 #93 的权限反转推断「鉴权分支写反、权限代码无单测覆盖」。</td>
+          <td>推断需开发确认，但已足以支撑「公共层修复」而非「逐接口打补丁」的决策。</td>
+        </tr>
+      </tbody>
+    </table>
+        <p>接口测试环节 AI 的作用更直接：依据接口文档自动生成 19 个接口共 96 条用例，按「正常 / 缺参 / 格式非法 / 越权 / 空请求体 / 边界」六类模板铺开，并逐条产出用例质量评价；执行时把实测响应（HTTP 状态码、<code>code</code>、<code>message</code>）回写用例的 <code>actual</code> 字段，使 34 条失败可按接口路径直接聚类。本章 3.2–3.4 节的失效模式归纳即由此而来，<b>无需人工逐条整理报文</b>。</p>
+
+<h3>7.2 AI 结论的局限与纠偏</h3>
+    <table>
+      <thead><tr><th style="width:160px">局限</th><th>表现</th><th style="width:240px">本轮纠偏措施</th></tr></thead>
+      <tbody>
+        <tr><td>无法验证真实行为</td><td>AI 依据用例结果与报错文本推断，不能替代真实接口调用；对「是否真的越权」需以实测报文为准</td><td>越权类缺陷（#67 #86 #88 #104）全部以实际请求返回为证据，未采用纯文本推断</td></tr>
+        <tr><td>聚类存在误判</td><td>初版把 #52/#53 归为「功能缺失」，人工复核后改判「越权」，因标题仅写「无权限访问」未体现主体</td><td>54 条逐条人工核对，修正 3 条归类；最终以人工版为准</td></tr>
+        <tr><td>会掩盖缺陷粒度问题</td><td>AI 倾向把多条失败归并成一条「大缺陷」，可能低估问题数量与工作量</td><td>保留原始 54 条独立编号，聚类只作分析视角，不作为缺陷合并依据</td></tr>
+        <tr><td>严重程度仍需人定</td><td>AI 按关键词给出建议等级，对业务影响（如医疗数据合规）理解不足</td><td>P1/P2 定级由测试负责人按业务影响复核，#71 登录锁定由建议 3 级上调为安全关注项</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <div class="ttl">AI 赋能的实际价值</div>
+      <p>本轮 665 条用例从需求文档到执行结论、54 条缺陷从原始记录到七类根因与七项改进建议，AI 参与后<b>缺陷归类环节由预计数小时的手工比对压缩为「一次聚类 + 一次人工复核」</b>；更重要的是发现了「缺陷库字段缺失导致度量失效」这一人工容易忽略的元问题。</p>
+      <p><b>但结论的可信度最终仍取决于人工复核与真实执行证据</b>——这也是本报告所有数字均可回溯到用例文件与禅道记录的原因。</p>
+    </div>
+  </section>
+  <section class="card">
+    <h2><span class="num">08</span>结论与后续计划</h2>
+    <p class="h2sub">发布建议、回归范围与准出条件</p>
+
+    <h3>8.1 发布建议</h3>
+    <p><b>不建议发布。</b>在 54 条缺陷（含 3 条 P1、22 条 P2）全部未修复的情况下，系统存在账号被越权接管、医疗数据跨患者串号、核心业务模块不可用三类不可接受的风险。12-31 接口专项测试进一步证明<b>接口层本身不可用</b>：5 个接口正常入参即 500，家属新增功能对任何角色都被拒绝，跨医院读取患者与家属数据的越权请求全部成功。系统不具备验收条件。</p>
+
+    <h3>8.2 回归范围与准出条件</h3>
+    <table>
+      <thead><tr><th style="width:120px">阶段</th><th>范围</th><th style="width:200px">准出条件</th></tr></thead>
+      <tbody>
+        <tr><td>第一轮回归</td><td>3 条 P1 对应用例 + 7 个模块写操作的越权用例（权限类 28 条）+ 边界类 43 条 + <b>接口层 5 个 500 接口与 4 条越权用例</b></td><td>P1 清零，越权用例 100% 拦截，边界用例通过率 ≥ 90%，5 个接口正常路径返回 200</td></tr>
+        <tr><td>第二轮回归</td><td>382 条未通过用例全量 + 34 条接口不通过用例 + 94 条连带跳过用例</td><td>整体通过率 ≥ 90%，无新增 P1/P2</td></tr>
+        <tr><td>性能补测</td><td>50 条性能用例（患者列表、家属管理各 25 条，已备 JMeter 脚本）</td><td>关键接口 P95 ≤ 2000ms，错误率 &lt; 1%</td></tr>
+        <tr><td>准出</td><td>—</td><td>P1/P2 全部关闭，P3 有明确排期，缺陷库模块字段补全</td></tr>
+      </tbody>
+    </table>
+
+    <h3>8.3 数据可追溯性</h3>
+    <ul>
+      <li>用例执行：<code>20261228_tester_testcase\*.testcases.json</code> 共 14 份、665 条，含状态、执行时间、缺陷编号</li>
+      <li>接口测试：<code>脚本\API001–API019-*-249971111-何星润.testcases.json</code> 共 19 份、96 条，含 apiPath、httpMethod、statusCode、expectedBody、actual 与实际执行时间</li>
+      <li>性能资产：<code>脚本\性能测试用例-患者列表/家属管理-*.testcases.json</code>（各 25 条，未执行）、<code>脚本\接口测试脚本-*.jmx</code> 2 份</li>
+      <li>用例质量评价：各接口与性能用例目录下的 <code>*-用例评价报告.html</code></li>
+      <li>缺陷记录：本地禅道产品 ID 1，<code>openedBy = 249971111</code>，共 54 条，编号 #51–#104（接口测试 34 条不通过尚未登记）</li>
+      <li>缺陷明细：<code>作业文档\造口患者术后回访应用系统-未关闭Bug.csv</code></li>
+      <li>汇总页：<code>作业文档\全部用例执行汇总.html</code>（622 条历史快照，与本次 665 条差 43 条，为后续补充的家属管理用例）</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">09</span>附录：缺陷清单（54 条）</h2>
+    <p class="h2sub">按严重程度排序，数据取自禅道 openedBy = 249971111</p>
+    <table class="appendix">
+      <thead><tr><th class="num" style="width:52px">编号</th><th style="width:80px">等级</th><th style="width:104px">模块</th><th>缺陷标题</th></tr></thead>
+      <tbody id="bugTbody"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    造口患者术后回访应用系统 · 系统测试分析总结报告<br>
+    何星润（249971111）· 质量保障部 测试组 · 2026 年 12 月 31 日<br>
+    本报告全部数据取自可复核的用例文件与禅道缺陷记录
+  </footer>
+
+<script>
+const BUGS = [
+[67,1,"用户管理","护士角色可新增用户、删除用户、重置管理员密码（越权）"],
+[97,1,"宣教知识管理","新增宣教内容必然失败（DB_ERROR），status/create_user_id 未赋值"],
+[99,1,"公益活动发布","新增活动必然失败（DB_ERROR），publisher 字段未赋值"],
+[52,2,"医院管理","权限-越权访问他人数据被拒绝 执行未通过（用例壳，未定位）"],
+[53,2,"医院管理","异常场景-无权限访问 执行未通过（用例壳，未定位）"],
+[59,2,"科室管理","新增/编辑科室缺少必填、长度与特殊字符校验，空名称可入库"],
+[60,2,"科室管理","护士角色可越权新增、删除科室，未做角色鉴权"],
+[65,2,"用户管理","新增/编辑用户缺少必填与格式校验，5 位手机号可建档且默认密码为空"],
+[66,2,"用户管理","写入字典角色码 005333 的用户后，用户列表与详情接口崩溃"],
+[68,2,"用户管理","/baseAdmin/queryUserList 结果重复（33 条返回 66 条）且医院名错配"],
+[73,2,"家属管理","家属维护仅放行患者角色，管理员/护士均被拒；患者自助注册链路被阻断"],
+[79,2,"护士管理","护士保存/编辑无服务端字段校验：12 位手机号、不存在的科室均可保存"],
+[80,2,"护士管理","护士角色可新增、删除其他护士档案（写操作缺少角色鉴权）"],
+[84,2,"患者管理","患者详情与患者端信息接口返回 HTTP 500，绑定信息姓名缺失"],
+[85,2,"患者管理","患者档案保存缺少必填与格式校验，错误码混乱"],
+[86,2,"患者管理","护士角色可为任意患者建档，缺少权限与患者归属校验"],
+[88,2,"手术信息","护士可越权为未关联患者录入手术信息、可修改他人患者记录"],
+[89,2,"手术信息","同一患者可重复录入多条手术记录，患者不存在也可写入脏数据"],
+[90,2,"手术信息","日期入参格式与全局配置不一致，日期逻辑与长度约束缺失"],
+[93,2,"调查问卷","删除问卷的权限判断逻辑取反：护士可删除他人问卷、管理员无法删除护士问卷"],
+[98,2,"宣教知识管理","缺删除/状态/详情/导入接口，批量推送接口 HTTP 500，且无角色与创建者校验"],
+[101,2,"人工咨询","核心接口不可用：发起咨询未知异常、会话详情 500、患者聊天查询异常"],
+[102,2,"随访记录","发放时间格式与全局配置不一致，开始时间未校验且提示文案错位"],
+[103,2,"随访记录","患者随访状态列表与随访详情接口异常，中文姓名筛选失效"],
+[104,2,"随访记录","护士可为未关联患者发布随访，删除接口抛未知异常，无状态流转与导入导出"],
+[51,3,"医院管理","医院管理列表查询-正常流程 执行未通过（用例壳，未定位）"],
+[54,3,"医院管理","验收-字段校验：联系电话须匹配号段规则 执行未通过（用例壳，未定位）"],
+[55,3,"医院管理","新增医院管理记录-格式非法或超长 执行未通过（用例壳，未定位）"],
+[56,3,"医院管理","新增医院管理记录-必填为空 执行未通过（用例壳，未定位）"],
+[58,3,"医院管理","批量导入-正常流程 执行未通过（用例壳，未定位）"],
+[61,3,"科室管理","查询/删除不存在的科室返回 HTTP 500 或未知异常，未做友好提示"],
+[62,3,"科室管理","编辑科室指派已被占用护士长时抛未知异常（NPE），提示与业务规则不符"],
+[63,3,"科室管理","科室名称中文条件查询不生效、列表接口 total 恒为 0"],
+[64,3,"科室管理","保存接口未传 hospitalId 时提示「医院已停用」误导，且缺停用/启用与批量导入"],
+[69,3,"用户管理","用户列表条件查询失效：中文条件无结果、状态与手机号条件报参数格式错误"],
+[70,3,"用户管理","多处异常未统一处理：未知异常、HTTP 500、编辑无变更提示保存失败"],
+[71,3,"用户管理","登录无失败次数限制与账号锁定策略"],
+[72,3,"用户管理","通过用户管理新增的护士账号无法登录（护士档案缺失抛未知异常）"],
+[74,3,"家属管理","删除家属接口对非患者角色返回 HTTP 500 空响应，查询不存在记录无提示"],
+[75,3,"家属管理","家属列表条件查询未生效（name 过滤返回全量）"],
+[76,3,"家属管理","缺少停用状态、批量导入与逻辑删除，删除为物理删除"],
+[77,3,"护士管理","护士列表接口 /baseNurseInfo/list 返回未知异常"],
+[78,3,"护士管理","护士详情接口返回 HTTP 500 空响应（存在与不存在 id 均异常）"],
+[81,3,"护士管理","护士下拉 ddlist 仅返回 1 名护士（库中 7 名），列表条件查询失效"],
+[82,3,"护士管理","护士模块缺少批量导入、逻辑删除与离职状态联动"],
+[83,3,"患者管理","列表接口 /basePatientInfo/list 返回未知异常，姓名条件筛选失效"],
+[87,3,"患者管理","缺批量导入、身份证/住院号唯一性、逻辑删除，删除仅删档案不删账号"],
+[91,3,"手术信息","模块缺列表/导入/删除/停用接口，未关联护士的患者查询返回 HTTP 500"],
+[92,3,"调查问卷","问卷标题无唯一性校验，同名问卷可重复创建"],
+[94,3,"调查问卷","新建问卷后详情接口返回「数据同步异常」，缺关联题目抛未知异常"],
+[95,3,"调查问卷","状态模型仅 boolean，草稿/发布/停用、发布前完整性校验与复制能力全缺"],
+[96,3,"宣教知识管理","列表接口在空数据时返回未知异常"],
+[100,3,"公益活动发布","详情接口 500、阅读量接口异常，时间/名额/审核/医院隔离/逻辑删除均未实现"],
+[57,4,"医院管理","编辑医院管理记录-正常流程 执行未通过（用例壳，未定位）"]
+];
+
+(function(){
+  var TB = document.getElementById("bugTbody");
+  var CLS = {1:"t-p1",2:"t-p2",3:"t-p3",4:"t-p4"};
+  var LBL = {1:"1 级 致命",2:"2 级 严重",3:"3 级 一般",4:"4 级 轻微"};
+  var html = BUGS.map(function(b){
+    return "<tr><td class='num id'>#" + b[0] + "</td><td><span class='tag " + CLS[b[1]] + "'>" +
+      LBL[b[1]] + "</span></td><td>" + b[2] + "</td><td>" + b[3] + "</td></tr>";
+  }).join("");
+  html += "<tr><td colspan='4' style='color:#65758B'>合计 54 条：P1 3 条、P2 22 条、P3 28 条、P4 1 条；全部状态为「激活」，修复率 0%</td></tr>";
+  TB.innerHTML = html;
+})();
+</script>
+
+</div>
+</body>
+</html>

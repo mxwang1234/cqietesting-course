@@ -30,10 +30,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "分页查询返回成功，totalCount=7，列表字段 title/desc/type/nurseName 与库内一致；顶层 total=0 与 totalCount 不一致（另见 TC-RV-002）；实测：POST /recordTemplate/queryTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=7",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "31c6dae04343a6b07e5f104a4349d86a",
       "bugId": ""
     },
     {
@@ -57,11 +60,14 @@
         "无数据时显示空状态提示"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "默认列表返回 7 条数据，但响应顶层 total=0 与实际条数矛盾，无法正确展示分页总数；实测：POST /recordTemplate/queryTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=7",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "75ded27e9e2e66110bb40b2238c97e60",
+      "bugId": "108"
     },
     {
       "id": "TC-RV-003",
@@ -84,10 +90,13 @@
         "无匹配数据时显示空结果提示，不报错"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "title+type 组合筛选与单条件筛选均返回成功；无匹配数据时返回空列表且不报错；实测：POST /recordTemplate/queryTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=0 | POST /recordTemplate/queryTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=0 | POST /recordTemplate/queryTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a905a250a214f3ea257715d4fc7f7b23",
       "bugId": ""
     },
     {
@@ -112,10 +121,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "合法新增（含至少 1 个有效问题）返回成功并生成 templateId，列表可查到该问卷；实测：POST /recordTemplate/addTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 templateId=2137732087380312064 | POST /recordTemplate/queryTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "51d03442045dbe27999b9a2cc0cab719",
       "bugId": ""
     },
     {
@@ -139,10 +151,13 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "空 body 与必填为空均返回 INVALID_PARAM，逐字段提示「问卷标题不能为空,问卷类型不能为空,问卷描述不能为空」，阻止保存；实测：POST /recordTemplate/addTemplate -> HTTP 200 | success=False code=INVALID_PARAM message=问卷标题不能为空,问卷类型不能为空,问卷描述不能为空 | POST /recordTemplate/addTemplate -> HTTP 200 | success=False code=INVALID_PARAM message=问卷标题不能为空,问卷类型不能为空,问卷描述不能为空",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4dcc0651e44da9a2ab5f2ba589917bc6",
       "bugId": ""
     },
     {
@@ -166,11 +181,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "超长问卷标题返回 DB_ERROR「数据库错误」，未给出长度上限提示（varchar(255) 溢出）；实测：POST /recordTemplate/addTemplate -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4249d5b1e3cf8f298a3d88e1a14c2b75",
+      "bugId": "109"
     },
     {
       "id": "TC-RV-007",
@@ -193,11 +211,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "相同问卷标题连续提交两次均返回成功，列表生成 2 条重复记录，无唯一性查重与幂等拦截；实测：POST /recordTemplate/addTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 templateId=2137732087829102592 | POST /recordTemplate/addTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 templateId=2137732087871045632 | POST /recordTemplate/queryTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=3",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "86f4bb3ecb77da90c9089b6dd8a2d79e",
+      "bugId": "110"
     },
     {
       "id": "TC-RV-008",
@@ -221,11 +242,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "预置问卷 id=2137732088567300096；PUT 修改返回「修改成功」，但随后按 id 查详情返回 BUSINESS_ERROR「数据同步异常」，编辑后详情与关联题目不可正常读取；实测：PUT /recordTemplate/updateTemplate -> HTTP 200 | success=True code=SUCCESS message=修改成功 | POST /recordTemplate/queryTemplateById/2137732088567300096 -> HTTP 200 | success=False code=BUSINESS_ERROR message=数据同步异常",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c9426b5642c8cc6d6d388933b24eba69",
+      "bugId": "111"
     },
     {
       "id": "TC-RV-009",
@@ -248,10 +272,13 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "编辑时必填字段置空返回 INVALID_PARAM，逐字段提示不能为空，阻止保存；实测：PUT /recordTemplate/updateTemplate -> HTTP 200 | success=False code=INVALID_PARAM message=问卷标题不能为空,问卷类型不能为空,问卷描述不能为空",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "232412fb2e64431474c4dd2a0a8a79bb",
       "bugId": ""
     },
     {
@@ -275,11 +302,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "编辑超长问卷标题返回 DB_ERROR，无字段级长度上限提示；实测：PUT /recordTemplate/updateTemplate -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "20eaf08553cfbbdc59a93132d9c697e7",
+      "bugId": "112"
     },
     {
       "id": "TC-RV-011",
@@ -302,10 +332,13 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "同一问卷连续两次相同编辑均返回「修改成功」，列表中仍只有 1 条记录，未产生重复数据；实测：PUT /recordTemplate/updateTemplate -> HTTP 200 | success=True code=SUCCESS message=修改成功 | PUT /recordTemplate/updateTemplate -> HTTP 200 | success=True code=SUCCESS message=修改成功 | POST /recordTemplate/queryTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "060a2eec49c0888c9b15f6f466dd65b2",
       "bugId": ""
     },
     {
@@ -330,10 +363,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统 /recordTemplate/* 未提供批量导入接口，功能未实现；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "db2962dca93cd81e66649b71193540ad",
       "bugId": ""
     },
     {
@@ -357,10 +393,13 @@
         "操作日志记录导入人、时间、文件"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统无导入模板下载与上传接口，功能未实现；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a6c2bc3083d6b499696671beb5de517b",
       "bugId": ""
     },
     {
@@ -384,10 +423,13 @@
         "失败行不影响合法行入库"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统无导入失败回执接口，功能未实现；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "7ea76a22e8fcd4699e03ea3bdeede49b",
       "bugId": ""
     },
     {
@@ -410,10 +452,13 @@
         "提示文案说明拆分方式"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统无单次导入上限校验接口，功能未实现；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "46fc2aff5ad9178acca466b16e921446",
       "bugId": ""
     },
     {
@@ -438,10 +483,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "预置问卷 id=2137732089808814080；停用（status=0）与启用（status=1）均返回成功，随后删除返回「删除成功」；实测：POST /recordTemplate/updateTemplateStatus/2137732089808814080 -> HTTP 200 | success=True code=SUCCESS message=成功 | POST /recordTemplate/updateTemplateStatus/2137732089808814080 -> HTTP 200 | success=True code=SUCCESS message=成功 | DELETE /recordTemplate/deleteTemplate/2137732089808814080 -> HTTP 200 | success=True code=SUCCESS message=删除成功",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "34c5cd866a539a42e4cc22077cd6b32f",
       "bugId": ""
     },
     {
@@ -465,11 +513,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "预置问卷 id=2137732090999996416；停用后 status=0 生效，但 /updateTemplate 仍返回「修改成功」，未阻止停用记录编辑；实测：POST /recordTemplate/updateTemplateStatus/2137732090999996416 -> HTTP 200 | success=True code=SUCCESS message=成功 | PUT /recordTemplate/updateTemplate -> HTTP 200 | success=True code=SUCCESS message=修改成功",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e44bd189efe3a3d515d6fb23a193d6cc",
+      "bugId": "185"
     },
     {
       "id": "TC-RV-018",
@@ -492,11 +543,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "预置问卷 id=2137732090999996416；删除为物理删除，按 id 查详情返回「该记录模板不存在」，历史数据不可查，不满足逻辑删除保留可查要求；实测：DELETE /recordTemplate/deleteTemplate/2137732090999996416 -> HTTP 200 | success=True code=SUCCESS message=删除成功 | POST /recordTemplate/queryTemplateById/2137732090999996416 -> HTTP 200 | success=False code=BUSINESS_ERROR message=该记录模板不存在",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "67101bf51172bd473de5c8b3cd580718",
+      "bugId": "186"
     },
     {
       "id": "TC-RV-019",
@@ -519,10 +573,13 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "必填字段为空返回 INVALID_PARAM，逐一提示标题/类型/描述不能为空，未写入数据；实测：POST /recordTemplate/addTemplate -> HTTP 200 | success=False code=INVALID_PARAM message=问卷标题不能为空,问卷类型不能为空,问卷描述不能为空",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5855e4c67b950ac8887e3c30d3762773",
       "bugId": ""
     },
     {
@@ -546,11 +603,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "问卷标题重复未触发唯一性校验，两次提交均返回成功并生成两条记录，未提示冲突值；实测：POST /recordTemplate/addTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 templateId=2137732092384116736 | POST /recordTemplate/addTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 templateId=2137732092413476864",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "efc02b1514db239428b9d2ff12246280",
+      "bugId": "187"
     },
     {
       "id": "TC-RV-021",
@@ -573,11 +633,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "超长标题返回 DB_ERROR，未提示合法格式与长度范围；实测：POST /recordTemplate/addTemplate -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "914bd76b69c1523833a44b2ee2395507",
+      "bugId": "188"
     },
     {
       "id": "TC-RV-022",
@@ -600,10 +663,13 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "伪造 token 返回 LOGIN_ERROR「token失效，请重新登录」，拒绝访问；实测：POST /recordTemplate/queryTemplate -> HTTP 200 | success=False code=LOGIN_ERROR message=token失效，请重新登录",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0eee8138182d9d309c795da3febda646",
       "bugId": ""
     },
     {
@@ -627,11 +693,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "problemList 引用不存在的题目 id=999999 仍返回新增成功，未校验依赖数据存在性；实测：POST /recordTemplate/addTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 templateId=2137732092581249024",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ec6d8209a47562dbdee8b400726b8642",
+      "bugId": "189"
     },
     {
       "id": "TC-RV-024",
@@ -654,11 +723,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "重复提交相同问卷均返回成功，无幂等键拦截与「请勿重复提交」提示；实测：POST /recordTemplate/addTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 templateId=2137732092610609152 | POST /recordTemplate/addTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 templateId=2137732092635774976",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "163cc11bad130a014e85d2d7ee9688df",
+      "bugId": "190"
     },
     {
       "id": "TC-RV-025",
@@ -680,10 +752,13 @@
         "越权日志有记录"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "未携带 token 返回 LOGIN_ERROR「token为空」，不暴露业务数据；登录后正常返回列表；实测：POST /recordTemplate/queryTemplate -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "10d33a3b43adf874e39efdb962aa6eaa",
       "bugId": ""
     },
     {
@@ -706,11 +781,14 @@
         "越权行为写入审计日志"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "任意已登录用户可直接读取系统既有问卷详情（id=1905137081819201536）并修改他人创建的问卷 id=2137732092635774976，无按角色/归属的数据权限隔离与越权拦截；实测：POST /recordTemplate/queryTemplateById/1905137081819201536 -> HTTP 200 | success=True code=SUCCESS message=成功 templateId=1905137081819201536 | PUT /recordTemplate/updateTemplate -> HTTP 200 | success=True code=SUCCESS message=修改成功",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9318d43553d3aa0a18bbcc9355d08d9f",
+      "bugId": "191"
     },
     {
       "id": "TC-RV-027",
@@ -731,10 +809,13 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "标题为规则编号占位「RQ-UNV-01」，无本模块可执行的并发与数据量指标，且100并发/10万条环境条件不具备；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "84df0dc66307b08bdc7c50787bf4938e",
       "bugId": ""
     },
     {
@@ -756,10 +837,13 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "标题为规则编号占位「RQ-NFR-01」，无可量化的本模块性能指标；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "3ac47c6ad828aebf59329e81a34d535c",
       "bugId": ""
     },
     {
@@ -781,10 +865,13 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "标题为规则编号占位「RQ-SEC-01」，安全口径已在权限类用例中实测；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "57ad50854a2f7a6ed337a3cbe783fb74",
       "bugId": ""
     },
     {
@@ -805,10 +892,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "给定合法输入提交新增返回成功，列表可见；实测：POST /recordTemplate/addTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 templateId=2137732093369778176 | POST /recordTemplate/queryTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f07d5f61c77f5176db997b5e83f57c77",
       "bugId": ""
     },
     {
@@ -829,11 +919,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "相同问卷标题重复提交未被阻止，均返回成功，未提示冲突值；实测：POST /recordTemplate/addTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 templateId=2137732093638213632 | POST /recordTemplate/addTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 templateId=2137732093768237056",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "22d0a68cdba5fdfa3bd523c65a24a487",
+      "bugId": "192"
     },
     {
       "id": "TC-RV-032",
@@ -853,10 +946,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "必填字段为空返回 INVALID_PARAM，逐字段提示，阻止保存；实测：POST /recordTemplate/addTemplate -> HTTP 200 | success=False code=INVALID_PARAM message=问卷标题不能为空,问卷类型不能为空,问卷描述不能为空",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "42cb19cf1aa1be50b5d112a1bce9ab22",
       "bugId": ""
     },
     {
@@ -877,11 +973,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "预置问卷 id=2137732093768237056；停用后 status=0，但 /updateTemplate 仍返回「修改成功」，未被拒绝；实测：POST /recordTemplate/updateTemplateStatus/2137732093768237056 -> HTTP 200 | success=True code=SUCCESS message=成功 | PUT /recordTemplate/updateTemplate -> HTTP 200 | success=True code=SUCCESS message=修改成功",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1084f65309a7b33bf73dee3f1ca25b5c",
+      "bugId": "193"
     },
     {
       "id": "TC-RV-034",
@@ -901,10 +1000,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统无批量导入接口，验收标准 AC-RV-05 对应的导入能力未实现；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "3f864ef2829a591db45d2b2044fec67f",
       "bugId": ""
     },
     {
@@ -926,11 +1028,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "唯一字段（问卷标题）冲突未阻止保存，也未提示具体冲突字段；实测：POST /recordTemplate/addTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 templateId=2137732094288330752 | POST /recordTemplate/addTemplate -> HTTP 200 | success=True code=SUCCESS message=成功 templateId=2137732094317690880",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "218faaba40a5845fbb5283c1afa602be",
+      "bugId": "194"
     },
     {
       "id": "TC-RV-036",
@@ -951,10 +1056,13 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "必填字段为空返回 INVALID_PARAM，逐字段给出「XX不能为空」提示；实测：POST /recordTemplate/addTemplate -> HTTP 200 | success=False code=INVALID_PARAM message=问卷标题不能为空,问卷类型不能为空,问卷描述不能为空",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b20df18323e7a5ae242ef0410ac03033",
       "bugId": ""
     },
     {
@@ -976,11 +1084,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "预置问卷 id=2137732093638213632；状态变更后下一次请求未按新状态校验，停用记录仍可编辑；实测：POST /recordTemplate/updateTemplateStatus/2137732093638213632 -> HTTP 200 | success=True code=SUCCESS message=成功 | PUT /recordTemplate/updateTemplate -> HTTP 200 | success=True code=SUCCESS message=修改成功",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "034dc855da639ace5fb9a60e4f7747b0",
+      "bugId": "195"
     },
     {
       "id": "TC-RV-038",
@@ -1001,11 +1112,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "删除为物理删除，历史数据不可查，不满足逻辑删除保留可查要求；实测：DELETE /recordTemplate/deleteTemplate/2137732093638213632 -> HTTP 200 | success=True code=SUCCESS message=删除成功 | POST /recordTemplate/queryTemplateById/2137732093638213632 -> HTTP 200 | success=False code=BUSINESS_ERROR message=该记录模板不存在",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "75a4a89a800d41c16bb8f10958f7cb6a",
+      "bugId": "196"
     },
     {
       "id": "TC-RV-039",
@@ -1026,10 +1140,13 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统无批量导入接口，导入部分成功与单次上限 500 条规则未实现；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 10:07:01",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "6a90d124e5609bafcfda45c1898e9018",
       "bugId": ""
     }
   ],

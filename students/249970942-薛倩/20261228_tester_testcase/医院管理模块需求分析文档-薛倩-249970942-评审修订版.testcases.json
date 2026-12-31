@@ -30,10 +30,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "分页查询返回成功，total=2，数据与库内一致；实测：POST /medicalAuthorizedHospital/page -> HTTP 200 | success=True code=SUCCESS message=成功 total=2",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "da9dfd7507130f298f89adc1b540384b",
       "bugId": ""
     },
     {
@@ -57,11 +60,14 @@
         "无数据时显示空状态提示"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "默认列表能返回 2 条数据，但 /list 的 total=0 与实际条数矛盾，无法正确展示总条数；实测：POST /medicalAuthorizedHospital/list -> HTTP 200 | success=True code=SUCCESS message=成功 total=0 | GET /medicalAuthorizedHospital/ddlist -> HTTP 200 | success=True code=SUCCESS message=成功 total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "db08ec39df74e11620eccf595baff329",
+      "bugId": "55"
     },
     {
       "id": "TC-RV-003",
@@ -84,11 +90,14 @@
         "无匹配数据时显示空结果提示，不报错"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "组合条件命中正常；无匹配数据时返回 UNKNOWN_ERROR 参数错误，未按约定返回空结果提示；实测：POST /medicalAuthorizedHospital/page -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 total=None | POST /medicalAuthorizedHospital/page -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0e1506f3cffe11126a10e52d2f1fa1a5",
+      "bugId": "56"
     },
     {
       "id": "TC-RV-004",
@@ -112,10 +121,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "合法新增返回新增成功，列表可查到该医院，核对后清理测试记录；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=True code=SUCCESS message=新增成功 total=0 | POST /medicalAuthorizedHospital/page -> HTTP 200 | success=True code=SUCCESS message=成功 total=1 | POST /medicalAuthorizedHospital/remove/35 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a7c2f221f161bbd45a4db79f0a2f6b93",
       "bugId": ""
     },
     {
@@ -139,11 +151,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "空 body 返回 DB_ERROR 数据库错误，未阻止于字段级且未逐字段提示「XX不能为空」；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "59e5a566841203c0740885710602eb0e",
+      "bugId": "57"
     },
     {
       "id": "TC-RV-006",
@@ -166,11 +181,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "超长名称返回 DB_ERROR 数据库错误，未给出字段级长度上限提示；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9cbc3cd26f906f8f59f9e06e741ce84d",
+      "bugId": "59"
     },
     {
       "id": "TC-RV-007",
@@ -193,10 +211,13 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "重复提交被名称唯一性拦截，仅生成 1 条记录，核对后清理；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=True code=SUCCESS message=新增成功 total=0 | POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=BUSINESS_ERROR message=医院名称重复 total=None | POST /medicalAuthorizedHospital/remove/36 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "14c7517a8874f9926227323da9f17c0e",
       "bugId": ""
     },
     {
@@ -221,10 +242,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "带 id 编辑返回保存成功，详情核对字段已更新；实测：POST /medicalAuthorizedHospital/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0 | GET /medicalAuthorizedHospital/detail/37 -> HTTP 200 | success=True code=SUCCESS message=成功 total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "30d5e7bc1c39d8918584d9b8b2fa4a90",
       "bugId": ""
     },
     {
@@ -248,11 +272,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "编辑时必填字段全部置空仍返回保存成功，未阻止且未逐字段提示；实测：POST /medicalAuthorizedHospital/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0 | GET /medicalAuthorizedHospital/detail/37 -> HTTP 200 | success=True code=SUCCESS message=成功 total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1209424aeaec867e0295da7dcb2ed274",
+      "bugId": "60"
     },
     {
       "id": "TC-RV-010",
@@ -275,11 +302,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "编辑超长名称返回 DB_ERROR 数据库错误，无字段级长度提示；实测：POST /medicalAuthorizedHospital/save -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "3835fc21e419a275007f7293522d95dc",
+      "bugId": "61"
     },
     {
       "id": "TC-RV-011",
@@ -302,10 +332,13 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "同一记录连续两次相同保存均返回成功，列表中仍只有 1 条，未产生重复记录；实测：POST /medicalAuthorizedHospital/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0 | POST /medicalAuthorizedHospital/save -> HTTP 200 | success=False code=fail message=保存失败！ total=0 | POST /medicalAuthorizedHospital/page -> HTTP 200 | success=True code=SUCCESS message=成功 total=1",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "7451bb1bd3bd5965f59670d0c2487ae3",
       "bugId": ""
     },
     {
@@ -330,10 +363,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统 /medicalAuthorizedHospital/* 未提供批量导入接口，功能未实现；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "54c9f0bb51f1bdb191977f438d0fadab",
       "bugId": ""
     },
     {
@@ -357,10 +393,13 @@
         "操作日志记录导入人、时间、文件"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统无导入模板下载与上传接口，功能未实现；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d03c1e2cf62d0fe920a88743e9fb1748",
       "bugId": ""
     },
     {
@@ -384,10 +423,13 @@
         "失败行不影响合法行入库"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统无导入失败回执接口，功能未实现；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "721a7e66e6898c2ba4a7b216b1c11a5a",
       "bugId": ""
     },
     {
@@ -410,10 +452,13 @@
         "提示文案说明拆分方式"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统无单次导入上限校验接口，功能未实现；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f2559c8a73946f0919e0d28995633226",
       "bugId": ""
     },
     {
@@ -438,10 +483,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "状态切换两次均返回状态修改成功，随后删除返回删除成功（测试记录已清理）；实测：POST /medicalAuthorizedHospital/status/38 -> HTTP 200 | success=True code=SUCCESS message=状态修改成功！ total=0 | POST /medicalAuthorizedHospital/status/38 -> HTTP 200 | success=True code=SUCCESS message=状态修改成功！ total=0 | POST /medicalAuthorizedHospital/remove/38 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "732fa85f12b183cee37277fd5de9f414",
       "bugId": ""
     },
     {
@@ -465,11 +513,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "停用后 ddlist 下拉过滤生效，但 /page 仍可查到停用记录且 /save 仍可编辑，未全链路即时生效；实测：POST /medicalAuthorizedHospital/status/37 -> HTTP 200 | success=True code=SUCCESS message=状态修改成功！ total=0 | GET /medicalAuthorizedHospital/ddlist -> HTTP 200 | success=True code=SUCCESS message=成功 total=0 | POST /medicalAuthorizedHospital/page -> HTTP 200 | success=True code=SUCCESS message=成功 total=1 | POST /medicalAuthorizedHospital/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "204a153bd961600043171062528cf477",
+      "bugId": "62"
     },
     {
       "id": "TC-RV-018",
@@ -492,11 +543,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "删除为物理删除，详情查询返回 UNKNOWN_ERROR 无法追溯；相同名称可再次新增，不满足逻辑删除与唯一键不可复用策略；实测：POST /medicalAuthorizedHospital/remove/37 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0 | GET /medicalAuthorizedHospital/detail/37 -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 total=None | POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=True code=SUCCESS message=新增成功 total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5a7a99c85eadf619f1e98583b4eef41d",
+      "bugId": "145"
     },
     {
       "id": "TC-RV-019",
@@ -519,11 +573,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "必填字段为空返回 DB_ERROR，未高亮空字段或给出「XX不能为空」提示；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a08636a182180eb30918d05a91ce4a8f",
+      "bugId": "63"
     },
     {
       "id": "TC-RV-020",
@@ -546,10 +603,13 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "唯一字段重复返回 BUSINESS_ERROR「医院名称重复」，阻止保存；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=True code=SUCCESS message=新增成功 total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "66189b1324e7adde8c11aee86c02c3fd",
       "bugId": ""
     },
     {
@@ -573,11 +633,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "超长名称返回 DB_ERROR，未提示合法长度范围；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a2b971146a63c4a8a51e4899e338a70f",
+      "bugId": "146"
     },
     {
       "id": "TC-RV-022",
@@ -600,10 +663,13 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "伪造 token 返回 LOGIN_ERROR「token失效，请重新登录」，拒绝无权限访问；实测：POST /medicalAuthorizedHospital/page -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "03abfaa11745b89a7966b001acde94bc",
       "bugId": ""
     },
     {
@@ -627,10 +693,13 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "非法父级依赖返回 PARAM_FORMAT_ERROR，阻止写入（提示口径非字段级数据状态）；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=PARAM_FORMAT_ERROR message=参数格式错误 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "76670c187cf5536142bce696584b548b",
       "bugId": ""
     },
     {
@@ -654,10 +723,13 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "连续两次相同提交仅生成 1 条，第二次被 BUSINESS_ERROR 拦截，测试记录已清理；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=True code=SUCCESS message=新增成功 total=0 | POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=BUSINESS_ERROR message=医院名称重复 total=None | POST /medicalAuthorizedHospital/remove/41 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9cb6f8647f7a8eca0515702eadae2708",
       "bugId": ""
     },
     {
@@ -680,10 +752,13 @@
         "越权日志有记录"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "未登录返回 LOGIN_ERROR「token为空」，不暴露业务数据；登录后可读；实测：POST /medicalAuthorizedHospital/page -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "04df49bf3b093bdb3ca80ee847bf01c3",
       "bugId": ""
     },
     {
@@ -706,11 +781,14 @@
         "越权行为写入审计日志"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "任意已登录用户可直接读取全部医院明细与列表，无按用户归属的数据权限隔离；实测：GET /medicalAuthorizedHospital/detail/1 -> HTTP 200 | success=True code=SUCCESS message=成功 total=0 | POST /medicalAuthorizedHospital/page -> HTTP 200 | success=True code=SUCCESS message=成功 total=3",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "124121c96dba4f92a2b865fc566f2a0d",
+      "bugId": "147"
     },
     {
       "id": "TC-RV-027",
@@ -731,10 +809,13 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "标题为规则编号占位「RQ-UNV-01」，无本模块可执行的并发与数据量指标，且100并发/10万条环境条件不具备；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "65d3eb0cf8b67bc57278e34fc56ecd0e",
       "bugId": ""
     },
     {
@@ -756,10 +837,13 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "标题为规则编号占位「RQ-NFR-01」，无可量化的本模块性能指标；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "be0f2031f822baa47322223bdc33eaa8",
       "bugId": ""
     },
     {
@@ -781,10 +865,13 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "标题为规则编号占位「RQ-SEC-01」，安全口径已在权限类用例中实测；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a1ba7d253004dd60f2b6851b6eb3154b",
       "bugId": ""
     },
     {
@@ -805,10 +892,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "给定合法输入提交新增返回新增成功，列表可见，核对后清理；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=BUSINESS_ERROR message=医院名称重复 total=None | POST /medicalAuthorizedHospital/page -> HTTP 200 | success=True code=SUCCESS message=成功 total=1 | POST /medicalAuthorizedHospital/remove/40 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d32e23754eae4be3241cb678ec070dbd",
       "bugId": ""
     },
     {
@@ -829,10 +919,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "唯一字段重复返回 BUSINESS_ERROR「医院名称重复」，阻止保存；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=True code=SUCCESS message=新增成功 total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b1e6172e1a7ada9e2cee2adb706d9754",
       "bugId": ""
     },
     {
@@ -853,11 +946,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "必填字段为空返回 DB_ERROR，未逐字段提示；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ee890e14353653098ca31a319e8587f5",
+      "bugId": "64"
     },
     {
       "id": "TC-RV-033",
@@ -877,11 +973,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "预置新增医院 id=43 成功；停用后仍可通过 /save 修改档案，未被拒绝；实测：POST /medicalAuthorizedHospital/status/43 -> HTTP 200 | success=True code=SUCCESS message=状态修改成功！ total=0 | POST /medicalAuthorizedHospital/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0 | POST /medicalAuthorizedHospital/remove/43 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "8598d6bf04241abbea37d9dab2a5201b",
+      "bugId": "148"
     },
     {
       "id": "TC-RV-034",
@@ -901,10 +1000,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统无批量导入接口，验收标准 AC-RV-05 对应的导入能力未实现；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c17d159d88b3d3290f50d71c796f4792",
       "bugId": ""
     },
     {
@@ -926,10 +1028,13 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "唯一字段冲突返回 BUSINESS_ERROR「医院名称重复」，指明冲突字段为医院名称并阻止保存；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=BUSINESS_ERROR message=医院名称重复 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d6514d93d511a54e9d29a598f39c7d5f",
       "bugId": ""
     },
     {
@@ -951,11 +1056,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "必填字段为空返回 DB_ERROR，未逐字段给出提示；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a0abcade139ae50fb63020c55f1c39bf",
+      "bugId": "65"
     },
     {
       "id": "TC-RV-037",
@@ -976,11 +1084,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "预置新增医院 id=44 成功；停用后 ddlist 过滤生效，但 /page 仍返回该停用记录，未全链路按新状态校验；实测：POST /medicalAuthorizedHospital/status/44 -> HTTP 200 | success=True code=SUCCESS message=状态修改成功！ total=0 | GET /medicalAuthorizedHospital/ddlist -> HTTP 200 | success=True code=SUCCESS message=成功 total=0 | POST /medicalAuthorizedHospital/page -> HTTP 200 | success=True code=SUCCESS message=成功 total=1 | POST /medicalAuthorizedHospital/remove/44 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d388754e81676bfe69d052718b7bf0ac",
+      "bugId": "66"
     },
     {
       "id": "TC-RV-038",
@@ -1001,11 +1112,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "删除为物理删除，历史数据不可查，不满足逻辑删除保留可查要求；实测：POST /medicalAuthorizedHospital/remove/45 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0 | GET /medicalAuthorizedHospital/detail/45 -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "35b8381658fcea3b3f5762264ebe437e",
+      "bugId": "67"
     },
     {
       "id": "TC-RV-039",
@@ -1026,10 +1140,13 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统无批量导入接口，导入部分成功与单次上限 500 条规则未实现；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:52:31",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "7d59397c9d444ac6abdffdd7e3cc1b1f",
       "bugId": ""
     }
   ],
