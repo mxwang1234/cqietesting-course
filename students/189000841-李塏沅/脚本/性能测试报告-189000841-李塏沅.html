@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>造口手术后台管理系统 · 性能测试报告（189000841 李塏沅）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fa;color:#1f2430;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;line-height:1.65}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 28px 56px;background:#fff;min-height:100vh}
+h1{font-size:26px;margin:0 0 8px;letter-spacing:.5px}
+h2{font-size:19px;margin:34px 0 12px;padding-left:10px;border-left:4px solid #2b6cb0}
+h3{font-size:15px;margin:22px 0 8px;color:#2b3a55}
+.who{font-size:13px;color:#5a6475;margin-bottom:22px}
+.cards{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 8px}
+.card{flex:1 1 150px;min-width:150px;border:1px solid #e3e8f0;border-radius:10px;padding:14px 16px;background:#fbfcfe}
+.card .k{font-size:12px;color:#6b7688}
+.card .v{font-size:24px;font-weight:700;margin-top:2px;color:#1f3b66}
+.card .s{font-size:12px;color:#8a94a6;margin-top:2px}
+.cards .ok .v{color:#15803d}
+.cards .bad .v{color:#b91c1c}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 18px}
+th,td{border:1px solid #dfe6ef;padding:8px 9px;vertical-align:top;text-align:center}
+th{background:#eef3fa;font-weight:600;color:#22314d}
+td.l{text-align:left}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:nth-child(even){background:#fafbfd}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600}
+.tag.ok{background:#e8f7ee;color:#15803d}
+.tag.bad{background:#fdecec;color:#b91c1c}
+.note{background:#f8fafc;border:1px solid #e3e8f0;border-left:4px solid #2b6cb0;padding:12px 16px;border-radius:6px;font-size:13px;margin:12px 0}
+.note ul{margin:6px 0 0 18px;padding:0}
+.note li{margin:4px 0}
+code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:12.5px}
+pre{background:#0f172a;color:#dbe7ff;padding:14px 16px;border-radius:8px;font-size:12.5px;overflow:auto}
+.barrow{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12.5px}
+.barlab{width:52px;color:#4a5568}
+.bartrack{flex:1;height:14px;background:#edf1f7;border-radius:7px;overflow:hidden}
+.barfill{height:100%;border-radius:7px}
+.bar-ok{background:linear-gradient(90deg,#34d399,#059669)}
+.bar-bad{background:linear-gradient(90deg,#f87171,#dc2626)}
+.barval{width:210px;color:#4a5568}
+.foot{margin-top:36px;font-size:12px;color:#8a94a6;border-top:1px solid #e5eaf1;padding-top:12px}
+@media print{body{background:#fff}.wrap{max-width:none;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>造口手术后台管理系统 · 性能测试报告</h1>
+<div class="who">执行人：李塏沅　｜　学号：189000841　｜　执行设备：6FA3-9875-0D72-157A　｜　执行时间：2026-12-31 14:00—14:15　｜　工具：Apache JMeter 5.5（非 GUI 模式）　｜　被测地址：http://127.0.0.1:8080</div>
+
+<div class="cards">
+  <div class="card"><div class="k">性能场景</div><div class="v">6</div><div class="s">基准/并发/压力/负载/稳定性</div></div>
+  <div class="card"><div class="k">总样本数</div><div class="v">68,553</div><div class="s">JTL 有效样本（不含前置登录）</div></div>
+  <div class="card"><div class="k">峰值 TPS</div><div class="v">192.4</div><div class="s">阶梯负载 200 并发阶段</div></div>
+  <div class="card"><div class="k">整体错误率</div><div class="v">0.00%</div><div class="s">失败样本 0 个</div></div>
+  <div class="card ok"><div class="k">达标场景</div><div class="v">4 / 6</div><div class="s">P95 与错误率同时满足</div></div>
+  <div class="card bad"><div class="k">未达标场景</div><div class="v">2</div><div class="s">常规页面 200 并发 / 稳定性</div></div>
+</div>
+
+<div class="note">
+<b>测试口径</b>：依《造口手术后台管理系统测试计划》3.2 节性能效率指标 —— 200 并发下常规页面响应 P95 ≤ 2 秒、复杂查询/报表 P95 ≤ 5 秒；按 P95 统计，错误率 0。JMeter 每个请求均断言 <code>HTTP 200</code> 与 <code>"success":true</code>。
+</div>
+
+<h2>一、测试环境</h2>
+<table>
+<thead><tr><th>组件</th><th>配置</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>压测机 / 被测机</td><td class="l">同一台 Windows 11 测试机</td><td class="l">单机压测（压测机与被测服务未分离）</td></tr>
+<tr><td>后端服务</td><td class="l">ostomy.jar（Spring Boot / Tomcat，端口 8080，JDK 1.8.0_181）</td><td class="l">测试环境 http://127.0.0.1:8080</td></tr>
+<tr><td>数据库 / 缓存</td><td class="l">MySQL 8.1（stoma 库 25 张表）、Redis 127.0.0.2:6379</td><td class="l">测试数据：护士 7 条、患者 24 条、题库 91 条、宣教 4 条等</td></tr>
+<tr><td>前端</td><td class="l">nginx 1.30.1（端口 8091，/api 反向代理 8080）</td><td class="l">本轮压测直接压后端 8080</td></tr>
+<tr><td>压测工具</td><td class="l">Apache JMeter 5.5（非 GUI）</td><td class="l">结果文件 .jtl（CSV），由汇总脚本统计 P50/P90/P95/P99/TPS</td></tr>
+<tr><td>登录账号</td><td class="l">15088889999 / 123456（loginType=010002）</td><td class="l">setUp 线程组登录一次，token 放全局属性，Authorization 直接放 token（不加 Bearer）</td></tr>
+</tbody>
+</table>
+
+<h2>二、场景结果总览</h2>
+<table>
+<thead><tr><th>用例</th><th>场景</th><th>并发</th><th>样本数</th><th>平均(ms)</th><th>P50</th><th>P90</th><th>P95</th><th>P99</th><th>TPS</th><th>错误率</th><th>通过标准</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td>PT-01</td><td class='l'>基准测试（单线程 10 轮 × 10 个核心接口）</td><td>1</td><td class='n'>100</td><td class='n'>40</td><td class='n'>32</td><td class='n'>72</td><td class='n'>82</td><td class='n'>118</td><td class='n'>19.4</td><td class='n'>0.00%</td><td>P95 ≤ 2000ms，错误率 0</td><td><span class="tag ok">达标</span></td></tr>
+<tr><td>PT-02</td><td class='l'>并发测试 · 常规页面 200 并发</td><td>200</td><td class='n'>3,600</td><td class='n'>1,289</td><td class='n'>939</td><td class='n'>2,683</td><td class='n'>3,540</td><td class='n'>5,404</td><td class='n'>120.6</td><td class='n'>0.00%</td><td>P95 ≤ 2000ms，错误率 0</td><td><span class="tag bad">未达标</span></td></tr>
+<tr><td>PT-03</td><td class='l'>并发测试 · 复杂查询 200 并发</td><td>200</td><td class='n'>1,600</td><td class='n'>215</td><td class='n'>149</td><td class='n'>543</td><td class='n'>696</td><td class='n'>868</td><td class='n'>138.8</td><td class='n'>0.00%</td><td>P95 ≤ 5000ms，错误率 0</td><td><span class="tag ok">达标</span></td></tr>
+<tr><td>PT-04</td><td class='l'>压力测试 · 登录 200 并发</td><td>200</td><td class='n'>400</td><td class='n'>12</td><td class='n'>8</td><td class='n'>12</td><td class='n'>32</td><td class='n'>117</td><td class='n'>84.8</td><td class='n'>0.00%</td><td>P95 ≤ 2000ms，错误率 0</td><td><span class="tag ok">达标</span></td></tr>
+<tr><td>PT-05</td><td class='l'>负载测试 · 阶梯加压 50→100→200</td><td>50 / 100 / 200</td><td class='n'>13,645</td><td class='n'>395</td><td class='n'>275</td><td class='n'>967</td><td class='n'>1,260</td><td class='n'>1,788</td><td class='n'>192.4</td><td class='n'>0.00%</td><td>各级 P95 ≤ 2000ms，错误率 0</td><td><span class="tag ok">达标</span></td></tr>
+<tr><td>PT-06</td><td class='l'>稳定性测试 · 混合业务 200 并发 300s</td><td>200</td><td class='n'>49,208</td><td class='n'>895</td><td class='n'>572</td><td class='n'>2,482</td><td class='n'>2,889</td><td class='n'>3,509</td><td class='n'>163.8</td><td class='n'>0.00%</td><td>P95 ≤ 2000ms，错误率 0，全程无失败</td><td><span class="tag bad">未达标</span></td></tr>
+</tbody>
+</table>
+
+<h2>三、P95 与阈值对比</h2>
+<div class='barrow'><span class='barlab'>PT-01</span><div class='bartrack'><div class='barfill bar-ok' style='width:4.1%'></div></div><span class='barval'>P95 82ms / 阈值 2000ms</span></div>
+<div class='barrow'><span class='barlab'>PT-02</span><div class='bartrack'><div class='barfill bar-bad' style='width:100.0%'></div></div><span class='barval'>P95 3540ms / 阈值 2000ms</span></div>
+<div class='barrow'><span class='barlab'>PT-03</span><div class='bartrack'><div class='barfill bar-ok' style='width:13.9%'></div></div><span class='barval'>P95 696ms / 阈值 5000ms</span></div>
+<div class='barrow'><span class='barlab'>PT-04</span><div class='bartrack'><div class='barfill bar-ok' style='width:1.6%'></div></div><span class='barval'>P95 32ms / 阈值 2000ms</span></div>
+<div class='barrow'><span class='barlab'>PT-05</span><div class='bartrack'><div class='barfill bar-ok' style='width:63.0%'></div></div><span class='barval'>P95 1260ms / 阈值 2000ms</span></div>
+<div class='barrow'><span class='barlab'>PT-06</span><div class='bartrack'><div class='barfill bar-bad' style='width:100.0%'></div></div><span class='barval'>P95 2889ms / 阈值 2000ms</span></div>
+<p style="font-size:12.5px;color:#6b7688">条长 = P95 / 阈值（上限 100%）；绿色为达标，红色为超出阈值。PT-02 超出 77%，PT-06 超出 44%。</p>
+
+<h2>四、接口级明细</h2>
+<h3>PT-01 基准测试（单线程 10 轮 × 10 个核心接口）</h3><table><thead><tr><th>接口（label）</th><th>样本数</th><th>平均(ms)</th><th>P90(ms)</th><th>P95(ms)</th><th>P99(ms)</th><th>最大(ms)</th></tr></thead><tbody><tr><td class='l'>登录 /baseUserInfo/login</td><td class='n'>10</td><td class='n'>31</td><td class='n'>55</td><td class='n'>103</td><td class='n'>103</td><td class='n'>103</td></tr><tr><td class='l'>用户信息 /baseUserInfo/getMyInfo</td><td class='n'>10</td><td class='n'>27</td><td class='n'>38</td><td class='n'>42</td><td class='n'>42</td><td class='n'>42</td></tr><tr><td class='l'>用户分页 /baseUserInfo/page</td><td class='n'>10</td><td class='n'>31</td><td class='n'>43</td><td class='n'>51</td><td class='n'>51</td><td class='n'>51</td></tr><tr><td class='l'>科室分页 /medicalDepartment/page</td><td class='n'>10</td><td class='n'>36</td><td class='n'>42</td><td class='n'>82</td><td class='n'>82</td><td class='n'>82</td></tr><tr><td class='l'>授权医院分页 /medicalAuthorizedHospital/page</td><td class='n'>10</td><td class='n'>49</td><td class='n'>92</td><td class='n'>108</td><td class='n'>108</td><td class='n'>108</td></tr><tr><td class='l'>家属分页 /baseDependentsInfo/page</td><td class='n'>10</td><td class='n'>37</td><td class='n'>42</td><td class='n'>118</td><td class='n'>118</td><td class='n'>118</td></tr><tr><td class='l'>宣教推送分页 /knowledgePush/queryByPage</td><td class='n'>10</td><td class='n'>69</td><td class='n'>75</td><td class='n'>82</td><td class='n'>82</td><td class='n'>82</td></tr><tr><td class='l'>随访模板 /recordTemplate/queryTemplate</td><td class='n'>10</td><td class='n'>37</td><td class='n'>47</td><td class='n'>56</td><td class='n'>56</td><td class='n'>56</td></tr><tr><td class='l'>题库分页 /recordProblem/queryBaseProblemByPage</td><td class='n'>10</td><td class='n'>56</td><td class='n'>57</td><td class='n'>164</td><td class='n'>164</td><td class='n'>164</td></tr><tr><td class='l'>数据字典 /dataDictionary/getAllDictionary</td><td class='n'>10</td><td class='n'>28</td><td class='n'>31</td><td class='n'>51</td><td class='n'>51</td><td class='n'>51</td></tr></tbody></table>
+<h3>PT-02 并发测试 · 常规页面 200 并发</h3><table><thead><tr><th>接口（label）</th><th>样本数</th><th>平均(ms)</th><th>P90(ms)</th><th>P95(ms)</th><th>P99(ms)</th><th>最大(ms)</th></tr></thead><tbody><tr><td class='l'>用户信息 /baseUserInfo/getMyInfo</td><td class='n'>600</td><td class='n'>1063</td><td class='n'>2104</td><td class='n'>2570</td><td class='n'>4059</td><td class='n'>5136</td></tr><tr><td class='l'>用户分页 /baseUserInfo/page</td><td class='n'>600</td><td class='n'>932</td><td class='n'>1675</td><td class='n'>2181</td><td class='n'>3389</td><td class='n'>4787</td></tr><tr><td class='l'>科室分页 /medicalDepartment/page</td><td class='n'>600</td><td class='n'>945</td><td class='n'>1802</td><td class='n'>2185</td><td class='n'>3278</td><td class='n'>4943</td></tr><tr><td class='l'>授权医院分页 /medicalAuthorizedHospital/page</td><td class='n'>600</td><td class='n'>1158</td><td class='n'>2036</td><td class='n'>2562</td><td class='n'>3724</td><td class='n'>4982</td></tr><tr><td class='l'>家属分页 /baseDependentsInfo/page</td><td class='n'>600</td><td class='n'>844</td><td class='n'>1585</td><td class='n'>1945</td><td class='n'>3009</td><td class='n'>4869</td></tr><tr><td class='l'>宣教推送分页 /knowledgePush/queryByPage</td><td class='n'>600</td><td class='n'>2790</td><td class='n'>4716</td><td class='n'>5700</td><td class='n'>7126</td><td class='n'>8746</td></tr></tbody></table>
+<h3>PT-03 并发测试 · 复杂查询 200 并发</h3><table><thead><tr><th>接口（label）</th><th>样本数</th><th>平均(ms)</th><th>P90(ms)</th><th>P95(ms)</th><th>P99(ms)</th><th>最大(ms)</th></tr></thead><tbody><tr><td class='l'>题库分页 /recordProblem/queryBaseProblemByPage</td><td class='n'>400</td><td class='n'>134</td><td class='n'>198</td><td class='n'>227</td><td class='n'>282</td><td class='n'>329</td></tr><tr><td class='l'>数据字典 /dataDictionary/getAllDictionary</td><td class='n'>400</td><td class='n'>130</td><td class='n'>207</td><td class='n'>232</td><td class='n'>272</td><td class='n'>296</td></tr><tr><td class='l'>随访模板 /recordTemplate/queryTemplate</td><td class='n'>400</td><td class='n'>138</td><td class='n'>218</td><td class='n'>248</td><td class='n'>303</td><td class='n'>341</td></tr><tr><td class='l'>宣教推送分页 /knowledgePush/queryByPage</td><td class='n'>400</td><td class='n'>459</td><td class='n'>778</td><td class='n'>837</td><td class='n'>976</td><td class='n'>1083</td></tr></tbody></table>
+<h3>PT-04 压力测试 · 登录 200 并发</h3><table><thead><tr><th>接口（label）</th><th>样本数</th><th>平均(ms)</th><th>P90(ms)</th><th>P95(ms)</th><th>P99(ms)</th><th>最大(ms)</th></tr></thead><tbody><tr><td class='l'>登录 /baseUserInfo/login</td><td class='n'>400</td><td class='n'>12</td><td class='n'>12</td><td class='n'>32</td><td class='n'>117</td><td class='n'>117</td></tr></tbody></table>
+<h3>PT-05 负载测试 · 阶梯加压 50→100→200</h3><table><thead><tr><th>接口（label）</th><th>样本数</th><th>平均(ms)</th><th>P90(ms)</th><th>P95(ms)</th><th>P99(ms)</th><th>最大(ms)</th></tr></thead><tbody><tr><td class='l'>用户信息 /baseUserInfo/getMyInfo</td><td class='n'>3553</td><td class='n'>454</td><td class='n'>1204</td><td class='n'>1560</td><td class='n'>2046</td><td class='n'>3523</td></tr><tr><td class='l'>用户分页 /baseUserInfo/page</td><td class='n'>3441</td><td class='n'>352</td><td class='n'>900</td><td class='n'>1105</td><td class='n'>1662</td><td class='n'>2316</td></tr><tr><td class='l'>题库分页 /recordProblem/queryBaseProblemByPage</td><td class='n'>3360</td><td class='n'>392</td><td class='n'>960</td><td class='n'>1174</td><td class='n'>1582</td><td class='n'>3087</td></tr><tr><td class='l'>数据字典 /dataDictionary/getAllDictionary</td><td class='n'>3291</td><td class='n'>380</td><td class='n'>911</td><td class='n'>1116</td><td class='n'>1615</td><td class='n'>3087</td></tr></tbody></table>
+<h3>PT-06 稳定性测试 · 混合业务 200 并发 300s</h3><table><thead><tr><th>接口（label）</th><th>样本数</th><th>平均(ms)</th><th>P90(ms)</th><th>P95(ms)</th><th>P99(ms)</th><th>最大(ms)</th></tr></thead><tbody><tr><td class='l'>用户信息 /baseUserInfo/getMyInfo</td><td class='n'>8280</td><td class='n'>600</td><td class='n'>936</td><td class='n'>1105</td><td class='n'>1416</td><td class='n'>1943</td></tr><tr><td class='l'>用户分页 /baseUserInfo/page</td><td class='n'>8272</td><td class='n'>457</td><td class='n'>720</td><td class='n'>864</td><td class='n'>1192</td><td class='n'>2254</td></tr><tr><td class='l'>科室分页 /medicalDepartment/page</td><td class='n'>8244</td><td class='n'>532</td><td class='n'>835</td><td class='n'>971</td><td class='n'>1215</td><td class='n'>1788</td></tr><tr><td class='l'>宣教推送分页 /knowledgePush/queryByPage</td><td class='n'>8196</td><td class='n'>2598</td><td class='n'>3317</td><td class='n'>3589</td><td class='n'>4118</td><td class='n'>5805</td></tr><tr><td class='l'>题库分页 /recordProblem/queryBaseProblemByPage</td><td class='n'>8126</td><td class='n'>600</td><td class='n'>921</td><td class='n'>1063</td><td class='n'>1332</td><td class='n'>2107</td></tr><tr><td class='l'>数据字典 /dataDictionary/getAllDictionary</td><td class='n'>8090</td><td class='n'>585</td><td class='n'>907</td><td class='n'>1033</td><td class='n'>1323</td><td class='n'>2271</td></tr></tbody></table>
+
+<h2>五、阶梯负载分级（PT-05，50→100→200，每级 20s）</h2>
+<table>
+<thead><tr><th>阶梯</th><th>样本数</th><th>平均(ms)</th><th>P95(ms)</th><th>最大(ms)</th><th>TPS</th></tr></thead>
+<tbody><tr><td>阶梯1-50并发-20s</td><td class='n'>4577</td><td class='n'>167</td><td class='n'>324</td><td class='n'>689</td><td class='n'>225.5</td></tr><tr><td>阶梯2-100并发-20s</td><td class='n'>4790</td><td class='n'>319</td><td class='n'>574</td><td class='n'>913</td><td class='n'>235.4</td></tr><tr><td>阶梯3-200并发-20s</td><td class='n'>4278</td><td class='n'>725</td><td class='n'>1662</td><td class='n'>3523</td><td class='n'>205.8</td></tr></tbody>
+</table>
+
+<h2>六、稳定性趋势（PT-06，200 并发 300s，每 30 秒分段）</h2>
+<table>
+<thead><tr><th>时间段</th><th>样本数</th><th>平均(ms)</th><th>P95(ms)</th><th>错误率</th></tr></thead>
+<tbody><tr><td>0–30s</td><td class='n'>5132</td><td class='n'>703</td><td class='n'>2759</td><td class='n'>0.00%</td></tr><tr><td>30–60s</td><td class='n'>4842</td><td class='n'>935</td><td class='n'>3021</td><td class='n'>0.00%</td></tr><tr><td>60–90s</td><td class='n'>4921</td><td class='n'>910</td><td class='n'>2976</td><td class='n'>0.00%</td></tr><tr><td>90–120s</td><td class='n'>4930</td><td class='n'>906</td><td class='n'>2881</td><td class='n'>0.00%</td></tr><tr><td>120–150s</td><td class='n'>4998</td><td class='n'>919</td><td class='n'>2886</td><td class='n'>0.00%</td></tr><tr><td>150–180s</td><td class='n'>5031</td><td class='n'>860</td><td class='n'>2690</td><td class='n'>0.00%</td></tr><tr><td>180–210s</td><td class='n'>5078</td><td class='n'>891</td><td class='n'>2762</td><td class='n'>0.00%</td></tr><tr><td>210–240s</td><td class='n'>4704</td><td class='n'>967</td><td class='n'>3011</td><td class='n'>0.00%</td></tr><tr><td>240–270s</td><td class='n'>4597</td><td class='n'>999</td><td class='n'>3192</td><td class='n'>0.00%</td></tr><tr><td>270–300s</td><td class='n'>4975</td><td class='n'>878</td><td class='n'>2845</td><td class='n'>0.00%</td></tr></tbody>
+</table>
+<p style="font-size:12.5px;color:#6b7688">300 秒内各分段 TPS 稳定在 150–175/s，错误率全程 0%，未出现随运行时间劣化或服务不可用；P95 整体约 2.9s，主要是 <code>/knowledgePush/queryByPage</code> 拉高。</p>
+
+<h2>七、结论与建议</h2>
+<div class="note">
+<ul>
+<li><b>总体结论：有条件通过。</b>6 个性能场景中 4 个达标、2 个未达标；全量 68,553 个样本错误率 0%，服务在 200 并发下无崩溃、无超时、无 5xx。</li>
+<li><b>达标：</b>PT-01 基准（P95 82ms）、PT-03 复杂查询 200 并发（P95 696ms ≤ 5s）、PT-04 登录 200 并发（P95 32ms）、PT-05 阶梯 50/100/200（各级 P95 均 ≤ 2s）。</li>
+<li><b>未达标 1 · PT-02 常规页面 200 并发：</b>P95 3540ms 超过 2000ms 阈值；其中 <code>/knowledgePush/queryByPage</code> 平均 2790ms、P95 5700ms、最大 8746ms，是主要瓶颈；其余常规列表接口 P95 在 1.9–2.6s 区间。</li>
+<li><b>未达标 2 · PT-06 稳定性 200 并发 300s：</b>P95 2889ms 超阈值，主要来自 <code>/knowledgePush/queryByPage</code>（平均 2598ms、P95 3589ms）；错误率 0%，TPS 稳定 163.8/s，无劣化趋势。</li>
+<li><b>建议：</b>① 排查 <code>/knowledgePush/queryByPage</code> 的分页 SQL、关联查询与索引；② 常规列表接口在 200 并发下的连接池/线程池配置评估；③ 优化后复测 PT-02、PT-06；④ 按测试计划补种 1 万条模拟数据后再做一轮容量验证（当前库数据量偏小，结论偏乐观）。</li>
+<li><b>记录：</b>本轮发现的 2 个性能问题建议登记为性能缺陷（一般级）：<i>200 并发下常规页面 P95 超过 2 秒</i>、<i>宣教推送分页接口 200 并发 P95 超过 5 秒</i>。</li>
+</ul>
+</div>
+
+<h2>八、复现方式</h2>
+<pre>cd "脚本"
+REM 单场景：F:/JAVA/apache-jmeter-5.5/bin/jmeter.bat -n -t "jmx/02-并发测试-常规页面-200并发.jmx" -l "测试结果/02-并发测试-常规页面-200并发.jtl" -j "测试结果/02.log"
+REM 批量：run_all.bat
+REM 汇总：测试结果/性能指标汇总.csv / 性能指标汇总.json</pre>
+<div class="foot">造口手术后台管理系统性能测试报告 · 李塏沅（189000841） · 2026-12-31 · 生成自 JMeter 5.5 JTL 原始结果</div>
+</div>
+</body>
+</html>

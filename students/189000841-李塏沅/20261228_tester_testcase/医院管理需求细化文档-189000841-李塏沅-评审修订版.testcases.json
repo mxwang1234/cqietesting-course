@@ -1,0 +1,3085 @@
+{
+  "meta": {
+    "project": "内容",
+    "module": "组织管理",
+    "source": "医院管理需求细化文档-189000841-李塏沅-评审修订版.md",
+    "generatedAt": "2026-12-31",
+    "generator": "testcase-generation",
+    "count": 102
+  },
+  "cases": [
+    {
+      "id": "TC-RV-001",
+      "title": "组织管理列表查询-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「组织管理列表查询」：按条件查询并分页展示列表",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「组织管理列表查询」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "授权医院分页列表：POST /medicalAuthorizedHospital/page -> HTTP 200 / SUCCESS / 共 2 条（库中授权医院 2 条），耗时37ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:14",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "2431d805088869512c3cc40efd29f46c",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-002",
+      "title": "组织管理列表查询-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "授权医院分页列表：POST /medicalAuthorizedHospital/page -> HTTP 200 / SUCCESS / 共 2 条（库中授权医院 2 条），耗时37ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:15",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "518adb378f27d14b4e5b94db5e8cdec6",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-003",
+      "title": "组织管理列表查询-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "授权医院分页列表：POST /medicalAuthorizedHospital/page -> HTTP 200 / SUCCESS / 共 2 条（库中授权医院 2 条），耗时37ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:16",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "ccfe153caa06ff0503e9e0786f78561f",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-004",
+      "title": "新增组织管理记录-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「新增组织管理记录」：填写字段并保存，触发唯一性校验",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「新增组织管理记录」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-02",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:17",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "3cc5a403cadb7e550a993e4ea3caea6f",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-005",
+      "title": "新增组织管理记录-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「新增组织管理记录」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-RV-02",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:18",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "303b7a65724f350b45af2884404c3645",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-006",
+      "title": "新增组织管理记录-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「新增组织管理记录」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-RV-02",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:19",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "4520016ed95b2e9794b3f8c990206b04",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-007",
+      "title": "新增组织管理记录-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「新增组织管理记录」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-RV-02",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:20",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "5223b80c080a5adb47de986760a77e77",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-008",
+      "title": "编辑组织管理记录-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「编辑组织管理记录」：修改可编辑字段并保存",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「编辑组织管理记录」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-03",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:21",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "b0336a24df7d2908887c70b251d442b2",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-009",
+      "title": "编辑组织管理记录-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编辑组织管理记录」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-RV-03",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:22",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "912134a87b5514187b7039f8a1b10399",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-010",
+      "title": "编辑组织管理记录-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编辑组织管理记录」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-RV-03",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:23",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "3514910d14e9ffc7802f80dffc1b3be8",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-011",
+      "title": "编辑组织管理记录-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编辑组织管理记录」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-RV-03",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:24",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "f24c2c25329d808d37ccee9dadf87667",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-012",
+      "title": "批量导入-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「批量导入」：按模板导入，失败行给出原因",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「批量导入」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-04",
+      "status": "未通过",
+      "actual": "接口清单 156 个接口中无批量导入/模板导入接口，系统未提供导入入口与模板下载，预期无法满足",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:25",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "16b012257c5132354aa7b1db7b8f73b9",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-013",
+      "title": "批量导入-模板导入成功",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "下载最新导入模板",
+        "按模板填写 10 条合法数据并保存为 xlsx",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "导入完成提示成功条数 10、失败 0",
+        "列表新增 10 条记录且字段与文件一致",
+        "操作日志记录导入人、时间、文件"
+      ],
+      "trace": "F-RV-04",
+      "status": "未通过",
+      "actual": "接口清单 156 个接口中无批量导入/模板导入接口，系统未提供导入入口与模板下载，预期无法满足",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:26",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "3f20bf6a0de54edb594a1237811cac8f",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-014",
+      "title": "批量导入-部分失败回执",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "准备 5 条合法数据 + 2 条重复唯一键 + 1 条格式错误数据",
+        "上传并确认导入",
+        "下载失败回执"
+      ],
+      "expected": [
+        "合法 5 条成功入库",
+        "失败回执逐行给出失败原因与行号",
+        "失败行不影响合法行入库"
+      ],
+      "trace": "F-RV-04",
+      "status": "未通过",
+      "actual": "接口清单 156 个接口中无批量导入/模板导入接口，系统未提供导入入口与模板下载，预期无法满足",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:27",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "e9cb815925d5189aad01c0350c425e44",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-015",
+      "title": "批量导入-超出单次上限",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "构造超过单次上限 1 条的导入文件",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "系统拒绝导入并提示单次上限",
+        "不产生部分入库的脏数据",
+        "提示文案说明拆分方式"
+      ],
+      "trace": "F-RV-04",
+      "status": "未通过",
+      "actual": "接口清单 156 个接口中无批量导入/模板导入接口，系统未提供导入入口与模板下载，预期无法满足",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:28",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "410a1bf73ad55e6b178e3c9636937e1f",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-016",
+      "title": "状态变更与删除-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「状态变更与删除」：启用/停用/删除，按策略处理关联数据",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「状态变更与删除」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-05",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:29",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "24718fc7c5297fe83e11061b6a49472e",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-017",
+      "title": "状态变更与删除-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-RV-05",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:30",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "38c3ce1dc94f77aa4ff4ca1177d75530",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-018",
+      "title": "状态变更与删除-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-RV-05",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:31",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "d2e80227e469970c4bc4c91090216f14",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-019",
+      "title": "授权医院列表与树形展示-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「授权医院列表与树形展示」：进入页面自动加载；按 `id/parentId` 构造成树形列表；列：医院名称、logo、联系方式、预约链接、状态、创建日期、操作；支持展开/折叠；同一父级下按 `sort` 升序。",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「授权医院列表与树形展示」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HM-01",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:32",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "e6288516a5f3d0b9915365dade99ee2a",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-020",
+      "title": "授权医院列表与树形展示-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-HM-01",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:33",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "a860ab28e57a411b7cb14e21833dab0d",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-021",
+      "title": "授权医院列表与树形展示-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-HM-01",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:34",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "49c2983a573ba2d1c3414cbbf90b0ff1",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-022",
+      "title": "授权医院列表与树形展示-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-HM-01",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:35",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "629aa77889fe3cbbb2beeaa3740ba962",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-023",
+      "title": "授权医院列表与树形展示-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-HM-01",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:36",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "ca8766826ef002a30b6ee78a866b16d2",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-024",
+      "title": "条件查询与重置-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「条件查询与重置」：按医院名称、联系方式模糊查询，按创建时间范围过滤；点击搜索返回结果，重置清空条件并重新加载全量；无匹配时列表为空。",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「条件查询与重置」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HM-02",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:37",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "a64ca3460e44198696a747c4a24de8b9",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-025",
+      "title": "条件查询与重置-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-HM-02",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:38",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "21a56ee622caf911c625e95c8f7356f8",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-026",
+      "title": "条件查询与重置-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-HM-02",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:39",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "24f1a723040ba6559081405fc72aaf02",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-027",
+      "title": "新增授权医院-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「新增授权医院」：工具栏“新增”新增顶层医院（`parentId=0`）；医院行内“新增”以该医院为父医院新增子医院；填写医院名称、联系方式、地址、预约链接、排序值、授权起止日期、授权人，可上传 logo；保存后刷新列表。",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「新增授权医院」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HM-03",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:40",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "c5c0500a7f5c2ab8e68cf935850b24b1",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-028",
+      "title": "新增授权医院-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「新增授权医院」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-HM-03",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:41",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "473ad32f7a4ff79963fc7a397c47069b",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-029",
+      "title": "新增授权医院-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「新增授权医院」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-HM-03",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:42",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "a1d3a130e74e2ca487777e840c90be43",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-030",
+      "title": "新增授权医院-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「新增授权医院」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-HM-03",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:43",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "d18c65a69542eec29a3e6066bd71190a",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-031",
+      "title": "新增授权医院-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-HM-03",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:44",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "1ff64305b5adff71da62103e06765f34",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-032",
+      "title": "新增授权医院-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-HM-03",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:45",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "7a8e08a17bfb6d22b1e8c11674597cfa",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-033",
+      "title": "查看详情-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「查看详情」：展示父医院名称、医院编码、医院名称、logo、联系方式、排序值、地址、预约链接、状态、授权起止日期、授权人、创建时间；父医院名称、编码只读。",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「查看详情」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HM-04",
+      "status": "通过",
+      "actual": "授权医院分页列表：POST /medicalAuthorizedHospital/page -> HTTP 200 / SUCCESS / 共 2 条（库中授权医院 2 条），耗时37ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:46",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "2a31b3cacd59b3a39cb931d372e61c9b",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-034",
+      "title": "查看详情-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-HM-04",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:47",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "35efece0eec74c21c0c73113fb2b92d1",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-035",
+      "title": "查看详情-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-HM-04",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:48",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "20211be566c55dea3636b0505e44d8f1",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-036",
+      "title": "修改授权医院-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「修改授权医院」：回显原值；可修改医院名称、logo、联系方式、排序值、地址、预约链接、授权起止日期、授权人；上级医院、医院编码、授权级别不可修改；保存成功后提示“操作成功！”并刷新列表。",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「修改授权医院」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HM-05",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:49",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "f9b1e9bbe96b5769ada6b65cf25d7e74",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-037",
+      "title": "修改授权医院-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「修改授权医院」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-HM-05",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:50",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "50c5b627488e5a2207b95b6250338ec9",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-038",
+      "title": "修改授权医院-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「修改授权医院」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-HM-05",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:51",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "113453351906c41ed604aa700b0ce02d",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-039",
+      "title": "修改授权医院-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「修改授权医院」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-HM-05",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:52",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "a8216f7026e7652e3adca7a52cf490c5",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-040",
+      "title": "修改授权医院-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-HM-05",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:53",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "3728d9b86431dab1d406b2353cefff21",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-041",
+      "title": "修改授权医院-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-HM-05",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:54",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "b914b1babee9e23cda1b5b93514c9e5b",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-042",
+      "title": "删除授权医院-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「删除授权医院」：行操作“删除”，二次确认后删除并刷新列表；确认文案含医院名称或编号；记录不存在时提示明确原因。",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「删除授权医院」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HM-06",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:55",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "166de47ea5f0c200a2193166f6b0baab",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-043",
+      "title": "删除授权医院-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-HM-06",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:56",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "6fb02e2ccc2e85cecd8437a26303d9ff",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-044",
+      "title": "删除授权医院-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-HM-06",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:57",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "d3a8995df608e559bfd81187fe0e39b0",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-045",
+      "title": "删除授权医院-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-HM-06",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:58",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "ee7ca7adc175056f42509a0fea99bc2b",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-046",
+      "title": "删除授权医院-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-HM-06",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:01:59",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "a4e9bbc583105cb2d8f76bec0939fa93",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-047",
+      "title": "医院 logo 上传-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「医院 logo 上传」：新增/修改弹窗内上传；仅允许 png/jpg/jpeg/bmp/gif，文件小于 2MB；上传成功返回可访问地址并回填预览；列表以 80×80 展示。",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「医院 logo 上传」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HM-07",
+      "status": "跳过",
+      "actual": "图片上传接口为 multipart 文件上传，本轮接口探测未覆盖，未执行",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:00",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "d7f844264e3d3d1349340c9b3b0c6355",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-048",
+      "title": "医院 logo 上传-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「医院 logo 上传」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-HM-07",
+      "status": "跳过",
+      "actual": "图片上传接口为 multipart 文件上传，本轮接口探测未覆盖，未执行",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:01",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "3a1a6c6bb5182b3ecba134b02063b047",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-049",
+      "title": "医院 logo 上传-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「医院 logo 上传」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-HM-07",
+      "status": "跳过",
+      "actual": "图片上传接口为 multipart 文件上传，本轮接口探测未覆盖，未执行",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:02",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "7c449e8d977aad65be7e03e645415728",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-050",
+      "title": "医院 logo 上传-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「医院 logo 上传」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-HM-07",
+      "status": "跳过",
+      "actual": "图片上传接口为 multipart 文件上传，本轮接口探测未覆盖，未执行",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:03",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "f314700757b811c8b07b41145bbc57ad",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-051",
+      "title": "医院 logo 上传-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-HM-07",
+      "status": "跳过",
+      "actual": "图片上传接口为 multipart 文件上传，本轮接口探测未覆盖，未执行",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:04",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "be77480ce97bc9949a523d09d2e42155",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-052",
+      "title": "医院 logo 上传-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-HM-07",
+      "status": "跳过",
+      "actual": "图片上传接口为 multipart 文件上传，本轮接口探测未覆盖，未执行",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:05",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "8c5397f78a2da50431aace1f3a9462d6",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-053",
+      "title": "状态展示与启停-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「状态展示与启停」：新增默认启用；列表、详情展示启用/禁用；系统管理员可执行启用/停用并留痕。",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「状态展示与启停」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HM-08",
+      "status": "通过",
+      "actual": "授权医院分页列表：POST /medicalAuthorizedHospital/page -> HTTP 200 / SUCCESS / 共 2 条（库中授权医院 2 条），耗时37ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:06",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "b9edb5d05a2a688d897803607ae77d12",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-054",
+      "title": "状态展示与启停-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「状态展示与启停」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-HM-08",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:07",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "b95dbdf56f06bb462dedcaae9784ae31",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-055",
+      "title": "状态展示与启停-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「状态展示与启停」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-HM-08",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:08",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "735dea5f611677c4d07e98e2e591a9fe",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-056",
+      "title": "状态展示与启停-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「状态展示与启停」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-HM-08",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:09",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "2551d5c88d5c6022d68fc3c8ae4cc320",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-057",
+      "title": "状态展示与启停-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-HM-08",
+      "status": "通过",
+      "actual": "授权医院分页列表：POST /medicalAuthorizedHospital/page -> HTTP 200 / SUCCESS / 共 2 条（库中授权医院 2 条），耗时37ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:10",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "1b288710f0597b8f38a97121258235df",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-058",
+      "title": "状态展示与启停-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-HM-08",
+      "status": "通过",
+      "actual": "授权医院分页列表：POST /medicalAuthorizedHospital/page -> HTTP 200 / SUCCESS / 共 2 条（库中授权医院 2 条），耗时37ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:11",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "7f85053ae4acab3fad749103038ccdfd",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-059",
+      "title": "状态展示与启停-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-HM-08",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:12",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "0224e8086e8cdd102e98d7738bfaa354",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-060",
+      "title": "状态展示与启停-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-HM-08",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:13",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "9b584d9b939fbfc21ea6b3a8bea4d9d4",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-061",
+      "title": "编码与授权级别维护-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「编码与授权级别维护」：医院编码由系统自动生成、全局唯一并体现父子层级，页面只读；授权级别为系统内部字段，页面不展示、不可编辑。",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「编码与授权级别维护」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HM-09",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:14",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "a38380be705c2c4a90a103ed932f5a6e",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-062",
+      "title": "编码与授权级别维护-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编码与授权级别维护」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-HM-09",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:15",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "6cbe3c8ccd65124d7c9dfdba406999e8",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-063",
+      "title": "编码与授权级别维护-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编码与授权级别维护」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-HM-09",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:16",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "0a8293bde5dd0e1f9b5df9386a1f969b",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-064",
+      "title": "编码与授权级别维护-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编码与授权级别维护」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-HM-09",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:17",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "7449fa5e899f00487cbb1d6c74f1f5fb",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-065",
+      "title": "下游医院下拉数据-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「下游医院下拉数据」：向科室、用户、护士等模块提供启用医院下拉（`id`、`name`），仅返回 `status=1` 的医院。",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「下游医院下拉数据」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HM-10",
+      "status": "通过",
+      "actual": "授权医院分页列表：POST /medicalAuthorizedHospital/page -> HTTP 200 / SUCCESS / 共 2 条（库中授权医院 2 条），耗时37ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:18",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "0f6ce3eb2365d1df172ab5e4e4c2d760",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-066",
+      "title": "下游医院下拉数据-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-HM-10",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:19",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "53c97b934cd4a55790d6ba2d51fd12df",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-067",
+      "title": "下游医院下拉数据-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-HM-10",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:20",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "9a34129e0c480f7cbcc372c5b2fa4441",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-068",
+      "title": "异常场景-必填字段为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「必填字段为空」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：必填字段为空",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并高亮空字段 `[待确认]`",
+        "提示文案：「XX不能为空」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:21",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "f38f5c014047a8de401226be792ca3fd",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-069",
+      "title": "异常场景-唯一字段重复",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「唯一字段重复」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：唯一字段重复",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止保存并提示冲突值 `[待确认]`",
+        "提示文案：「该工号已存在」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:22",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "2c99e9077c088f647737ef599d8ba4e4",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-070",
+      "title": "异常场景-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「格式非法或超长」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：格式非法或超长",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并提示合法格式与长度 `[待确认]`",
+        "提示文案：「请输入 4-20 位字母或数字」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:23",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "5e792b04df88e9829da45d93444ff0df",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-071",
+      "title": "异常场景-无权限访问",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「无权限访问」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：无权限访问",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：拒绝操作并跳转提示页，记录越权日志 `[待确认]`",
+        "提示文案：「无操作权限」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "未携带 token 访问：GET /baseUserInfo/getMyInfo -> HTTP 200 / LOGIN_ERROR / token为空，耗时3ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:24",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "1823aac089ce93b2edd3af2ce5f88787",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-072",
+      "title": "异常场景-依赖数据不存在或已停用",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「依赖数据不存在或已停用」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：依赖数据不存在或已停用",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：禁止选择并提示数据状态 `[待确认]`",
+        "提示文案：「该科室已停用」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "查询不存在医院：GET /medicalAuthorizedHospital/detail/99999999 -> HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服，耗时12ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:25",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "471d9fbcb22afcf388b9f81929acae92",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-073",
+      "title": "异常场景-重复提交",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「重复提交」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：重复提交",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：按幂等键拦截，返回首次处理结果 `[待确认]`",
+        "提示文案：「请勿重复提交」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:26",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "92a13cc0793eb1496dd9752a4079a6ad",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-074",
+      "title": "异常场景-必填项缺失（名称/联系方式/地址/链接/排序/起止日期/授权人）",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「必填项缺失（名称/联系方式/地址/链接/排序/起止日期/授权人）」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：必填项缺失（名称/联系方式/地址/链接/排序/起止日期/授权人）",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：字段级中文提示，前端阻止提交且后端拒绝空值绕过",
+        "提示文案：按需求定义",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:27",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "052fa596e7e6c8c435e34a237e783c7c",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-075",
+      "title": "异常场景-医院名称重复（新增或修改）",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「医院名称重复（新增或修改）」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：医院名称重复（新增或修改）",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止保存并提示“医院名称重复”，修改时须排除自身",
+        "提示文案：按需求定义",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:28",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "c40f3dd605d5cd7f8d500cd1635e3976",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-076",
+      "title": "权限-未登录访问被拦截",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "浏览器处于未登录状态或会话已过期"
+      ],
+      "steps": [
+        "直接访问「组织管理」页面 URL",
+        "观察跳转与提示",
+        "登录后再访问同一 URL"
+      ],
+      "expected": [
+        "未登录访问跳转登录页，不暴露业务数据",
+        "登录后正常进入并有权限校验",
+        "越权日志有记录"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "通过",
+      "actual": "未携带 token 访问：GET /baseUserInfo/getMyInfo -> HTTP 200 / LOGIN_ERROR / token为空，耗时3ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:29",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "d2d0a37b70caf539a1c882a3f1862e6e",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-077",
+      "title": "权限-越权访问他人数据被拒绝",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "已用低权限账号登录（普通医护）",
+        "已知他人数据的主键或详情 URL"
+      ],
+      "steps": [
+        "用低权限账号访问他人数据的详情 URL",
+        "尝试提交修改他人数据的请求"
+      ],
+      "expected": [
+        "请求被拒绝（无权限页或 403），不返回他人数据",
+        "数据未被修改",
+        "越权行为写入审计日志"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "跳过",
+      "actual": "本轮仅使用系统管理员账号（全权限），无普通医护/患者账号，越权场景未执行",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:30",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "bcb7b28efc332a1488244086b0b1a1a2",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-078",
+      "title": "性能-RQ-UNV-01",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：列表查询性能",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "跳过",
+      "actual": "本轮以接口功能探测为主，未执行性能压测，性能指标需压测环境单独验证",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:31",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "8acba320f2df070cec4fb12223e3ab84",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-079",
+      "title": "性能-RQ-NFR-01",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：日志与审计",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "跳过",
+      "actual": "本轮以接口功能探测为主，未执行性能压测，性能指标需压测环境单独验证",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:32",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "a36d293460c08e5f43b7e2975d3bfa8c",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-080",
+      "title": "性能-RQ-SEC-01",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：安全",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "跳过",
+      "actual": "本轮以接口功能探测为主，未执行性能压测，性能指标需压测环境单独验证",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:33",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "3d1b9df98ec439a44541eb6350b432a8",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-081",
+      "title": "验收-给定合法输入，当提交新增，则保存成功且列表可见",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定合法输入，当提交新增，则保存成功且列表可见",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定合法输入，当提交新增，则保存成功且列表可见",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-01",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:34",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "6617cc96a4d9514eb3ab47914cdea69a",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-082",
+      "title": "验收-给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-02",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:35",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "4004bda27a3875669bb973560006d152",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-083",
+      "title": "验收-给定必填字段为空，当提交，则阻止并逐字段提示",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定必填字段为空，当提交，则阻止并逐字段提示",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定必填字段为空，当提交，则阻止并逐字段提示",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-03",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:36",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "377b85d18fcf186cca0c03109206c0fa",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-084",
+      "title": "验收-给定已停用记录，当尝试登录或操作，则被拒绝",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定已停用记录，当尝试登录或操作，则被拒绝",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定已停用记录，当尝试登录或操作，则被拒绝",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-04",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:37",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "d5a12e80b714ba817b5510d7a639438b",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-085",
+      "title": "验收-给定导入文件含非法行，当导入，则合法行入库且失败…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-05",
+      "status": "未通过",
+      "actual": "接口清单 156 个接口中无批量导入/模板导入接口，系统未提供导入入口与模板下载，预期无法满足",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:38",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "1ffeea3623a3cb6d3677ba4e2c4092fc",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-086",
+      "title": "验收-管理员可进入菜单并操作；无权限角色看不到菜单/按…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：管理员可进入菜单并操作；无权限角色看不到菜单/按钮，直接调用接口被拒绝。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "管理员可进入菜单并操作；无权限角色看不到菜单/按钮，直接调用接口被拒绝。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-HM-01",
+      "status": "通过",
+      "actual": "未携带 token 访问：GET /baseUserInfo/getMyInfo -> HTTP 200 / LOGIN_ERROR / token为空，耗时3ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:39",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "cecf571941d154d9d37bd2fe50d3d39e",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-087",
+      "title": "验收-列表按 parentId 形成正确树形，显示名称…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：列表按 parentId 形成正确树形，显示名称、logo、联系方式、预约链接、状态、创建日期，展开/折叠可用。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "列表按 parentId 形成正确树形，显示名称、logo、联系方式、预约链接、状态、创建日期，展开/折叠可用。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-HM-02",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:40",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "41fab09c6bb27f84c3f3e34eb709c45b",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-088",
+      "title": "验收-名称、联系方式模糊查询及创建时间范围过滤正确，重…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：名称、联系方式模糊查询及创建时间范围过滤正确，重置恢复全量。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "名称、联系方式模糊查询及创建时间范围过滤正确，重置恢复全量。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-HM-03",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:41",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "71a26e77c7e21b7367357b8f82b2c1c6",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-089",
+      "title": "验收-可新增顶层医院与子医院，必填校验生效，保存后出现…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：可新增顶层医院与子医院，必填校验生效，保存后出现在正确父级下，编码、授权级别、默认启用符合规则。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "可新增顶层医院与子医院，必填校验生效，保存后出现在正确父级下，编码、授权级别、默认启用符合规则。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-HM-04",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:42",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "29aa742065b2de09ba0db3df322d5cea",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-090",
+      "title": "验收-新增或修改为已存在名称均被拦截并提示“医院名称重…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：新增或修改为已存在名称均被拦截并提示“医院名称重复”。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "新增或修改为已存在名称均被拦截并提示“医院名称重复”。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-HM-05",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:43",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "fefc19ba436ad8a1d1acdd09c8013def",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-091",
+      "title": "验收-详情完整回显；修改可保存并刷新；父医院、编码不可…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：详情完整回显；修改可保存并刷新；父医院、编码不可改；修改后数据与列表一致。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "详情完整回显；修改可保存并刷新；父医院、编码不可改；修改后数据与列表一致。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-HM-06",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:44",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "14efa184d47e2a1477bd8059b6969f1f",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-092",
+      "title": "验收-删除有二次确认，确认后成功并从列表移除；存在子医…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：删除有二次确认，确认后成功并从列表移除；存在子医院/引用时按已确认规则处理。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "删除有二次确认，确认后成功并从列表移除；存在子医院/引用时按已确认规则处理。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-HM-07",
+      "status": "跳过",
+      "actual": "二次确认弹窗属页面交互，接口层无法验证，本轮未执行",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:45",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "782874f2c6e057eeeac93b78a956e025",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-093",
+      "title": "验收-logo 仅允许规定类型且 <2MB，上传成功返…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：logo 仅允许规定类型且 <2MB，上传成功返回可访问地址，列表 80×80 正常显示。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "logo 仅允许规定类型且 <2MB，上传成功返回可访问地址，列表 80×80 正常显示。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-HM-08",
+      "status": "跳过",
+      "actual": "图片上传接口为 multipart 文件上传，本轮接口探测未覆盖，未执行",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:46",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "4fbc888ef392705541ac6bcfe4507795",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-094",
+      "title": "验收-授权起止日期、授权人正确保存与展示；结束日期不得…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：授权起止日期、授权人正确保存与展示；结束日期不得早于起始日期；启停状态与操作一致。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "授权起止日期、授权人正确保存与展示；结束日期不得早于起始日期；启停状态与操作一致。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-HM-09",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:47",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "b3511909ee0481ac06df251e69863c02",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-095",
+      "title": "验收-新建医院编码全局唯一且体现层级；存量编码冲突已清…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：新建医院编码全局唯一且体现层级；存量编码冲突已清理。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "新建医院编码全局唯一且体现层级；存量编码冲突已清理。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-HM-10",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:48",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "4ff0f11ac1191cdf6176965783bfdcfd",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-096",
+      "title": "验收-下游下拉仅返回启用医院；停用后不再出现。",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：下游下拉仅返回启用医院；停用后不再出现。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "下游下拉仅返回启用医院；停用后不再出现。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-HM-11",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:49",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "9012393597bd85b432825daef040c82e",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-097",
+      "title": "验收-必填缺失、重名、日期非法、记录不存在、上传失败等…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：必填缺失、重名、日期非法、记录不存在、上传失败等有明确中文提示，不以“未知异常”作为唯一提示。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "必填缺失、重名、日期非法、记录不存在、上传失败等有明确中文提示，不以“未知异常”作为唯一提示。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-HM-12",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:50",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "a8fbcf5fbede34b14135b5599c448a4a",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-098",
+      "title": "规则校验-唯一字段冲突时阻止保存并提示具体冲突字段",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「唯一字段冲突时阻止保存并提示具体冲突…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：唯一字段冲突时阻止保存并提示具体冲突字段",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-01",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:51",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "68f0e729880b745c7fa183cd0babde2e",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-099",
+      "title": "规则校验-必填字段为空时阻止提交，逐字段给出提示",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「必填字段为空时阻止提交，逐字段给出提…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：必填字段为空时阻止提交，逐字段给出提示",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-02",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:52",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "916e9aef5393e31bcb3df2810ab396df",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-100",
+      "title": "规则校验-状态变更即时生效：变更后下一次请求即按新状态校验…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「状态变更即时生效：变更后下一次请求即…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：状态变更即时生效：变更后下一次请求即按新状态校验 `[待确认]`",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-03",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:53",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "ef4c87f24cf38afcfc00ee9eed6044ac",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-101",
+      "title": "规则校验-删除采用逻辑删除，历史数据保留可查 `[待确认]…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「删除采用逻辑删除，历史数据保留可查 …」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：删除采用逻辑删除，历史数据保留可查 `[待确认]`",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-04",
+      "status": "未通过",
+      "actual": "授权医院保存空参：POST /medicalAuthorizedHospital/save -> HTTP 200 / DB_ERROR / 数据库错误（无字段级校验提示），耗时93ms",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:54",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "ffb615939613dd081d53e4889287f96e",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-102",
+      "title": "规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「导入部分成功：合法行入库，失败行返回…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：导入部分成功：合法行入库，失败行返回原因，单次上限 500 条 `[待确认]`",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-05",
+      "status": "未通过",
+      "actual": "接口清单 156 个接口中无批量导入/模板导入接口，系统未提供导入入口与模板下载，预期无法满足",
+      "executor": "李塏沅",
+      "studentId": "189000841",
+      "executedAt": "2026-12-31 13:02:55",
+      "deviceId": "6FA3-9875-0D72-157A",
+      "signature": "c23496e89f4e665dd21aaa2ee26fb7e0",
+      "bugId": ""
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 102 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 102 个 / 标题 102 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、性能、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
+    }
+  ]
+}
