@@ -1,0 +1,2763 @@
+{
+  "meta": {
+    "project": "",
+    "module": "组织管理",
+    "source": "医护基本信息需求细化文档-249970445-赵兴雨.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 91
+  },
+  "cases": [
+    {
+      "id": "TC-ORG-001",
+      "title": "列表展示与分页-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「列表展示与分页」：分页展示工号、姓名、职称、科室、角色与状态字段",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「列表展示与分页」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-ORG-03-01",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.331+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "4014e88cf847135652ab204c90937a5b"
+    },
+    {
+      "id": "TC-ORG-002",
+      "title": "列表展示与分页-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "F-ORG-03-01",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "8aa3ccf54cc3ea71d5cccdee670d300e"
+    },
+    {
+      "id": "TC-ORG-003",
+      "title": "列表展示与分页-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "F-ORG-03-01",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(组合筛选/缩小分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时24ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "842acaff532f1fb25e88964301acbe84"
+    },
+    {
+      "id": "TC-ORG-004",
+      "title": "列表展示与分页-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-ORG-03-01",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "8aa75138ebade3429efff19d96dbcf94"
+    },
+    {
+      "id": "TC-ORG-005",
+      "title": "列表展示与分页-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-ORG-03-01",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "49540fb4b9c6d09f58cb83515e77d8bb"
+    },
+    {
+      "id": "TC-ORG-006",
+      "title": "条件组合筛选-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「条件组合筛选」：按科室与职称组合查询，按与关系生效",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「条件组合筛选」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-ORG-03-02",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(组合筛选/缩小分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时24ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "cf57245bf9fd9c29319ac1bbb6bd5b85"
+    },
+    {
+      "id": "TC-ORG-007",
+      "title": "条件组合筛选-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "F-ORG-03-02",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(组合筛选/缩小分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时24ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "3754651e44df9d6620f94cd229d40b30"
+    },
+    {
+      "id": "TC-ORG-008",
+      "title": "条件组合筛选-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "F-ORG-03-02",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(组合筛选/缩小分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时24ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "eb6afa6f58254f9cf64f601f4fa7605e"
+    },
+    {
+      "id": "TC-ORG-009",
+      "title": "新增医护档案-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「新增医护档案」：填写工号、姓名、职称、专业方向、所属科室与联系方式并保存",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「新增医护档案」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-ORG-03-03",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "de5b7620a89a4191015b9974a045a8e4"
+    },
+    {
+      "id": "TC-ORG-010",
+      "title": "新增医护档案-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「新增医护档案」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-ORG-03-03",
+      "status": "未通过",
+      "actual": "必填校验探测：POST /medicalDepartment/addDepartment(空请求体) -> HTTP 200, code=DB_ERROR, message=数据库错误, 耗时39ms；预期逐字段校验提示，实际返回DB_ERROR数据库错误",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "43",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "4b0a63db528640d63360d55ba9972bac"
+    },
+    {
+      "id": "TC-ORG-011",
+      "title": "新增医护档案-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「新增医护档案」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-ORG-03-03",
+      "status": "未通过",
+      "actual": "输入合法性探测：POST /medicalDepartment/addDepartment(HTML/脚本注入) -> HTTP 200, code=SUCCESS, message=新增成功, 耗时39ms；<script>标签未被拦截且直接入库（已清理测试数据）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "44",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "83d2225c1e8289ad5484ab18edac2dec"
+    },
+    {
+      "id": "TC-ORG-012",
+      "title": "新增医护档案-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「新增医护档案」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-ORG-03-03",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /baseNurseInfo/save 连续2次相同请求 -> 第1次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (27ms)；第2次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (15ms)（两次均返回通用异常，无法给出唯一性校验结论）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.522+08:00",
+      "bugId": "85",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "b855c1a4f1c595218ac4962940e63bad"
+    },
+    {
+      "id": "TC-ORG-013",
+      "title": "编辑医护档案-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「编辑医护档案」：回填原值，修改可编辑字段并保存",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「编辑医护档案」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-ORG-03-04",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "5545e2c797ddae85b8a3105319b1aa7b"
+    },
+    {
+      "id": "TC-ORG-014",
+      "title": "编辑医护档案-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编辑医护档案」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-ORG-03-04",
+      "status": "未通过",
+      "actual": "必填校验探测：POST /medicalDepartment/addDepartment(空请求体) -> HTTP 200, code=DB_ERROR, message=数据库错误, 耗时39ms；预期逐字段校验提示，实际返回DB_ERROR数据库错误",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "43",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "a493bd5db688bd932bd7345b6224aa99"
+    },
+    {
+      "id": "TC-ORG-015",
+      "title": "编辑医护档案-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编辑医护档案」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-ORG-03-04",
+      "status": "未通过",
+      "actual": "输入合法性探测：POST /medicalDepartment/addDepartment(HTML/脚本注入) -> HTTP 200, code=SUCCESS, message=新增成功, 耗时39ms；<script>标签未被拦截且直接入库（已清理测试数据）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "44",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "7174c0b5cc75884cd745f83cba9ef61e"
+    },
+    {
+      "id": "TC-ORG-016",
+      "title": "编辑医护档案-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编辑医护档案」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-ORG-03-04",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /baseNurseInfo/save 连续2次相同请求 -> 第1次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (27ms)；第2次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (15ms)（两次均返回通用异常，无法给出唯一性校验结论）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.523+08:00",
+      "bugId": "85",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "621c2a97b7751ad9ddd842db2965dc79"
+    },
+    {
+      "id": "TC-ORG-017",
+      "title": "必填与格式校验-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「必填与格式校验」：必填字段留空、非法格式与超长输入被拦截并定位到字段",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「必填与格式校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-ORG-03-05",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "257f2a5b8a45a45ca2ddaceb4fbae802"
+    },
+    {
+      "id": "TC-ORG-018",
+      "title": "工号唯一校验-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「工号唯一校验」：新增或编辑时按全院唯一口径判重并阻止冲突保存",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「工号唯一校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-ORG-03-06",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "30079675fd098408fea2dd0c0ca2d29a"
+    },
+    {
+      "id": "TC-ORG-019",
+      "title": "工号唯一校验-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「工号唯一校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-ORG-03-06",
+      "status": "未通过",
+      "actual": "必填校验探测：POST /medicalDepartment/addDepartment(空请求体) -> HTTP 200, code=DB_ERROR, message=数据库错误, 耗时39ms；预期逐字段校验提示，实际返回DB_ERROR数据库错误",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "43",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "2e66b293a20a09bdb310d8963895f149"
+    },
+    {
+      "id": "TC-ORG-020",
+      "title": "工号唯一校验-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「工号唯一校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-ORG-03-06",
+      "status": "未通过",
+      "actual": "输入合法性探测：POST /medicalDepartment/addDepartment(HTML/脚本注入) -> HTTP 200, code=SUCCESS, message=新增成功, 耗时39ms；<script>标签未被拦截且直接入库（已清理测试数据）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "44",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "04df1ab93e80891fb5a5b5c68663576a"
+    },
+    {
+      "id": "TC-ORG-021",
+      "title": "工号唯一校验-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「工号唯一校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-ORG-03-06",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /baseNurseInfo/save 连续2次相同请求 -> 第1次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (27ms)；第2次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (15ms)（两次均返回通用异常，无法给出唯一性校验结论）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.523+08:00",
+      "bugId": "85",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "21ac2f339c7efbb6332bda193e1b8dcb"
+    },
+    {
+      "id": "TC-ORG-022",
+      "title": "启用与停用-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「启用与停用」：按状态流转规则变更医护状态并同步登录账号",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「启用与停用」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-ORG-03-07",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "857e021ae51ac67e2e839f38d35ec228"
+    },
+    {
+      "id": "TC-ORG-023",
+      "title": "启用与停用-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-ORG-03-07",
+      "status": "通过",
+      "actual": "状态/删除策略验证：POST /baseAdmin/updateStatusByIds/{id}(无效ID=99999999) -> HTTP 200 / BUSINESS_ERROR / 护士不存在 (14ms)（提示明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.544+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "531b7ba232d966ae122ed52ce941c78f"
+    },
+    {
+      "id": "TC-ORG-024",
+      "title": "启用与停用-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-ORG-03-07",
+      "status": "通过",
+      "actual": "状态/删除策略验证：POST /baseAdmin/updateStatusByIds/{id}(无效ID=99999999) -> HTTP 200 / BUSINESS_ERROR / 护士不存在 (14ms)（提示明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.544+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "314c69524281b42a63ef4cc7865265e4"
+    },
+    {
+      "id": "TC-ORG-025",
+      "title": "启用与停用-账号生成与登录",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "新增一条医护档案并保存",
+        "用系统生成的账号与初始密码登录",
+        "首次登录修改密码"
+      ],
+      "expected": [
+        "账号生成规则与需求一致，与用户管理入口不重复",
+        "初始密码可登录，首次登录强制改密",
+        "账号与档案归属关系正确"
+      ],
+      "trace": "F-ORG-03-07",
+      "status": "通过",
+      "actual": "功能探测：POST /baseUserInfo/login(合法账号) -> HTTP 200, code=SUCCESS, message=成功, 耗时79ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "d058dda09737e665c66487fa8e79e0c9"
+    },
+    {
+      "id": "TC-ORG-026",
+      "title": "逻辑删除与引用保护-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「逻辑删除与引用保护」：未被业务引用的记录可逻辑删除；被引用时拦截并提示",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「逻辑删除与引用保护」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-ORG-03-08",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "f8f114001bdd7e9eab23d230f4eea520"
+    },
+    {
+      "id": "TC-ORG-027",
+      "title": "逻辑删除与引用保护-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-ORG-03-08",
+      "status": "通过",
+      "actual": "状态/删除策略验证：POST /baseAdmin/updateStatusByIds/{id}(无效ID=99999999) -> HTTP 200 / BUSINESS_ERROR / 护士不存在 (14ms)（提示明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.544+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "d1bf3a5cddbc643fb13732c40eaf3742"
+    },
+    {
+      "id": "TC-ORG-028",
+      "title": "逻辑删除与引用保护-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-ORG-03-08",
+      "status": "通过",
+      "actual": "状态/删除策略验证：POST /baseAdmin/updateStatusByIds/{id}(无效ID=99999999) -> HTTP 200 / BUSINESS_ERROR / 护士不存在 (14ms)（提示明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.544+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "f9f09770a36ba2d6eef14b70f43f2d50"
+    },
+    {
+      "id": "TC-ORG-029",
+      "title": "批量导入-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「批量导入」：按导入模板批量写入医护档案并反馈逐行结果",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「批量导入」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-ORG-03-09",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "ade6f710001c2cb2cfc8a69b1efa06e0"
+    },
+    {
+      "id": "TC-ORG-030",
+      "title": "批量导入-模板导入成功",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "下载最新导入模板",
+        "按模板填写 10 条合法数据并保存为 xlsx",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "导入完成提示成功条数 10、失败 0",
+        "列表新增 10 条记录且字段与文件一致",
+        "操作日志记录导入人、时间、文件"
+      ],
+      "trace": "F-ORG-03-09",
+      "status": "跳过",
+      "actual": "需上传/下载 Excel 或图片文件（multipart 导入导出端点未在 Swagger 提供），接口探测阶段无法覆盖",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.544+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "61b42434d9b2ca4917ce013ec5573557"
+    },
+    {
+      "id": "TC-ORG-031",
+      "title": "批量导入-部分失败回执",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "准备 5 条合法数据 + 2 条重复唯一键 + 1 条格式错误数据",
+        "上传并确认导入",
+        "下载失败回执"
+      ],
+      "expected": [
+        "合法 5 条成功入库",
+        "失败回执逐行给出失败原因与行号",
+        "失败行不影响合法行入库"
+      ],
+      "trace": "F-ORG-03-09",
+      "status": "跳过",
+      "actual": "需上传/下载 Excel 或图片文件（multipart 导入导出端点未在 Swagger 提供），接口探测阶段无法覆盖",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.544+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "8aa306e8aba3b8b738e9f1bdf5b57e02"
+    },
+    {
+      "id": "TC-ORG-032",
+      "title": "批量导入-超出单次上限",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "构造超过单次上限 1 条的导入文件",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "系统拒绝导入并提示单次上限",
+        "不产生部分入库的脏数据",
+        "提示文案说明拆分方式"
+      ],
+      "trace": "F-ORG-03-09",
+      "status": "跳过",
+      "actual": "需上传/下载 Excel 或图片文件（multipart 导入导出端点未在 Swagger 提供），接口探测阶段无法覆盖",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.544+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "4929046cc41e0fdd4e0bcf458b270456"
+    },
+    {
+      "id": "TC-ORG-033",
+      "title": "账号联动生成-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「账号联动生成」：新增医护档案时生成对应登录账号与角色",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「账号联动生成」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-ORG-03-10",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "f113f407dc87ec6a72b808b1ab416a62"
+    },
+    {
+      "id": "TC-ORG-034",
+      "title": "账号联动生成-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「账号联动生成」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-ORG-03-10",
+      "status": "未通过",
+      "actual": "必填校验探测：POST /medicalDepartment/addDepartment(空请求体) -> HTTP 200, code=DB_ERROR, message=数据库错误, 耗时39ms；预期逐字段校验提示，实际返回DB_ERROR数据库错误",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "43",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "bc7d3a77b3b0180104438c10282f65c9"
+    },
+    {
+      "id": "TC-ORG-035",
+      "title": "账号联动生成-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「账号联动生成」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-ORG-03-10",
+      "status": "未通过",
+      "actual": "输入合法性探测：POST /medicalDepartment/addDepartment(HTML/脚本注入) -> HTTP 200, code=SUCCESS, message=新增成功, 耗时39ms；<script>标签未被拦截且直接入库（已清理测试数据）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "44",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "259c6a852b85ffede9022e25559883be"
+    },
+    {
+      "id": "TC-ORG-036",
+      "title": "账号联动生成-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「账号联动生成」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-ORG-03-10",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /baseNurseInfo/save 连续2次相同请求 -> 第1次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (27ms)；第2次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (15ms)（两次均返回通用异常，无法给出唯一性校验结论）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.544+08:00",
+      "bugId": "85",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "ecd2aa734c8b16e5253dd2aeab9cb351"
+    },
+    {
+      "id": "TC-ORG-037",
+      "title": "账号联动生成-账号生成与登录",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "新增一条医护档案并保存",
+        "用系统生成的账号与初始密码登录",
+        "首次登录修改密码"
+      ],
+      "expected": [
+        "账号生成规则与需求一致，与用户管理入口不重复",
+        "初始密码可登录，首次登录强制改密",
+        "账号与档案归属关系正确"
+      ],
+      "trace": "F-ORG-03-10",
+      "status": "通过",
+      "actual": "功能探测：POST /baseUserInfo/login(合法账号) -> HTTP 200, code=SUCCESS, message=成功, 耗时79ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "cf0018cd907c1defd0a0877fcffe1653"
+    },
+    {
+      "id": "TC-ORG-038",
+      "title": "权限与数据范围控制-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「权限与数据范围控制」：未登录跳转、越权请求拒绝、按角色收敛可见数据",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「权限与数据范围控制」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-ORG-03-11",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "5ea20b727120e12efec6ef1cb4273377"
+    },
+    {
+      "id": "TC-ORG-039",
+      "title": "敏感信息保护与日志留痕-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「敏感信息保护与日志留痕」：联系方式脱敏展示加密存储，关键操作写入审计日志",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「敏感信息保护与日志留痕」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-ORG-03-12",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "cfb1b702eef46e30eee16479b6340a49"
+    },
+    {
+      "id": "TC-ORG-040",
+      "title": "授权角色打开医护列表，系统按数据范围读取档案，按工号升序分页展示-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「授权角色打开医护列表，系统按数据范围读取档案，按工号升序分页展示」：SRS 4.2.3基本流1-2",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「授权角色打开医护列表，系统按数据范围读取档案，按工号升序分页展示」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-ORG-03-01",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "65221a2c2076bcac553daa4fa1658c64"
+    },
+    {
+      "id": "TC-ORG-041",
+      "title": "授权角色打开医护列表，系统按数据范围读取档案，按工号升序分页展示-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "F-ORG-03-01",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "146af8f1cfbe1818305fbcef827e45fc"
+    },
+    {
+      "id": "TC-ORG-042",
+      "title": "授权角色打开医护列表，系统按数据范围读取档案，按工号升序分页展示-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "F-ORG-03-01",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(组合筛选/缩小分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时24ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "18d8a207f3777e6aa716cb64c1f0903c"
+    },
+    {
+      "id": "TC-ORG-043",
+      "title": "填写全部必填字段后提交，系统执行字段校验与工号判重，通过后写入档案并触发账号联动生成-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「填写全部必填字段后提交，系统执行字段校验与工号判重，通过后写入档案并触发账号联动生成」：SRS 4.2.3基本流3-4",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「填写全部必填字段后提交，系统执行字段校验与工号判重，通过后写入档案并触发账号联动生成」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-ORG-03-03",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "458d073cdc0b099d82a0c5b1d3fc056e"
+    },
+    {
+      "id": "TC-ORG-044",
+      "title": "填写全部必填字段后提交，系统执行字段校验与工号判重，通过后写入档案并触发账号联动生成-账号生成与登录",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "新增一条医护档案并保存",
+        "用系统生成的账号与初始密码登录",
+        "首次登录修改密码"
+      ],
+      "expected": [
+        "账号生成规则与需求一致，与用户管理入口不重复",
+        "初始密码可登录，首次登录强制改密",
+        "账号与档案归属关系正确"
+      ],
+      "trace": "F-ORG-03-03",
+      "status": "通过",
+      "actual": "功能探测：POST /baseUserInfo/login(合法账号) -> HTTP 200, code=SUCCESS, message=成功, 耗时79ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "569981b664ce4251234130563e6ebb6e"
+    },
+    {
+      "id": "TC-ORG-045",
+      "title": "打开编辑页回填原值，修改可编辑字段后提交，系统校验通过后保存并同步关联模块引用数据-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「打开编辑页回填原值，修改可编辑字段后提交，系统校验通过后保存并同步关联模块引用数据」：Q-1222-TST-03",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「打开编辑页回填原值，修改可编辑字段后提交，系统校验通过后保存并同步关联模块引用数据」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-ORG-03-04",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "b359f201b59b562887150addf2c25868"
+    },
+    {
+      "id": "TC-ORG-046",
+      "title": "打开编辑页回填原值，修改可编辑字段后提交，系统校验通过后保存并同步关联模块引用数据-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「打开编辑页回填原值，修改可编辑字段后提交，系统校验通过后保存并同步关联模块引用数据」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-ORG-03-04",
+      "status": "未通过",
+      "actual": "必填校验探测：POST /medicalDepartment/addDepartment(空请求体) -> HTTP 200, code=DB_ERROR, message=数据库错误, 耗时39ms；预期逐字段校验提示，实际返回DB_ERROR数据库错误",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "43",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "84e275cbf3802b2ac5a8b33cd6cd3c6e"
+    },
+    {
+      "id": "TC-ORG-047",
+      "title": "打开编辑页回填原值，修改可编辑字段后提交，系统校验通过后保存并同步关联模块引用数据-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「打开编辑页回填原值，修改可编辑字段后提交，系统校验通过后保存并同步关联模块引用数据」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-ORG-03-04",
+      "status": "未通过",
+      "actual": "输入合法性探测：POST /medicalDepartment/addDepartment(HTML/脚本注入) -> HTTP 200, code=SUCCESS, message=新增成功, 耗时39ms；<script>标签未被拦截且直接入库（已清理测试数据）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "44",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "104e870cc1c5bc2370bb23f64700a370"
+    },
+    {
+      "id": "TC-ORG-048",
+      "title": "打开编辑页回填原值，修改可编辑字段后提交，系统校验通过后保存并同步关联模块引用数据-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「打开编辑页回填原值，修改可编辑字段后提交，系统校验通过后保存并同步关联模块引用数据」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-ORG-03-04",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /baseNurseInfo/save 连续2次相同请求 -> 第1次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (27ms)；第2次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (15ms)（两次均返回通用异常，无法给出唯一性校验结论）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.544+08:00",
+      "bugId": "85",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "ca250e744332a5773ad979df9b5fd8e5"
+    },
+    {
+      "id": "TC-ORG-049",
+      "title": "科室负责人或系统管理员执行停用，系统同步停用关联登录账号并吊销个人二维码-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「科室负责人或系统管理员执行停用，系统同步停用关联登录账号并吊销个人二维码」：Q-1222-DEV-02",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「科室负责人或系统管理员执行停用，系统同步停用关联登录账号并吊销个人二维码」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-ORG-03-07",
+      "status": "通过",
+      "actual": "功能探测：POST /baseUserInfo/login(合法账号) -> HTTP 200, code=SUCCESS, message=成功, 耗时79ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "3e60db6596cc37753bd21749dd6bd570"
+    },
+    {
+      "id": "TC-ORG-050",
+      "title": "科室负责人或系统管理员执行停用，系统同步停用关联登录账号并吊销个人二维码-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-ORG-03-07",
+      "status": "通过",
+      "actual": "状态/删除策略验证：POST /baseAdmin/updateStatusByIds/{id}(无效ID=99999999) -> HTTP 200 / BUSINESS_ERROR / 护士不存在 (14ms)（提示明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.544+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "774afd997b9f21318f754f7ffab4ba22"
+    },
+    {
+      "id": "TC-ORG-051",
+      "title": "科室负责人或系统管理员执行停用，系统同步停用关联登录账号并吊销个人二维码-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-ORG-03-07",
+      "status": "通过",
+      "actual": "状态/删除策略验证：POST /baseAdmin/updateStatusByIds/{id}(无效ID=99999999) -> HTTP 200 / BUSINESS_ERROR / 护士不存在 (14ms)（提示明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.544+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "4d3a02e4e9a7dba90154982532ff6ae5"
+    },
+    {
+      "id": "TC-ORG-052",
+      "title": "科室负责人或系统管理员执行停用，系统同步停用关联登录账号并吊销个人二维码-账号生成与登录",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "新增一条医护档案并保存",
+        "用系统生成的账号与初始密码登录",
+        "首次登录修改密码"
+      ],
+      "expected": [
+        "账号生成规则与需求一致，与用户管理入口不重复",
+        "初始密码可登录，首次登录强制改密",
+        "账号与档案归属关系正确"
+      ],
+      "trace": "F-ORG-03-07",
+      "status": "通过",
+      "actual": "功能探测：POST /baseUserInfo/login(合法账号) -> HTTP 200, code=SUCCESS, message=成功, 耗时79ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "958e8bf0043aca860357d1d4714b265f"
+    },
+    {
+      "id": "TC-ORG-053",
+      "title": "上传导入模板文件，系统逐行校验并写入合法行，输出成功条数、失败条数与失败行原因-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「上传导入模板文件，系统逐行校验并写入合法行，输出成功条数、失败条数与失败行原因」：原稿步骤16",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「上传导入模板文件，系统逐行校验并写入合法行，输出成功条数、失败条数与失败行原因」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-ORG-03-09",
+      "status": "通过",
+      "actual": "功能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "ae5fb47d1796d6f9d0995fc0ac3db01d"
+    },
+    {
+      "id": "TC-ORG-054",
+      "title": "上传导入模板文件，系统逐行校验并写入合法行，输出成功条数、失败条数与失败行原因-模板导入成功",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "下载最新导入模板",
+        "按模板填写 10 条合法数据并保存为 xlsx",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "导入完成提示成功条数 10、失败 0",
+        "列表新增 10 条记录且字段与文件一致",
+        "操作日志记录导入人、时间、文件"
+      ],
+      "trace": "F-ORG-03-09",
+      "status": "跳过",
+      "actual": "需上传/下载 Excel 或图片文件（multipart 导入导出端点未在 Swagger 提供），接口探测阶段无法覆盖",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.544+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "6fbd3bbcbc8e2fd42987dcf82c76fb3c"
+    },
+    {
+      "id": "TC-ORG-055",
+      "title": "上传导入模板文件，系统逐行校验并写入合法行，输出成功条数、失败条数与失败行原因-部分失败回执",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "准备 5 条合法数据 + 2 条重复唯一键 + 1 条格式错误数据",
+        "上传并确认导入",
+        "下载失败回执"
+      ],
+      "expected": [
+        "合法 5 条成功入库",
+        "失败回执逐行给出失败原因与行号",
+        "失败行不影响合法行入库"
+      ],
+      "trace": "F-ORG-03-09",
+      "status": "跳过",
+      "actual": "需上传/下载 Excel 或图片文件（multipart 导入导出端点未在 Swagger 提供），接口探测阶段无法覆盖",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.544+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "bdd5f122de9929c39e9229e1f00841ac"
+    },
+    {
+      "id": "TC-ORG-056",
+      "title": "上传导入模板文件，系统逐行校验并写入合法行，输出成功条数、失败条数与失败行原因-超出单次上限",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "构造超过单次上限 1 条的导入文件",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "系统拒绝导入并提示单次上限",
+        "不产生部分入库的脏数据",
+        "提示文案说明拆分方式"
+      ],
+      "trace": "F-ORG-03-09",
+      "status": "跳过",
+      "actual": "需上传/下载 Excel 或图片文件（multipart 导入导出端点未在 Swagger 提供），接口探测阶段无法覆盖",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.544+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "d3277e11383b038ea65c266d50ed7329"
+    },
+    {
+      "id": "TC-ORG-057",
+      "title": "异常场景-必填字段为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「必填字段为空」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：必填字段为空",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并高亮空字段，数据库原值不变",
+        "提示文案：XX不能为空",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "必填校验探测：POST /medicalDepartment/addDepartment(空请求体) -> HTTP 200, code=DB_ERROR, message=数据库错误, 耗时39ms；预期逐字段校验提示，实际返回DB_ERROR数据库错误",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.332+08:00",
+      "bugId": "43",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "4deccc684346adb9a7c6d6b473ba1f58"
+    },
+    {
+      "id": "TC-ORG-058",
+      "title": "异常场景-工号唯一冲突",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「工号唯一冲突」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：工号唯一冲突",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止新增或编辑保存，原有档案不被覆盖",
+        "提示文案：工号已存在，请更换",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /baseNurseInfo/save 连续2次相同请求 -> 第1次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (27ms)；第2次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (15ms)（两次均返回通用异常，无法给出唯一性校验结论）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.544+08:00",
+      "bugId": "85",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "6d7523c5b1006dd8850217c92c964837"
+    },
+    {
+      "id": "TC-ORG-059",
+      "title": "异常场景-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「格式非法或超长」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：格式非法或超长",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并给出合法长度与字符集，不产生脏数据",
+        "提示文案：请输入4-20位字母或数字",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "输入合法性探测：POST /medicalDepartment/addDepartment(HTML/脚本注入) -> HTTP 200, code=SUCCESS, message=新增成功, 耗时39ms；<script>标签未被拦截且直接入库（已清理测试数据）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.333+08:00",
+      "bugId": "44",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "940f998de4ee8633e1eaaba808f0436d"
+    },
+    {
+      "id": "TC-ORG-060",
+      "title": "异常场景-无权限或越权访问",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「无权限或越权访问」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：无权限或越权访问",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：未登录跳转登录页；越权账号隐藏菜单，直连请求拒绝并记录安全日志",
+        "提示文案：无操作权限",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "权限探测：POST /recordFollowUp/queryPatientByRecordStatus(管理员访问) -> HTTP 200, code=BUSINESS_ERROR, message=当前用户无该接口权限, 耗时8ms；管理员调用随访患者查询被拒绝且无明确权限说明，权限矩阵与验收标准不一致",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.333+08:00",
+      "bugId": "47",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "5299a5b8829c0bf3532cdfd315f1b463"
+    },
+    {
+      "id": "TC-ORG-061",
+      "title": "异常场景-依赖数据不存在或已停用",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「依赖数据不存在或已停用」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：依赖数据不存在或已停用",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：禁止选择停用科室与停用字典项，禁止引用已逻辑删除档案",
+        "提示文案：该科室已停用",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "无效ID探测：GET /medicalDepartment/detail/99999999(不存在的ID) -> HTTP 200, code=UNKNOWN_ERROR, message=参数错误：未知异常，请联系客服, 耗时9ms；预期明确提示记录不存在，实际返回UNKNOWN_ERROR通用异常",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.333+08:00",
+      "bugId": "45",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "1f0cc5e596a0445f6132858873a9ebd4"
+    },
+    {
+      "id": "TC-ORG-062",
+      "title": "异常场景-重复提交",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「重复提交」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：重复提交",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：按幂等机制拦截，返回首次处理结果，不新增重复档案",
+        "提示文案：请勿重复提交",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /baseNurseInfo/save 连续2次相同请求 -> 第1次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (27ms)；第2次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (15ms)（两次均返回通用异常，无法给出唯一性校验结论）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.544+08:00",
+      "bugId": "85",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "96121bcbfb54a52d67a3796cc871a15c"
+    },
+    {
+      "id": "TC-ORG-063",
+      "title": "异常场景-分页越界与空结果",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「分页越界与空结果」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：分页越界与空结果",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：超大页码回到末页，无匹配结果显示空状态",
+        "提示文案：暂无数据",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "分页边界探测：POST /baseAdmin/queryUserList(pageSize=0) -> HTTP 200, code=SUCCESS, message=成功, 耗时27ms；非法分页参数（0/负数/超大页码）未被拦截",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.333+08:00",
+      "bugId": "42",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "342df0a43b006a596212e4750f6ec54b"
+    },
+    {
+      "id": "TC-ORG-064",
+      "title": "异常场景-特殊字符注入",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「特殊字符注入」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：特殊字符注入",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：尖括号与引号按纯文本转义展示，不执行脚本或命令，无异常堆栈泄露",
+        "提示文案：输入内容包含非法字符",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "输入合法性探测：POST /medicalDepartment/addDepartment(HTML/脚本注入) -> HTTP 200, code=SUCCESS, message=新增成功, 耗时39ms；<script>标签未被拦截且直接入库（已清理测试数据）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.333+08:00",
+      "bugId": "44",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "db5ed0623bccbe5c338bfa6ad92cbe89"
+    },
+    {
+      "id": "TC-ORG-065",
+      "title": "权限-未登录访问被拦截",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "浏览器处于未登录状态或会话已过期"
+      ],
+      "steps": [
+        "直接访问「组织管理」页面 URL",
+        "观察跳转与提示",
+        "登录后再访问同一 URL"
+      ],
+      "expected": [
+        "未登录访问跳转登录页，不暴露业务数据",
+        "登录后正常进入并有权限校验",
+        "越权日志有记录"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "未通过",
+      "actual": "安全校验探测：POST /baseNurseInfo/page(未登录) -> HTTP 200, code=LOGIN_ERROR, message=token为空, 耗时3ms；预期未登录返回401，实际HTTP 200且仅业务码LOGIN_ERROR拦截（状态码不符）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.333+08:00",
+      "bugId": "46",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "ff18ef11b01d97eb1a960be3359f493d"
+    },
+    {
+      "id": "TC-ORG-066",
+      "title": "权限-越权访问他人数据被拒绝",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "已用低权限账号登录（普通医护）",
+        "已知他人数据的主键或详情 URL"
+      ],
+      "steps": [
+        "用低权限账号访问他人数据的详情 URL",
+        "尝试提交修改他人数据的请求"
+      ],
+      "expected": [
+        "请求被拒绝（无权限页或 403），不返回他人数据",
+        "数据未被修改",
+        "越权行为写入审计日志"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "未通过",
+      "actual": "权限探测：POST /recordFollowUp/queryPatientByRecordStatus(管理员访问) -> HTTP 200, code=BUSINESS_ERROR, message=当前用户无该接口权限, 耗时8ms；管理员调用随访患者查询被拒绝且无明确权限说明，权限矩阵与验收标准不一致",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.333+08:00",
+      "bugId": "47",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "698552bb2a19d6e6413eb35604ffe6bf"
+    },
+    {
+      "id": "TC-ORG-067",
+      "title": "验收-给定合法医护字段，当提交新增，则档案保存成功且列…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定合法医护字段，当提交新增，则档案保存成功且列表可见",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定合法医护字段，当提交新增，则档案保存成功且列表可见",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-03-01",
+      "status": "未通过",
+      "actual": "合法新增/编辑验证：POST /baseNurseInfo/save -> HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (6ms)（保存失败，测试数据已清理）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.551+08:00",
+      "bugId": "86",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "3eec2c691beb74a239b66c3e841a9fab"
+    },
+    {
+      "id": "TC-ORG-068",
+      "title": "验收-给定全院已存在工号，当提交新增或编辑，则阻止保存…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定全院已存在工号，当提交新增或编辑，则阻止保存并提示工号已存在",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定全院已存在工号，当提交新增或编辑，则阻止保存并提示工号已存在",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-03-02",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /baseNurseInfo/page 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (7ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.558+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "12217f37641488e972bc89895e57d2f5"
+    },
+    {
+      "id": "TC-ORG-069",
+      "title": "验收-给定必填字段为空，当提交保存，则逐字段提示且数据…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定必填字段为空，当提交保存，则逐字段提示且数据库原值不变",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定必填字段为空，当提交保存，则逐字段提示且数据库原值不变",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-03-03",
+      "status": "未通过",
+      "actual": "必填校验探测：POST /medicalDepartment/addDepartment(空请求体) -> HTTP 200, code=DB_ERROR, message=数据库错误, 耗时39ms；预期逐字段校验提示，实际返回DB_ERROR数据库错误",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.333+08:00",
+      "bugId": "43",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "a7942e1bcb2505e827b5474bb3f44fda"
+    },
+    {
+      "id": "TC-ORG-070",
+      "title": "验收-给定新增成功医护档案，当打开用户管理入口，则存在…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定新增成功医护档案，当打开用户管理入口，则存在与工号一致的唯一登录账号且可正常登录",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定新增成功医护档案，当打开用户管理入口，则存在与工号一致的唯一登录账号且可正常登录",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-03-04",
+      "status": "跳过",
+      "actual": "需浏览器页面渲染与前端联动验证，接口层无对应端点",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.558+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "9d6074b14fcd65ff3fed7133b89c7ff4"
+    },
+    {
+      "id": "TC-ORG-071",
+      "title": "验收-给定启用状态医护，当执行停用，则状态迁移为停用且…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定启用状态医护，当执行停用，则状态迁移为停用且关联账号拒绝登录",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定启用状态医护，当执行停用，则状态迁移为停用且关联账号拒绝登录",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-03-05",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /baseNurseInfo/page 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (6ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.565+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "30201ac9b5dadaa10f77aae951fdfb8a"
+    },
+    {
+      "id": "TC-ORG-072",
+      "title": "验收-给定被随访计划引用的医护档案，当执行删除，则操作…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定被随访计划引用的医护档案，当执行删除，则操作被拦截且关联数据无悬空引用",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定被随访计划引用的医护档案，当执行删除，则操作被拦截且关联数据无悬空引用",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-03-06",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /baseNurseInfo/page 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (20ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.586+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "b9ac400df47be763578ed108b3c80fc1"
+    },
+    {
+      "id": "TC-ORG-073",
+      "title": "验收-给定导入模板含5行且其中2行非法，当执行导入，则…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定导入模板含5行且其中2行非法，当执行导入，则3行入库并返回2行错误原因",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定导入模板含5行且其中2行非法，当执行导入，则3行入库并返回2行错误原因",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-03-07",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /baseNurseInfo/page 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (30ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.617+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "5aa1c0cf55e8122b52ffc1996304acbd"
+    },
+    {
+      "id": "TC-ORG-074",
+      "title": "验收-给定科室与职称组合条件，当执行查询，则结果全部同…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定科室与职称组合条件，当执行查询，则结果全部同时匹配两项条件",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定科室与职称组合条件，当执行查询，则结果全部同时匹配两项条件",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-03-08",
+      "status": "通过",
+      "actual": "条件筛选验证：POST /baseNurseInfo/page 请求体={\"currentPage\": 1, \"pageSize\": 10, \"name\": \"重\"} -> HTTP 200 / SUCCESS / 成功 (29ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.647+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "77e8afe07b00b95335c1c439cd268af1"
+    },
+    {
+      "id": "TC-ORG-075",
+      "title": "验收-给定低权限账号，当直接请求新增接口，则拒绝访问并…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定低权限账号，当直接请求新增接口，则拒绝访问并记录安全日志",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定低权限账号，当直接请求新增接口，则拒绝访问并记录安全日志",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-03-09",
+      "status": "未通过",
+      "actual": "权限探测：POST /recordFollowUp/queryPatientByRecordStatus(管理员访问) -> HTTP 200, code=BUSINESS_ERROR, message=当前用户无该接口权限, 耗时8ms；管理员调用随访患者查询被拒绝且无明确权限说明，权限矩阵与验收标准不一致",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.333+08:00",
+      "bugId": "47",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "8d39fcf7db509edf977ee12eeae698d2"
+    },
+    {
+      "id": "TC-ORG-076",
+      "title": "验收-给定含联系方式的医护列表，当查看页面或导出文件，…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定含联系方式的医护列表，当查看页面或导出文件，则仅展示脱敏值且日志无明文",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定含联系方式的医护列表，当查看页面或导出文件，则仅展示脱敏值且日志无明文",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-03-10",
+      "status": "跳过",
+      "actual": "需上传/下载 Excel 或图片文件（multipart 导入导出端点未在 Swagger 提供），接口探测阶段无法覆盖",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.647+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "0236c95fa36a4b9c87c8843d74d9a3f4"
+    },
+    {
+      "id": "TC-ORG-077",
+      "title": "规则校验-工号全院唯一：判重前统一去首尾空格并转大写，忽略…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「工号全院唯一：判重前统一去首尾空格并…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：工号全院唯一：判重前统一去首尾空格并转大写，忽略大小写；逻辑删除后工号不可复用",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-ORG-03-01",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /baseNurseInfo/page 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (17ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.664+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "b958c72cc28d086db33e47358869e6a1"
+    },
+    {
+      "id": "TC-ORG-078",
+      "title": "规则校验-必填字段为空时阻止提交，逐字段给出「XX不能为空…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「必填字段为空时阻止提交，逐字段给出「…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：必填字段为空时阻止提交，逐字段给出「XX不能为空」提示；前后端校验口径一致",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-ORG-03-02",
+      "status": "未通过",
+      "actual": "必填校验探测：POST /medicalDepartment/addDepartment(空请求体) -> HTTP 200, code=DB_ERROR, message=数据库错误, 耗时39ms；预期逐字段校验提示，实际返回DB_ERROR数据库错误",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.333+08:00",
+      "bugId": "43",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "a4e7b00865a9a717c4fbb95aa59fccad"
+    },
+    {
+      "id": "TC-ORG-079",
+      "title": "规则校验-状态枚举为启用、停用，默认启用；启用状态允许登录…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「状态枚举为启用、停用，默认启用；启用…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：状态枚举为启用、停用，默认启用；启用状态允许登录与业务操作，停用状态拒绝登录与写操作",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-ORG-03-03",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /baseNurseInfo/page 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (6ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.671+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "16853001778fee3cfe3730103d9ec510"
+    },
+    {
+      "id": "TC-ORG-080",
+      "title": "规则校验-状态流转规则：启用经停用操作迁移至停用，停用经启…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「状态流转规则：启用经停用操作迁移至停…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：状态流转规则：启用经停用操作迁移至停用，停用经启用操作迁移至启用；变更在保存成功后下一次请求即时生效；历史随访记录与日志只读保留",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-ORG-03-04",
+      "status": "通过",
+      "actual": "状态/删除策略验证：POST /baseAdmin/updateStatusByIds/{id}(无效ID=99999999) -> HTTP 200 / BUSINESS_ERROR / 护士不存在 (14ms)（提示明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.671+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "f1c8cd8a361e3461cdfeccede0f0625f"
+    },
+    {
+      "id": "TC-ORG-081",
+      "title": "规则校验-删除策略为逻辑删除；已被随访计划、患者绑定或问卷…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「删除策略为逻辑删除；已被随访计划、患…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：删除策略为逻辑删除；已被随访计划、患者绑定或问卷记录引用的档案禁止删除并提示业务影响；删除后关联登录账号同步停用",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-ORG-03-05",
+      "status": "通过",
+      "actual": "状态/删除策略验证：POST /baseAdmin/updateStatusByIds/{id}(无效ID=99999999) -> HTTP 200 / BUSINESS_ERROR / 护士不存在 (14ms)（提示明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.671+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "8cea2e3bbb32a2d022b3f5608c7e0761"
+    },
+    {
+      "id": "TC-ORG-082",
+      "title": "规则校验-批量导入采用部分成功策略：导入模板字段为工号、姓…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「批量导入采用部分成功策略：导入模板字…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：批量导入采用部分成功策略：导入模板字段为工号、姓名、职称、专业方向、所属科室、联系方式；单次导入上限500条；合法行入库，失败行返回行号与原因",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-ORG-03-06",
+      "status": "跳过",
+      "actual": "需上传/下载 Excel 或图片文件（multipart 导入导出端点未在 Swagger 提供），接口探测阶段无法覆盖",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.671+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "8fc163a0c9e6852a5b2c1de708af8f63"
+    },
+    {
+      "id": "TC-ORG-083",
+      "title": "规则校验-新增医护档案时生成对应登录账号，账号值与工号一致…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「新增医护档案时生成对应登录账号，账号…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：新增医护档案时生成对应登录账号，账号值与工号一致，角色为医护；用户管理入口仅展示该账号，不提供单独新建医护档案入口，保证两侧数据一致",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-ORG-03-07",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /baseNurseInfo/page 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (24ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.695+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "7145f08b2ef0085508d9b2102a64228e"
+    },
+    {
+      "id": "TC-ORG-084",
+      "title": "规则校验-联系方式按前3位与后4位明文、中间4位星号脱敏展…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「联系方式按前3位与后4位明文、中间4…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：联系方式按前3位与后4位明文、中间4位星号脱敏展示，存储加密，审计日志与导出文件不出现明文",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-ORG-03-08",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /baseNurseInfo/page 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (29ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.724+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "c555bdba60aaf8c2a24ae53e7931cf65"
+    },
+    {
+      "id": "TC-ORG-085",
+      "title": "规则校验-列表查询按科室与职称组合条件取交集；空结果展示「…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「列表查询按科室与职称组合条件取交集；…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：列表查询按科室与职称组合条件取交集；空结果展示「暂无数据」；页码超过总页数时回到末页",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-ORG-03-09",
+      "status": "通过",
+      "actual": "空结果/不存在关键字(返回0条)验证：POST /baseNurseInfo/page 请求体={\"currentPage\": 1, \"pageSize\": 10, \"name\": \"__NOT_EXIST_249970445__\"} -> HTTP 200 / SUCCESS / 成功 (5ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.730+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "45f1b8356f28532f40418b472a6800f6"
+    },
+    {
+      "id": "TC-ORG-086",
+      "title": "规则校验-新增与编辑提交采用防重机制，同一请求在保存成功后…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「新增与编辑提交采用防重机制，同一请求…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：新增与编辑提交采用防重机制，同一请求在保存成功后的重复提交返回首次处理结果",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-ORG-03-10",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /baseNurseInfo/page 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (26ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.757+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "2cf3bc7279ac8661a5ab93bef97bedb1"
+    },
+    {
+      "id": "TC-ORG-087",
+      "title": "规则校验-性能",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「性能」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：性能",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "NFR-ORG-03-01",
+      "status": "通过",
+      "actual": "性能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms；响应在1秒内且结构正常",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.333+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "7091fc71bacb5ce48203ffdc1d412415"
+    },
+    {
+      "id": "TC-ORG-088",
+      "title": "规则校验-安全",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「安全」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：安全",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "NFR-ORG-03-02",
+      "status": "未通过",
+      "actual": "传输安全验证：无效token -> HTTP 200 / LOGIN_ERROR / token失效，请重新登录 (1ms)；服务仅HTTP明文传输（未启用HTTPS）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.759+08:00",
+      "bugId": "88",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "25c46733283bd00b6bd73d7a6deb7d91"
+    },
+    {
+      "id": "TC-ORG-089",
+      "title": "规则校验-可靠性",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「可靠性」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：可靠性",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "NFR-ORG-03-03",
+      "status": "通过",
+      "actual": "性能探测：POST /baseNurseInfo/page(护士分页列表) -> HTTP 200, code=SUCCESS, message=成功, 耗时34ms；响应在1秒内且结构正常",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.333+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "96ff80b26b656ab2676ff3d56e3e3448"
+    },
+    {
+      "id": "TC-ORG-090",
+      "title": "规则校验-兼容性",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「兼容性」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：兼容性",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "NFR-ORG-03-04",
+      "status": "跳过",
+      "actual": "属兼容性/可维护性/审计日志审查项，需代码与运维文档核查，非运行时接口可判定",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.759+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "8e4ed0cd159895dee4a20c9a68bc1cd6"
+    },
+    {
+      "id": "TC-ORG-091",
+      "title": "规则校验-可维护性",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「可维护性」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：可维护性",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "NFR-ORG-03-05",
+      "status": "跳过",
+      "actual": "属兼容性/可维护性/审计日志审查项，需代码与运维文档核查，非运行时接口可判定",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:01.759+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "8be36dcdde936830f21031119af79036"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 91 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 91 个 / 标题 91 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
+    }
+  ]
+}

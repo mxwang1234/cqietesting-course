@@ -23,12 +23,20 @@ public class TestCaseTableModel extends AbstractTableModel {
     public Runnable onEdited;
 
     public void setDocument(TestCaseDocument doc) {
+        setDocument(doc, null);
+    }
+
+    /** 按业务模块筛选用例；moduleFilter 为 null 或空表示显示全部模块。 */
+    public void setDocument(TestCaseDocument doc, String moduleFilter) {
         cases.clear();
         checked.clear();
         if (doc != null) {
-            cases.addAll(doc.cases);
-            for (int i = 0; i < doc.cases.size(); i++) {
-                checked.add(Boolean.FALSE);
+            boolean filter = moduleFilter != null && moduleFilter.trim().length() > 0;
+            for (TestCase c : doc.cases) {
+                if (!filter || moduleFilter.equals(c.module)) {
+                    cases.add(c);
+                    checked.add(Boolean.FALSE);
+                }
             }
         }
         fireTableDataChanged();
