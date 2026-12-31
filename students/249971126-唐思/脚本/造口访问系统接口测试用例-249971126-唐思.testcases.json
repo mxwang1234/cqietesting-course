@@ -1,0 +1,3473 @@
+{
+  "meta": {
+    "project": "造口访问系统",
+    "module": "用户接口 / 不需要登录 / 管理员端 / 医院管理 / 科室管理 等",
+    "source": "造口访问系统接口测试用例-249971126-唐思.md",
+    "generatedAt": "2026-12-31",
+    "generator": "performance-test (generate-and-evaluate)",
+    "apiDocs": "",
+    "modules": [
+      "用户接口",
+      "不需要登录",
+      "管理员端",
+      "医院管理",
+      "科室管理",
+      "护士信息",
+      "患者信息",
+      "家属管理",
+      "随访记录",
+      "随访问卷问题",
+      "问卷模板",
+      "填写问卷",
+      "宣教模块",
+      "宣教知识模板",
+      "自动生成问卷",
+      "数据字典",
+      "文件操作",
+      "活动",
+      "知识推送",
+      "问诊推送",
+      "医疗信息"
+    ],
+    "count": 92
+  },
+  "cases": [
+    {
+      "id": "TC-IF-001",
+      "title": "用户正常登录",
+      "module": "用户接口",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "数据库存在可登录用户 15088889999 / 123456",
+        "手机号登录类型码 010002"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"123456\"}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "message=成功",
+        "data.token 非空",
+        "userId=1",
+        "role=005888"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "c8d7f8f4614e01f1adff61eeac9a730a",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"123456\"}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；message=成功；data.token 非空；userId=1；role=005888",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-002",
+      "title": "密码错误拒绝登录",
+      "module": "用户接口",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端已启动",
+        "手机号 15088889999 存在，密码故意填错"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"wrong_pwd\"}"
+      ],
+      "expected": [
+        "success=false",
+        "code=BUSINESS_ERROR",
+        "message=密码错误、不返回 token"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=BUSINESS_ERROR；message=密码错误",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "36d1079f9d419926d82ecdb1b7382284",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"wrong_pwd\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=BUSINESS_ERROR；message=密码错误、不返回 token",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-003",
+      "title": "手机号为必填项为空时登录失败",
+      "module": "用户接口",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端已启动",
+        "请求体 phoneNumber 传空字符串"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"010002\",\"phoneNumber\":\"\",\"password\":\"123456\"}"
+      ],
+      "expected": [
+        "success=false",
+        "code=BUSINESS_ERROR",
+        "message=用户未注册、不返回 token"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=BUSINESS_ERROR；message=用户未注册",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "dbbfc931d775809f5c840d33e9368a8f",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"010002\",\"phoneNumber\":\"\",\"password\":\"123456\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=BUSINESS_ERROR；message=用户未注册、不返回 token",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-004",
+      "title": "登录类型非法时拒绝登录",
+      "module": "用户接口",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "造口后端已启动",
+        "请求体 loginType 传非法值 999999"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"999999\",\"phoneNumber\":\"15088889999\",\"password\":\"123456\"}"
+      ],
+      "expected": [
+        "success=false",
+        "code=UNKNOWN_ERROR",
+        "参数错误：未知异常，请联系客服、不返回 token"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=UNKNOWN_ERROR；message=参数错误：未知异常，请联系客服",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "6fbbbeb69db9a85b2d03b661eee45c72",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"999999\",\"phoneNumber\":\"15088889999\",\"password\":\"123456\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=UNKNOWN_ERROR；参数错误：未知异常，请联系客服、不返回 token",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-005",
+      "title": "携带有效token查询当前用户信息",
+      "module": "用户接口",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已执行 TC-IF-001 取得有效 token",
+        "将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/getMyInfo",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "name=admin",
+        "userId=1",
+        "headUrl=upload/header1.jpg"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "abd60fbacfdee870b4aa45e48bb7b251",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/getMyInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；name=admin；userId=1；headUrl=upload/header1.jpg",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-006",
+      "title": "未携带token访问被拒绝",
+      "module": "用户接口",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/getMyInfo",
+        "请求头部：Content-Type: application/json",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "07e3962482c7607a71762ea5b0b0b4fe",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/getMyInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-007",
+      "title": "携带无效token访问被拒绝",
+      "module": "用户接口",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端已启动",
+        "Authorization 传入非法 token invalid_token_xxx"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/getMyInfo",
+        "请求头部：Content-Type: application/json<br>Authorization: invalid_token_xxx",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token失效，请重新登录、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token失效，请重新登录",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "d6ef10630de1abaf11a8e245541fd76d",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/getMyInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: invalid_token_xxx",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token失效，请重新登录、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-008",
+      "title": "免登录获取医院下拉列表成功",
+      "module": "不需要登录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "无需登录 token"
+      ],
+      "steps": [
+        "请求：GET /noauth/ddlist",
+        "请求头部：Content-Type: application/json",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "data 为数组",
+        "id=1",
+        "name=重庆医科大学附属第一医院"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "755602683c6c193b3d24ead9c34b0aa8",
+      "bugId": "",
+      "apiPath": "/noauth/ddlist",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；data 为数组；id=1；name=重庆医科大学附属第一医院",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-009",
+      "title": "免登录按类型查询数据字典(t=016)",
+      "module": "不需要登录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：GET /noauth/getDictionaryByType",
+        "请求头部：Content-Type: application/json",
+        "请求参数：Query：t=016"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "typeCode=016",
+        "desc=自费"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "d5c15584e45f87544f5534da10ae0d54",
+      "bugId": "",
+      "apiPath": "/noauth/getDictionaryByType",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "Query：t=016",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；typeCode=016；desc=自费",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-010",
+      "title": "免登录字典接口缺少类型参数t被拦截",
+      "module": "不需要登录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：GET /noauth/getDictionaryByType",
+        "请求头部：Content-Type: application/json",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false",
+        "code=UNKNOWN_ERROR",
+        "响应包含 \"参数错误\""
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=UNKNOWN_ERROR；message=参数错误：未知异常，请联系客服",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "f0d8161b9cd6e685ef4e386240b861a8",
+      "bugId": "",
+      "apiPath": "/noauth/getDictionaryByType",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=UNKNOWN_ERROR；响应包含 \"参数错误\"",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-011",
+      "title": "获取管理员列表",
+      "module": "用户接口",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/admin/list",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "userName=admin"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "7eb1f0ee2e0d4e0743b22edafc7e8a10",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/admin/list",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；userName=admin",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-012",
+      "title": "按类型获取用户下拉列表(016)",
+      "module": "用户接口",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/ddlist/016",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "userName=测试护士"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "bff06bb3775d89071e5fce176ee981fb",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/ddlist/016",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；userName=测试护士",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-013",
+      "title": "根据用户ID获取用户信息(id=1)",
+      "module": "用户接口",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/detail/1",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "userName=admin",
+        "phoneNumber=15088889999"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200；success=true；code=SUCCESS；data.phoneNumber=15088889999，返回完整手机号，未按 R-04 进行中间4位脱敏",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 12:08:00",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "b1f9545788ee0baad96b6eb8d7aee14f",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/detail/1",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；userName=admin；phoneNumber=15088889999",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-014",
+      "title": "获取所有用户列表",
+      "module": "用户接口",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/list",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "userName"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200；success=true；code=SUCCESS；data 列表返回多个用户完整手机号（如 13900000107、15088889999），未按 R-04 脱敏",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 12:08:00",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "25bbc34edba2e6ec7227739c91706067",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/list",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；userName",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-015",
+      "title": "用户分页查询",
+      "module": "用户接口",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "userName"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200；success=true；code=SUCCESS；分页结果返回完整手机号（13900000107、15088889999 等），未按 R-04 脱敏",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 12:08:00",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "4512b4fae73fff46c5e1aee940535265",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；userName",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-016",
+      "title": "未登录访问用户分页查询被拒",
+      "module": "用户接口",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/page",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "1c1f051c108d3576f16fd5bd9196c7c9",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-017",
+      "title": "获取管理员详情(id=1)",
+      "module": "管理员端",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /baseAdmin/getDetail/1",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "userName=admin",
+        "phoneNumber=15088889999"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200；success=true；code=SUCCESS；data.phoneNumber=15088889999，返回完整手机号，未按 R-04 脱敏",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 12:08:00",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "85b9664e62e8fedf7f166abe403af5ad",
+      "bugId": "",
+      "apiPath": "/baseAdmin/getDetail/1",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；userName=admin；phoneNumber=15088889999",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-018",
+      "title": "条件查询护士列表",
+      "module": "管理员端",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /baseAdmin/queryNurseList",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "totalCount",
+        "list"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "90335a513f69dd2363ffeac4e2b2bbd4",
+      "bugId": "",
+      "apiPath": "/baseAdmin/queryNurseList",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；totalCount；list",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-019",
+      "title": "条件查询用户列表",
+      "module": "管理员端",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /baseAdmin/queryUserList",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "totalCount",
+        "userName=admin"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200；success=true；code=SUCCESS；list 中 phoneNumber=15088889999，返回完整手机号，未按 R-04 脱敏",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 12:08:00",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "57dfe593f7fe41443da253446e60dc43",
+      "bugId": "",
+      "apiPath": "/baseAdmin/queryUserList",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；totalCount；userName=admin",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-020",
+      "title": "未登录查询用户列表被拒",
+      "module": "管理员端",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：POST /baseAdmin/queryUserList",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "a0646bb16044dd54060702c11e6b9291",
+      "bugId": "",
+      "apiPath": "/baseAdmin/queryUserList",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-021",
+      "title": "获取授权医院下拉列表",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /medicalAuthorizedHospital/ddlist",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "重庆医科大学附属第一医院"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "8a26460a4a625964a1c54ec8f8c0b123",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/ddlist",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；重庆医科大学附属第一医院",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-022",
+      "title": "根据ID获取授权医院详情(id=1)",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /medicalAuthorizedHospital/detail/1",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "name=重庆医科大学附属第一医院",
+        "code=000-001"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "6e7f3b85adda20cd170f6451622135df",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/detail/1",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；name=重庆医科大学附属第一医院；code=000-001",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-023",
+      "title": "获取医院父级属性选项",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /medicalAuthorizedHospital/options",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200；success=true；code=SUCCESS；但 data=null，未返回医院父级属性选项列表，与接口文档 ResultBase<List<属性节点>> 不符",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 12:08:00",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "35d4ea472fa486727645ace053b3aae1",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/options",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-024",
+      "title": "授权医院列表查询",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /medicalAuthorizedHospital/list",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "重庆医科大学附属第一医院"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "48a65900c2679efe0d3f6fea614dc687",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/list",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；重庆医科大学附属第一医院",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-025",
+      "title": "授权医院分页查询",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /medicalAuthorizedHospital/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "重庆医科大学附属第一医院"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "a3a0146b34a8844738eac1d0cc6e00ba",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；重庆医科大学附属第一医院",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-026",
+      "title": "未登录访问医院下拉列表被拒",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：GET /medicalAuthorizedHospital/ddlist",
+        "请求头部：Content-Type: application/json",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "349e46606385e6b9ba2086b8a1884385",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/ddlist",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-027",
+      "title": "获取指定医院科室下拉列表(id=1)",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /medicalDepartment/ddlist/1",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "胃肠外科"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "a4c77263ed643a0b9d23c7a758150651",
+      "bugId": "",
+      "apiPath": "/medicalDepartment/ddlist/1",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；胃肠外科",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-028",
+      "title": "根据科室ID查询科室信息(id=12)",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /medicalDepartment/findDepartment/12",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "胃肠外科",
+        "hospitalName=重庆医科大学附属第一医院"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "65fd3785ca2be3cb11d7aff186065612",
+      "bugId": "",
+      "apiPath": "/medicalDepartment/findDepartment/12",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；胃肠外科；hospitalName=重庆医科大学附属第一医院",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-029",
+      "title": "按条件分页查询科室",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /medicalDepartment/findDepartmentByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "totalCount",
+        "list"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "0b77ef1a639f37f390b1025edacb3d8f",
+      "bugId": "",
+      "apiPath": "/medicalDepartment/findDepartmentByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；totalCount；list",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-030",
+      "title": "查询所属科室列表",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /medicalDepartment/list",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "胃肠外科"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "a7ae2bad65613d53e720cefe5899a32e",
+      "bugId": "",
+      "apiPath": "/medicalDepartment/list",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；胃肠外科",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-031",
+      "title": "查询所属科室分页",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /medicalDepartment/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "胃肠外科"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "df08b3bb2722ff49d6a8e48fc3be74e4",
+      "bugId": "",
+      "apiPath": "/medicalDepartment/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；胃肠外科",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-032",
+      "title": "未登录访问科室分页被拒",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：POST /medicalDepartment/page",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "9d88127fe94ea24ac28c63ac1bbe6c70",
+      "bugId": "",
+      "apiPath": "/medicalDepartment/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-033",
+      "title": "获取医院下拉列表(护士模块)",
+      "module": "护士信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /baseNurseInfo/ddlist",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "userId=105"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "b71807132348142db3dd92e7cd5c6bda",
+      "bugId": "",
+      "apiPath": "/baseNurseInfo/ddlist",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；userId=105",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-034",
+      "title": "根据用户ID获取护士信息(id=105)",
+      "module": "护士信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /baseNurseInfo/detail/105",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "userName=测试护士",
+        "userId=105"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200；success=true；code=SUCCESS；data.phoneNumber=13900000105，返回完整手机号，未按 R-04 脱敏",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 12:08:00",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "a435cb39c829539e317b437d3669a868",
+      "bugId": "",
+      "apiPath": "/baseNurseInfo/detail/105",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；userName=测试护士；userId=105",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-035",
+      "title": "护士分页列表查询",
+      "module": "护士信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /baseNurseInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "nurseId",
+        "userName"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200；success=true；code=SUCCESS；分页列表中 phoneNumber=13900000107、13900000105 完整明文，未按 R-04 脱敏",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 12:08:00",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "92bd1819f6941e7fc9d0b369adcb64d6",
+      "bugId": "",
+      "apiPath": "/baseNurseInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；nurseId；userName",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-036",
+      "title": "护士二维码查询(nurseUserId=105)",
+      "module": "护士信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /baseNurseInfo/queryQrcode",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：Query：nurseUserId=105<br>{}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "fileUrl"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "3d521626c7e9bd33ed5e684472eb7535",
+      "bugId": "",
+      "apiPath": "/baseNurseInfo/queryQrcode",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "Query：nurseUserId=105<br>{}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；fileUrl",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-037",
+      "title": "非护士账号获取护士信息被拒",
+      "module": "护士信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /baseNurseInfo/getInfo",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false",
+        "code=BUSINESS_ERROR",
+        "message=不能获取护士信息"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=BUSINESS_ERROR；message=不能获取护士信息",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "2984bda1f199a448dc845b9a3fc048cf",
+      "bugId": "",
+      "apiPath": "/baseNurseInfo/getInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=BUSINESS_ERROR；message=不能获取护士信息",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-038",
+      "title": "未登录访问护士分页被拒",
+      "module": "护士信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：POST /baseNurseInfo/page",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "a0cebe604c80da228449afd2971d7dc3",
+      "bugId": "",
+      "apiPath": "/baseNurseInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-039",
+      "title": "患者分页列表查询",
+      "module": "患者信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "userName=测试患者"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200；success=true；code=SUCCESS；分页列表 phoneNumber=13900000106 完整明文，未按 R-04 脱敏",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 12:08:00",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "9c5946febc0c4df7fcfa3dac3a426bf6",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；userName=测试患者",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-040",
+      "title": "按当前登录用户分页查看关联患者",
+      "module": "患者信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/queryPatientByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "totalCount",
+        "list"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "504ac1bd756b35bbf12e7ab2247847dd",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/queryPatientByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；totalCount；list",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-041",
+      "title": "通过患者ID获取家属绑定信息(patientId=92)",
+      "module": "患者信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /basePatientInfo/getBingDingInfo/92",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "patientId=92"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "0ba6d579840489d70a9b4d68d6e6df17",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/getBingDingInfo/92",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；patientId=92",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-042",
+      "title": "未授权获取患者修改前信息被拒",
+      "module": "患者信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /basePatientInfo/getBasePatientInfoById",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false",
+        "code=BUSINESS_ERROR",
+        "message=操作越权"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=BUSINESS_ERROR；message=操作越权",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "8c9553239b107d74a019924dcfb71976",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/getBasePatientInfoById",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=BUSINESS_ERROR；message=操作越权",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-043",
+      "title": "未登录访问患者分页被拒",
+      "module": "患者信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/page",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "0d1a2f0ef5f3df3dd846cdc12d8cbba5",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-044",
+      "title": "家属分页列表查询",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "name=付1",
+        "relation=配偶"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200；success=true；code=SUCCESS；列表 phoneNumber=15088889990 完整明文，未按 R-04 脱敏",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 12:08:00",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "6093bf9d3079f4601c1210f21431db78",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；name=付1；relation=配偶",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-045",
+      "title": "通过患者ID查询家属列表(patientId=109)",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/getDependentsList/109",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "name=付1"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200；success=true；code=SUCCESS；列表 phoneNumber=15088889990 完整明文，未按 R-04 脱敏",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 12:08:00",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "6a67e8f7f277ecd873afe3148a8b89f8",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/getDependentsList/109",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；name=付1",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-046",
+      "title": "根据家属ID获取详情(id=3)",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /baseDependentsInfo/detail/3",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "name=付1",
+        "patientId=109"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200；success=true；code=SUCCESS；data.phoneNumber=15088889990，返回完整手机号，未按 R-04 脱敏",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 12:08:00",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "3eacdcbdd6c97c4dc72c5709fd5965d8",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/detail/3",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；name=付1；patientId=109",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-047",
+      "title": "未登录访问家属分页被拒",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/page",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "7b9eeec844361f7a27824419209a3df7",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-048",
+      "title": "按条件分页查询随访记录",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryBasicRecordByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "totalCount",
+        "list"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "f471610525bfb8936b704364c8de55d7",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryBasicRecordByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；totalCount；list",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-049",
+      "title": "根据患者ID分页查询随访记录(patientId=109)",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryFollowUpByPatientId",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10,\"patientId\":109}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "totalCount",
+        "list"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "fcf2ae31e9a1a7257991dca60de5df1d",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryFollowUpByPatientId",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10,\"patientId\":109}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；totalCount；list",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-050",
+      "title": "查询随访记录缺少记录ID被拒",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryRecord",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=false",
+        "code=BUSINESS_ERROR",
+        "随访记录id不能为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=BUSINESS_ERROR；message=随访记录id不能为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "2a85e1623a01e2e70c013b9634dab332",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryRecord",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=BUSINESS_ERROR；随访记录id不能为空",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-051",
+      "title": "查询不存在的随访记录ID被拒",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /recordFollowUp/queryRecordById/1",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false",
+        "code=BUSINESS_ERROR",
+        "随访记录不存在"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=BUSINESS_ERROR；message=随访记录不存在",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "84dee521d4f6c10a346bef5b0fdb92f6",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryRecordById/1",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=BUSINESS_ERROR；随访记录不存在",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-052",
+      "title": "当前账号无权按随访状态查询患者",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryPatientByRecordStatus",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10,\"target\":\"1\"}"
+      ],
+      "expected": [
+        "success=false",
+        "code=BUSINESS_ERROR",
+        "当前用户无该接口权限"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=BUSINESS_ERROR；message=当前用户无该接口权限",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "0f14b78af326eac560a315b727e86ed2",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryPatientByRecordStatus",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10,\"target\":\"1\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=BUSINESS_ERROR；当前用户无该接口权限",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-053",
+      "title": "未登录访问随访记录分页被拒",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryBasicRecordByPage",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "2adb6f60f74f567972a4ef4f15d4e394",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryBasicRecordByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-054",
+      "title": "查询所有问题基本信息",
+      "module": "随访问卷问题",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /recordProblem/all",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "description=造口限制我洗澡"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "52c78c0267643f7c5d981c457fd4a085",
+      "bugId": "",
+      "apiPath": "/recordProblem/all",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；description=造口限制我洗澡",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-055",
+      "title": "分页条件查询问题基本信息",
+      "module": "随访问卷问题",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /recordProblem/queryBaseProblemByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "totalCount",
+        "list"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "386c502fb312b2f1a8406816ae0b3a10",
+      "bugId": "",
+      "apiPath": "/recordProblem/queryBaseProblemByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；totalCount；list",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-056",
+      "title": "根据问题ID查询问题详情",
+      "module": "随访问卷问题",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /recordProblem/queryDetailProblem/1771721738837688320",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "description=造口限制我洗澡",
+        "optionsList"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "a6336d2097b8768b1fe74347a36db030",
+      "bugId": "",
+      "apiPath": "/recordProblem/queryDetailProblem/1771721738837688320",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；description=造口限制我洗澡；optionsList",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-057",
+      "title": "未登录查询问题分页被拒",
+      "module": "随访问卷问题",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：POST /recordProblem/queryBaseProblemByPage",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "33bf42fb624e86f68e65a12cb3c90982",
+      "bugId": "",
+      "apiPath": "/recordProblem/queryBaseProblemByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-058",
+      "title": "分页查看问卷基本信息(queryTemplate)",
+      "module": "问卷模板",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /recordTemplate/queryTemplate",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "totalCount",
+        "list"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "9402309a34c9edd269f245b9f5a428c1",
+      "bugId": "",
+      "apiPath": "/recordTemplate/queryTemplate",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；totalCount；list",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-059",
+      "title": "按当前用户分页查看问卷(queryTemplateByPage)",
+      "module": "问卷模板",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /recordTemplate/queryTemplateByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "totalCount",
+        "list"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "775e40cd69f57786109b513b1f576c9f",
+      "bugId": "",
+      "apiPath": "/recordTemplate/queryTemplateByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；totalCount；list",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-060",
+      "title": "根据问卷ID查询问卷详情(含题目与选项)",
+      "module": "问卷模板",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /recordTemplate/queryTemplateById/1771866699482660864",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "title=OAI-20量表",
+        "problemDtoList"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "24959c33e94da686d82e171d0d75f12c",
+      "bugId": "",
+      "apiPath": "/recordTemplate/queryTemplateById/1771866699482660864",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；title=OAI-20量表；problemDtoList",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-061",
+      "title": "未登录查看问卷分页被拒",
+      "module": "问卷模板",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：POST /recordTemplate/queryTemplate",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "8c53479d08d665f67198abc32259c710",
+      "bugId": "",
+      "apiPath": "/recordTemplate/queryTemplate",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-062",
+      "title": "提交问卷缺少绑定随访记录ID被拒",
+      "module": "填写问卷",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /recordWriteContent/addUpdateContent",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=false",
+        "code=INVALID_PARAM",
+        "响应包含 \"绑定的随访记录id不能为空\""
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=INVALID_PARAM；message=您还未进行填写或修改,绑定的随访记录id不能为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "5cc7dfff4a5e8f0d0e3a79770c6c7bc4",
+      "bugId": "",
+      "apiPath": "/recordWriteContent/addUpdateContent",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=INVALID_PARAM；响应包含 \"绑定的随访记录id不能为空\"",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-063",
+      "title": "未登录提交问卷被拒",
+      "module": "填写问卷",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：POST /recordWriteContent/addUpdateContent",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "e52ccdf73c0a5cd89f53daf302c4ed0a",
+      "bugId": "",
+      "apiPath": "/recordWriteContent/addUpdateContent",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-064",
+      "title": "查看全部宣教内容",
+      "module": "宣教模块",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /missionPatientInfo/getAllMission",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "579c7d38a0c0a33b46873b98a9cce6da",
+      "bugId": "",
+      "apiPath": "/missionPatientInfo/getAllMission",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-065",
+      "title": "宣教内容首页展示列表",
+      "module": "宣教模块",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /missionPatientInfo/getListMission",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "6c24589b7d08c76ed656f1ae7204e187",
+      "bugId": "",
+      "apiPath": "/missionPatientInfo/getListMission",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-066",
+      "title": "未登录查看宣教内容被拒",
+      "module": "宣教模块",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：GET /missionPatientInfo/getAllMission",
+        "请求头部：Content-Type: application/json",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "6775a7e7b1c95a56b03ae5cf352815e8",
+      "bugId": "",
+      "apiPath": "/missionPatientInfo/getAllMission",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-067",
+      "title": "护士展示宣教信息(status/type为空串)",
+      "module": "宣教知识模板",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /missionTemplateContent/getListMission",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10,\"status\":\"\",\"type\":\"\"}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "ba9efebc9fca4d2873c6925ea7f847e8",
+      "bugId": "",
+      "apiPath": "/missionTemplateContent/getListMission",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10,\"status\":\"\",\"type\":\"\"}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-068",
+      "title": "未登录展示宣教信息被拒",
+      "module": "宣教知识模板",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：POST /missionTemplateContent/getListMission",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10,\"status\":\"\",\"type\":\"\"}"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "26a576c949c4ff6952dd6167f7023f4f",
+      "bugId": "",
+      "apiPath": "/missionTemplateContent/getListMission",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10,\"status\":\"\",\"type\":\"\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-069",
+      "title": "根据当前登录用户查询5张自动问卷",
+      "module": "自动生成问卷",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /fiveSheets/findFiveSheet",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "4b70306e0b97e592130726d8005008e7",
+      "bugId": "",
+      "apiPath": "/fiveSheets/findFiveSheet",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-070",
+      "title": "根据当前登录用户查询模板自动问卷列表",
+      "module": "自动生成问卷",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /fiveSheets/findFiveSheet2/",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "templateId",
+        "templateName"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "909b597570a7d907d7c7541fae208557",
+      "bugId": "",
+      "apiPath": "/fiveSheets/findFiveSheet2/",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；templateId；templateName",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-071",
+      "title": "未登录查询自动问卷被拒",
+      "module": "自动生成问卷",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：POST /fiveSheets/findFiveSheet",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "87c10461d40b52aa1cdc295fbaae9646",
+      "bugId": "",
+      "apiPath": "/fiveSheets/findFiveSheet",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-072",
+      "title": "查询全部数据字典项",
+      "module": "数据字典",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /dataDictionary/getAllDictionary",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "016"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "779c7adf2fad675f830e7ae9c1e3d66f",
+      "bugId": "",
+      "apiPath": "/dataDictionary/getAllDictionary",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；016",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-073",
+      "title": "查询全部数据字典类型",
+      "module": "数据字典",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /dataDictionary/getAllDictionaryType",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "响应包含 \"随访记录\""
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "c12e2ac671ebc00a7f4d9c21f2a28942",
+      "bugId": "",
+      "apiPath": "/dataDictionary/getAllDictionaryType",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；响应包含 \"随访记录\"",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-074",
+      "title": "按类型查询数据字典(t=016)",
+      "module": "数据字典",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /dataDictionary/getDictionaryByType",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：Query：t=016"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "typeCode=016",
+        "desc=自费"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "06062d814a1cc9515758a06078b384cb",
+      "bugId": "",
+      "apiPath": "/dataDictionary/getDictionaryByType",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "Query：t=016",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；typeCode=016；desc=自费",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-075",
+      "title": "未登录查询数据字典被拒",
+      "module": "数据字典",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：GET /dataDictionary/getAllDictionary",
+        "请求头部：Content-Type: application/json",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "4432ed5b842bc8a37dd3693272f3ec30",
+      "bugId": "",
+      "apiPath": "/dataDictionary/getAllDictionary",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-076",
+      "title": "上传图片缺少文件参数被拦截",
+      "module": "文件操作",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /file/imageUpload/1",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false",
+        "code=UNKNOWN_ERROR",
+        "响应包含 \"参数错误\""
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=UNKNOWN_ERROR；message=参数错误：未知异常，请联系客服",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "ccdcb8bdd17b7fa2411922ccade31779",
+      "bugId": "",
+      "apiPath": "/file/imageUpload/1",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=UNKNOWN_ERROR；响应包含 \"参数错误\"",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-077",
+      "title": "首页展示最新五条活动",
+      "module": "活动",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/homePageDisplayActive",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "id=7"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "31dbafe0e348d19c3b133876fec4c7eb",
+      "bugId": "",
+      "apiPath": "/activeInfo/homePageDisplayActive",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；id=7",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-078",
+      "title": "分页条件查询活动基本信息",
+      "module": "活动",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "totalCount",
+        "list"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "bd4731026fe7a66d78261e82ca27769d",
+      "bugId": "",
+      "apiPath": "/activeInfo/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；totalCount；list",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-079",
+      "title": "根据活动ID查询活动详情(id=7)",
+      "module": "活动",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /activeInfo/selectKnowledgeById/7",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "id=7",
+        "title"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "8d15cb098144ed97548b2e483d72e27c",
+      "bugId": "",
+      "apiPath": "/activeInfo/selectKnowledgeById/7",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；id=7；title",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-080",
+      "title": "未登录查询活动分页被拒",
+      "module": "活动",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/queryByPage",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "c7ae1f75764781e9604f164415d54225",
+      "bugId": "",
+      "apiPath": "/activeInfo/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-081",
+      "title": "分页条件查询知识推送文章",
+      "module": "知识推送",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /knowledgePush/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "totalCount",
+        "list"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "29bc7d2353fcb835beabd5b44b2379dc",
+      "bugId": "",
+      "apiPath": "/knowledgePush/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；totalCount；list",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-082",
+      "title": "根据文章ID查询知识详情(id=2)",
+      "module": "知识推送",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /knowledgePush/selectKnowledgeById/2",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "id=2",
+        "title 含\"造口袋正确佩戴的方法和技巧\""
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "30a18c60eb3e47b59bc37b60385f5f6f",
+      "bugId": "",
+      "apiPath": "/knowledgePush/selectKnowledgeById/2",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；id=2；title 含\"造口袋正确佩戴的方法和技巧\"",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-083",
+      "title": "未登录查询知识详情被拒",
+      "module": "知识推送",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：GET /knowledgePush/selectKnowledgeById/2",
+        "请求头部：Content-Type: application/json",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "1cf19636c9a03b4e7b111ac3c7c4fcc8",
+      "bugId": "",
+      "apiPath": "/knowledgePush/selectKnowledgeById/2",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-084",
+      "title": "护士留言板未回复分页列表",
+      "module": "问诊推送",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /chatConsultationRecord/getNurseHistoryChat",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "totalCount",
+        "list"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "012477cddd84860abd3b571b76c38426",
+      "bugId": "",
+      "apiPath": "/chatConsultationRecord/getNurseHistoryChat",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；totalCount；list",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-085",
+      "title": "查看单个患者已回复的聊天",
+      "module": "问诊推送",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /chatConsultationRecord/queryChatByNurse",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "totalCount",
+        "list"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "e541a161411ae1a8bfb0b008299a36b6",
+      "bugId": "",
+      "apiPath": "/chatConsultationRecord/queryChatByNurse",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；totalCount；list",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-086",
+      "title": "查看指定患者聊天",
+      "module": "问诊推送",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /chatConsultationRecord/queryPatientChat",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true",
+        "code=SUCCESS",
+        "totalCount",
+        "list"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=True；code=SUCCESS；message=成功",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "4e89c50bec60d216e34c3a4c83a2dcb8",
+      "bugId": "",
+      "apiPath": "/chatConsultationRecord/queryPatientChat",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true；code=SUCCESS；totalCount；list",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-087",
+      "title": "查询不存在的留言ID被拒",
+      "module": "问诊推送",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /chatConsultationRecord/queryById/1",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false",
+        "code=BUSINESS_ERROR",
+        "留言不存在"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=BUSINESS_ERROR；message=留言不存在",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "df9d951e587a1ad789cc9c84d40f9e6d",
+      "bugId": "",
+      "apiPath": "/chatConsultationRecord/queryById/1",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=BUSINESS_ERROR；留言不存在",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-088",
+      "title": "非护士账号获取护士信息被拒",
+      "module": "问诊推送",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /chatConsultationRecord/getNurseInfo",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false",
+        "code=BUSINESS_ERROR",
+        "您没有访问权限"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=BUSINESS_ERROR；message=您没有访问权限",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "57c26dd10cbff9a64bc4ffe1f8188b20",
+      "bugId": "",
+      "apiPath": "/chatConsultationRecord/getNurseInfo",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=BUSINESS_ERROR；您没有访问权限",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-089",
+      "title": "未登录查看患者聊天被拒",
+      "module": "问诊推送",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：POST /chatConsultationRecord/queryPatientChat",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "de0d61b65a80f4c10742be6b390119d9",
+      "bugId": "",
+      "apiPath": "/chatConsultationRecord/queryPatientChat",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-090",
+      "title": "查询未录入手术信息患者的手术信息",
+      "module": "医疗信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /medicalInformation/getOperationInfo/1",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false",
+        "code=BUSINESS_ERROR",
+        "手术信息尚未录入"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=BUSINESS_ERROR；message=手术信息尚未录入",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "fe9f88a64017e4e3e0c708d26d1e738d",
+      "bugId": "",
+      "apiPath": "/medicalInformation/getOperationInfo/1",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=BUSINESS_ERROR；手术信息尚未录入",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-091",
+      "title": "录入手术信息缺少必填字段被拒",
+      "module": "医疗信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "已执行登录取得有效 token，将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /medicalInformation/inputMedicalInfo",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=false",
+        "code=INVALID_PARAM",
+        "响应包含 \"患者id不能为空\"",
+        "响应包含 \"手术时间不能为空\""
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=INVALID_PARAM；message=患者id不能为空,手术时间不能为空,手术类型不能为空,诊断类型不能为空,造口类型不能为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "9fea200c0f53959a6ccc0a868d9d003b",
+      "bugId": "",
+      "apiPath": "/medicalInformation/inputMedicalInfo",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=INVALID_PARAM；响应包含 \"患者id不能为空\"；响应包含 \"手术时间不能为空\"",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-IF-092",
+      "title": "未登录查询手术信息被拒",
+      "module": "医疗信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8081 已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：GET /medicalInformation/getOperationInfo/1",
+        "请求头部：Content-Type: application/json",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false",
+        "code=LOGIN_ERROR",
+        "message=token为空、不返回 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200；success=False；code=LOGIN_ERROR；message=token为空",
+      "executor": "唐思",
+      "studentId": "249971126",
+      "executedAt": "2026-12-31 10:44:34",
+      "deviceId": "74C8-76A4-26F2-39CD",
+      "signature": "037d53b0d1a5c61bb66c4cad2e32bc09",
+      "bugId": "",
+      "apiPath": "/medicalInformation/getOperationInfo/1",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false；code=LOGIN_ERROR；message=token为空、不返回 data",
+      "caseTemplate": "接口测试用例设计模板"
+    }
+  ]
+}
