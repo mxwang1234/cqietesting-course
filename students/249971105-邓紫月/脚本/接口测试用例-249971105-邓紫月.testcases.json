@@ -1,0 +1,1982 @@
+{
+  "meta": {
+    "project": "造口访问系统",
+    "module": "家属管理",
+    "source": "造口访问系统-接口测试用例-249971105-邓紫月.md",
+    "generatedAt": "2026-12-31",
+    "generator": "performance-test (generate-and-evaluate)",
+    "apiDocs": "http://localhost:8080/v2/api-docs",
+    "modules": [
+      "家属管理",
+      "患者基本信息",
+      "手术信息"
+    ]
+  },
+  "cases": [
+    {
+      "id": "TC-IF-001",
+      "title": "家属管理-家属分页列表-正常查询",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token",
+        "库中存在家属记录（实测 1 条：id=3，patientId=109）"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/page",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true，code=SUCCESS，message=成功",
+        "total 为家属总条数",
+        "data 为数组，元素含 id、patientId、name、phoneNumber、relation"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:12:32",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "e27f28f13c6e8e6d8e2af9e6bd274ba0",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true，code=SUCCESS，message=成功；total 为家属总条数；data 为数组，元素含 id、patientId、name、phoneNumber、relation",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-002",
+      "title": "家属管理-家属分页列表-最小分页边界",
+      "module": "家属管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/page",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"currentPage\":1,\"pageSize\":1}"
+      ],
+      "expected": [
+        "success=true，code=SUCCESS",
+        "data 长度为 1",
+        "total 仍为总条数（不随 pageSize 变化）"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:14:53",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "06387bd0ab38dd04b08b0ae995ef509d",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":1}",
+      "statusCode": "200",
+      "expectedBody": "success=true，code=SUCCESS；data 长度为 1；total 仍为总条数（不随 pageSize 变化）",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-003",
+      "title": "家属管理-家属分页列表-请求体为空",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/page",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=true 走默认分页，或 success=false 且 message 明确提示分页参数缺失",
+        "不得返回 5xx 或空响应"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:50:12",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "b9b8d732876298e84d70edb90e05d535",
+      "bugId": "75",
+      "apiPath": "/baseDependentsInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=true 走默认分页，或 success=false 且 message 明确提示分页参数缺失；不得返回 5xx 或空响应",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-004",
+      "title": "家属管理-家属分页列表-未携带token",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/page",
+        "请求头部：Content-Type: application/json; charset=utf-8；（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false，code=LOGIN_ERROR，message=token为空",
+        "data 为空，不返回家属列表"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:12:49",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "cf29ead2f37a05c906eb013107f5660b",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=LOGIN_ERROR，message=token为空；data 为空，不返回家属列表",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-005",
+      "title": "家属管理-家属分页列表-无效token",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/page",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: invalid_token_xxx",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false，code=LOGIN_ERROR，message=token失效，请重新登录",
+        "data 为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:44:22",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "74dc4f26174795a9caeb6e5351bf35f9",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: invalid_token_xxx",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=LOGIN_ERROR，message=token失效，请重新登录；data 为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-006",
+      "title": "家属管理-家属详情-正常查询",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token",
+        "库中存在家属主键 id=3"
+      ],
+      "steps": [
+        "请求：GET /baseDependentsInfo/detail/{id}",
+        "请求头部：Authorization: ${token}",
+        "请求参数：路径参数 id=3"
+      ],
+      "expected": [
+        "success=true，code=SUCCESS",
+        "data.id=3，data.patientId=109，data.name=付1，data.relation=配偶"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:43:54",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "bb1d33b2e8658f6e4c81ff8c5a4759ea",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/detail/{id}",
+      "httpMethod": "GET",
+      "requestHeaders": "Authorization: ${token}",
+      "requestParams": "路径参数 id=3",
+      "statusCode": "200",
+      "expectedBody": "success=true，code=SUCCESS；data.id=3，data.patientId=109，data.name=付1，data.relation=配偶",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-007",
+      "title": "家属管理-家属详情-id不存在",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token",
+        "确认 id=999999 在库中不存在"
+      ],
+      "steps": [
+        "请求：GET /baseDependentsInfo/detail/{id}",
+        "请求头部：Authorization: ${token}",
+        "请求参数：路径参数 id=999999"
+      ],
+      "expected": [
+        "success=false，code=BUSINESS_ERROR，message 含「不存在」",
+        "不得返回 500 或 Java 堆栈"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:50:14",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "e0adc96e21f32059b21f788e6c8852e0",
+      "bugId": "76",
+      "apiPath": "/baseDependentsInfo/detail/{id}",
+      "httpMethod": "GET",
+      "requestHeaders": "Authorization: ${token}",
+      "requestParams": "路径参数 id=999999",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=BUSINESS_ERROR，message 含「不存在」；不得返回 500 或 Java 堆栈",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-008",
+      "title": "家属管理-家属详情-id非数字",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：GET /baseDependentsInfo/detail/{id}",
+        "请求头部：Authorization: ${token}",
+        "请求参数：路径参数 id=abc"
+      ],
+      "expected": [
+        "返回参数类型错误提示（code 为参数错误类），统一 JSON 结构，不泄露堆栈"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:15:14",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "4a35bd423d757cd913e686666934202e",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/detail/{id}",
+      "httpMethod": "GET",
+      "requestHeaders": "Authorization: ${token}",
+      "requestParams": "路径参数 id=abc",
+      "statusCode": "400 或 200",
+      "expectedBody": "返回参数类型错误提示（code 为参数错误类），统一 JSON 结构，不泄露堆栈",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-009",
+      "title": "家属管理-家属详情-未携带token",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）"
+      ],
+      "steps": [
+        "请求：GET /baseDependentsInfo/detail/{id}",
+        "请求头部：（不传 Authorization）",
+        "请求参数：路径参数 id=3"
+      ],
+      "expected": [
+        "success=false，code=LOGIN_ERROR，message=token为空",
+        "data 为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:15:15",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "16f76a639cf8931c4b41eda62bfec409",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/detail/{id}",
+      "httpMethod": "GET",
+      "requestHeaders": "（不传 Authorization）",
+      "requestParams": "路径参数 id=3",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=LOGIN_ERROR，message=token为空；data 为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-010",
+      "title": "家属管理-按患者查询家属-正常",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token",
+        "患者 user_id=109 存在家属记录"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/getDependentsList/{id}",
+        "请求头部：Authorization: ${token}",
+        "请求参数：路径参数 id=109；无请求体"
+      ],
+      "expected": [
+        "success=true，code=SUCCESS",
+        "data 为数组，元素含 id、name、phoneNumber、relation，患者 id=109 的家属被正确返回"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:15:16",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "942a888ceb6b0feb19fc3c389955b225",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/getDependentsList/{id}",
+      "httpMethod": "POST",
+      "requestHeaders": "Authorization: ${token}",
+      "requestParams": "路径参数 id=109；无请求体",
+      "statusCode": "200",
+      "expectedBody": "success=true，code=SUCCESS；data 为数组，元素含 id、name、phoneNumber、relation，患者 id=109 的家属被正确返回",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-011",
+      "title": "家属管理-按患者查询家属-患者不存在",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token",
+        "患者 user_id=999999 不存在"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/getDependentsList/{id}",
+        "请求头部：Authorization: ${token}",
+        "请求参数：路径参数 id=999999；无请求体"
+      ],
+      "expected": [
+        "success=true，code=SUCCESS，data=null 或 data=[]",
+        "或 success=false，code=BUSINESS_ERROR，message 提示患者不存在",
+        "不得 5xx"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:50:15",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "6f738ea65b3528ed9f92593367d91090",
+      "bugId": "77",
+      "apiPath": "/baseDependentsInfo/getDependentsList/{id}",
+      "httpMethod": "POST",
+      "requestHeaders": "Authorization: ${token}",
+      "requestParams": "路径参数 id=999999；无请求体",
+      "statusCode": "200",
+      "expectedBody": "success=true，code=SUCCESS，data=null 或 data=[]；或 success=false，code=BUSINESS_ERROR，message 提示患者不存在；不得 5xx",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-012",
+      "title": "家属管理-按患者查询家属-未携带token",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/getDependentsList/{id}",
+        "请求头部：（不传 Authorization）",
+        "请求参数：路径参数 id=109"
+      ],
+      "expected": [
+        "success=false，code=LOGIN_ERROR，message=token为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:15:17",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "78679ef8071a2d735268ebe957b83b36",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/getDependentsList/{id}",
+      "httpMethod": "POST",
+      "requestHeaders": "（不传 Authorization）",
+      "requestParams": "路径参数 id=109",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=LOGIN_ERROR，message=token为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-013",
+      "title": "家属管理-新增家属-必填字段缺失",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token",
+        "仅提交校验类请求，不产生有效数据"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/add",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"phoneNumber\":\"13900000000\",\"relation\":\"配偶\"}"
+      ],
+      "expected": [
+        "success=false，code=BUSINESS_ERROR，message 明确提示缺失字段（如家属姓名不能为空、患者不能为空）",
+        "库中不新增记录"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:15:18",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "6292c7e7572c99aef6b05270cf9d463b",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/add",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"phoneNumber\":\"13900000000\",\"relation\":\"配偶\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=BUSINESS_ERROR，message 明确提示缺失字段（如家属姓名不能为空、患者不能为空）；库中不新增记录",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-014",
+      "title": "家属管理-新增家属-手机号格式非法",
+      "module": "家属管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/add",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"patientId\":109,\"name\":\"测试家属A\",\"phoneNumber\":\"abc\",\"relation\":\"配偶\"}"
+      ],
+      "expected": [
+        "success=false，code=BUSINESS_ERROR，message 提示手机号格式错误",
+        "库中不新增记录"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:18:38",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "6551d004871d99610b0534a86e2d93e1",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/add",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"patientId\":109,\"name\":\"测试家属A\",\"phoneNumber\":\"abc\",\"relation\":\"配偶\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=BUSINESS_ERROR，message 提示手机号格式错误；库中不新增记录",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-015",
+      "title": "家属管理-新增家属-未携带token",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/add",
+        "请求头部：Content-Type: application/json; charset=utf-8；（不传 Authorization）",
+        "请求参数：{\"patientId\":109,\"name\":\"测试家属A\",\"phoneNumber\":\"13900000000\",\"relation\":\"配偶\"}"
+      ],
+      "expected": [
+        "success=false，code=LOGIN_ERROR，message=token为空",
+        "库中不新增记录"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:15:35",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "1cfcb590f47998f5fea7bce45284867f",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/add",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；（不传 Authorization）",
+      "requestParams": "{\"patientId\":109,\"name\":\"测试家属A\",\"phoneNumber\":\"13900000000\",\"relation\":\"配偶\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=LOGIN_ERROR，message=token为空；库中不新增记录",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-016",
+      "title": "家属管理-删除家属-id不存在",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token",
+        "只删除不存在的 id，避免破坏真实数据"
+      ],
+      "steps": [
+        "请求：GET /baseDependentsInfo/delete/{id}",
+        "请求头部：Authorization: ${token}",
+        "请求参数：路径参数 id=999999"
+      ],
+      "expected": [
+        "success=false，code=BUSINESS_ERROR，message 含「不存在」",
+        "库中数据无变化"
+      ],
+      "trace": "需求功能点",
+      "status": "跳过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:15:36",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "da73fde48792ce98a08063db33d0810d",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/delete/{id}",
+      "httpMethod": "GET",
+      "requestHeaders": "Authorization: ${token}",
+      "requestParams": "路径参数 id=999999",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=BUSINESS_ERROR，message 含「不存在」；库中数据无变化",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-017",
+      "title": "家属管理-删除家属-未携带token",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）"
+      ],
+      "steps": [
+        "请求：GET /baseDependentsInfo/delete/{id}",
+        "请求头部：（不传 Authorization）",
+        "请求参数：路径参数 id=999999"
+      ],
+      "expected": [
+        "success=false，code=LOGIN_ERROR，message=token为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:15:36",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "b0cd02aa72048f3bd882470c90450055",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/delete/{id}",
+      "httpMethod": "GET",
+      "requestHeaders": "（不传 Authorization）",
+      "requestParams": "路径参数 id=999999",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=LOGIN_ERROR，message=token为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-018",
+      "title": "家属管理-删除家属-逻辑删除核对",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token",
+        "执行前先导出 base_dependents_info 表备份，或用自建测试家属"
+      ],
+      "steps": [
+        "请求：GET /baseDependentsInfo/delete/{id}",
+        "请求头部：Authorization: ${token}",
+        "请求参数：路径参数 id=<测试家属id>"
+      ],
+      "expected": [
+        "success=true，code=SUCCESS",
+        "预期为逻辑删除（保留记录并置删除标记），不得直接物理 DELETE",
+        "删除后列表不再返回该家属"
+      ],
+      "trace": "需求功能点",
+      "status": "跳过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:15:37",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "1bdbba9d0e01b59bb0dcf2d724c7e628",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/delete/{id}",
+      "httpMethod": "GET",
+      "requestHeaders": "Authorization: ${token}",
+      "requestParams": "路径参数 id=<测试家属id>",
+      "statusCode": "200",
+      "expectedBody": "success=true，code=SUCCESS；预期为逻辑删除（保留记录并置删除标记），不得直接物理 DELETE；删除后列表不再返回该家属",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-019",
+      "title": "患者基本信息-患者分页列表-正常查询",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token",
+        "当前登录用户已绑定患者（admin 未绑定，实测 total=0）"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/page",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true，code=SUCCESS",
+        "total 为关联患者总数",
+        "data 元素含 id、userId、patientName、sex、age、selfCareLevel"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:17:47",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "577f6a4e48852a3a198d0220039330d8",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true，code=SUCCESS；total 为关联患者总数；data 元素含 id、userId、patientName、sex、age、selfCareLevel",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-020",
+      "title": "患者基本信息-患者分页列表-按姓名查询",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/page",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10,\"patientName\":\"王\"}"
+      ],
+      "expected": [
+        "success=true，code=SUCCESS",
+        "data 中每条 patientName 均含「王」",
+        "total 为命中条数"
+      ],
+      "trace": "需求功能点",
+      "status": "跳过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:15:48",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "fe88e71280a7311793334bdf66351bc0",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10,\"patientName\":\"王\"}",
+      "statusCode": "200",
+      "expectedBody": "success=true，code=SUCCESS；data 中每条 patientName 均含「王」；total 为命中条数",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-021",
+      "title": "患者基本信息-患者分页列表-每页1条边界",
+      "module": "患者基本信息",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/page",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"currentPage\":1,\"pageSize\":1}"
+      ],
+      "expected": [
+        "success=true，code=SUCCESS",
+        "data 长度 ≤ 1",
+        "total 不随 pageSize 变化"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:15:49",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "f09a0a42dc5809b9f423f1e41d9713fc",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":1}",
+      "statusCode": "200",
+      "expectedBody": "success=true，code=SUCCESS；data 长度 ≤ 1；total 不随 pageSize 变化",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-022",
+      "title": "患者基本信息-患者分页列表-页码为0",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/page",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"currentPage\":0,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true，code=SUCCESS，按默认第 1 页返回",
+        "或 success=false，code=BUSINESS_ERROR，message 提示页码非法",
+        "不得 5xx、不得返回全表数据"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:15:50",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "a1842789ed8ade47f2827c744ef14150",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"currentPage\":0,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true，code=SUCCESS，按默认第 1 页返回；或 success=false，code=BUSINESS_ERROR，message 提示页码非法；不得 5xx、不得返回全表数据",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-023",
+      "title": "患者基本信息-患者分页列表-未携带token",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/page",
+        "请求头部：Content-Type: application/json; charset=utf-8；（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false，code=LOGIN_ERROR，message=token为空",
+        "data 为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:15:50",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "2ea711e72a808fe72ca334b4c1b2b1e2",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=LOGIN_ERROR，message=token为空；data 为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-024",
+      "title": "患者基本信息-患者详情-正常查询",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token",
+        "库中存在患者主键 id=42"
+      ],
+      "steps": [
+        "请求：GET /basePatientInfo/detail/{id}",
+        "请求头部：Authorization: ${token}",
+        "请求参数：路径参数 id=42"
+      ],
+      "expected": [
+        "success=true，code=SUCCESS",
+        "data.id=42，data.userId=109，含 sex、age、selfCareLevel、educationType、insuranceType 等字段"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 11:11:20",
+      "deviceId": "B74F-0DB4-36B4-F908",
+      "signature": "6a23dc7d778524d1f25372260ac88e34",
+      "bugId": "78",
+      "apiPath": "/basePatientInfo/detail/{id}",
+      "httpMethod": "GET",
+      "requestHeaders": "Authorization: ${token}",
+      "requestParams": "路径参数 id=42",
+      "statusCode": "200",
+      "expectedBody": "success=true，code=SUCCESS；data.id=42，data.userId=109，含 sex、age、selfCareLevel、educationType、insuranceType 等字段",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-025",
+      "title": "患者基本信息-患者详情-id不存在",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：GET /basePatientInfo/detail/{id}",
+        "请求头部：Authorization: ${token}",
+        "请求参数：路径参数 id=999999"
+      ],
+      "expected": [
+        "success=false，code=BUSINESS_ERROR，message 含「不存在」",
+        "不得 500 或返回 Java 堆栈"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 11:11:19",
+      "deviceId": "B74F-0DB4-36B4-F908",
+      "signature": "f4fb73810625063a3557e772cc02c4ce",
+      "bugId": "90",
+      "apiPath": "/basePatientInfo/detail/{id}",
+      "httpMethod": "GET",
+      "requestHeaders": "Authorization: ${token}",
+      "requestParams": "路径参数 id=999999",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=BUSINESS_ERROR，message 含「不存在」；不得 500 或返回 Java 堆栈",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-026",
+      "title": "患者基本信息-患者详情-id非数字",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：GET /basePatientInfo/detail/{id}",
+        "请求头部：Authorization: ${token}",
+        "请求参数：路径参数 id=abc"
+      ],
+      "expected": [
+        "HTTP 400，或 200 且 code 为参数错误类（如 PARAM_ERROR），message 提示参数类型错误，data 为空",
+        "统一 JSON 结构，不泄露堆栈"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:15:59",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "417960c1475e748460e3d744615a9d28",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/detail/{id}",
+      "httpMethod": "GET",
+      "requestHeaders": "Authorization: ${token}",
+      "requestParams": "路径参数 id=abc",
+      "statusCode": "400 或 200",
+      "expectedBody": "HTTP 400，或 200 且 code 为参数错误类（如 PARAM_ERROR），message 提示参数类型错误，data 为空；统一 JSON 结构，不泄露堆栈",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-027",
+      "title": "患者基本信息-患者详情-未携带token",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）"
+      ],
+      "steps": [
+        "请求：GET /basePatientInfo/detail/{id}",
+        "请求头部：（不传 Authorization）",
+        "请求参数：路径参数 id=42"
+      ],
+      "expected": [
+        "success=false，code=LOGIN_ERROR，message=token为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:15:59",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "f0fca0cd0d00574f9a70251fc2888f97",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/detail/{id}",
+      "httpMethod": "GET",
+      "requestHeaders": "（不传 Authorization）",
+      "requestParams": "路径参数 id=42",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=LOGIN_ERROR，message=token为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-028",
+      "title": "患者基本信息-当前用户患者信息-正常查询",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：GET /basePatientInfo/getPatientInfoById",
+        "请求头部：Authorization: ${token}",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true，code=SUCCESS",
+        "data 为当前用户（userId=1）关联患者对象或 null",
+        "无关联时不报错"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 11:11:18",
+      "deviceId": "B74F-0DB4-36B4-F908",
+      "signature": "1647a82b8465beb06d3e3fdf6fb6a27e",
+      "bugId": "79",
+      "apiPath": "/basePatientInfo/getPatientInfoById",
+      "httpMethod": "GET",
+      "requestHeaders": "Authorization: ${token}",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true，code=SUCCESS；data 为当前用户（userId=1）关联患者对象或 null；无关联时不报错",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-029",
+      "title": "患者基本信息-当前用户患者信息-未携带token",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）"
+      ],
+      "steps": [
+        "请求：GET /basePatientInfo/getPatientInfoById",
+        "请求头部：（不传 Authorization）",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false，code=LOGIN_ERROR，message=token为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:18:01",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "c6d9bb05f6bc47bcc79061e155e7f1af",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/getPatientInfoById",
+      "httpMethod": "GET",
+      "requestHeaders": "（不传 Authorization）",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=LOGIN_ERROR，message=token为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-030",
+      "title": "患者基本信息-当前用户患者信息-无效token",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）"
+      ],
+      "steps": [
+        "请求：GET /basePatientInfo/getPatientInfoById",
+        "请求头部：Authorization: invalid_token_xxx",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false，code=LOGIN_ERROR，message=token失效，请重新登录"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:16:01",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "2a21e5f02a05676ba627a13c2fcb5196",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/getPatientInfoById",
+      "httpMethod": "GET",
+      "requestHeaders": "Authorization: invalid_token_xxx",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=LOGIN_ERROR，message=token失效，请重新登录",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-031",
+      "title": "患者基本信息-患者二维码-正常获取",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：GET /basePatientInfo/getQrCode",
+        "请求头部：Authorization: ${token}",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true，code=SUCCESS",
+        "data 为二维码图片地址或 Base64 内容，非空"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 11:11:16",
+      "deviceId": "B74F-0DB4-36B4-F908",
+      "signature": "09ab829389fe517141d7c0141699c9a5",
+      "bugId": "80",
+      "apiPath": "/basePatientInfo/getQrCode",
+      "httpMethod": "GET",
+      "requestHeaders": "Authorization: ${token}",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true，code=SUCCESS；data 为二维码图片地址或 Base64 内容，非空",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-032",
+      "title": "患者基本信息-患者绑定信息-正常查询",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：GET /basePatientInfo/getBingDingInfo/{patientId}",
+        "请求头部：Authorization: ${token}",
+        "请求参数：路径参数 patientId=109"
+      ],
+      "expected": [
+        "success=true，code=SUCCESS",
+        "data 含绑定状态与患者基本字段",
+        "患者不存在时为 null 或业务提示，不得 5xx"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 11:11:15",
+      "deviceId": "B74F-0DB4-36B4-F908",
+      "signature": "ea6126c4a11b5539f2d6f7f8cd201711",
+      "bugId": "81",
+      "apiPath": "/basePatientInfo/getBingDingInfo/{patientId}",
+      "httpMethod": "GET",
+      "requestHeaders": "Authorization: ${token}",
+      "requestParams": "路径参数 patientId=109",
+      "statusCode": "200",
+      "expectedBody": "success=true，code=SUCCESS；data 含绑定状态与患者基本字段；患者不存在时为 null 或业务提示，不得 5xx",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-033",
+      "title": "患者基本信息-患者二维码-未携带token",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）"
+      ],
+      "steps": [
+        "请求：GET /basePatientInfo/getQrCode",
+        "请求头部：（不传 Authorization）",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false，code=LOGIN_ERROR，message=token为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:11:30",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "0f28db1fa5944d93b197c6392d6727e1",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/getQrCode",
+      "httpMethod": "GET",
+      "requestHeaders": "（不传 Authorization）",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=LOGIN_ERROR，message=token为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-034",
+      "title": "患者基本信息-保存患者-必填字段缺失",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token",
+        "仅执行校验类请求，不产生有效数据"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/save",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"sex\":true,\"age\":\"60\"}"
+      ],
+      "expected": [
+        "success=false，code=BUSINESS_ERROR，message 明确提示缺失字段",
+        "库中不新增记录"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 11:11:14",
+      "deviceId": "B74F-0DB4-36B4-F908",
+      "signature": "183cd6fae8ef25de877ccc09a03413b2",
+      "bugId": "82",
+      "apiPath": "/basePatientInfo/save",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"sex\":true,\"age\":\"60\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=BUSINESS_ERROR，message 明确提示缺失字段；库中不新增记录",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-035",
+      "title": "患者基本信息-保存患者-参数类型不匹配",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/save",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"id\":\"abc\",\"patientName\":\"测试患者\",\"sex\":\"男\"}"
+      ],
+      "expected": [
+        "HTTP 400，或 200 且 code 为参数错误类（如 PARAM_ERROR），message 提示参数类型错误，data 为空",
+        "统一 JSON 结构，不泄露堆栈"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:16:12",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "c83917be9fe3f5c7021176e0ff5724b6",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/save",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"id\":\"abc\",\"patientName\":\"测试患者\",\"sex\":\"男\"}",
+      "statusCode": "400 或 200",
+      "expectedBody": "HTTP 400，或 200 且 code 为参数错误类（如 PARAM_ERROR），message 提示参数类型错误，data 为空；统一 JSON 结构，不泄露堆栈",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-036",
+      "title": "患者基本信息-保存患者-未携带token",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/save",
+        "请求头部：Content-Type: application/json; charset=utf-8；（不传 Authorization）",
+        "请求参数：{\"patientName\":\"测试患者\",\"userId\":109,\"sex\":true,\"age\":\"60\"}"
+      ],
+      "expected": [
+        "success=false，code=LOGIN_ERROR，message=token为空",
+        "库中不新增记录"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:16:13",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "7c59c54129faab480cc3e05a6e67971a",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/save",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；（不传 Authorization）",
+      "requestParams": "{\"patientName\":\"测试患者\",\"userId\":109,\"sex\":true,\"age\":\"60\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=LOGIN_ERROR，message=token为空；库中不新增记录",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-037",
+      "title": "患者基本信息-删除患者-id不存在",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token",
+        "只删除不存在的 id"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/remove/{id}",
+        "请求头部：Authorization: ${token}",
+        "请求参数：路径参数 id=999999；无请求体"
+      ],
+      "expected": [
+        "success=false，code=BUSINESS_ERROR，message 含「不存在」",
+        "库数据无变化"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 11:11:12",
+      "deviceId": "B74F-0DB4-36B4-F908",
+      "signature": "e59f95e10175b2f16a09d866005e8321",
+      "bugId": "83",
+      "apiPath": "/basePatientInfo/remove/{id}",
+      "httpMethod": "POST",
+      "requestHeaders": "Authorization: ${token}",
+      "requestParams": "路径参数 id=999999；无请求体",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=BUSINESS_ERROR，message 含「不存在」；库数据无变化",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-038",
+      "title": "患者基本信息-删除患者-未携带token",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/remove/{id}",
+        "请求头部：（不传 Authorization）",
+        "请求参数：路径参数 id=999999"
+      ],
+      "expected": [
+        "success=false，code=LOGIN_ERROR，message=token为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:16:20",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "6e4e6658cd9a1c31d08bd7a6aaaca477",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/remove/{id}",
+      "httpMethod": "POST",
+      "requestHeaders": "（不传 Authorization）",
+      "requestParams": "路径参数 id=999999",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=LOGIN_ERROR，message=token为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-039",
+      "title": "患者基本信息-批量删除患者-空数组",
+      "module": "患者基本信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/removes",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"ids\":[]}"
+      ],
+      "expected": [
+        "success=false，code=BUSINESS_ERROR，message 提示请选择要删除的数据",
+        "不得 5xx"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:16:20",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "b7524e1072d08e5c56405c5ae5f9be37",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/removes",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"ids\":[]}",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=BUSINESS_ERROR，message 提示请选择要删除的数据；不得 5xx",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-040",
+      "title": "手术信息-查询手术信息-按患者查询",
+      "module": "手术信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token",
+        "患者 user_id=109 在库中存在"
+      ],
+      "steps": [
+        "请求：GET /medicalInformation/getOperationInfo/{patientId}",
+        "请求头部：Authorization: ${token}",
+        "请求参数：路径参数 patientId=109"
+      ],
+      "expected": [
+        "success=true，code=SUCCESS",
+        "data 含 patientId、operationName、operationType、ostomyType、operationTime、attendingDoctor、nurseName",
+        "无记录时为空对象或 null 且 success=true"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 11:11:10",
+      "deviceId": "B74F-0DB4-36B4-F908",
+      "signature": "dedf4774a828c128aad842e621e1b2d9",
+      "bugId": "84",
+      "apiPath": "/medicalInformation/getOperationInfo/{patientId}",
+      "httpMethod": "GET",
+      "requestHeaders": "Authorization: ${token}",
+      "requestParams": "路径参数 patientId=109",
+      "statusCode": "200",
+      "expectedBody": "success=true，code=SUCCESS；data 含 patientId、operationName、operationType、ostomyType、operationTime、attendingDoctor、nurseName；无记录时为空对象或 null 且 success=true",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-041",
+      "title": "手术信息-查询手术信息-患者不存在",
+      "module": "手术信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：GET /medicalInformation/getOperationInfo/{patientId}",
+        "请求头部：Authorization: ${token}",
+        "请求参数：路径参数 patientId=999999"
+      ],
+      "expected": [
+        "success=false，code=BUSINESS_ERROR，message 含「不存在」",
+        "不得 500 或泄露堆栈"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 11:11:09",
+      "deviceId": "B74F-0DB4-36B4-F908",
+      "signature": "7a7a3c55fbea5f4ed756b57f12249cdd",
+      "bugId": "85",
+      "apiPath": "/medicalInformation/getOperationInfo/{patientId}",
+      "httpMethod": "GET",
+      "requestHeaders": "Authorization: ${token}",
+      "requestParams": "路径参数 patientId=999999",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=BUSINESS_ERROR，message 含「不存在」；不得 500 或泄露堆栈",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-042",
+      "title": "手术信息-查询手术信息-未携带token",
+      "module": "手术信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）"
+      ],
+      "steps": [
+        "请求：GET /medicalInformation/getOperationInfo/{patientId}",
+        "请求头部：（不传 Authorization）",
+        "请求参数：路径参数 patientId=109"
+      ],
+      "expected": [
+        "success=false，code=LOGIN_ERROR，message=token为空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:16:28",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "e3701649444fde7bda570f6349bc965a",
+      "bugId": "",
+      "apiPath": "/medicalInformation/getOperationInfo/{patientId}",
+      "httpMethod": "GET",
+      "requestHeaders": "（不传 Authorization）",
+      "requestParams": "路径参数 patientId=109",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=LOGIN_ERROR，message=token为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-043",
+      "title": "手术信息-查询手术信息-无占位符版本取参",
+      "module": "手术信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token",
+        "核对文档标注 patientId[path] 与实现是否一致"
+      ],
+      "steps": [
+        "请求：GET /medicalInformation/getOperationInfo",
+        "请求头部：Authorization: ${token}",
+        "请求参数：按文档以 path 参数 patientId=109 提交（路径无占位符）"
+      ],
+      "expected": [
+        "success=true，code=SUCCESS，data 含 operationName、operationType、ostomyType 等字段",
+        "若必须用查询参数则应返回 code=BUSINESS_ERROR、message 参数缺失提示，不得 5xx",
+        "不得返回 500"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 11:11:07",
+      "deviceId": "B74F-0DB4-36B4-F908",
+      "signature": "374149cbe189cc888fde627295948bcd",
+      "bugId": "86",
+      "apiPath": "/medicalInformation/getOperationInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Authorization: ${token}",
+      "requestParams": "按文档以 path 参数 patientId=109 提交（路径无占位符）",
+      "statusCode": "200",
+      "expectedBody": "success=true，code=SUCCESS，data 含 operationName、operationType、ostomyType 等字段；若必须用查询参数则应返回 code=BUSINESS_ERROR、message 参数缺失提示，不得 5xx；不得返回 500",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-044",
+      "title": "手术信息-录入手术信息-必填字段缺失",
+      "module": "手术信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：POST /medicalInformation/inputMedicalInfo",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"ostomyType\":\"结肠造口\",\"operationTime\":\"2026-12-31 09:00:00\"}"
+      ],
+      "expected": [
+        "success=false，code=BUSINESS_ERROR，message 明确提示缺失字段（如患者不能为空、手术名称不能为空）",
+        "库中不新增记录"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:16:29",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "522c327047e4a6b80b8226de02992d8c",
+      "bugId": "",
+      "apiPath": "/medicalInformation/inputMedicalInfo",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"ostomyType\":\"结肠造口\",\"operationTime\":\"2026-12-31 09:00:00\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=BUSINESS_ERROR，message 明确提示缺失字段（如患者不能为空、手术名称不能为空）；库中不新增记录",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-045",
+      "title": "手术信息-录入手术信息-时间格式非法",
+      "module": "手术信息",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：POST /medicalInformation/inputMedicalInfo",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"patientId\":109,\"patientName\":\"测试患者\",\"operationName\":\"结肠造口术\",\"operationTime\":\"2026/13/45\",\"ostomyType\":\"结肠造口\"}"
+      ],
+      "expected": [
+        "返回时间格式错误提示（code 为参数错误类），统一 JSON 结构，不泄露堆栈"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:16:30",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "929b7a4ae2df780fcf5d981fb8f7ff60",
+      "bugId": "",
+      "apiPath": "/medicalInformation/inputMedicalInfo",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"patientId\":109,\"patientName\":\"测试患者\",\"operationName\":\"结肠造口术\",\"operationTime\":\"2026/13/45\",\"ostomyType\":\"结肠造口\"}",
+      "statusCode": "400 或 200",
+      "expectedBody": "返回时间格式错误提示（code 为参数错误类），统一 JSON 结构，不泄露堆栈",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-046",
+      "title": "手术信息-录入手术信息-正常录入",
+      "module": "手术信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token",
+        "执行前备份 medical_information 表"
+      ],
+      "steps": [
+        "请求：POST /medicalInformation/inputMedicalInfo",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"patientId\":109,\"patientName\":\"测试患者\",\"operationName\":\"结肠造口术\",\"operationType\":\"1\",\"operationTypeValue\":\"择期\",\"diagnosticType\":\"1\",\"diagnosticTypeValue\":\"直肠癌\",\"ostomyType\":\"1\",\"ostomyTypeValue\":\"结肠造口\",\"operationTime\":\"2026-12-31 09:00:00\",\"intoTime\":\"2026-12-31 08:00:00\",\"leaveTime\":\"2026-12-31 12:00:00\",\"attendingDoctor\":\"张医生\",\"nurseName\":\"李护士\"}"
+      ],
+      "expected": [
+        "success=true，code=SUCCESS",
+        "返回新记录 id",
+        "用查询接口复查可查到该记录"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 11:11:05",
+      "deviceId": "B74F-0DB4-36B4-F908",
+      "signature": "25ad7dbc374c82de03994ac90a1466c2",
+      "bugId": "87",
+      "apiPath": "/medicalInformation/inputMedicalInfo",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"patientId\":109,\"patientName\":\"测试患者\",\"operationName\":\"结肠造口术\",\"operationType\":\"1\",\"operationTypeValue\":\"择期\",\"diagnosticType\":\"1\",\"diagnosticTypeValue\":\"直肠癌\",\"ostomyType\":\"1\",\"ostomyTypeValue\":\"结肠造口\",\"operationTime\":\"2026-12-31 09:00:00\",\"intoTime\":\"2026-12-31 08:00:00\",\"leaveTime\":\"2026-12-31 12:00:00\",\"attendingDoctor\":\"张医生\",\"nurseName\":\"李护士\"}",
+      "statusCode": "200",
+      "expectedBody": "success=true，code=SUCCESS；返回新记录 id；用查询接口复查可查到该记录",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-047",
+      "title": "手术信息-录入手术信息-未携带token",
+      "module": "手术信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）"
+      ],
+      "steps": [
+        "请求：POST /medicalInformation/inputMedicalInfo",
+        "请求头部：Content-Type: application/json; charset=utf-8；（不传 Authorization）",
+        "请求参数：{\"patientId\":109,\"patientName\":\"测试患者\",\"operationName\":\"结肠造口术\",\"ostomyType\":\"结肠造口\",\"operationTime\":\"2026-12-31 09:00:00\"}"
+      ],
+      "expected": [
+        "success=false，code=LOGIN_ERROR，message=token为空",
+        "库中不新增记录"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:16:38",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "355fce2733aa8a8112ed8f4e0b88f302",
+      "bugId": "",
+      "apiPath": "/medicalInformation/inputMedicalInfo",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；（不传 Authorization）",
+      "requestParams": "{\"patientId\":109,\"patientName\":\"测试患者\",\"operationName\":\"结肠造口术\",\"ostomyType\":\"结肠造口\",\"operationTime\":\"2026-12-31 09:00:00\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=LOGIN_ERROR，message=token为空；库中不新增记录",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-048",
+      "title": "手术信息-修改手术信息-记录不存在",
+      "module": "手术信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：POST /medicalInformation/updateMedicalInfo",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"id\":999999,\"operationName\":\"修改后手术名\",\"ostomyType\":\"1\"}"
+      ],
+      "expected": [
+        "success=false，code=BUSINESS_ERROR，message 含「不存在」",
+        "库数据无变化"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 11:11:04",
+      "deviceId": "B74F-0DB4-36B4-F908",
+      "signature": "68810f9538005335428dc47426dbb7c1",
+      "bugId": "88",
+      "apiPath": "/medicalInformation/updateMedicalInfo",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"id\":999999,\"operationName\":\"修改后手术名\",\"ostomyType\":\"1\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=BUSINESS_ERROR，message 含「不存在」；库数据无变化",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-049",
+      "title": "手术信息-修改手术信息-缺主键id",
+      "module": "手术信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：POST /medicalInformation/updateMedicalInfo",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"operationName\":\"修改后手术名\",\"ostomyType\":\"1\"}"
+      ],
+      "expected": [
+        "success=false，code=BUSINESS_ERROR，message 提示主键不能为空",
+        "库数据无变化"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:16:40",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "0890862c4ff485a37f93d9fafbd83938",
+      "bugId": "",
+      "apiPath": "/medicalInformation/updateMedicalInfo",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"operationName\":\"修改后手术名\",\"ostomyType\":\"1\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=BUSINESS_ERROR，message 提示主键不能为空；库数据无变化",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-050",
+      "title": "手术信息-修改手术信息-正常修改并回查",
+      "module": "手术信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token",
+        "先执行「录入手术信息-正常录入」取得记录 id"
+      ],
+      "steps": [
+        "请求：POST /medicalInformation/updateMedicalInfo",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"id\":<录入接口返回的id>,\"operationName\":\"更新后手术名\",\"operationType\":\"2\",\"ostomyType\":\"2\",\"operationTime\":\"2026-12-31 10:00:00\",\"attendingDoctor\":\"王医生\",\"nurseName\":\"李护士\",\"intoTime\":\"2026-12-31 08:00:00\",\"leaveTime\":\"2026-12-31 13:00:00\",\"diagnosticType\":\"1\"}"
+      ],
+      "expected": [
+        "success=true，code=SUCCESS",
+        "再次调用查询接口，operationName、attendingDoctor 已更新为新值"
+      ],
+      "trace": "需求功能点",
+      "status": "跳过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:16:40",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "1b49704872fbde6785ad27919eda814b",
+      "bugId": "",
+      "apiPath": "/medicalInformation/updateMedicalInfo",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"id\":<录入接口返回的id>,\"operationName\":\"更新后手术名\",\"operationType\":\"2\",\"ostomyType\":\"2\",\"operationTime\":\"2026-12-31 10:00:00\",\"attendingDoctor\":\"王医生\",\"nurseName\":\"李护士\",\"intoTime\":\"2026-12-31 08:00:00\",\"leaveTime\":\"2026-12-31 13:00:00\",\"diagnosticType\":\"1\"}",
+      "statusCode": "200",
+      "expectedBody": "success=true，code=SUCCESS；再次调用查询接口，operationName、attendingDoctor 已更新为新值",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-051",
+      "title": "手术信息-修改手术信息-未携带token",
+      "module": "手术信息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）"
+      ],
+      "steps": [
+        "请求：POST /medicalInformation/updateMedicalInfo",
+        "请求头部：Content-Type: application/json; charset=utf-8；（不传 Authorization）",
+        "请求参数：{\"id\":1,\"operationName\":\"修改后手术名\",\"ostomyType\":\"1\"}"
+      ],
+      "expected": [
+        "success=false，code=LOGIN_ERROR，message=token为空"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 11:11:02",
+      "deviceId": "B74F-0DB4-36B4-F908",
+      "signature": "f19de712c1131ff68456ff38819d1ba0",
+      "bugId": "89",
+      "apiPath": "/medicalInformation/updateMedicalInfo",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；（不传 Authorization）",
+      "requestParams": "{\"id\":1,\"operationName\":\"修改后手术名\",\"ostomyType\":\"1\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=LOGIN_ERROR，message=token为空",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-052",
+      "title": "家属管理-家属分页列表-响应结构完整性",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/page",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "响应结构含 success、code、message、total、data 五个字段：success=true，code=SUCCESS，message=成功，total 为数字，data 为数组",
+        "不出现 5xx 与 Java 异常堆栈"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:16:59",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "cb9c4bb6cbd8e1a3e4c87bd689b73ae3",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "响应结构含 success、code、message、total、data 五个字段：success=true，code=SUCCESS，message=成功，total 为数字，data 为数组；不出现 5xx 与 Java 异常堆栈",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    },
+    {
+      "id": "TC-IF-053",
+      "title": "家属管理-新增家属-绑定患者不存在（业务规则校验）",
+      "module": "家属管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口系统后端 8080 已启动（接口文档 http://localhost:8080/swagger-ui.html 可访问）",
+        "已调用 POST /baseUserInfo/login（15088889999 / 123456，loginType=010002）取得有效 token",
+        "患者主键 999999 不存在",
+        "本条只提交校验类请求"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/add",
+        "请求头部：Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+        "请求参数：{\"patientId\":999999,\"name\":\"测试家属B\",\"phoneNumber\":\"13900000001\",\"relation\":\"配偶\"}"
+      ],
+      "expected": [
+        "success=false，code=BUSINESS_ERROR，message 提示患者不存在、家属与患者绑定失败",
+        "库中不新增记录，不得产生无归属家属数据"
+      ],
+      "trace": "需求功能点",
+      "status": "跳过",
+      "actual": "",
+      "executor": "邓紫月",
+      "studentId": "249971105",
+      "executedAt": "2026-12-31 10:17:06",
+      "deviceId": "F3A2-C3FE-046A-B0A7",
+      "signature": "638a308a0de62212fce5bd801f4f762e",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/add",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json; charset=utf-8；Authorization: ${token}",
+      "requestParams": "{\"patientId\":999999,\"name\":\"测试家属B\",\"phoneNumber\":\"13900000001\",\"relation\":\"配偶\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false，code=BUSINESS_ERROR，message 提示患者不存在、家属与患者绑定失败；库中不新增记录，不得产生无归属家属数据",
+      "caseTemplate": "接口测试用例设计模板",
+      "apiSource": "http://localhost:8080/v2/api-docs"
+    }
+  ]
+}
