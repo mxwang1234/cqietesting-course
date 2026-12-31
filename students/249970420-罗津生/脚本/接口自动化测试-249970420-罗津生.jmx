@@ -1,0 +1,1112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+<hashTree>
+<TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="造口患者术后回访应用系统-接口自动化测试-249970420-罗津生" enabled="true">
+  <stringProp name="TestPlan.comments"></stringProp>
+  <boolProp name="TestPlan.functional_mode">false</boolProp>
+  <boolProp name="TestPlan.tearDown_on_shutdown">true</boolProp>
+  <boolProp name="TestPlan.serialize_threadgroups">true</boolProp>
+<elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+  <collectionProp name="Arguments.arguments">
+    <elementProp name="HOST" elementType="Argument">
+      <stringProp name="Argument.name">HOST</stringProp>
+      <stringProp name="Argument.value">localhost</stringProp>
+      <stringProp name="Argument.metadata">=</stringProp>
+    </elementProp>
+    <elementProp name="PORT" elementType="Argument">
+      <stringProp name="Argument.name">PORT</stringProp>
+      <stringProp name="Argument.value">8080</stringProp>
+      <stringProp name="Argument.metadata">=</stringProp>
+    </elementProp>
+    <elementProp name="PROTOCOL" elementType="Argument">
+      <stringProp name="Argument.name">PROTOCOL</stringProp>
+      <stringProp name="Argument.value">http</stringProp>
+      <stringProp name="Argument.metadata">=</stringProp>
+    </elementProp>
+    <elementProp name="ADMIN_USER" elementType="Argument">
+      <stringProp name="Argument.name">ADMIN_USER</stringProp>
+      <stringProp name="Argument.value">15088889999</stringProp>
+      <stringProp name="Argument.metadata">=</stringProp>
+    </elementProp>
+    <elementProp name="ADMIN_PWD" elementType="Argument">
+      <stringProp name="Argument.name">ADMIN_PWD</stringProp>
+      <stringProp name="Argument.value">123456</stringProp>
+      <stringProp name="Argument.metadata">=</stringProp>
+    </elementProp>
+    <elementProp name="LOGIN_TYPE" elementType="Argument">
+      <stringProp name="Argument.name">LOGIN_TYPE</stringProp>
+      <stringProp name="Argument.value">010002</stringProp>
+      <stringProp name="Argument.metadata">=</stringProp>
+    </elementProp>
+  </collectionProp>
+</elementProp>
+</TestPlan>
+<hashTree>
+<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="setUp 登录线程组" enabled="true">
+  <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+  <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+    <boolProp name="LoopController.continue_forever">false</boolProp>
+    <stringProp name="LoopController.loops">1</stringProp>
+  </elementProp>
+  <stringProp name="ThreadGroup.num_threads">1</stringProp>
+  <stringProp name="ThreadGroup.ramp_time">1</stringProp>
+  <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+  <stringProp name="ThreadGroup.scheduler">false</stringProp>
+  <stringProp name="ThreadGroup.duration"></stringProp>
+  <stringProp name="ThreadGroup.delay">0</stringProp>
+  <boolProp name="ThreadGroup.delayedStart">false</boolProp>
+  <stringProp name="TestPlan.comments">前置：登录获取令牌</stringProp>
+</ThreadGroup>
+<hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="登录并提取token POST /baseUserInfo/login" enabled="true">
+  <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+  <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${PROTOCOL}</stringProp>
+  <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+  <stringProp name="HTTPSampler.path">/baseUserInfo/login</stringProp>
+  <stringProp name="HTTPSampler.method">POST</stringProp>
+  <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+  <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+  <stringProp name="HTTPSampler.response_timeout">20000</stringProp>
+  <stringProp name="TestPlan.comments">登录接口返回 data.token；通过 JSR223 写入 JMeter 属性 AUTH_TOKEN，供后续线程组以 ${__P(AUTH_TOKEN,)} 引用（JMeter 变量线程隔离，跨线程组需用属性传递）。</stringProp>
+  <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+  <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+    <collectionProp name="Arguments.arguments">
+      <elementProp name="" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.value">{&quot;phoneNumber&quot;:&quot;${ADMIN_USER}&quot;,&quot;password&quot;:&quot;${ADMIN_PWD}&quot;,&quot;loginType&quot;:&quot;${LOGIN_TYPE}&quot;}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+      </elementProp>
+    </collectionProp>
+  </elementProp>
+</HTTPSamplerProxy>
+<hashTree>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-登录成功" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">SUCCESS</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-登录success=true" enabled="true">
+  <stringProp name="JSON_PATH">$.success</stringProp>
+  <stringProp name="EXPECTED_VALUE">true</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-返回token非空" enabled="true">
+  <stringProp name="JSON_PATH">$.data.token</stringProp>
+  <stringProp name="EXPECTED_VALUE">.+</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">true</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="提取token" enabled="true">
+  <stringProp name="JSONPostProcessor.referenceNames">token</stringProp>
+  <stringProp name="JSONPostProcessor.jsonPathExprs">$.data.token</stringProp>
+  <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+  <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp>
+</JSONPostProcessor>
+<hashTree/>
+<JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="把token写入全局属性供后续线程组使用" enabled="true">
+  <stringProp name="scriptLanguage">groovy</stringProp>
+  <stringProp name="cacheKey">true</stringProp>
+  <stringProp name="filename"></stringProp>
+  <stringProp name="parameters"></stringProp>
+  <stringProp name="script">props.put(&quot;AUTH_TOKEN&quot;, vars.get(&quot;token&quot;)); log.info(&quot;AUTH_TOKEN captured, length=&quot; + vars.get(&quot;token&quot;).length());</stringProp>
+</JSR223PostProcessor>
+<hashTree/>
+<HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器" enabled="true">
+  <collectionProp name="HeaderManager.headers">
+    <elementProp name="" elementType="Header">
+      <stringProp name="Header.name">Content-Type</stringProp>
+      <stringProp name="Header.value">application/json</stringProp>
+    </elementProp>
+  </collectionProp>
+</HeaderManager>
+<hashTree/>
+</hashTree>
+</hashTree>
+<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="模块1 医院管理（系统管理）" enabled="true">
+  <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+  <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+    <boolProp name="LoopController.continue_forever">false</boolProp>
+    <stringProp name="LoopController.loops">3</stringProp>
+  </elementProp>
+  <stringProp name="ThreadGroup.num_threads">1</stringProp>
+  <stringProp name="ThreadGroup.ramp_time">1</stringProp>
+  <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+  <stringProp name="ThreadGroup.scheduler">false</stringProp>
+  <stringProp name="ThreadGroup.duration"></stringProp>
+  <stringProp name="ThreadGroup.delay">0</stringProp>
+  <boolProp name="ThreadGroup.delayedStart">false</boolProp>
+  <stringProp name="TestPlan.comments">医院管理：3 组参数（关键词/期望名称/详情ID），循环 3 次</stringProp>
+</ThreadGroup>
+<hashTree>
+<HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器" enabled="true">
+  <collectionProp name="HeaderManager.headers">
+    <elementProp name="" elementType="Header">
+      <stringProp name="Header.name">Content-Type</stringProp>
+      <stringProp name="Header.value">application/json</stringProp>
+    </elementProp>
+    <elementProp name="" elementType="Header">
+      <stringProp name="Header.name">Authorization</stringProp>
+      <stringProp name="Header.value">${__P(AUTH_TOKEN,)}</stringProp>
+    </elementProp>
+  </collectionProp>
+</HeaderManager>
+<hashTree/>
+<UserParameters guiclass="UserParametersGui" testclass="UserParameters" testname="参数化数据-医院关键词" enabled="true">
+  <collectionProp name="UserParameters.names">
+    <stringProp name="100">keyword</stringProp>
+    <stringProp name="101">expectName</stringProp>
+    <stringProp name="102">hospitalId</stringProp>
+  </collectionProp>
+  <collectionProp name="UserParameters.thread_values">
+    <collectionProp name="1000">
+      <stringProp name="2000">第一医院</stringProp>
+      <stringProp name="2001">重庆医科大学附属第一医院</stringProp>
+      <stringProp name="2002">1</stringProp>
+    </collectionProp>
+    <collectionProp name="1001">
+      <stringProp name="2000">第二人民</stringProp>
+      <stringProp name="2001">重庆医科大学附属第二人民医院</stringProp>
+      <stringProp name="2002">2</stringProp>
+    </collectionProp>
+    <collectionProp name="1002">
+      <stringProp name="2000">附属</stringProp>
+      <stringProp name="2001">重庆医科大学附属第一医院</stringProp>
+      <stringProp name="2002">1</stringProp>
+    </collectionProp>
+  </collectionProp>
+  <boolProp name="UserParameters.per_iteration">true</boolProp>
+</UserParameters>
+<hashTree/>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="医院下拉列表 GET /medicalAuthorizedHospital/ddlist" enabled="true">
+  <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+  <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${PROTOCOL}</stringProp>
+  <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+  <stringProp name="HTTPSampler.path">/medicalAuthorizedHospital/ddlist</stringProp>
+  <stringProp name="HTTPSampler.method">GET</stringProp>
+  <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+  <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+  <stringProp name="HTTPSampler.response_timeout">20000</stringProp>
+  <stringProp name="TestPlan.comments">返回已授权医院下拉数据，校验第一医院在列表中</stringProp>
+  <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+  <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+    <collectionProp name="Arguments.arguments"/>
+  </elementProp>
+</HTTPSamplerProxy>
+<hashTree>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-业务码SUCCESS" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">SUCCESS</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-success=true" enabled="true">
+  <stringProp name="JSON_PATH">$.success</stringProp>
+  <stringProp name="EXPECTED_VALUE">true</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-响应包含预期值" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">重庆医科大学附属第一医院</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+</hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="医院条件查询 POST /medicalAuthorizedHospital/list" enabled="true">
+  <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+  <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${PROTOCOL}</stringProp>
+  <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+  <stringProp name="HTTPSampler.path">/medicalAuthorizedHospital/list</stringProp>
+  <stringProp name="HTTPSampler.method">POST</stringProp>
+  <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+  <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+  <stringProp name="HTTPSampler.response_timeout">20000</stringProp>
+  <stringProp name="TestPlan.comments">按名称模糊查询，参数 ${keyword} 来自 User Parameters，逐轮轮换</stringProp>
+  <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+  <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+    <collectionProp name="Arguments.arguments">
+      <elementProp name="" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.value">{&quot;currentPage&quot;:1,&quot;pageSize&quot;:10,&quot;name&quot;:&quot;${keyword}&quot;}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+      </elementProp>
+    </collectionProp>
+  </elementProp>
+</HTTPSamplerProxy>
+<hashTree>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-业务码SUCCESS" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">SUCCESS</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-success=true" enabled="true">
+  <stringProp name="JSON_PATH">$.success</stringProp>
+  <stringProp name="EXPECTED_VALUE">true</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-响应包含预期值" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">${expectName}</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+</hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="医院详情 GET /medicalAuthorizedHospital/detail/${hospitalId}" enabled="true">
+  <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+  <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${PROTOCOL}</stringProp>
+  <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+  <stringProp name="HTTPSampler.path">/medicalAuthorizedHospital/detail/${hospitalId}</stringProp>
+  <stringProp name="HTTPSampler.method">GET</stringProp>
+  <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+  <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+  <stringProp name="HTTPSampler.response_timeout">20000</stringProp>
+  <stringProp name="TestPlan.comments">路径参数 ${hospitalId} 与查询行同源，校验详情名称</stringProp>
+  <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+  <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+    <collectionProp name="Arguments.arguments"/>
+  </elementProp>
+</HTTPSamplerProxy>
+<hashTree>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-业务码SUCCESS" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">SUCCESS</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-success=true" enabled="true">
+  <stringProp name="JSON_PATH">$.success</stringProp>
+  <stringProp name="EXPECTED_VALUE">true</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-响应包含预期值" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">${expectName}</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+</hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="医院查询无结果 POST /medicalAuthorizedHospital/list（name=不存在的医院）" enabled="true">
+  <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+  <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${PROTOCOL}</stringProp>
+  <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+  <stringProp name="HTTPSampler.path">/medicalAuthorizedHospital/list</stringProp>
+  <stringProp name="HTTPSampler.method">POST</stringProp>
+  <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+  <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+  <stringProp name="HTTPSampler.response_timeout">20000</stringProp>
+  <stringProp name="TestPlan.comments">反向用例：不存在的医院名称应返回空列表且业务码仍为 SUCCESS</stringProp>
+  <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+  <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+    <collectionProp name="Arguments.arguments">
+      <elementProp name="" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.value">{&quot;currentPage&quot;:1,&quot;pageSize&quot;:10,&quot;name&quot;:&quot;不存在的医院&quot;}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+      </elementProp>
+    </collectionProp>
+  </elementProp>
+</HTTPSamplerProxy>
+<hashTree>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-业务码SUCCESS" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">SUCCESS</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-success=true" enabled="true">
+  <stringProp name="JSON_PATH">$.success</stringProp>
+  <stringProp name="EXPECTED_VALUE">true</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="断言-结果集为空" enabled="true">
+  <stringProp name="scriptLanguage">groovy</stringProp>
+  <stringProp name="cacheKey">true</stringProp>
+  <stringProp name="filename"></stringProp>
+  <stringProp name="parameters"></stringProp>
+  <stringProp name="script">def j = new groovy.json.JsonSlurper().parse(prev.getResponseData()); assert j.data.size() == 0 : &quot;期望空列表，实际 &quot; + j.data.size();</stringProp>
+</JSR223Assertion>
+<hashTree/>
+</hashTree>
+</hashTree>
+<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="模块2 问卷管理（业务管理）" enabled="true">
+  <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+  <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+    <boolProp name="LoopController.continue_forever">false</boolProp>
+    <stringProp name="LoopController.loops">3</stringProp>
+  </elementProp>
+  <stringProp name="ThreadGroup.num_threads">1</stringProp>
+  <stringProp name="ThreadGroup.ramp_time">1</stringProp>
+  <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+  <stringProp name="ThreadGroup.scheduler">false</stringProp>
+  <stringProp name="ThreadGroup.duration"></stringProp>
+  <stringProp name="ThreadGroup.delay">0</stringProp>
+  <boolProp name="ThreadGroup.delayedStart">false</boolProp>
+  <stringProp name="TestPlan.comments">问卷管理：3 组参数（关键词/期望标题/模板ID/页码）</stringProp>
+</ThreadGroup>
+<hashTree>
+<HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器" enabled="true">
+  <collectionProp name="HeaderManager.headers">
+    <elementProp name="" elementType="Header">
+      <stringProp name="Header.name">Content-Type</stringProp>
+      <stringProp name="Header.value">application/json</stringProp>
+    </elementProp>
+    <elementProp name="" elementType="Header">
+      <stringProp name="Header.name">Authorization</stringProp>
+      <stringProp name="Header.value">${__P(AUTH_TOKEN,)}</stringProp>
+    </elementProp>
+  </collectionProp>
+</HeaderManager>
+<hashTree/>
+<UserParameters guiclass="UserParametersGui" testclass="UserParameters" testname="参数化数据-问卷关键词与ID" enabled="true">
+  <collectionProp name="UserParameters.names">
+    <stringProp name="100">keyword</stringProp>
+    <stringProp name="101">expectTitle</stringProp>
+    <stringProp name="102">templateId</stringProp>
+    <stringProp name="103">page</stringProp>
+  </collectionProp>
+  <collectionProp name="UserParameters.thread_values">
+    <collectionProp name="1000">
+      <stringProp name="2000">量表</stringProp>
+      <stringProp name="2001">OAI-20量表</stringProp>
+      <stringProp name="2002">1771866699482660864</stringProp>
+      <stringProp name="2003">1</stringProp>
+    </collectionProp>
+    <collectionProp name="1001">
+      <stringProp name="2000">抑郁</stringProp>
+      <stringProp name="2001">抑郁自评量表试</stringProp>
+      <stringProp name="2002">1810250708025475072</stringProp>
+      <stringProp name="2003">2</stringProp>
+    </collectionProp>
+    <collectionProp name="1002">
+      <stringProp name="2000">一般资料</stringProp>
+      <stringProp name="2001">一般资料问卷调查内容</stringProp>
+      <stringProp name="2002">1905137081819201536</stringProp>
+      <stringProp name="2003">1</stringProp>
+    </collectionProp>
+  </collectionProp>
+  <boolProp name="UserParameters.per_iteration">true</boolProp>
+</UserParameters>
+<hashTree/>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="问卷分页条件查询 POST /recordTemplate/queryTemplate" enabled="true">
+  <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+  <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${PROTOCOL}</stringProp>
+  <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+  <stringProp name="HTTPSampler.path">/recordTemplate/queryTemplate</stringProp>
+  <stringProp name="HTTPSampler.method">POST</stringProp>
+  <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+  <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+  <stringProp name="HTTPSampler.response_timeout">20000</stringProp>
+  <stringProp name="TestPlan.comments">按问卷名称查询并带分页参数 ${page}，校验目标问卷出现在结果中</stringProp>
+  <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+  <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+    <collectionProp name="Arguments.arguments">
+      <elementProp name="" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.value">{&quot;currentPage&quot;:${page},&quot;pageSize&quot;:10,&quot;title&quot;:&quot;${keyword}&quot;}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+      </elementProp>
+    </collectionProp>
+  </elementProp>
+</HTTPSamplerProxy>
+<hashTree>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-业务码SUCCESS" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">SUCCESS</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-success=true" enabled="true">
+  <stringProp name="JSON_PATH">$.success</stringProp>
+  <stringProp name="EXPECTED_VALUE">true</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-响应包含预期值" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">${expectTitle}</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+</hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="问卷详情 POST /recordTemplate/queryTemplateById/${templateId}" enabled="true">
+  <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+  <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${PROTOCOL}</stringProp>
+  <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+  <stringProp name="HTTPSampler.path">/recordTemplate/queryTemplateById/${templateId}</stringProp>
+  <stringProp name="HTTPSampler.method">POST</stringProp>
+  <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+  <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+  <stringProp name="HTTPSampler.response_timeout">20000</stringProp>
+  <stringProp name="TestPlan.comments">查询问卷详情（含题目列表），校验问卷标题</stringProp>
+  <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+  <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+    <collectionProp name="Arguments.arguments"/>
+  </elementProp>
+</HTTPSamplerProxy>
+<hashTree>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-业务码SUCCESS" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">SUCCESS</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-success=true" enabled="true">
+  <stringProp name="JSON_PATH">$.success</stringProp>
+  <stringProp name="EXPECTED_VALUE">true</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-响应包含预期值" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">${expectTitle}</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+</hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="问卷查询无结果 POST /recordTemplate/queryTemplate（title=不存在）" enabled="true">
+  <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+  <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${PROTOCOL}</stringProp>
+  <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+  <stringProp name="HTTPSampler.path">/recordTemplate/queryTemplate</stringProp>
+  <stringProp name="HTTPSampler.method">POST</stringProp>
+  <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+  <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+  <stringProp name="HTTPSampler.response_timeout">20000</stringProp>
+  <stringProp name="TestPlan.comments">反向用例：不存在的问卷名称返回空列表</stringProp>
+  <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+  <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+    <collectionProp name="Arguments.arguments">
+      <elementProp name="" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.value">{&quot;currentPage&quot;:1,&quot;pageSize&quot;:10,&quot;title&quot;:&quot;不存在的问卷xyz&quot;}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+      </elementProp>
+    </collectionProp>
+  </elementProp>
+</HTTPSamplerProxy>
+<hashTree>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-业务码SUCCESS" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">SUCCESS</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-success=true" enabled="true">
+  <stringProp name="JSON_PATH">$.success</stringProp>
+  <stringProp name="EXPECTED_VALUE">true</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="断言-结果集为空" enabled="true">
+  <stringProp name="scriptLanguage">groovy</stringProp>
+  <stringProp name="cacheKey">true</stringProp>
+  <stringProp name="filename"></stringProp>
+  <stringProp name="parameters"></stringProp>
+  <stringProp name="script">def j = new groovy.json.JsonSlurper().parse(prev.getResponseData()); assert j.data.list.size() == 0 : &quot;期望空列表，实际 &quot; + j.data.list.size();</stringProp>
+</JSR223Assertion>
+<hashTree/>
+</hashTree>
+</hashTree>
+<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="模块3 护理知识（消息管理）" enabled="true">
+  <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+  <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+    <boolProp name="LoopController.continue_forever">false</boolProp>
+    <stringProp name="LoopController.loops">3</stringProp>
+  </elementProp>
+  <stringProp name="ThreadGroup.num_threads">1</stringProp>
+  <stringProp name="ThreadGroup.ramp_time">1</stringProp>
+  <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+  <stringProp name="ThreadGroup.scheduler">false</stringProp>
+  <stringProp name="ThreadGroup.duration"></stringProp>
+  <stringProp name="ThreadGroup.delay">0</stringProp>
+  <boolProp name="ThreadGroup.delayedStart">false</boolProp>
+  <stringProp name="TestPlan.comments">护理知识：3 组参数（关键词/期望标题/知识ID）</stringProp>
+</ThreadGroup>
+<hashTree>
+<HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器" enabled="true">
+  <collectionProp name="HeaderManager.headers">
+    <elementProp name="" elementType="Header">
+      <stringProp name="Header.name">Content-Type</stringProp>
+      <stringProp name="Header.value">application/json</stringProp>
+    </elementProp>
+    <elementProp name="" elementType="Header">
+      <stringProp name="Header.name">Authorization</stringProp>
+      <stringProp name="Header.value">${__P(AUTH_TOKEN,)}</stringProp>
+    </elementProp>
+  </collectionProp>
+</HeaderManager>
+<hashTree/>
+<UserParameters guiclass="UserParametersGui" testclass="UserParameters" testname="参数化数据-知识关键词与ID" enabled="true">
+  <collectionProp name="UserParameters.names">
+    <stringProp name="100">keyword</stringProp>
+    <stringProp name="101">expectTitle</stringProp>
+    <stringProp name="102">knowledgeId</stringProp>
+  </collectionProp>
+  <collectionProp name="UserParameters.thread_values">
+    <collectionProp name="1000">
+      <stringProp name="2000">护理</stringProp>
+      <stringProp name="2001">患者的皮肤护理</stringProp>
+      <stringProp name="2002">3</stringProp>
+    </collectionProp>
+    <collectionProp name="1001">
+      <stringProp name="2000">造口袋</stringProp>
+      <stringProp name="2001">造口袋正确佩戴的方法和技巧：揭除﹣检查﹣戴</stringProp>
+      <stringProp name="2002">2</stringProp>
+    </collectionProp>
+    <collectionProp name="1002">
+      <stringProp name="2000">饮食</stringProp>
+      <stringProp name="2001">造口人士的饮食禁忌</stringProp>
+      <stringProp name="2002">5</stringProp>
+    </collectionProp>
+  </collectionProp>
+  <boolProp name="UserParameters.per_iteration">true</boolProp>
+</UserParameters>
+<hashTree/>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="护理知识分页查询 POST /knowledgePush/queryByPage" enabled="true">
+  <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+  <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${PROTOCOL}</stringProp>
+  <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+  <stringProp name="HTTPSampler.path">/knowledgePush/queryByPage</stringProp>
+  <stringProp name="HTTPSampler.method">POST</stringProp>
+  <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+  <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+  <stringProp name="HTTPSampler.response_timeout">20000</stringProp>
+  <stringProp name="TestPlan.comments">按标题模糊查询知识列表，校验目标知识出现</stringProp>
+  <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+  <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+    <collectionProp name="Arguments.arguments">
+      <elementProp name="" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.value">{&quot;currentPage&quot;:1,&quot;pageSize&quot;:10,&quot;title&quot;:&quot;${keyword}&quot;}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+      </elementProp>
+    </collectionProp>
+  </elementProp>
+</HTTPSamplerProxy>
+<hashTree>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-业务码SUCCESS" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">SUCCESS</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-success=true" enabled="true">
+  <stringProp name="JSON_PATH">$.success</stringProp>
+  <stringProp name="EXPECTED_VALUE">true</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-响应包含预期值" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">${expectTitle}</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+</hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="护理知识详情 GET /knowledgePush/selectKnowledgeById/${knowledgeId}" enabled="true">
+  <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+  <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${PROTOCOL}</stringProp>
+  <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+  <stringProp name="HTTPSampler.path">/knowledgePush/selectKnowledgeById/${knowledgeId}</stringProp>
+  <stringProp name="HTTPSampler.method">GET</stringProp>
+  <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+  <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+  <stringProp name="HTTPSampler.response_timeout">20000</stringProp>
+  <stringProp name="TestPlan.comments">按知识ID查询详情（含富文本内容），校验标题</stringProp>
+  <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+  <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+    <collectionProp name="Arguments.arguments"/>
+  </elementProp>
+</HTTPSamplerProxy>
+<hashTree>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-业务码SUCCESS" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">SUCCESS</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-success=true" enabled="true">
+  <stringProp name="JSON_PATH">$.success</stringProp>
+  <stringProp name="EXPECTED_VALUE">true</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-响应包含预期值" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">${expectTitle}</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+</hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="护理知识详情-不存在ID GET /knowledgePush/selectKnowledgeById/999999" enabled="true">
+  <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+  <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${PROTOCOL}</stringProp>
+  <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+  <stringProp name="HTTPSampler.path">/knowledgePush/selectKnowledgeById/999999</stringProp>
+  <stringProp name="HTTPSampler.method">GET</stringProp>
+  <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+  <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+  <stringProp name="HTTPSampler.response_timeout">20000</stringProp>
+  <stringProp name="TestPlan.comments">反向用例：不存在的知识ID应返回 BUSINESS_ERROR 且提示“该文章不存在”</stringProp>
+  <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+  <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+    <collectionProp name="Arguments.arguments"/>
+  </elementProp>
+</HTTPSamplerProxy>
+<hashTree>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-业务码BUSINESS_ERROR" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">BUSINESS_ERROR</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-success=false" enabled="true">
+  <stringProp name="JSON_PATH">$.success</stringProp>
+  <stringProp name="EXPECTED_VALUE">false</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-错误提示" enabled="true">
+  <stringProp name="JSON_PATH">$.message</stringProp>
+  <stringProp name="EXPECTED_VALUE">该文章不存在</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+</hashTree>
+</hashTree>
+<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="鉴权校验（无令牌，3个模块）" enabled="true">
+  <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+  <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+    <boolProp name="LoopController.continue_forever">false</boolProp>
+    <stringProp name="LoopController.loops">1</stringProp>
+  </elementProp>
+  <stringProp name="ThreadGroup.num_threads">1</stringProp>
+  <stringProp name="ThreadGroup.ramp_time">1</stringProp>
+  <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+  <stringProp name="ThreadGroup.scheduler">false</stringProp>
+  <stringProp name="ThreadGroup.duration"></stringProp>
+  <stringProp name="ThreadGroup.delay">0</stringProp>
+  <boolProp name="ThreadGroup.delayedStart">false</boolProp>
+  <stringProp name="TestPlan.comments">鉴权边界：不带 Authorization 请求三个模块的列表接口，均返回 LOGIN_ERROR/token为空</stringProp>
+</ThreadGroup>
+<hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="未授权-医院列表 GET /medicalAuthorizedHospital/ddlist" enabled="true">
+  <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+  <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${PROTOCOL}</stringProp>
+  <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+  <stringProp name="HTTPSampler.path">/medicalAuthorizedHospital/ddlist</stringProp>
+  <stringProp name="HTTPSampler.method">GET</stringProp>
+  <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+  <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+  <stringProp name="HTTPSampler.response_timeout">20000</stringProp>
+  <stringProp name="TestPlan.comments">不带 Authorization 访问受保护接口，应返回 LOGIN_ERROR</stringProp>
+  <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+  <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+    <collectionProp name="Arguments.arguments"/>
+  </elementProp>
+</HTTPSamplerProxy>
+<hashTree>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-业务码LOGIN_ERROR" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">LOGIN_ERROR</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-success=false" enabled="true">
+  <stringProp name="JSON_PATH">$.success</stringProp>
+  <stringProp name="EXPECTED_VALUE">false</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-提示token为空" enabled="true">
+  <stringProp name="JSON_PATH">$.message</stringProp>
+  <stringProp name="EXPECTED_VALUE">token为空</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器" enabled="true">
+  <collectionProp name="HeaderManager.headers">
+    <elementProp name="" elementType="Header">
+      <stringProp name="Header.name">Content-Type</stringProp>
+      <stringProp name="Header.value">application/json</stringProp>
+    </elementProp>
+  </collectionProp>
+</HeaderManager>
+<hashTree/>
+</hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="未授权-问卷列表 POST /recordTemplate/queryTemplate" enabled="true">
+  <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+  <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${PROTOCOL}</stringProp>
+  <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+  <stringProp name="HTTPSampler.path">/recordTemplate/queryTemplate</stringProp>
+  <stringProp name="HTTPSampler.method">POST</stringProp>
+  <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+  <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+  <stringProp name="HTTPSampler.response_timeout">20000</stringProp>
+  <stringProp name="TestPlan.comments">不带令牌访问问卷列表，应被拦截</stringProp>
+  <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+  <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+    <collectionProp name="Arguments.arguments">
+      <elementProp name="" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.value">{&quot;currentPage&quot;:1,&quot;pageSize&quot;:10}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+      </elementProp>
+    </collectionProp>
+  </elementProp>
+</HTTPSamplerProxy>
+<hashTree>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-业务码LOGIN_ERROR" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">LOGIN_ERROR</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-success=false" enabled="true">
+  <stringProp name="JSON_PATH">$.success</stringProp>
+  <stringProp name="EXPECTED_VALUE">false</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-提示token为空" enabled="true">
+  <stringProp name="JSON_PATH">$.message</stringProp>
+  <stringProp name="EXPECTED_VALUE">token为空</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器" enabled="true">
+  <collectionProp name="HeaderManager.headers">
+    <elementProp name="" elementType="Header">
+      <stringProp name="Header.name">Content-Type</stringProp>
+      <stringProp name="Header.value">application/json</stringProp>
+    </elementProp>
+  </collectionProp>
+</HeaderManager>
+<hashTree/>
+</hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="未授权-护理知识列表 POST /knowledgePush/queryByPage" enabled="true">
+  <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+  <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${PROTOCOL}</stringProp>
+  <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+  <stringProp name="HTTPSampler.path">/knowledgePush/queryByPage</stringProp>
+  <stringProp name="HTTPSampler.method">POST</stringProp>
+  <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+  <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+  <stringProp name="HTTPSampler.response_timeout">20000</stringProp>
+  <stringProp name="TestPlan.comments">不带令牌访问知识列表，应被拦截</stringProp>
+  <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+  <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+    <collectionProp name="Arguments.arguments">
+      <elementProp name="" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.value">{&quot;currentPage&quot;:1,&quot;pageSize&quot;:10}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+      </elementProp>
+    </collectionProp>
+  </elementProp>
+</HTTPSamplerProxy>
+<hashTree>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-业务码LOGIN_ERROR" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">LOGIN_ERROR</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-success=false" enabled="true">
+  <stringProp name="JSON_PATH">$.success</stringProp>
+  <stringProp name="EXPECTED_VALUE">false</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-提示token为空" enabled="true">
+  <stringProp name="JSON_PATH">$.message</stringProp>
+  <stringProp name="EXPECTED_VALUE">token为空</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器" enabled="true">
+  <collectionProp name="HeaderManager.headers">
+    <elementProp name="" elementType="Header">
+      <stringProp name="Header.name">Content-Type</stringProp>
+      <stringProp name="Header.value">application/json</stringProp>
+    </elementProp>
+  </collectionProp>
+</HeaderManager>
+<hashTree/>
+</hashTree>
+</hashTree>
+<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="tearDown 退出登录线程组" enabled="true">
+  <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+  <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+    <boolProp name="LoopController.continue_forever">false</boolProp>
+    <stringProp name="LoopController.loops">1</stringProp>
+  </elementProp>
+  <stringProp name="ThreadGroup.num_threads">1</stringProp>
+  <stringProp name="ThreadGroup.ramp_time">1</stringProp>
+  <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+  <stringProp name="ThreadGroup.scheduler">false</stringProp>
+  <stringProp name="ThreadGroup.duration"></stringProp>
+  <stringProp name="ThreadGroup.delay">0</stringProp>
+  <boolProp name="ThreadGroup.delayedStart">false</boolProp>
+</ThreadGroup>
+<hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="退出登录 GET /baseUserInfo/loginOut" enabled="true">
+  <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+  <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${PROTOCOL}</stringProp>
+  <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+  <stringProp name="HTTPSampler.path">/baseUserInfo/loginOut</stringProp>
+  <stringProp name="HTTPSampler.method">GET</stringProp>
+  <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+  <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+  <stringProp name="HTTPSampler.response_timeout">20000</stringProp>
+  <stringProp name="TestPlan.comments">退出登录，使令牌失效，完成会话清理</stringProp>
+  <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+  <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+    <collectionProp name="Arguments.arguments"/>
+  </elementProp>
+</HTTPSamplerProxy>
+<hashTree>
+<ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-业务码SUCCESS" enabled="true">
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="1000">SUCCESS</stringProp>
+  </collectionProp>
+  <stringProp name="Assertion.custom_message"></stringProp>
+  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+  <boolProp name="Assertion.assume_success">false</boolProp>
+  <intProp name="Assertion.test_type">16</intProp>
+</ResponseAssertion>
+<hashTree/>
+<JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-success=true" enabled="true">
+  <stringProp name="JSON_PATH">$.success</stringProp>
+  <stringProp name="EXPECTED_VALUE">true</stringProp>
+  <boolProp name="JSONVALIDATION">true</boolProp>
+  <boolProp name="EXPECT_NULL">false</boolProp>
+  <boolProp name="INVERT">false</boolProp>
+  <boolProp name="ISREGEX">false</boolProp>
+</JSONPathAssertion>
+<hashTree/>
+<HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器" enabled="true">
+  <collectionProp name="HeaderManager.headers">
+    <elementProp name="" elementType="Header">
+      <stringProp name="Header.name">Content-Type</stringProp>
+      <stringProp name="Header.value">application/json</stringProp>
+    </elementProp>
+    <elementProp name="" elementType="Header">
+      <stringProp name="Header.name">Authorization</stringProp>
+      <stringProp name="Header.value">${__P(AUTH_TOKEN,)}</stringProp>
+    </elementProp>
+  </collectionProp>
+</HeaderManager>
+<hashTree/>
+</hashTree>
+</hashTree>
+</hashTree>
+</hashTree>
+</jmeterTestPlan>
