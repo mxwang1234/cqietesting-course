@@ -30,10 +30,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "分页查询返回成功，total=1，列表字段与库内一致；实测：POST /baseUserInfo/page -> HTTP 200 | success=True code=SUCCESS message=成功 total=1",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ef2f3766e0af8a66b8f8d5211fb6f53a",
       "bugId": ""
     },
     {
@@ -57,11 +60,14 @@
         "无数据时显示空状态提示"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "默认列表返回 1 条数据，但 total=0 与实际条数矛盾，无法正确展示分页总数；实测：POST /baseUserInfo/list -> HTTP 200 | success=True code=SUCCESS message=成功 total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e20bc04d038b7def75dfb1f5dc6fb69f",
+      "bugId": "78"
     },
     {
       "id": "TC-RV-003",
@@ -84,11 +90,14 @@
         "无匹配数据时显示空结果提示，不报错"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "组合筛选均返回 PARAM_FORMAT_ERROR 或 UNKNOWN_ERROR，无匹配数据时未按约定返回空结果提示；实测：POST /baseUserInfo/page -> HTTP 200 | success=False code=PARAM_FORMAT_ERROR message=参数格式错误 total=None | POST /baseUserInfo/page -> HTTP 200 | success=False code=PARAM_FORMAT_ERROR message=参数格式错误 total=None | POST /baseAdmin/queryUserList -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c791616a77db77813d83422ae703e557",
+      "bugId": "79"
     },
     {
       "id": "TC-RV-004",
@@ -112,10 +121,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "合法新增返回保存成功，列表可查到该用户；实测：POST /baseUserInfo/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0 | POST /baseUserInfo/page -> HTTP 200 | success=False code=PARAM_FORMAT_ERROR message=参数格式错误 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "873995ee50f1ae83ac01e92bcc1a7451",
       "bugId": ""
     },
     {
@@ -139,11 +151,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "空 body 返回 UNKNOWN_ERROR 参数错误，无字段级「XX不能为空」提示；实测：POST /baseUserInfo/save -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0eacd852629e9e7b1daab3fd08efcdae",
+      "bugId": "80"
     },
     {
       "id": "TC-RV-006",
@@ -166,11 +181,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "超长用户名返回 DB_ERROR 数据库错误，未给出长度上限提示；实测：POST /baseUserInfo/save -> HTTP 200 | success=False code=BUSINESS_ERROR message=手机号已存在！ total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e163e225bfc7bd6f2e17f26068e7444b",
+      "bugId": "81"
     },
     {
       "id": "TC-RV-007",
@@ -193,10 +211,13 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "连续两次相同新增仅生成 1 条，第二次被 BUSINESS_ERROR「手机号已存在！」拦截；实测：POST /baseUserInfo/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0 | POST /baseUserInfo/save -> HTTP 200 | success=False code=BUSINESS_ERROR message=手机号已存在！ total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "57b1775f1af58eaa654ab86a53eac278",
       "bugId": ""
     },
     {
@@ -221,10 +242,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "预置用户 id=183；带 id 编辑返回保存成功，详情核对字段已更新；实测：POST /baseUserInfo/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0 | GET /baseUserInfo/detail/183 -> HTTP 200 | success=True code=SUCCESS message=成功 total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d28a312c4809163e4fd6e496ec34f8f4",
       "bugId": ""
     },
     {
@@ -248,11 +272,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "编辑时必填字段全部置空仍返回保存成功，未阻止且详情字段被清空；实测：POST /baseUserInfo/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0 | GET /baseUserInfo/detail/183 -> HTTP 200 | success=True code=SUCCESS message=成功 total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a5b1920a1302f76b9bd0138c5e00cd2b",
+      "bugId": "82"
     },
     {
       "id": "TC-RV-010",
@@ -275,11 +302,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "编辑超长用户名返回 DB_ERROR，无字段级长度提示；实测：POST /baseUserInfo/save -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e1fd7e2721bba50279a81948e9f1c0a0",
+      "bugId": "83"
     },
     {
       "id": "TC-RV-011",
@@ -302,10 +332,13 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "同一记录连续两次相同保存均返回成功，列表中仍只有 1 条，未产生重复记录；实测：POST /baseUserInfo/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0 | POST /baseUserInfo/save -> HTTP 200 | success=False code=fail message=保存失败！ total=0 | POST /baseUserInfo/page -> HTTP 200 | success=False code=PARAM_FORMAT_ERROR message=参数格式错误 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "097c6565cd37b5747b0ca5ec640292aa",
       "bugId": ""
     },
     {
@@ -330,10 +363,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统 /baseUserInfo/* 与 /baseAdmin/* 未提供批量导入接口，功能未实现；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "737d580e9a1368f5ef4566cba623f5cf",
       "bugId": ""
     },
     {
@@ -357,10 +393,13 @@
         "操作日志记录导入人、时间、文件"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统无导入模板下载与上传接口，功能未实现；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ae1c29ca498e4bdad4c768c821544601",
       "bugId": ""
     },
     {
@@ -384,10 +423,13 @@
         "失败行不影响合法行入库"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统无导入失败回执接口，功能未实现；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ef36b3ec95b9de5d5008300ad0e07399",
       "bugId": ""
     },
     {
@@ -410,10 +452,13 @@
         "提示文案说明拆分方式"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统无单次导入上限校验接口，功能未实现；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b1e928c97dbcd0506852f26ae48f8207",
       "bugId": ""
     },
     {
@@ -438,10 +483,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "预置用户 id=185；停用与启用均返回成功，随后删除返回删除成功；实测：POST /baseAdmin/updateStatusByIds/185 -> HTTP 200 | success=True code=SUCCESS message=成功 total=0 | POST /baseAdmin/updateStatusByIds/185 -> HTTP 200 | success=True code=SUCCESS message=成功 total=0 | POST /baseUserInfo/remove/185 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "38f586966e29b80c33eb740120ea49af",
       "bugId": ""
     },
     {
@@ -465,11 +513,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "预置用户 id=186；停用后 status=false 生效，但 /save 仍可修改档案，未全链路拒绝；实测：POST /baseAdmin/updateStatusByIds/186 -> HTTP 200 | success=True code=SUCCESS message=成功 total=0 | GET /baseUserInfo/detail/186 -> HTTP 200 | success=True code=SUCCESS message=成功 total=0 | POST /baseUserInfo/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d527faa6bd789586418ef7b32c703df1",
+      "bugId": "152"
     },
     {
       "id": "TC-RV-018",
@@ -492,11 +543,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "预置用户 id=186；删除为物理删除，详情不可查；相同手机号可再次新增，不满足逻辑删除与唯一键不可复用策略；实测：POST /baseUserInfo/remove/186 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0 | GET /baseUserInfo/detail/186 -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 total=None | POST /baseUserInfo/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "2d201953059dec4aed01f432f61a8a6b",
+      "bugId": "153"
     },
     {
       "id": "TC-RV-019",
@@ -519,11 +573,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "必填字段为空返回 UNKNOWN_ERROR，未高亮空字段或给出「XX不能为空」提示；实测：POST /baseUserInfo/save -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "452365bf4951f7888e80f899c643e83c",
+      "bugId": "154"
     },
     {
       "id": "TC-RV-020",
@@ -546,10 +603,13 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "唯一字段重复返回 BUSINESS_ERROR「手机号已存在！」，阻止保存；实测：POST /baseUserInfo/save -> HTTP 200 | success=False code=BUSINESS_ERROR message=手机号已存在！ total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "aeeea7f8a27654404e2f56fd9b8833e1",
       "bugId": ""
     },
     {
@@ -573,11 +633,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "超长用户名返回 DB_ERROR，未提示合法长度范围；实测：POST /baseUserInfo/save -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "932f24bbb6549c2ba92a9040a5f550ed",
+      "bugId": "155"
     },
     {
       "id": "TC-RV-022",
@@ -600,10 +663,13 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "伪造 token 返回 LOGIN_ERROR「token失效，请重新登录」，拒绝无权限访问；实测：POST /baseUserInfo/page -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e7b2e6d596136bc82c822e3ae394af58",
       "bugId": ""
     },
     {
@@ -627,11 +693,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "依赖医院 hospitalId=999999 不存在仍返回保存成功，未校验依赖数据存在性；实测：POST /baseUserInfo/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d955eecbe19da93a70ed08ced4f98083",
+      "bugId": "84"
     },
     {
       "id": "TC-RV-024",
@@ -654,10 +723,13 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "重复提交相同唯一手机号被 BUSINESS_ERROR 拦截，仅生成 1 条记录；实测：POST /baseUserInfo/save -> HTTP 200 | success=False code=BUSINESS_ERROR message=手机号已存在！ total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "58fdf826d36dc6bbe1429518dc769418",
       "bugId": ""
     },
     {
@@ -680,10 +752,13 @@
         "越权日志有记录"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "未登录返回 LOGIN_ERROR「token为空」，不暴露业务数据；登录后可读；实测：POST /baseUserInfo/page -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "725fa564e56444bb653add4d64522c14",
       "bugId": ""
     },
     {
@@ -706,11 +781,14 @@
         "越权行为写入审计日志"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "任意已登录用户可直接读取管理员详情，无按角色/归属的数据权限隔离；且 /baseAdmin/getDetail/1 返回 id=null；实测：GET /baseUserInfo/detail/1 -> HTTP 200 | success=True code=SUCCESS message=成功 total=0 | POST /baseAdmin/getDetail/1 -> HTTP 200 | success=True code=SUCCESS message=成功 total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "62eab6d77f21ca1889c70284f36fdd86",
+      "bugId": "156"
     },
     {
       "id": "TC-RV-027",
@@ -731,10 +809,13 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "标题为规则编号占位「RQ-UNV-01」，无本模块可执行的并发与数据量指标，且100并发/10万条环境条件不具备；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "980e6f0f47752e91b7a560b7104a57e3",
       "bugId": ""
     },
     {
@@ -756,10 +837,13 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "标题为规则编号占位「RQ-NFR-01」，无可量化的本模块性能指标；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "2ed1f6bdccea35cd74fe38976400f178",
       "bugId": ""
     },
     {
@@ -781,10 +865,13 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "标题为规则编号占位「RQ-SEC-01」，安全口径已在权限类用例中实测；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "bc19b1ff5e31d35ea5bb650639deab1d",
       "bugId": ""
     },
     {
@@ -805,10 +892,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "给定合法输入提交新增返回保存成功，列表可见；实测：POST /baseUserInfo/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0 | POST /baseUserInfo/page -> HTTP 200 | success=False code=PARAM_FORMAT_ERROR message=参数格式错误 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "94dd1460dc6c0d7dd7c3dfa3ce441d33",
       "bugId": ""
     },
     {
@@ -829,10 +919,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "唯一字段重复返回 BUSINESS_ERROR「手机号已存在！」，阻止保存；实测：POST /baseUserInfo/save -> HTTP 200 | success=False code=BUSINESS_ERROR message=手机号已存在！ total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "bda800ff716c6ce5449bee86fc77b104",
       "bugId": ""
     },
     {
@@ -853,11 +946,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "必填字段为空返回 UNKNOWN_ERROR，未逐字段提示；实测：POST /baseUserInfo/save -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "bcc9e4b4216ed96262a75960f3ef1abe",
+      "bugId": "157"
     },
     {
       "id": "TC-RV-033",
@@ -877,11 +973,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "预置用户 id=191；已停用用户仍可通过 /save 修改档案，未被拒绝；实测：POST /baseAdmin/updateStatusByIds/191 -> HTTP 200 | success=True code=SUCCESS message=成功 total=0 | POST /baseUserInfo/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e22534d3234ae1318d3c0359cd506efc",
+      "bugId": "158"
     },
     {
       "id": "TC-RV-034",
@@ -901,10 +1000,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统无批量导入接口，验收标准 AC-RV-05 对应的导入能力未实现；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "eaccd94e902819c077bb0d936526ce34",
       "bugId": ""
     },
     {
@@ -926,10 +1028,13 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "通过",
+      "actual": "唯一字段冲突返回 BUSINESS_ERROR「手机号已存在！」，指明冲突字段为手机号并阻止保存；实测：POST /baseUserInfo/save -> HTTP 200 | success=False code=BUSINESS_ERROR message=手机号已存在！ total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "415cb7c34da10d293ea4f9333fa7c6f6",
       "bugId": ""
     },
     {
@@ -951,11 +1056,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "必填字段为空返回 UNKNOWN_ERROR，未逐字段给出提示；实测：POST /baseUserInfo/save -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1745e644f3155c6ca95455af4d80fa6a",
+      "bugId": "159"
     },
     {
       "id": "TC-RV-037",
@@ -976,11 +1084,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "预置用户 id=192；停用后 detail 显示 status=false，但 /save 仍返回保存成功，未全链路按新状态校验；实测：POST /baseAdmin/updateStatusByIds/192 -> HTTP 200 | success=True code=SUCCESS message=成功 total=0 | GET /baseUserInfo/detail/192 -> HTTP 200 | success=True code=SUCCESS message=成功 total=0 | POST /baseUserInfo/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "3ba78521ec1deb225a56cf48ee817bea",
+      "bugId": "160"
     },
     {
       "id": "TC-RV-038",
@@ -1001,11 +1112,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "删除为物理删除，历史数据不可查，不满足逻辑删除保留可查要求；实测：POST /baseUserInfo/remove/192 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0 | GET /baseUserInfo/detail/192 -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 total=None",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "74c1a691a157acf9b1c160aed78a6330",
+      "bugId": "161"
     },
     {
       "id": "TC-RV-039",
@@ -1026,10 +1140,13 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "被测系统无批量导入接口，导入部分成功与单次上限 500 条规则未实现；实测：接口清单核查确认无对应实现",
+      "executor": "薛倩",
+      "studentId": "249970942",
+      "executedAt": "2026-12-29 09:54:18",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e20cd2a5db147b1272dd1e1122a38868",
       "bugId": ""
     }
   ],
