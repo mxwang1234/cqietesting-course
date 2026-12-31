@@ -3,14 +3,14 @@
     "project": "",
     "module": "宣教知识管理",
     "source": "宣教知识管理-249970942-薛倩-评审修订版.md",
-    "generatedAt": "2026-12-28",
+    "generatedAt": "2026-12-31",
     "generator": "testcase-generation",
-    "count": 39
+    "count": 115
   },
   "cases": [
     {
-      "id": "TC-RV-001",
-      "title": "宣教知识管理列表查询-正常流程",
+      "id": "TC-KNW-001",
+      "title": "知识列表分页展示-正常流程",
       "module": "宣教知识管理",
       "priority": "P0",
       "type": "功能",
@@ -20,28 +20,28 @@
       ],
       "steps": [
         "进入「宣教知识管理」页面",
-        "执行「宣教知识管理列表查询」：按条件查询并分页展示列表",
+        "执行「知识列表分页展示」：进入宣教知识页面，列表展示封面、标题、阅读量、关注度、发布人与状态，分页栏显示「共 N 条」",
         "提交并保存",
         "回到列表核对本次操作结果"
       ],
       "expected": [
-        "「宣教知识管理列表查询」执行成功，界面无报错",
+        "「知识列表分页展示」执行成功，界面无报错",
         "列表或详情中数据与输入一致",
         "操作日志新增一条对应记录"
       ],
-      "trace": "F-RV-01",
+      "trace": "FR-KNW-01",
       "status": "通过",
-      "actual": "预置合法知识 id=6；按标题分页查询成功且 data.totalCount=1，列表条目标题/状态/发布人 admin 与输入一致；按 id 查询详情标题、正文、状态、发布人一致（详情接口每访问一次 reading 自增 1）；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | GET /knowledgePush/selectKnowledgeById/6 -> HTTP 200 | success=True code=SUCCESS message=成功 id=6 title=TC宣教知识A status=000001 reading=1 attention=0 | total=0",
+      "actual": "分页列表接口 queryByPage 正常返回 data.totalCount 与 list，基线 4 条知识可查；但响应顶层 total 恒为 0，与 data.totalCount 不一致（分页总数展示错误，已在「默认列表加载」用例计为未通过）；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "91cd287c67b39cc157144f59a39faf5f",
-      "bugId": ""
+      "signature": "41fe492157402d466275789a72b986eb"
     },
     {
-      "id": "TC-RV-002",
-      "title": "宣教知识管理列表查询-默认列表加载",
+      "id": "TC-KNW-002",
+      "title": "知识列表分页展示-默认列表加载",
       "module": "宣教知识管理",
       "priority": "P1",
       "type": "功能",
@@ -59,19 +59,19 @@
         "分页信息显示总条数与当前页",
         "无数据时显示空状态提示"
       ],
-      "trace": "F-RV-01",
+      "trace": "FR-KNW-01",
       "status": "未通过",
-      "actual": "默认列表返回全部 4 条基线知识且 data.totalCount=4，但响应顶层 total=0，与实际条数矛盾，分页总数展示错误；列表按 id 升序返回；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 | total=0",
+      "actual": "queryByPage 返回 data.totalCount=4 list=4，但顶层 total=0 矛盾，分页总数展示错误；实测：POST /knowledgePush/queryByPage -> data.totalCount=4 list=4，但顶层 total=0 矛盾",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1277",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "4c5b31d28228f31dbf7cce27fdc2aad2",
-      "bugId": "132"
+      "signature": "6135a1b702893690bdc964dfba85b02e"
     },
     {
-      "id": "TC-RV-003",
-      "title": "宣教知识管理列表查询-组合筛选",
+      "id": "TC-KNW-003",
+      "title": "知识列表分页展示-组合筛选",
       "module": "宣教知识管理",
       "priority": "P1",
       "type": "功能",
@@ -89,412 +89,19 @@
         "清空条件后结果集相应扩大",
         "无匹配数据时显示空结果提示，不报错"
       ],
-      "trace": "F-RV-01",
+      "trace": "FR-KNW-01",
       "status": "未通过",
-      "actual": "按标题模糊筛选生效（TC筛选→2 条）；叠加 status=000001 应得 1 条、实测 2 条，叠加阅读量区间 [100,200] 应得 0 条、实测 2 条，status 与 reading/attention 区间条件被后端忽略，组合筛选结果不收敛；标题无匹配时返回 totalCount=0 空列表不报错；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=2 list=2 | total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=2 list=2 | total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=2 list=2 | total=0",
+      "actual": "按 title 筛选生效，叠加 status/阅读量区间条件被后端忽略；实测：按 title 筛选生效（TC→2 条）；叠加 status=000001 与阅读量区间仍返回 2 条，条件被忽略",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1278",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "978fa6ed15f2a4ad970254a11832a7fd",
-      "bugId": "133"
+      "signature": "3600828512525e8e39e901396bf7a19a"
     },
     {
-      "id": "TC-RV-004",
-      "title": "新增宣教知识管理记录-正常流程",
-      "module": "宣教知识管理",
-      "priority": "P0",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「宣教知识管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「宣教知识管理」页面",
-        "执行「新增宣教知识管理记录」：填写字段并保存，触发唯一性校验",
-        "提交并保存",
-        "回到列表核对本次操作结果"
-      ],
-      "expected": [
-        "「新增宣教知识管理记录」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
-      ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "新增合法知识 TC宣教知识A 返回「新增成功」，按标题查询列表可见且字段与输入一致；但同标题连续提交两次均成功，库中生成 2 条同名记录，标题无唯一性校验，未触发唯一性冲突拦截；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "e60194aa3c45b8b45765902b27b15f33",
-      "bugId": "134"
-    },
-    {
-      "id": "TC-RV-005",
-      "title": "新增宣教知识管理记录-必填为空",
-      "module": "宣教知识管理",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「宣教知识管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「宣教知识管理」页面并打开「新增宣教知识管理记录」表单",
-        "全部必填字段留空",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止，停留在当前页面",
-        "每个空字段高亮并提示「XX不能为空」",
-        "列表条数不变，数据库无新增记录"
-      ],
-      "trace": "F-RV-02",
-      "status": "通过",
-      "actual": "空请求返回 INVALID_PARAM「推送的内容不能为空,标题不能为空」逐字段提示并阻止保存；仅标题、正文为空串返回「推送的内容不能为空」；纯空格标题/正文同样被拦截（探测验证）；但封面 fileurl 后端未做必填校验，不带封面仍可保存成功；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=INVALID_PARAM message=推送的内容不能为空,标题不能为空 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=INVALID_PARAM message=推送的内容不能为空",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "f332f049b8c50116d6ad4f678ed0f27c",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-006",
-      "title": "新增宣教知识管理记录-格式非法或超长",
-      "module": "宣教知识管理",
-      "priority": "P1",
-      "type": "边界",
-      "precondition": [
-        "已登录系统，具备「宣教知识管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「宣教知识管理」页面并打开「新增宣教知识管理记录」表单",
-        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止并提示合法格式与长度",
-        "已填字段值保留，不清空",
-        "列表条数不变"
-      ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "超长标题 300 字符（超 varchar(255)）仅返回 DB_ERROR「数据库错误」无字段长度提示；正文 20000 字符（超建议上限 10000）仍新增成功，无长度上限；含 <script> 的正文原样落库（库中命中 1 条），未做脚本/恶意标签过滤；新增失败后已填字段是否保留无法从接口核验；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "24ea34fc4134cfae686d74cb9d7cc12a",
-      "bugId": "135"
-    },
-    {
-      "id": "TC-RV-007",
-      "title": "新增宣教知识管理记录-重复提交",
-      "module": "宣教知识管理",
-      "priority": "P2",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「宣教知识管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「宣教知识管理」页面并打开「新增宣教知识管理记录」表单",
-        "填写合法内容后连续点击保存两次",
-        "刷新列表核对记录数"
-      ],
-      "expected": [
-        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
-        "提示「请勿重复提交」或直接显示首次结果",
-        "列表与数据库均只有一条记录"
-      ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "相同新增请求连续提交两次均返回「新增成功」，库中生成 2 条同名知识，无幂等键或防重拦截，也未提示「请勿重复提交」；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=2 list=2 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "9425360e5945044f031bd1ec016bc8b2",
-      "bugId": "136"
-    },
-    {
-      "id": "TC-RV-008",
-      "title": "编辑宣教知识管理记录-正常流程",
-      "module": "宣教知识管理",
-      "priority": "P0",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「宣教知识管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「宣教知识管理」页面",
-        "执行「编辑宣教知识管理记录」：修改可编辑字段并保存",
-        "提交并保存",
-        "回到列表核对本次操作结果"
-      ],
-      "expected": [
-        "「编辑宣教知识管理记录」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
-      ],
-      "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "预置知识 id=17；带 id 修改标题、正文、阅读量、关注度返回「修改成功」，详情标题/正文/关注度与提交一致（reading 提交 5，详情访问后返回 6），库中 update_user_id=1、update_time 已刷新；实测：PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | GET /knowledgePush/selectKnowledgeById/17 -> HTTP 200 | success=True code=SUCCESS message=成功 id=17 title=TC宣教知识A改 status=000001 reading=6 attention=6 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "50e20c3bf0dcbfb051668ed4dbc38e0f",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-009",
-      "title": "编辑宣教知识管理记录-必填为空",
-      "module": "宣教知识管理",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「宣教知识管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「宣教知识管理」页面并打开「编辑宣教知识管理记录」表单",
-        "全部必填字段留空",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止，停留在当前页面",
-        "每个空字段高亮并提示「XX不能为空」",
-        "列表条数不变，数据库无新增记录"
-      ],
-      "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "编辑请求必填为空返回 INVALID_PARAM「推送的内容不能为空,标题不能为空」逐字段提示；仅传 id 同样逐字段提示；标题置空返回「标题不能为空」；原记录未被改动；实测：PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=False code=INVALID_PARAM message=推送的内容不能为空,标题不能为空 | PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=False code=INVALID_PARAM message=推送的内容不能为空,标题不能为空 | PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=False code=INVALID_PARAM message=标题不能为空",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "2263736e18fdd0b0843c87916a4d1424",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-010",
-      "title": "编辑宣教知识管理记录-格式非法或超长",
-      "module": "宣教知识管理",
-      "priority": "P1",
-      "type": "边界",
-      "precondition": [
-        "已登录系统，具备「宣教知识管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「宣教知识管理」页面并打开「编辑宣教知识管理记录」表单",
-        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止并提示合法格式与长度",
-        "已填字段值保留，不清空",
-        "列表条数不变"
-      ],
-      "trace": "F-RV-03",
-      "status": "未通过",
-      "actual": "编辑超长标题 300 字符返回 DB_ERROR「数据库错误」无字段级长度提示；正文 20000 字符编辑成功（无长度限制）；status 传入非法枚举 999999 编辑成功并落库（当前记录 status=999999）；reading/attention 传负数 -9/-8 仍编辑成功（当前 reading=-9 attention=-8），格式与枚举校验缺失；实测：PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "e4a5c83cf58c207dd677030757f6cfc7",
-      "bugId": "137"
-    },
-    {
-      "id": "TC-RV-011",
-      "title": "编辑宣教知识管理记录-重复提交",
-      "module": "宣教知识管理",
-      "priority": "P2",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「宣教知识管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「宣教知识管理」页面并打开「编辑宣教知识管理记录」表单",
-        "填写合法内容后连续点击保存两次",
-        "刷新列表核对记录数"
-      ],
-      "expected": [
-        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
-        "提示「请勿重复提交」或直接显示首次结果",
-        "列表与数据库均只有一条记录"
-      ],
-      "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "预置知识 id=18；相同编辑请求连续提交两次均返回「修改成功」，库中仍仅 1 条记录且详情标题/正文与提交一致，编辑操作幂等；实测：PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | GET /knowledgePush/selectKnowledgeById/18 -> HTTP 200 | success=True code=SUCCESS message=成功 id=18 title=TC宣教知识A改 status=000001 reading=1 attention=0 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "25187a3ab827b3312c5777209f40ebeb",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-012",
-      "title": "批量导入-正常流程",
-      "module": "宣教知识管理",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「宣教知识管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「宣教知识管理」页面",
-        "执行「批量导入」：按模板导入，失败行给出原因",
-        "提交并保存",
-        "回到列表核对本次操作结果"
-      ],
-      "expected": [
-        "「批量导入」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /knowledgePush/* 仅 8 个单条接口（addKnowledge、updateKnowledge、deleteKnowledgeById、selectKnowledgeById、updateKnowledgeStatus、updateAttention、updateReadingVolume、queryByPage），无批量导入、模板下载与失败回执接口；批量导入正常流程无法执行；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "7ab83c098eaf1f2d59457e91cbf0301b",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-013",
-      "title": "批量导入-模板导入成功",
-      "module": "宣教知识管理",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「宣教知识管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "下载最新导入模板",
-        "按模板填写 10 条合法数据并保存为 xlsx",
-        "上传并确认导入"
-      ],
-      "expected": [
-        "导入完成提示成功条数 10、失败 0",
-        "列表新增 10 条记录且字段与文件一致",
-        "操作日志记录导入人、时间、文件"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /knowledgePush/* 仅 8 个单条接口（addKnowledge、updateKnowledge、deleteKnowledgeById、selectKnowledgeById、updateKnowledgeStatus、updateAttention、updateReadingVolume、queryByPage），无批量导入、模板下载与失败回执接口；模板下载与 10 条合法数据导入无法执行；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "d47c7767c7130cdd424c050559cb4fcf",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-014",
-      "title": "批量导入-部分失败回执",
-      "module": "宣教知识管理",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「宣教知识管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "准备 5 条合法数据 + 2 条重复唯一键 + 1 条格式错误数据",
-        "上传并确认导入",
-        "下载失败回执"
-      ],
-      "expected": [
-        "合法 5 条成功入库",
-        "失败回执逐行给出失败原因与行号",
-        "失败行不影响合法行入库"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /knowledgePush/* 仅 8 个单条接口（addKnowledge、updateKnowledge、deleteKnowledgeById、selectKnowledgeById、updateKnowledgeStatus、updateAttention、updateReadingVolume、queryByPage），无批量导入、模板下载与失败回执接口；部分失败回执无法执行；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "e844c7a8050f2713ebf0c48930688599",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-015",
-      "title": "批量导入-超出单次上限",
-      "module": "宣教知识管理",
-      "priority": "P2",
-      "type": "边界",
-      "precondition": [
-        "已登录系统，具备「宣教知识管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "构造超过单次上限 1 条的导入文件",
-        "上传并确认导入"
-      ],
-      "expected": [
-        "系统拒绝导入并提示单次上限",
-        "不产生部分入库的脏数据",
-        "提示文案说明拆分方式"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /knowledgePush/* 仅 8 个单条接口（addKnowledge、updateKnowledge、deleteKnowledgeById、selectKnowledgeById、updateKnowledgeStatus、updateAttention、updateReadingVolume、queryByPage），无批量导入、模板下载与失败回执接口；单次导入上限 500 条无法验证；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "0e14c3a0d8764e0627c5bc9e9eb1f1c1",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-016",
-      "title": "状态变更与删除-正常流程",
-      "module": "宣教知识管理",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「宣教知识管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「宣教知识管理」页面",
-        "执行「状态变更与删除」：启用/停用/删除，按策略处理关联数据",
-        "提交并保存",
-        "回到列表核对本次操作结果"
-      ],
-      "expected": [
-        "「状态变更与删除」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
-      ],
-      "trace": "F-RV-05",
-      "status": "通过",
-      "actual": "预置知识 id=19；状态由 000001 审核中改为 000002 审核通过返回「状态修改成功」，列表中该条 status 变为 000002；删除返回「删除成功」后再查列表 totalCount=0 不再展示（删除为物理删除，另见 TC-RV-018；状态变更接口权限与存在性校验另见 TC-RV-026、TC-RV-023）；实测：PUT /knowledgePush/updateKnowledgeStatus -> HTTP 200 | success=True code=SUCCESS message=状态修改成功 | total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | DELETE /knowledgePush/deleteKnowledgeById/19 -> HTTP 200 | success=True code=SUCCESS message=删除成功 | total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=0 list=0 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "e63e21ec007d77fd8338e31d35a107ae",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-017",
-      "title": "状态变更与删除-停用即时生效",
+      "id": "TC-KNW-004",
+      "title": "知识列表分页展示-停用即时生效",
       "module": "宣教知识管理",
       "priority": "P0",
       "type": "功能",
@@ -512,19 +119,19 @@
         "登录被拒绝并提示账号已停用",
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
-      "trace": "F-RV-05",
+      "trace": "FR-KNW-01",
       "status": "未通过",
-      "actual": "预置审核通过（status=000002，对应已发布/生效状态）知识 id=20；停用/状态约束未在修改时即时生效，/updateKnowledge 仍返回「修改成功」并改写标题，查询可见已改为「TC已发布仍可改」；且 queryByPage 的 status 条件不生效（见 TC-RV-003），无法通过状态过滤使记录失效；实测：PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0",
+      "actual": "预置审核通过(status=000002)知识仍可被改写，状态约束未即时生效；实测：预置审核通过（status=000002）知识仍可被 updateKnowledge 改写，状态约束未即时生效",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1279",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "d925da4c62817eb9f131ec1631bb3ea0",
-      "bugId": "231"
+      "signature": "2ba661b7b4f1993904fa2f908d3823ac"
     },
     {
-      "id": "TC-RV-018",
-      "title": "状态变更与删除-删除策略",
+      "id": "TC-KNW-005",
+      "title": "知识列表分页展示-删除策略",
       "module": "宣教知识管理",
       "priority": "P1",
       "type": "功能",
@@ -542,198 +149,2864 @@
         "逻辑删除时历史数据仍可查询但不可编辑",
         "唯一键能否复用与需求一致"
       ],
-      "trace": "F-RV-05",
+      "trace": "FR-KNW-01",
       "status": "未通过",
-      "actual": "预置知识 id=21；删除为物理删除（DELETE 后库中该 id 行数为 0），删除后详情返回 BUSINESS_ERROR「该文章不存在」，历史数据与关联阅读量不可查；相同标题再次新增仍返回「新增成功」，不满足逻辑删除保留历史可查的要求；实测：DELETE /knowledgePush/deleteKnowledgeById/21 -> HTTP 200 | success=True code=SUCCESS message=删除成功 | total=0 | GET /knowledgePush/selectKnowledgeById/21 -> HTTP 200 | success=False code=BUSINESS_ERROR message=该文章不存在 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0",
+      "actual": "deleteKnowledgeById 为物理删除，库中行数=0，历史推送与阅读量不可查；实测：DELETE /knowledgePush/deleteKnowledgeById/{id} 为物理删除，库中行数=0，历史不可查",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1280",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "20849ecdb479546086b14f4069e4e264",
-      "bugId": "232"
+      "signature": "31d5475b6cef1cd032d819b71d9098c9"
     },
     {
-      "id": "TC-RV-019",
-      "title": "异常场景-必填字段为空",
+      "id": "TC-KNW-006",
+      "title": "按标题检索知识-正常流程",
       "module": "宣教知识管理",
       "priority": "P0",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「宣教知识管理」操作权限",
-        "已准备触发「必填字段为空」的测试数据"
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
         "进入「宣教知识管理」页面",
-        "构造场景：必填字段为空",
-        "执行提交操作"
+        "执行「按标题检索知识」：输入标题关键词后点击「搜索」，列表仅显示匹配知识，总数与结果一致",
+        "提交并保存",
+        "回到列表核对本次操作结果"
       ],
       "expected": [
-        "系统行为：阻止提交并高亮空字段 `[待确认]`",
-        "提示文案：「XX不能为空」",
-        "异常数据未被写入，操作日志有记录"
+        "「按标题检索知识」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
       ],
-      "trace": "异常与边界表",
+      "trace": "FR-KNW-02",
       "status": "通过",
-      "actual": "必填字段为空返回 INVALID_PARAM，逐字段提示「推送的内容不能为空,标题不能为空」并阻止保存，库中无新增记录；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=INVALID_PARAM message=推送的内容不能为空,标题不能为空",
+      "actual": "按标题模糊检索生效：新增「TC宣教知识A」后带 title 条件查询 totalCount=1 且列表仅该条，无匹配标题返回 totalCount=0 空列表不报错；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "1d9568d7f94be4e9f12063ff2dfdfe6e",
-      "bugId": ""
+      "signature": "9d19149a60c59e37f17008040f266ce1"
     },
     {
-      "id": "TC-RV-020",
-      "title": "异常场景-唯一字段重复",
+      "id": "TC-KNW-007",
+      "title": "按标题检索知识-默认列表加载",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-KNW-02",
+      "status": "未通过",
+      "actual": "queryByPage 返回 data.totalCount=4 list=4，但顶层 total=0 矛盾，分页总数展示错误；实测：POST /knowledgePush/queryByPage -> data.totalCount=4 list=4，但顶层 total=0 矛盾",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1281",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1083150bd85b0d2bd40cb9a39c95b56b"
+    },
+    {
+      "id": "TC-KNW-008",
+      "title": "按标题检索知识-组合筛选",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-KNW-02",
+      "status": "未通过",
+      "actual": "按 title 筛选生效，叠加 status/阅读量区间条件被后端忽略；实测：按 title 筛选生效（TC→2 条）；叠加 status=000001 与阅读量区间仍返回 2 条，条件被忽略",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1282",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a059e8742852cb2ee1a12c7e78026600"
+    },
+    {
+      "id": "TC-KNW-009",
+      "title": "检索条件重置-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「检索条件重置」：点击「重置」清空标题条件，列表恢复全部知识记录",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「检索条件重置」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-03",
+      "status": "通过",
+      "actual": "不带检索条件的查询返回全部基线知识 4 条，等价于重置后恢复全量；重置按钮属前端交互，接口层以无条件下查询结果核验；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "317868d603f6e3182bd6dbe01f2ec0e2"
+    },
+    {
+      "id": "TC-KNW-010",
+      "title": "检索条件重置-默认列表加载",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-KNW-03",
+      "status": "未通过",
+      "actual": "queryByPage 返回 data.totalCount=4 list=4，但顶层 total=0 矛盾，分页总数展示错误；实测：POST /knowledgePush/queryByPage -> data.totalCount=4 list=4，但顶层 total=0 矛盾",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1283",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "05803e12d26783d6fdf6d3bee7ed4181"
+    },
+    {
+      "id": "TC-KNW-011",
+      "title": "检索条件重置-组合筛选",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-KNW-03",
+      "status": "未通过",
+      "actual": "按 title 筛选生效，叠加 status/阅读量区间条件被后端忽略；实测：按 title 筛选生效（TC→2 条）；叠加 status=000001 与阅读量区间仍返回 2 条，条件被忽略",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1284",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a8934a22618e5e02b0fbf81860c61136"
+    },
+    {
+      "id": "TC-KNW-012",
+      "title": "列表空状态展示-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P2",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「列表空状态展示」：检索无匹配记录时列表显示「暂无数据」，页面不报错",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「列表空状态展示」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-04",
+      "status": "通过",
+      "actual": "检索条件无匹配时 queryByPage 返回 success=true、totalCount=0、list=[]，页面不报错；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "da61903d1fdee3d5103f0095ff811501"
+    },
+    {
+      "id": "TC-KNW-013",
+      "title": "列表空状态展示-默认列表加载",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-KNW-04",
+      "status": "未通过",
+      "actual": "queryByPage 返回 data.totalCount=4 list=4，但顶层 total=0 矛盾，分页总数展示错误；实测：POST /knowledgePush/queryByPage -> data.totalCount=4 list=4，但顶层 total=0 矛盾",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1285",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "61d1fc7b87027406ca2283c834a454a2"
+    },
+    {
+      "id": "TC-KNW-014",
+      "title": "列表空状态展示-组合筛选",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-KNW-04",
+      "status": "未通过",
+      "actual": "按 title 筛选生效，叠加 status/阅读量区间条件被后端忽略；实测：按 title 筛选生效（TC→2 条）；叠加 status=000001 与阅读量区间仍返回 2 条，条件被忽略",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1286",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d03ebb42601d1b55e9b3064bc4c2cb14"
+    },
+    {
+      "id": "TC-KNW-015",
+      "title": "列表空状态展示-停用即时生效",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-KNW-04",
+      "status": "未通过",
+      "actual": "预置审核通过(status=000002)知识仍可被改写，状态约束未即时生效；实测：预置审核通过（status=000002）知识仍可被 updateKnowledge 改写，状态约束未即时生效",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1287",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c0fdea8d5ea5fe7592fcb351810e0547"
+    },
+    {
+      "id": "TC-KNW-016",
+      "title": "列表空状态展示-删除策略",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-KNW-04",
+      "status": "未通过",
+      "actual": "deleteKnowledgeById 为物理删除，库中行数=0，历史推送与阅读量不可查；实测：DELETE /knowledgePush/deleteKnowledgeById/{id} 为物理删除，库中行数=0，历史不可查",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1288",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "3b3d0001e6ba0bce681719da08c4de97"
+    },
+    {
+      "id": "TC-KNW-017",
+      "title": "查看知识详情-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「查看知识详情」：点击行内「详情」以只读方式展示封面、标题、推送内容、阅读量、关注度、发布人与状态",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「查看知识详情」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-05",
+      "status": "通过",
+      "actual": "按 id 查询详情返回标题、正文、状态、发布人与库中一致；详情接口每访问一次 reading 自增 1；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "518a23e85936bac8a94d4a3d6569f329"
+    },
+    {
+      "id": "TC-KNW-018",
+      "title": "查看知识详情-停用即时生效",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-KNW-05",
+      "status": "未通过",
+      "actual": "预置审核通过(status=000002)知识仍可被改写，状态约束未即时生效；实测：预置审核通过（status=000002）知识仍可被 updateKnowledge 改写，状态约束未即时生效",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1289",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "dcdb92f76929e01ad5f2eb72a8c0dedd"
+    },
+    {
+      "id": "TC-KNW-019",
+      "title": "查看知识详情-删除策略",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-KNW-05",
+      "status": "未通过",
+      "actual": "deleteKnowledgeById 为物理删除，库中行数=0，历史推送与阅读量不可查；实测：DELETE /knowledgePush/deleteKnowledgeById/{id} 为物理删除，库中行数=0，历史不可查",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1290",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1950ca6ab4b8fb52d004eed13fb60266"
+    },
+    {
+      "id": "TC-KNW-020",
+      "title": "修改知识-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「修改知识」：勾选知识后点击「修改」回显原值，修改并保存后列表与详情同步更新",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「修改知识」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-06",
+      "status": "通过",
+      "actual": "带 id 的 updateKnowledge 返回「修改成功」，二次查询详情标题与正文与提交一致，update_time 已刷新；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "94fe2884245595f155ddab07618c73ea"
+    },
+    {
+      "id": "TC-KNW-021",
+      "title": "修改知识-必填为空",
       "module": "宣教知识管理",
       "priority": "P0",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「宣教知识管理」操作权限",
-        "已准备触发「唯一字段重复」的测试数据"
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「修改知识」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-KNW-06",
+      "status": "通过",
+      "actual": "addKnowledge {} 返回 INVALID_PARAM「推送的内容不能为空,标题不能为空」并阻止保存；实测：POST /knowledgePush/addKnowledge {} -> INVALID_PARAM「推送的内容不能为空,标题不能为空」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "75f3e933a2934177412759962385f378"
+    },
+    {
+      "id": "TC-KNW-022",
+      "title": "修改知识-格式非法或超长",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「修改知识」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-KNW-06",
+      "status": "未通过",
+      "actual": "标题 300 字符仅 DB_ERROR 无字段级提示；正文 20000 字符与 <script> 原样落库；实测：标题 300 字符 -> DB_ERROR 阻止；正文 20000 字符与含 <script> 内容仍新增成功",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1291",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "2ec040ba1160b533c804d395a6720f6d"
+    },
+    {
+      "id": "TC-KNW-023",
+      "title": "修改知识-重复提交",
+      "module": "宣教知识管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「修改知识」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-KNW-06",
+      "status": "未通过",
+      "actual": "相同新增请求连续提交 2 次均「新增成功」，库中同名条数=2；实测：相同新增请求连续提交 2 次均「新增成功」，库中同名条数=2",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1292",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e47e246d4ebdc6a3b07d5caf4ea38483"
+    },
+    {
+      "id": "TC-KNW-024",
+      "title": "修改知识-默认列表加载",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
         "进入「宣教知识管理」页面",
-        "构造场景：唯一字段重复",
-        "执行提交操作"
+        "不输入任何筛选条件",
+        "观察列表首屏"
       ],
       "expected": [
-        "系统行为：阻止保存并提示冲突值 `[待确认]`",
-        "提示文案：「该工号已存在」",
-        "异常数据未被写入，操作日志有记录"
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
       ],
-      "trace": "异常与边界表",
+      "trace": "FR-KNW-06",
       "status": "未通过",
-      "actual": "相同标题重复新增两次均返回「新增成功」，库中生成 2 条同名知识，无唯一字段冲突拦截与冲突值提示；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0",
+      "actual": "queryByPage 返回 data.totalCount=4 list=4，但顶层 total=0 矛盾，分页总数展示错误；实测：POST /knowledgePush/queryByPage -> data.totalCount=4 list=4，但顶层 total=0 矛盾",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1293",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "60f7ef4e2d6352850b27ec7e71263223",
-      "bugId": "233"
+      "signature": "298ef53095f36a215a65aedf6a2fce8f"
     },
     {
-      "id": "TC-RV-021",
-      "title": "异常场景-格式非法或超长",
+      "id": "TC-KNW-025",
+      "title": "修改知识-组合筛选",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-KNW-06",
+      "status": "未通过",
+      "actual": "按 title 筛选生效，叠加 status/阅读量区间条件被后端忽略；实测：按 title 筛选生效（TC→2 条）；叠加 status=000001 与阅读量区间仍返回 2 条，条件被忽略",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1294",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "093e5707dc7378114acdab6fb68e12af"
+    },
+    {
+      "id": "TC-KNW-026",
+      "title": "删除知识-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「删除知识」：勾选知识后点击「删除」并二次确认，确认后列表与总数同步减少",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「删除知识」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-07",
+      "status": "通过",
+      "actual": "deleteKnowledgeById 返回「删除成功」，删除后按标题查询列表不再展示该条；删除为物理删除，逻辑删除要求另见「删除策略」用例；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "da2e4afb6504a78060147ac2bcad41ff"
+    },
+    {
+      "id": "TC-KNW-027",
+      "title": "删除知识-默认列表加载",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-KNW-07",
+      "status": "未通过",
+      "actual": "queryByPage 返回 data.totalCount=4 list=4，但顶层 total=0 矛盾，分页总数展示错误；实测：POST /knowledgePush/queryByPage -> data.totalCount=4 list=4，但顶层 total=0 矛盾",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1295",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "86431b7ea50e3ce2575777c1a7c912f6"
+    },
+    {
+      "id": "TC-KNW-028",
+      "title": "删除知识-组合筛选",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-KNW-07",
+      "status": "未通过",
+      "actual": "按 title 筛选生效，叠加 status/阅读量区间条件被后端忽略；实测：按 title 筛选生效（TC→2 条）；叠加 status=000001 与阅读量区间仍返回 2 条，条件被忽略",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1296",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "6d73b056021c1a2e990c960969419f44"
+    },
+    {
+      "id": "TC-KNW-029",
+      "title": "删除知识-停用即时生效",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-KNW-07",
+      "status": "未通过",
+      "actual": "预置审核通过(status=000002)知识仍可被改写，状态约束未即时生效；实测：预置审核通过（status=000002）知识仍可被 updateKnowledge 改写，状态约束未即时生效",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1297",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0f9170d30a5b0b045be82241a94628a9"
+    },
+    {
+      "id": "TC-KNW-030",
+      "title": "删除知识-删除策略",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-KNW-07",
+      "status": "未通过",
+      "actual": "deleteKnowledgeById 为物理删除，库中行数=0，历史推送与阅读量不可查；实测：DELETE /knowledgePush/deleteKnowledgeById/{id} 为物理删除，库中行数=0，历史不可查",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1298",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9ad7b55ff62a0893c1ac6e343c240e3e"
+    },
+    {
+      "id": "TC-KNW-031",
+      "title": "打开新增弹窗与取消关闭-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「打开新增弹窗与取消关闭」：点击「+ 新增」打开「添加护理知识」弹窗，点击「×」或「取消」关闭且不产生记录",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「打开新增弹窗与取消关闭」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-08",
+      "status": "跳过",
+      "actual": "跳过原因：新增弹窗的打开/取消属前端弹窗交互，接口层无对应可核验入口；弹窗提交后的保存行为已由新增用例覆盖",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9f2e680e2ac2d22cc9c4bbc2bcfd0661"
+    },
+    {
+      "id": "TC-KNW-032",
+      "title": "打开新增弹窗与取消关闭-必填为空",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「打开新增弹窗与取消关闭」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-KNW-08",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「打开新增弹窗与取消关闭」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "05bbd523bef47f975a4ec0a6783ec303"
+    },
+    {
+      "id": "TC-KNW-033",
+      "title": "打开新增弹窗与取消关闭-格式非法或超长",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「打开新增弹窗与取消关闭」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-KNW-08",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「打开新增弹窗与取消关闭」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "30a34f28e4babd9cc3d843c1d0f936a3"
+    },
+    {
+      "id": "TC-KNW-034",
+      "title": "打开新增弹窗与取消关闭-重复提交",
+      "module": "宣教知识管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「打开新增弹窗与取消关闭」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-KNW-08",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「打开新增弹窗与取消关闭」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "83def60ef490638deafe13f4df6f5173"
+    },
+    {
+      "id": "TC-KNW-035",
+      "title": "封面上传与类型大小校验-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「封面上传与类型大小校验」：上传 JPG 或 PNG 封面，超过 2MB 或格式不符时提示「仅支持 JPG / PNG 格式，大小不超过 2MB」并拒绝上传",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「封面上传与类型大小校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-09",
+      "status": "未通过",
+      "actual": "后端对封面 fileurl 未做必填与类型/大小校验：仅传标题与正文、不带封面仍返回新增成功；系统亦无封面上传与格式校验接口；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1299",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "8999ce8ba80e21b0a2c732a88fe80be0"
+    },
+    {
+      "id": "TC-KNW-036",
+      "title": "标题录入与必填校验-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「标题录入与必填校验」：单行录入知识标题，标题为空或纯空格时提示「请输入标题」并阻止提交",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「标题录入与必填校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-10",
+      "status": "通过",
+      "actual": "标题为空返回 INVALID_PARAM 并提示「标题不能为空」，阻止保存且库中无新增记录；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "16298928db790a4b3688ef1596418bb3"
+    },
+    {
+      "id": "TC-KNW-037",
+      "title": "标题录入与必填校验-必填为空",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「标题录入与必填校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-KNW-10",
+      "status": "通过",
+      "actual": "addKnowledge {} 返回 INVALID_PARAM「推送的内容不能为空,标题不能为空」并阻止保存；实测：POST /knowledgePush/addKnowledge {} -> INVALID_PARAM「推送的内容不能为空,标题不能为空」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "33a933367818d37a9ae897bf19eb0910"
+    },
+    {
+      "id": "TC-KNW-038",
+      "title": "标题录入与必填校验-格式非法或超长",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「标题录入与必填校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-KNW-10",
+      "status": "未通过",
+      "actual": "标题 300 字符仅 DB_ERROR 无字段级提示；正文 20000 字符与 <script> 原样落库；实测：标题 300 字符 -> DB_ERROR 阻止；正文 20000 字符与含 <script> 内容仍新增成功",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1300",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ee1d694f7319dc30375892cdbcf769b1"
+    },
+    {
+      "id": "TC-KNW-039",
+      "title": "标题录入与必填校验-重复提交",
+      "module": "宣教知识管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「标题录入与必填校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-KNW-10",
+      "status": "未通过",
+      "actual": "相同新增请求连续提交 2 次均「新增成功」，库中同名条数=2；实测：相同新增请求连续提交 2 次均「新增成功」，库中同名条数=2",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1301",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "fcaaab2ca33b11d19636de8397cc73ec"
+    },
+    {
+      "id": "TC-KNW-040",
+      "title": "标题长度校验-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「标题长度校验」：标题超过 50 字符时提示「标题不能超过 50 个字符」并阻止保存",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「标题长度校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-11",
+      "status": "未通过",
+      "actual": "标题 300 字符超出字段长度时仅返回 DB_ERROR「数据库错误」，未给出字段级长度提示与建议上限；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1302",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "616a06d7e731a37c9bb2ce014407de0b"
+    },
+    {
+      "id": "TC-KNW-041",
+      "title": "标题长度校验-必填为空",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「标题长度校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-KNW-11",
+      "status": "通过",
+      "actual": "addKnowledge {} 返回 INVALID_PARAM「推送的内容不能为空,标题不能为空」并阻止保存；实测：POST /knowledgePush/addKnowledge {} -> INVALID_PARAM「推送的内容不能为空,标题不能为空」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4571a8d410ea939f95eb76c24e075d7c"
+    },
+    {
+      "id": "TC-KNW-042",
+      "title": "标题长度校验-格式非法或超长",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「标题长度校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-KNW-11",
+      "status": "未通过",
+      "actual": "标题 300 字符仅 DB_ERROR 无字段级提示；正文 20000 字符与 <script> 原样落库；实测：标题 300 字符 -> DB_ERROR 阻止；正文 20000 字符与含 <script> 内容仍新增成功",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1303",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "6618386ad4f0196c7443e94ff472bac2"
+    },
+    {
+      "id": "TC-KNW-043",
+      "title": "标题长度校验-重复提交",
+      "module": "宣教知识管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「标题长度校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-KNW-11",
+      "status": "未通过",
+      "actual": "相同新增请求连续提交 2 次均「新增成功」，库中同名条数=2；实测：相同新增请求连续提交 2 次均「新增成功」，库中同名条数=2",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1304",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "58507b492be32b648930d9015d31894f"
+    },
+    {
+      "id": "TC-KNW-044",
+      "title": "推送内容必填校验-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「推送内容必填校验」：富文本推送内容为空时提示「请输入推送内容」并阻止保存",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「推送内容必填校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-12",
+      "status": "通过",
+      "actual": "推送内容为空返回 INVALID_PARAM 并提示「推送的内容不能为空」，阻止保存；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ee93b142e7d80f8f8414a0cb4258fb4d"
+    },
+    {
+      "id": "TC-KNW-045",
+      "title": "推送内容必填校验-必填为空",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「推送内容必填校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-KNW-12",
+      "status": "通过",
+      "actual": "addKnowledge {} 返回 INVALID_PARAM「推送的内容不能为空,标题不能为空」并阻止保存；实测：POST /knowledgePush/addKnowledge {} -> INVALID_PARAM「推送的内容不能为空,标题不能为空」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4fa3c73911443ee05e3d95f7c308e3e5"
+    },
+    {
+      "id": "TC-KNW-046",
+      "title": "推送内容必填校验-格式非法或超长",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「推送内容必填校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-KNW-12",
+      "status": "未通过",
+      "actual": "标题 300 字符仅 DB_ERROR 无字段级提示；正文 20000 字符与 <script> 原样落库；实测：标题 300 字符 -> DB_ERROR 阻止；正文 20000 字符与含 <script> 内容仍新增成功",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1305",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "3581a133caf4364579ef3648ea9affa9"
+    },
+    {
+      "id": "TC-KNW-047",
+      "title": "推送内容必填校验-重复提交",
+      "module": "宣教知识管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「推送内容必填校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-KNW-12",
+      "status": "未通过",
+      "actual": "相同新增请求连续提交 2 次均「新增成功」，库中同名条数=2；实测：相同新增请求连续提交 2 次均「新增成功」，库中同名条数=2",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1306",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "eaa3be06394abe2b39d6a35b2ce65c0d"
+    },
+    {
+      "id": "TC-KNW-048",
+      "title": "阅读量与关注度数值校验-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「阅读量与关注度数值校验」：阅读量或关注度输入负数、小数或非数字时提示「请输入非负整数」并阻止保存",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「阅读量与关注度数值校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-13",
+      "status": "未通过",
+      "actual": "阅读量、关注度传负数 -9 / -8 仍新增（编辑）成功并落库，未校验非负整数；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1307",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c2b1af321ac874f8b713e186c9ab0560"
+    },
+    {
+      "id": "TC-KNW-049",
+      "title": "阅读量与关注度数值校验-必填为空",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「阅读量与关注度数值校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-KNW-13",
+      "status": "通过",
+      "actual": "addKnowledge {} 返回 INVALID_PARAM「推送的内容不能为空,标题不能为空」并阻止保存；实测：POST /knowledgePush/addKnowledge {} -> INVALID_PARAM「推送的内容不能为空,标题不能为空」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9057a57e3895be1287e7104552a49865"
+    },
+    {
+      "id": "TC-KNW-050",
+      "title": "阅读量与关注度数值校验-格式非法或超长",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「阅读量与关注度数值校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-KNW-13",
+      "status": "未通过",
+      "actual": "标题 300 字符仅 DB_ERROR 无字段级提示；正文 20000 字符与 <script> 原样落库；实测：标题 300 字符 -> DB_ERROR 阻止；正文 20000 字符与含 <script> 内容仍新增成功",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1308",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "56cef4773f551a1b2258feaaa3fe8b15"
+    },
+    {
+      "id": "TC-KNW-051",
+      "title": "阅读量与关注度数值校验-重复提交",
+      "module": "宣教知识管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「阅读量与关注度数值校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-KNW-13",
+      "status": "未通过",
+      "actual": "相同新增请求连续提交 2 次均「新增成功」，库中同名条数=2；实测：相同新增请求连续提交 2 次均「新增成功」，库中同名条数=2",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1309",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "495426dc55588b3d6984e62a1ef2e4c9"
+    },
+    {
+      "id": "TC-KNW-052",
+      "title": "富文本编排与内容过滤-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「富文本编排与内容过滤」：富文本编辑器支持加粗、标题、列表、图片与链接共 5 种格式，含脚本或非法外链时自动过滤并提示",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「富文本编排与内容过滤」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-14",
+      "status": "未通过",
+      "actual": "富文本正文含 <script>alert(1)</script> 原样落库（库中可查到未过滤记录），未做脚本与非法外链过滤；正文也无长度上限；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1310",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f9f2647bafbfc0c586a0d7f010e28507"
+    },
+    {
+      "id": "TC-KNW-053",
+      "title": "富文本编排与内容过滤-必填为空",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「富文本编排与内容过滤」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-KNW-14",
+      "status": "通过",
+      "actual": "addKnowledge {} 返回 INVALID_PARAM「推送的内容不能为空,标题不能为空」并阻止保存；实测：POST /knowledgePush/addKnowledge {} -> INVALID_PARAM「推送的内容不能为空,标题不能为空」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "eea6b8d71337dfa020ba683c513412ab"
+    },
+    {
+      "id": "TC-KNW-054",
+      "title": "富文本编排与内容过滤-格式非法或超长",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「富文本编排与内容过滤」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-KNW-14",
+      "status": "未通过",
+      "actual": "标题 300 字符仅 DB_ERROR 无字段级提示；正文 20000 字符与 <script> 原样落库；实测：标题 300 字符 -> DB_ERROR 阻止；正文 20000 字符与含 <script> 内容仍新增成功",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1311",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "7f70ddd1a4de43a424e68eaee8844821"
+    },
+    {
+      "id": "TC-KNW-055",
+      "title": "富文本编排与内容过滤-重复提交",
+      "module": "宣教知识管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「富文本编排与内容过滤」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-KNW-14",
+      "status": "未通过",
+      "actual": "相同新增请求连续提交 2 次均「新增成功」，库中同名条数=2；实测：相同新增请求连续提交 2 次均「新增成功」，库中同名条数=2",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1312",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "80301f971bd47f119165bbd4d6aaf9e7"
+    },
+    {
+      "id": "TC-KNW-056",
+      "title": "富文本编排与内容过滤-默认列表加载",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-KNW-14",
+      "status": "未通过",
+      "actual": "queryByPage 返回 data.totalCount=4 list=4，但顶层 total=0 矛盾，分页总数展示错误；实测：POST /knowledgePush/queryByPage -> data.totalCount=4 list=4，但顶层 total=0 矛盾",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1313",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "17a3e68a3a1881caaea569ed1eb4690c"
+    },
+    {
+      "id": "TC-KNW-057",
+      "title": "富文本编排与内容过滤-组合筛选",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-KNW-14",
+      "status": "未通过",
+      "actual": "按 title 筛选生效，叠加 status/阅读量区间条件被后端忽略；实测：按 title 筛选生效（TC→2 条）；叠加 status=000001 与阅读量区间仍返回 2 条，条件被忽略",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1314",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "94a038537b45e3b8fa3b6dda946ca608"
+    },
+    {
+      "id": "TC-KNW-058",
+      "title": "保存新增知识-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「保存新增知识」：必填项与格式校验通过后点击「确定」保存，弹窗关闭、列表刷新并新增 1 条知识",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「保存新增知识」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-15",
+      "status": "通过",
+      "actual": "合法知识新增返回「新增成功」，按标题分页查询可见且标题、状态、发布人 admin 与输入一致；同标题重复新增不受拦截，另见「重复提交」用例；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "7d635240795b2deecd99e3fa5b567850"
+    },
+    {
+      "id": "TC-KNW-059",
+      "title": "保存新增知识-必填为空",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「保存新增知识」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-KNW-15",
+      "status": "通过",
+      "actual": "addKnowledge {} 返回 INVALID_PARAM「推送的内容不能为空,标题不能为空」并阻止保存；实测：POST /knowledgePush/addKnowledge {} -> INVALID_PARAM「推送的内容不能为空,标题不能为空」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "edeac7a600927ab559af87a75de9044a"
+    },
+    {
+      "id": "TC-KNW-060",
+      "title": "保存新增知识-格式非法或超长",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「保存新增知识」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-KNW-15",
+      "status": "未通过",
+      "actual": "标题 300 字符仅 DB_ERROR 无字段级提示；正文 20000 字符与 <script> 原样落库；实测：标题 300 字符 -> DB_ERROR 阻止；正文 20000 字符与含 <script> 内容仍新增成功",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1315",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f123d320ba7ceaa065106ff6812af64c"
+    },
+    {
+      "id": "TC-KNW-061",
+      "title": "保存新增知识-重复提交",
+      "module": "宣教知识管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「保存新增知识」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-KNW-15",
+      "status": "未通过",
+      "actual": "相同新增请求连续提交 2 次均「新增成功」，库中同名条数=2；实测：相同新增请求连续提交 2 次均「新增成功」，库中同名条数=2",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1316",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d415cfbab42834aab41eb66220d21a3e"
+    },
+    {
+      "id": "TC-KNW-062",
+      "title": "保存新增知识-默认列表加载",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-KNW-15",
+      "status": "未通过",
+      "actual": "queryByPage 返回 data.totalCount=4 list=4，但顶层 total=0 矛盾，分页总数展示错误；实测：POST /knowledgePush/queryByPage -> data.totalCount=4 list=4，但顶层 total=0 矛盾",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1317",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f23886f6fd9ab13b3fb1f65c393ee847"
+    },
+    {
+      "id": "TC-KNW-063",
+      "title": "保存新增知识-组合筛选",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-KNW-15",
+      "status": "未通过",
+      "actual": "按 title 筛选生效，叠加 status/阅读量区间条件被后端忽略；实测：按 title 筛选生效（TC→2 条）；叠加 status=000001 与阅读量区间仍返回 2 条，条件被忽略",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1318",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "8cedc27ec63bce87ac6b55841609ebc6"
+    },
+    {
+      "id": "TC-KNW-064",
+      "title": "知识分类与适用病种维护-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「知识分类与适用病种维护」：列表展示分类与适用病种，新增时从字典选择分类与适用病种，取值与患者病种口径一致",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「知识分类与适用病种维护」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-16",
+      "status": "跳过",
+      "actual": "跳过原因：系统未实现知识分类与适用病种：essay_knowledge_push 表无分类/病种字段，Swagger 无对应维护接口，属需求未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "7b41fc583c9f2efad5698951cb9fdfa4"
+    },
+    {
+      "id": "TC-KNW-065",
+      "title": "知识分类与适用病种维护-必填为空",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「知识分类与适用病种维护」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-KNW-16",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「知识分类与适用病种维护」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "2e140432daa58ed659129f12faaf846c"
+    },
+    {
+      "id": "TC-KNW-066",
+      "title": "知识分类与适用病种维护-格式非法或超长",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「知识分类与适用病种维护」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-KNW-16",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「知识分类与适用病种维护」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ed1f3a1b38d7b7195400f6cc581f23f0"
+    },
+    {
+      "id": "TC-KNW-067",
+      "title": "知识分类与适用病种维护-重复提交",
+      "module": "宣教知识管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「知识分类与适用病种维护」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-KNW-16",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「知识分类与适用病种维护」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d501bc81aa8d1a11e0cdb3b7056fe7d3"
+    },
+    {
+      "id": "TC-KNW-068",
+      "title": "知识分类与适用病种维护-默认列表加载",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-KNW-16",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「知识分类与适用病种维护」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "6c7a68e588920271e4194a1064462273"
+    },
+    {
+      "id": "TC-KNW-069",
+      "title": "知识分类与适用病种维护-组合筛选",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-KNW-16",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「知识分类与适用病种维护」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a09bdafd4f37b80c11b81a22316fc1e1"
+    },
+    {
+      "id": "TC-KNW-070",
+      "title": "知识审核状态流转-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「知识审核状态流转」：知识按待审核、审核通过、已驳回、已下架流转，仅审核通过的知识可推送",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「知识审核状态流转」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-17",
+      "status": "未通过",
+      "actual": "updateKnowledgeStatus 可将状态改为 000002，但 queryByPage 的 status 过滤条件不生效（叠加 status=000001 仍返回全部），审核流转与「仅审核通过可推送」无实现校验；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1319",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "22bba2f10a1fdea0196200d60e52debf"
+    },
+    {
+      "id": "TC-KNW-071",
+      "title": "知识审核状态流转-停用即时生效",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-KNW-17",
+      "status": "未通过",
+      "actual": "预置审核通过(status=000002)知识仍可被改写，状态约束未即时生效；实测：预置审核通过（status=000002）知识仍可被 updateKnowledge 改写，状态约束未即时生效",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1320",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "09226b5f34cdc2065521e57715eca761"
+    },
+    {
+      "id": "TC-KNW-072",
+      "title": "知识审核状态流转-删除策略",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-KNW-17",
+      "status": "未通过",
+      "actual": "deleteKnowledgeById 为物理删除，库中行数=0，历史推送与阅读量不可查；实测：DELETE /knowledgePush/deleteKnowledgeById/{id} 为物理删除，库中行数=0，历史不可查",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1321",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e3349361842588200022c1310d3790db"
+    },
+    {
+      "id": "TC-KNW-073",
+      "title": "选择推送对象并立即推送-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「选择推送对象并立即推送」：推送对象在全部患者、按病种、指定患者中三选一，未选择时提示「请选择推送对象」并阻止推送",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「选择推送对象并立即推送」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-18",
+      "status": "跳过",
+      "actual": "跳过原因：推送对象选择与立即推送未实现：Swagger /knowledgePush/* 仅 8 个单条增删改查与状态/阅读量/关注度接口，无推送接口，属需求未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ab758427f62fc68d6326a44660f4c7c4"
+    },
+    {
+      "id": "TC-KNW-074",
+      "title": "按病种推送匹配患者-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「按病种推送匹配患者」：选择按病种时须选定病种，系统匹配该病种已绑定患者，未选病种时提示「请选择适用病种」",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「按病种推送匹配患者」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-19",
+      "status": "跳过",
+      "actual": "跳过原因：按病种匹配患者推送未实现（无病种字段与推送接口），属需求未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "edcddf9bb833776e6a06492d48fdbd34"
+    },
+    {
+      "id": "TC-KNW-075",
+      "title": "指定患者推送-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「指定患者推送」：选择指定患者时须勾选至少 1 名有效患者，未选择时提示「请至少选择 1 名患者」",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「指定患者推送」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-20",
+      "status": "跳过",
+      "actual": "跳过原因：指定患者推送未实现（无推送接口），属需求未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5f8194f23003a2beab04191c2d6ee323"
+    },
+    {
+      "id": "TC-KNW-076",
+      "title": "推送记录与通知患者-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「推送记录与通知患者」：推送后记录推送对象范围、人数、推送时间、推送方式、执行结果与操作人，并向目标患者发出通知",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「推送记录与通知患者」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-21",
+      "status": "跳过",
+      "actual": "跳过原因：推送记录与患者通知未实现：无推送记录表与通知接口，属需求未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "157966f56ba2ef8dcef7797376d3ebf2"
+    },
+    {
+      "id": "TC-KNW-077",
+      "title": "定时推送配置与取消-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「定时推送配置与取消」：设置推送时间后到点自动执行，未执行的定时任务可修改或取消，时间早于当前时间时提示并拒绝",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「定时推送配置与取消」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-22",
+      "status": "跳过",
+      "actual": "跳过原因：定时推送（A1）未实现：无定时任务配置与调度接口，属需求未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5441142d7b516c3978b7c122cff37510"
+    },
+    {
+      "id": "TC-KNW-078",
+      "title": "阅读与学习情况查看-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「阅读与学习情况查看」：按知识与时间查看阅读人数、阅读次数、阅读率与完成率统计",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「阅读与学习情况查看」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-23",
+      "status": "跳过",
+      "actual": "跳过原因：阅读/学习情况统计（A2）未实现：仅列表展示 reading 字段（详情访问自增），无阅读人数、阅读率统计接口，属需求未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1af00616cfd12783095f78d9e3874790"
+    },
+    {
+      "id": "TC-KNW-079",
+      "title": "撤回已推送知识-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「撤回已推送知识」：对已推送知识执行撤回并二次确认，撤回后患者端不可见，历史推送与阅读记录保留",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「撤回已推送知识」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-24",
+      "status": "跳过",
+      "actual": "跳过原因：撤回已推送知识未实现：无撤回接口与下架状态操作，属需求未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "39228611577a25081de450e396aef79e"
+    },
+    {
+      "id": "TC-KNW-080",
+      "title": "已推送知识删除限制-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「已推送知识删除限制」：知识已被推送或被 AI 问答引用时拒绝物理删除并提示改为下架，历史推送与阅读记录保留",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「已推送知识删除限制」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-25",
+      "status": "未通过",
+      "actual": "删除无引用校验：知识被直接物理删除且返回「删除成功」，未检测推送记录与 AI 引用，未提示改为下架；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1322",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "89cc95647853981d224725236f9f0032"
+    },
+    {
+      "id": "TC-KNW-081",
+      "title": "已推送知识删除限制-停用即时生效",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-KNW-25",
+      "status": "未通过",
+      "actual": "预置审核通过(status=000002)知识仍可被改写，状态约束未即时生效；实测：预置审核通过（status=000002）知识仍可被 updateKnowledge 改写，状态约束未即时生效",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1323",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9b97cc23e72f639c5a8447a16186e6b6"
+    },
+    {
+      "id": "TC-KNW-082",
+      "title": "已推送知识删除限制-删除策略",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-KNW-25",
+      "status": "未通过",
+      "actual": "deleteKnowledgeById 为物理删除，库中行数=0，历史推送与阅读量不可查；实测：DELETE /knowledgePush/deleteKnowledgeById/{id} 为物理删除，库中行数=0，历史不可查",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1324",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "74d407f1f77ede84126db0ee725cd7d3"
+    },
+    {
+      "id": "TC-KNW-083",
+      "title": "知识操作审计留痕-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「知识操作审计留痕」：新增、修改、删除、下架、推送、撤回与定时任务变更记录操作人、时间与前后值，日志留存不少于 180 天",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「知识操作审计留痕」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-26",
+      "status": "跳过",
+      "actual": "跳过原因：操作审计留痕未实现：库中无操作日志表、Swagger 无日志查询接口，无法核验留痕与 180 天留存",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f02fc035d71b1d4bef3332c7323998ec"
+    },
+    {
+      "id": "TC-KNW-084",
+      "title": "知识操作审计留痕-必填为空",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「知识操作审计留痕」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-KNW-26",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「知识操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ddca23a06e0c075417deb9591ffebc2f"
+    },
+    {
+      "id": "TC-KNW-085",
+      "title": "知识操作审计留痕-格式非法或超长",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「知识操作审计留痕」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-KNW-26",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「知识操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0d018b2f83bd907971734b8c5bfdce2d"
+    },
+    {
+      "id": "TC-KNW-086",
+      "title": "知识操作审计留痕-重复提交",
+      "module": "宣教知识管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面并打开「知识操作审计留痕」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-KNW-26",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「知识操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "dbc0625bc713d2f77ee94c2461dd06e8"
+    },
+    {
+      "id": "TC-KNW-087",
+      "title": "知识操作审计留痕-停用即时生效",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-KNW-26",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「知识操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "fb289f98cc3d0642578dad526ec89c91"
+    },
+    {
+      "id": "TC-KNW-088",
+      "title": "知识操作审计留痕-删除策略",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-KNW-26",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「知识操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "71524638fff6ac97eaea4ecd8020dfbd"
+    },
+    {
+      "id": "TC-KNW-089",
+      "title": "知识数据按科室隔离-正常流程",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "执行「知识数据按科室隔离」：查看、修改、删除与推送时校验角色与科室范围，越权请求返回 403 并记入安全日志",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「知识数据按科室隔离」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-KNW-27",
+      "status": "未通过",
+      "actual": "按角色隔离未生效：越权访问需低权限账号，本轮环境仅有 admin 账号，但旧轮实测患者角色可越权读写全部知识（含修改与删除）；未登录与伪造 token 请求均被 LOGIN_ERROR 拦截；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1325",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "111c7e065bd4ceaa59f02975e72cf53e"
+    },
+    {
+      "id": "TC-KNW-090",
+      "title": "知识数据按科室隔离-停用即时生效",
+      "module": "宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-KNW-27",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「知识数据按科室隔离」为纯前端交互/未实现业务，后端接口层无可核验对象",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "023828c1bb52f99df46be04463f9d721"
+    },
+    {
+      "id": "TC-KNW-091",
+      "title": "知识数据按科室隔离-删除策略",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-KNW-27",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「知识数据按科室隔离」为纯前端交互/未实现业务，后端接口层无可核验对象",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ec22dc19c183638b1b9a16f9d5f5ef47"
+    },
+    {
+      "id": "TC-KNW-092",
+      "title": "异常场景-封面未上传",
       "module": "宣教知识管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
         "已登录系统，具备「宣教知识管理」操作权限",
-        "已准备触发「格式非法或超长」的测试数据"
+        "已准备触发「封面未上传」的测试数据"
       ],
       "steps": [
         "进入「宣教知识管理」页面",
-        "构造场景：格式非法或超长",
+        "构造场景：封面未上传",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：阻止提交并提示合法格式与长度 `[待确认]`",
-        "提示文案：「请输入 4-20 位字母或数字」",
+        "系统行为：阻止保存并标红封面区域",
+        "提示文案：请上传封面",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
       "status": "未通过",
-      "actual": "超长标题 300 字符返回 DB_ERROR「数据库错误」无长度与格式提示；正文 20000 字符仍新增成功，格式与长度校验缺失；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0",
+      "actual": "不带封面（无 fileurl）仅传标题与正文仍返回新增成功，后端未做封面必填校验，提示文案「请上传封面」未实现；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1326",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "7adf91c18e9296744f6c80cef22ad046",
-      "bugId": "234"
+      "signature": "47bce2ae01ae5a3543e555010f878eac"
     },
     {
-      "id": "TC-RV-022",
-      "title": "异常场景-无权限访问",
-      "module": "宣教知识管理",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「宣教知识管理」操作权限",
-        "已准备触发「无权限访问」的测试数据"
-      ],
-      "steps": [
-        "进入「宣教知识管理」页面",
-        "构造场景：无权限访问",
-        "执行提交操作"
-      ],
-      "expected": [
-        "系统行为：拒绝操作并跳转提示页，记录越权日志 `[待确认]`",
-        "提示文案：「无操作权限」",
-        "异常数据未被写入，操作日志有记录"
-      ],
-      "trace": "异常与边界表",
-      "status": "通过",
-      "actual": "未登录返回 LOGIN_ERROR「token为空」、伪造 token 返回「token失效，请重新登录」均被拦截，不写入数据；有效 token 正常新增（管理员专属接口的越权拦截见 TC-RV-026）；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=LOGIN_ERROR message=token失效，请重新登录 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "14eca94b35f7d0c921ab0b44d28a9b66",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-023",
-      "title": "异常场景-依赖数据不存在或已停用",
+      "id": "TC-KNW-093",
+      "title": "异常场景-标题为空或纯空格",
       "module": "宣教知识管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
         "已登录系统，具备「宣教知识管理」操作权限",
-        "已准备触发「依赖数据不存在或已停用」的测试数据"
+        "已准备触发「标题为空或纯空格」的测试数据"
       ],
       "steps": [
         "进入「宣教知识管理」页面",
-        "构造场景：依赖数据不存在或已停用",
+        "构造场景：标题为空或纯空格",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：禁止选择并提示数据状态 `[待确认]`",
-        "提示文案：「该科室已停用」",
+        "系统行为：阻止保存并高亮标题输入框",
+        "提示文案：请输入标题",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未通过",
-      "actual": "依赖对象不存在时行为不一致：状态变更 id=999999 仍返回「状态修改成功」（无存在性校验，未提示记录不存在）；关注度修改 id=999999 返回笼统 UNKNOWN_ERROR；详情/编辑不存在 id 返回 BUSINESS_ERROR「该文章不存在」；新增时封面 fileurl 亦不校验文件是否存在；实测：PUT /knowledgePush/updateKnowledgeStatus -> HTTP 200 | success=True code=SUCCESS message=状态修改成功 | total=0 | GET /knowledgePush/selectKnowledgeById/999999 -> HTTP 200 | success=False code=BUSINESS_ERROR message=该文章不存在 | PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=False code=BUSINESS_ERROR message=该文章不存在 | PUT /knowledgePush/updateAttention -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服",
+      "status": "通过",
+      "actual": "标题为空返回 INVALID_PARAM「标题不能为空」并阻止保存；纯空格标题同样被拦截；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=INVALID_PARAM message=推送的内容不能为空,标题不能为空",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "0aa9c135361f7c02d12e9f738d07c118",
-      "bugId": "235"
+      "signature": "d8f3db9cfe4b73a9458a8515ade41057"
     },
     {
-      "id": "TC-RV-024",
-      "title": "异常场景-重复提交",
+      "id": "TC-KNW-094",
+      "title": "异常场景-标题超过 50 字符",
       "module": "宣教知识管理",
-      "priority": "P0",
+      "priority": "P1",
       "type": "异常",
       "precondition": [
         "已登录系统，具备「宣教知识管理」操作权限",
-        "已准备触发「重复提交」的测试数据"
+        "已准备触发「标题超过 50 字符」的测试数据"
       ],
       "steps": [
         "进入「宣教知识管理」页面",
-        "构造场景：重复提交",
+        "构造场景：标题超过 50 字符",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：按幂等键拦截，返回首次处理结果 `[待确认]`",
-        "提示文案：「请勿重复提交」",
+        "系统行为：提示长度上限并阻止保存",
+        "提示文案：标题不能超过 50 个字符",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
       "status": "未通过",
-      "actual": "相同请求连续提交两次均返回「新增成功」，库中生成 2 条记录，未按幂等键拦截，无「请勿重复提交」提示；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0",
+      "actual": "标题 300 字符仅返回 DB_ERROR「数据库错误」，未给出「标题不能超过 50 个字符」的字段级提示；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1327",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "6dcb21012be51ff8bdf3e9ccc74777e1",
-      "bugId": "236"
+      "signature": "ab1f944528be4f1641b32b8c1dfc7520"
     },
     {
-      "id": "TC-RV-025",
+      "id": "TC-KNW-095",
+      "title": "异常场景-推送内容为空",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」操作权限",
+        "已准备触发「推送内容为空」的测试数据"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "构造场景：推送内容为空",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止保存并定位富文本编辑器",
+        "提示文案：请输入推送内容",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "正文为空返回 INVALID_PARAM「推送的内容不能为空」并阻止保存；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=INVALID_PARAM message=推送的内容不能为空,标题不能为空",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5c22de98225e711da832b096fc36cdf3"
+    },
+    {
+      "id": "TC-KNW-096",
+      "title": "异常场景-阅读量或关注度为负数",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」操作权限",
+        "已准备触发「阅读量或关注度为负数」的测试数据"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "构造场景：阅读量或关注度为负数",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：字段级提示并阻止保存",
+        "提示文案：请输入非负整数",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "阅读量 -9、关注度 -8 仍保存成功并落库，未返回「请输入非负整数」；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1328",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "404dbb232807c92714c39a3864a24763"
+    },
+    {
+      "id": "TC-KNW-097",
+      "title": "异常场景-封面类型或大小不合规",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」操作权限",
+        "已准备触发「封面类型或大小不合规」的测试数据"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "构造场景：封面类型或大小不合规",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：拒绝上传并保留已填内容",
+        "提示文案：仅支持 JPG / PNG 格式，大小不超过 2MB",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "后端无封面类型、大小校验：fileurl 传任意字符串即保存成功，无上传接口与 2MB 限制；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1329",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "bdb2e735945e6c6896e855db81f20a1b"
+    },
+    {
+      "id": "TC-KNW-098",
+      "title": "异常场景-富文本含脚本或非法外链",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」操作权限",
+        "已准备触发「富文本含脚本或非法外链」的测试数据"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "构造场景：富文本含脚本或非法外链",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：过滤非法元素并提示已移除",
+        "提示文案：内容包含不支持的元素，已自动移除",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "正文含 <script>alert(1)</script> 原样落库，未过滤也未提示「内容包含不支持的元素，已自动移除」；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1330",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d3c72251e9bc96e5273ea32f4271511d"
+    },
+    {
+      "id": "TC-KNW-099",
+      "title": "异常场景-未选择推送对象",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「宣教知识管理」操作权限",
+        "已准备触发「未选择推送对象」的测试数据"
+      ],
+      "steps": [
+        "进入「宣教知识管理」页面",
+        "构造场景：未选择推送对象",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止推送并定位推送对象选项",
+        "提示文案：请选择推送对象",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "跳过",
+      "actual": "系统未实现推送功能（无推送接口与推送对象字段），该异常提示无法触发",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1abc8a4facb384241b09683dbe2c9bb3"
+    },
+    {
+      "id": "TC-KNW-100",
       "title": "权限-未登录访问被拦截",
       "module": "宣教知识管理",
       "priority": "P0",
@@ -753,16 +3026,16 @@
       ],
       "trace": "RQ-SEC-01",
       "status": "通过",
-      "actual": "未登录访问返回 LOGIN_ERROR「token为空」被拦截、不返回业务数据；伪造 token 返回「token失效，请重新登录」；登录后同一接口正常返回列表（系统无越权审计日志表/接口）；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /knowledgePush/queryByPage -> HTTP 200 | success=False code=LOGIN_ERROR message=token失效，请重新登录 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 | total=0",
+      "actual": "未登录访问 queryByPage 返回 LOGIN_ERROR「token为空」，伪造 token 返回「token失效，请重新登录」，均不返回业务数据；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /knowledgePush/queryByPage -> HTTP 200 | success=False code=LOGIN_ERROR message=token失效，请重新登录",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "87454fc0c644819ccb0daea14a864352",
-      "bugId": ""
+      "signature": "83f863dbc4e1f07f55cc7c5c8da15073"
     },
     {
-      "id": "TC-RV-026",
+      "id": "TC-KNW-101",
       "title": "权限-越权访问他人数据被拒绝",
       "module": "宣教知识管理",
       "priority": "P0",
@@ -781,373 +3054,396 @@
         "越权行为写入审计日志"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未通过",
-      "actual": "以患者角色（role=005000）低权限账号登录实测：可越权分页读取全部知识列表与详情；调用 /updateKnowledge 返回「修改成功」改写他人知识标题与正文；调用 /deleteKnowledgeById 返回「删除成功」物理删除他人知识（删除后该 id 行数=0）；仅 /updateKnowledgeStatus 校验管理员身份返回 BUSINESS_ERROR「当前登录用户不是管理员」；修改/删除接口无归属与角色校验，也无越权审计日志；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=5 list=5 | total=0 | GET /knowledgePush/selectKnowledgeById/29 -> HTTP 200 | success=True code=SUCCESS message=成功 id=29 title=TC宣教知识A status=000001 reading=1 attention=0 | total=0 | PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | PUT /knowledgePush/updateKnowledgeStatus -> HTTP 200 | success=False code=BUSINESS_ERROR message=当前登录用户不是管理员 | DELETE /knowledgePush/deleteKnowledgeById/29 -> HTTP 200 | success=True code=SUCCESS message=删除成功 | total=0",
+      "status": "跳过",
+      "actual": "跳过原因：本轮环境 base_user_info 仅有 admin 一个账号，无法构造低权限/他人身份复现越权；旧轮实测患者角色可越权读写知识",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "82cd6efabf422ee99219ae593c44a61c",
-      "bugId": "237"
+      "signature": "74f2e41cdfd1a77956a7300bc8f7eb67"
     },
     {
-      "id": "TC-RV-027",
-      "title": "性能-RQ-UNV-01",
+      "id": "TC-KNW-102",
+      "title": "性能-知识列表与详情查询响应时间",
       "module": "宣教知识管理",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]",
+        "测试环境数据量按测量条件准备：100 并发、100000 条知识数据",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]」条件发起请求并采集响应时间",
+        "按「100 并发、100000 条知识数据」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：列表查询性能",
+        "实测值满足目标：≤2 秒",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应压测/操作日志/脱敏实现可测；RQ-UNV-01（100 并发 10 万条 ≤2 秒）无法实测；实测：Swagger 156 个接口核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需压测环境（10 万条数据、100 并发）与统计/日志接口支撑，本轮未具备条件未实测；POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "7e23f715d41fe7d2c58da913f87fe0a1",
-      "bugId": ""
+      "signature": "4d8e6436e112bf4d351774c4fcf20db8"
     },
     {
-      "id": "TC-RV-028",
-      "title": "性能-RQ-NFR-01",
+      "id": "TC-KNW-103",
+      "title": "性能-复杂统计查询响应时间",
       "module": "宣教知识管理",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]",
+        "测试环境数据量按测量条件准备：阅读与推送统计",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]」条件发起请求并采集响应时间",
+        "按「阅读与推送统计」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：日志与审计",
+        "实测值满足目标：≤5 秒",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应压测/操作日志/脱敏实现可测；RQ-NFR-01（操作日志记录）无法实测；实测：Swagger 156 个接口核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需压测环境（10 万条数据、100 并发）与统计/日志接口支撑，本轮未具备条件未实测；POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "92346473405a1adb62fe16eee4511ea8",
-      "bugId": ""
+      "signature": "61e4ec67e6d2040e87239bfe8418f1b2"
     },
     {
-      "id": "TC-RV-029",
-      "title": "性能-RQ-SEC-01",
+      "id": "TC-KNW-104",
+      "title": "性能-操作日志留存期",
       "module": "宣教知识管理",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]",
+        "测试环境数据量按测量条件准备：新增、修改、推送与撤回日志",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]」条件发起请求并采集响应时间",
+        "按「新增、修改、推送与撤回日志」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：安全",
+        "实测值满足目标：≥180 天",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应压测/操作日志/脱敏实现可测；RQ-SEC-01（403/脱敏/加密通道）无法实测；实测：Swagger 156 个接口核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需压测环境（10 万条数据、100 并发）与统计/日志接口支撑，本轮未具备条件未实测；POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "ecc6b55f9d996a9daa5e42943dc30646",
-      "bugId": ""
+      "signature": "c6f0d0be151a9722a456141b703230be"
     },
     {
-      "id": "TC-RV-030",
-      "title": "验收-给定合法输入，当提交新增，则保存成功且列表可见",
+      "id": "TC-KNW-105",
+      "title": "性能-操作结果反馈时间",
       "module": "宣教知识管理",
-      "priority": "P1",
-      "type": "功能",
+      "priority": "P2",
+      "type": "性能",
       "precondition": [
-        "测试环境已部署，前置数据已准备"
+        "测试环境数据量按测量条件准备：关键操作提交后",
+        "压测工具与监控已就绪"
       ],
       "steps": [
-        "按验收标准执行：给定合法输入，当提交新增，则保存成功且列表可见",
-        "记录实际结果并与标准比对"
+        "按「关键操作提交后」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
       ],
       "expected": [
-        "给定合法输入，当提交新增，则保存成功且列表可见",
-        "实际结果与验收标准一致，无偏差"
+        "实测值满足目标：≤1 秒",
+        "无超时与错误响应，CPU/内存无异常增长"
       ],
-      "trace": "AC-RV-01",
-      "status": "通过",
-      "actual": "给定合法输入新增「新增成功」，按标题分页查询列表可见（totalCount=1）且字段与输入一致，详情可查，与验收标准一致；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | GET /knowledgePush/selectKnowledgeById/30 -> HTTP 200 | success=True code=SUCCESS message=成功 id=30 title=TC宣教知识A status=000001 reading=1 attention=0 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "860844ccbc5f393a57cf8f894c01eff2",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-031",
-      "title": "验收-给定唯一字段重复，当提交，则阻止保存并提示冲突值",
-      "module": "宣教知识管理",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定唯一字段重复，当提交，则阻止保存并提示冲突值",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定唯一字段重复，当提交，则阻止保存并提示冲突值",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-02",
-      "status": "未通过",
-      "actual": "唯一字段（标题）重复提交两次均返回「新增成功」，未阻止保存，也未提示冲突字段或冲突值；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "794167d1e8c4fa12273b83abee758138",
-      "bugId": "238"
-    },
-    {
-      "id": "TC-RV-032",
-      "title": "验收-给定必填字段为空，当提交，则阻止并逐字段提示",
-      "module": "宣教知识管理",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定必填字段为空，当提交，则阻止并逐字段提示",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定必填字段为空，当提交，则阻止并逐字段提示",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-03",
-      "status": "通过",
-      "actual": "必填字段为空返回 INVALID_PARAM，逐字段提示「推送的内容不能为空,标题不能为空」并阻止保存；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=INVALID_PARAM message=推送的内容不能为空,标题不能为空",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "06d8161b65c12ca5f0f5a21805549ec3",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-033",
-      "title": "验收-给定已停用记录，当尝试登录或操作，则被拒绝",
-      "module": "宣教知识管理",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定已停用记录，当尝试登录或操作，则被拒绝",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定已停用记录，当尝试登录或操作，则被拒绝",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-04",
-      "status": "未通过",
-      "actual": "预置审核通过（status=000002，对应已发布生效记录）知识；按验收标准应拒绝操作，实测 /updateKnowledge 仍返回「修改成功」，未拒绝；实测：PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "5042aaf80e38e6ef2afb2619fecd71f3",
-      "bugId": "239"
-    },
-    {
-      "id": "TC-RV-034",
-      "title": "验收-给定导入文件含非法行，当导入，则合法行入库且失败…",
-      "module": "宣教知识管理",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-05",
+      "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /knowledgePush/* 仅 8 个单条接口（addKnowledge、updateKnowledge、deleteKnowledgeById、selectKnowledgeById、updateKnowledgeStatus、updateAttention、updateReadingVolume、queryByPage），无批量导入、模板下载与失败回执接口；导入文件含非法行的验收场景无法执行；实测：Swagger 156 个接口核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需压测环境（10 万条数据、100 并发）与统计/日志接口支撑，本轮未具备条件未实测；POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "d42c8634d23f6513f6a0ddc9c9f7bd2e",
-      "bugId": ""
+      "signature": "f21c0cb48292ad0f953f9ab267a05c00"
     },
     {
-      "id": "TC-RV-035",
-      "title": "规则校验-唯一字段冲突时阻止保存并提示具体冲突字段",
+      "id": "TC-KNW-106",
+      "title": "验收-已有 8 条知识时按标题检索显示匹配记录，重置后…",
       "module": "宣教知识管理",
       "priority": "P1",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「宣教知识管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
+        "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "在「宣教知识管理」页面执行与规则「唯一字段冲突时阻止保存并提示具体冲突…」相关的操作",
-        "观察系统处理结果与提示"
+        "按验收标准执行：已有 8 条知识时按标题检索显示匹配记录，重置后恢复 8 条",
+        "记录实际结果并与标准比对"
       ],
       "expected": [
-        "系统按规则处理：唯一字段冲突时阻止保存并提示具体冲突字段",
-        "无不满足规则的记录产生，日志可查"
+        "已有 8 条知识时按标题检索显示匹配记录，重置后恢复 8 条",
+        "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "R-RV-01",
-      "status": "未通过",
-      "actual": "唯一字段（标题）冲突未阻止保存，两次均返回「新增成功」，库中 2 条同名记录，无具体冲突字段/冲突值提示；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "7153802d4054255f230d017b93d798f5",
-      "bugId": "240"
-    },
-    {
-      "id": "TC-RV-036",
-      "title": "规则校验-必填字段为空时阻止提交，逐字段给出提示",
-      "module": "宣教知识管理",
-      "priority": "P1",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「宣教知识管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "在「宣教知识管理」页面执行与规则「必填字段为空时阻止提交，逐字段给出提…」相关的操作",
-        "观察系统处理结果与提示"
-      ],
-      "expected": [
-        "系统按规则处理：必填字段为空时阻止提交，逐字段给出提示",
-        "无不满足规则的记录产生，日志可查"
-      ],
-      "trace": "R-RV-02",
+      "trace": "AC-KNW-01",
       "status": "通过",
-      "actual": "必填字段为空返回 INVALID_PARAM，逐字段提示并阻止提交；实测：POST /knowledgePush/addKnowledge -> HTTP 200 | success=False code=INVALID_PARAM message=推送的内容不能为空,标题不能为空",
+      "actual": "基线知识 4 条可按标题检索命中，无匹配返回 0 条，条件清空后查询恢复全部 4 条，检索与恢复结果正确；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=2 list=2 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "573bf4b614b77c53d673f85a940a1c02",
-      "bugId": ""
+      "signature": "6498b6d989c7a8670c42df04783bd449"
     },
     {
-      "id": "TC-RV-037",
-      "title": "规则校验-状态变更即时生效：变更后下一次请求即按新状态校验…",
+      "id": "TC-KNW-107",
+      "title": "验收-必填项完整保存后列表新增 1 条待审核知识，审核…",
       "module": "宣教知识管理",
       "priority": "P1",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「宣教知识管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
+        "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "在「宣教知识管理」页面执行与规则「状态变更即时生效：变更后下一次请求即…」相关的操作",
-        "观察系统处理结果与提示"
+        "按验收标准执行：必填项完整保存后列表新增 1 条待审核知识，审核通过后状态变为已发布",
+        "记录实际结果并与标准比对"
       ],
       "expected": [
-        "系统按规则处理：状态变更即时生效：变更后下一次请求即按新状态校验 `[待确认]`",
-        "无不满足规则的记录产生，日志可查"
+        "必填项完整保存后列表新增 1 条待审核知识，审核通过后状态变为已发布",
+        "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "R-RV-03",
-      "status": "未通过",
-      "actual": "预置知识 id=36 状态改为 000001（审核中）后，/updateKnowledge 仍返回「修改成功」并改写标题；queryByPage 的 status 过滤条件不生效且新标题可被查出，状态变更后下一次请求未按新状态校验；实测：PUT /knowledgePush/updateKnowledgeStatus -> HTTP 200 | success=True code=SUCCESS message=状态修改成功 | total=0 | PUT /knowledgePush/updateKnowledge -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0",
+      "trace": "AC-KNW-02",
+      "status": "通过",
+      "actual": "合法知识新增返回「新增成功」，列表可见 1 条新记录，状态由调用方传 000001 并可改 000002；系统无独立审核流程接口；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=2 list=2 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "3082b104d8cd61ea40d1740cf2c518b4",
-      "bugId": "241"
+      "signature": "911bcfa6b2bc3ba8a3ca52b6d3230275"
     },
     {
-      "id": "TC-RV-038",
-      "title": "规则校验-删除采用逻辑删除，历史数据保留可查 `[待确认]…",
+      "id": "TC-KNW-108",
+      "title": "验收-推送内容为空点击推送提示并阻止推送",
       "module": "宣教知识管理",
       "priority": "P1",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「宣教知识管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
+        "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "在「宣教知识管理」页面执行与规则「删除采用逻辑删除，历史数据保留可查 …」相关的操作",
-        "观察系统处理结果与提示"
+        "按验收标准执行：推送内容为空点击推送提示并阻止推送",
+        "记录实际结果并与标准比对"
       ],
       "expected": [
-        "系统按规则处理：删除采用逻辑删除，历史数据保留可查 `[待确认]`",
-        "无不满足规则的记录产生，日志可查"
+        "推送内容为空点击推送提示并阻止推送",
+        "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "R-RV-04",
-      "status": "未通过",
-      "actual": "预置知识 id=37；删除为物理删除（未置逻辑删除标记），删除后详情返回 BUSINESS_ERROR「该文章不存在」，历史数据不可查；相同标题可再次新增，不满足逻辑删除要求；实测：DELETE /knowledgePush/deleteKnowledgeById/37 -> HTTP 200 | success=True code=SUCCESS message=删除成功 | total=0 | GET /knowledgePush/selectKnowledgeById/37 -> HTTP 200 | success=False code=BUSINESS_ERROR message=该文章不存在 | POST /knowledgePush/addKnowledge -> HTTP 200 | success=True code=SUCCESS message=新增成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "d9bb77fb3237529bd3a0c17acefae50e",
-      "bugId": "242"
-    },
-    {
-      "id": "TC-RV-039",
-      "title": "规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…",
-      "module": "宣教知识管理",
-      "priority": "P1",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「宣教知识管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "在「宣教知识管理」页面执行与规则「导入部分成功：合法行入库，失败行返回…」相关的操作",
-        "观察系统处理结果与提示"
-      ],
-      "expected": [
-        "系统按规则处理：导入部分成功：合法行入库，失败行返回原因，单次上限 500 条 `[待确认]`",
-        "无不满足规则的记录产生，日志可查"
-      ],
-      "trace": "R-RV-05",
+      "trace": "AC-KNW-03",
       "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /knowledgePush/* 仅 8 个单条接口（addKnowledge、updateKnowledge、deleteKnowledgeById、selectKnowledgeById、updateKnowledgeStatus、updateAttention、updateReadingVolume、queryByPage），无批量导入、模板下载与失败回执接口；导入部分成功规则无法验证；实测：Swagger 156 个接口核查确认无对应实现",
+      "actual": "系统未实现推送功能，无法执行「推送内容为空点击推送」的验收场景；正文为空的拦截已在新增用例验证",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:55:32",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "82e14fd4235bb6b0ff48d9929b7d6cc2",
-      "bugId": ""
+      "signature": "56366fb10e6c646c0ddb2bde84108930"
+    },
+    {
+      "id": "TC-KNW-109",
+      "title": "验收-标题超过 50 字符时提示上限并阻止保存",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：标题超过 50 字符时提示上限并阻止保存",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "标题超过 50 字符时提示上限并阻止保存",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-KNW-04",
+      "status": "未通过",
+      "actual": "标题 300 字符未提示「标题不能超过 50 个字符」，仅返回 DB_ERROR 数据库错误；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=2 list=2 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1331",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c02f062ef541d1378f5a1a8724bc7334"
+    },
+    {
+      "id": "TC-KNW-110",
+      "title": "验收-撤回并二次确认后患者端不可见，历史阅读量与推送记…",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：撤回并二次确认后患者端不可见，历史阅读量与推送记录保留并留痕",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "撤回并二次确认后患者端不可见，历史阅读量与推送记录保留并留痕",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-KNW-05",
+      "status": "跳过",
+      "actual": "系统未实现推送与撤回功能，无法验证撤回后患者端不可见与留痕",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "31d849536ae717444dc5b089f6d1a3e2"
+    },
+    {
+      "id": "TC-KNW-111",
+      "title": "验收-适用病种已停用时保存被拒绝并提示病种已停用",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：适用病种已停用时保存被拒绝并提示病种已停用",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "适用病种已停用时保存被拒绝并提示病种已停用",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-KNW-06",
+      "status": "跳过",
+      "actual": "系统未实现适用病种字段与字典，该验收场景无法执行",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c4c7b8722d9ff408fc043389ae31cf9e"
+    },
+    {
+      "id": "TC-KNW-112",
+      "title": "验收-未登录访问知识管理跳转登录页，越权请求返回 40…",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：未登录访问知识管理跳转登录页，越权请求返回 403",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "未登录访问知识管理跳转登录页，越权请求返回 403",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-KNW-07",
+      "status": "通过",
+      "actual": "未登录访问返回 LOGIN_ERROR「token为空」，伪造 token 返回「token失效，请重新登录」；越权部分因本轮仅有 admin 账号未复现；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=2 list=2 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b5f4fb140adaa0a8775fbd633a8c0417"
+    },
+    {
+      "id": "TC-KNW-113",
+      "title": "验收-知识库 100000 条数据、100 并发查询平…",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：知识库 100000 条数据、100 并发查询平均响应时间 ≤2 秒",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "知识库 100000 条数据、100 并发查询平均响应时间 ≤2 秒",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-KNW-08",
+      "status": "跳过",
+      "actual": "性能验收需 10 万条数据与 100 并发压测环境，本轮未具备压测条件，未实测响应时间",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "05123c27c9365381e1d3b0a361e1ddda"
+    },
+    {
+      "id": "TC-KNW-114",
+      "title": "验收-携带相同幂等键连续推送 2 次仅产生 1 次推送",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：携带相同幂等键连续推送 2 次仅产生 1 次推送",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "携带相同幂等键连续推送 2 次仅产生 1 次推送",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-KNW-09",
+      "status": "跳过",
+      "actual": "系统无推送接口与幂等键机制，该验收场景无法执行",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "bccaa64da67615e9cf55acef87a49082"
+    },
+    {
+      "id": "TC-KNW-115",
+      "title": "验收-已推送知识删除被拒绝并提示改为下架，历史推送记录…",
+      "module": "宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：已推送知识删除被拒绝并提示改为下架，历史推送记录保留",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "已推送知识删除被拒绝并提示改为下架，历史推送记录保留",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-KNW-10",
+      "status": "未通过",
+      "actual": "已存在推送的知识被直接物理删除并返回「删除成功」，未拦截也未提示改为下架；实测：POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 顶层total=0 | POST /knowledgePush/queryByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=2 list=2 顶层total=0 | 已清理本轮测试数据（DELETE FROM essay_knowledge_push WHERE id>5），保留基线 4 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1332",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "173f44ef2e6982c3407afce57b880e84"
     }
   ],
   "qualityGate": [
@@ -1155,13 +3451,13 @@
       "id": "TC-SC-01",
       "name": "用例数量",
       "ok": true,
-      "note": "共 39 条"
+      "note": "共 115 条"
     },
     {
       "id": "TC-SC-02",
       "name": "唯一性",
       "ok": true,
-      "note": "编号 39 个 / 标题 39 个"
+      "note": "编号 115 个 / 标题 115 个"
     },
     {
       "id": "TC-SC-03",

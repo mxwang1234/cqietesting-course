@@ -3,14 +3,14 @@
     "project": "",
     "module": "人工咨询服务",
     "source": "人工咨询服务-249970942-薛倩-评审修订版.md",
-    "generatedAt": "2026-12-28",
+    "generatedAt": "2026-12-31",
     "generator": "testcase-generation",
-    "count": 39
+    "count": 64
   },
   "cases": [
     {
-      "id": "TC-RV-001",
-      "title": "人工咨询服务列表查询-正常流程",
+      "id": "TC-CON-001",
+      "title": "患者端人工咨询入口-正常流程",
       "module": "人工咨询服务",
       "priority": "P0",
       "type": "功能",
@@ -20,28 +20,428 @@
       ],
       "steps": [
         "进入「人工咨询服务」页面",
-        "执行「人工咨询服务列表查询」：按条件查询并分页展示列表",
+        "执行「患者端人工咨询入口」：患者在 AI 问答会话页点击「转人工」或从独立人工咨询入口进入咨询提交页",
         "提交并保存",
         "回到列表核对本次操作结果"
       ],
       "expected": [
-        "「人工咨询服务列表查询」执行成功，界面无报错",
+        "「患者端人工咨询入口」执行成功，界面无报错",
         "列表或详情中数据与输入一致",
         "操作日志新增一条对应记录"
       ],
-      "trace": "F-RV-01",
-      "status": "通过",
-      "actual": "患者问诊历史分页返回成功且含本次留言（patientId=1）；管理员按患者 id=109 查询返回基线 5 条历史；护士留言板按当前护士 id 维度查询返回空列表（该账号未绑定患者，属正常）；实测：POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=5 list=5 | total=0 | POST /chatConsultationRecord/getNurseHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=0 list=0 | total=0",
+      "trace": "FR-CON-01",
+      "status": "跳过",
+      "actual": "跳过原因：人工咨询无独立页面（原文标注未实现、无页面），「AI 问答页转人工」入口属前端交互，接口层无可核验入口；患者端留言提交接口 insertChatInfo 可用，具体行为见 FR-CON-02",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "88787261e66dd5685d6ff8997f55a949",
-      "bugId": ""
+      "signature": "8873f7bcd86fd83667a21f396e6be5a0"
     },
     {
-      "id": "TC-RV-002",
-      "title": "人工咨询服务列表查询-默认列表加载",
+      "id": "TC-CON-002",
+      "title": "提交人工咨询申请-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「提交人工咨询申请」：患者填写问题描述并选择咨询方式后点击「提交」保存，系统新增 1 条待接诊会话",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「提交人工咨询申请」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-02",
+      "status": "跳过",
+      "actual": "跳过原因：原文标注人工咨询未实现、无独立页面；系统仅有留言板等价接口 insertChatInfo，患者留言可保存并落库（patient_id=1、nurse_id=106 取医患绑定关系），但无会话编号、无「待接诊」状态（status 仅 0 未回复/1 已回复）、医护端无待接诊列表与提醒；留言提交的校验缺陷见 TC-CON-003/004/005",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a22f7722f6a65c43f7da755a67f9200b"
+    },
+    {
+      "id": "TC-CON-003",
+      "title": "提交人工咨询申请-必填为空",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面并打开「提交人工咨询申请」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-CON-02",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「提交人工咨询申请」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5f5f2f23404caba781faad71eaf31a0f"
+    },
+    {
+      "id": "TC-CON-004",
+      "title": "提交人工咨询申请-格式非法或超长",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面并打开「提交人工咨询申请」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-CON-02",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「提交人工咨询申请」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "af6844532b70c29d3d6cf7163583df88"
+    },
+    {
+      "id": "TC-CON-005",
+      "title": "提交人工咨询申请-重复提交",
+      "module": "人工咨询服务",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面并打开「提交人工咨询申请」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-CON-02",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「提交人工咨询申请」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "76b0a6b4085445164b27ed71302fe801"
+    },
+    {
+      "id": "TC-CON-006",
+      "title": "问题描述必填校验-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「问题描述必填校验」：问题描述为空或纯空格时提示「请描述您要咨询的问题」并阻止提交",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「问题描述必填校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-03",
+      "status": "未通过",
+      "actual": "缺 content 字段返回 INVALID_PARAM「留言信息不能为空」并阻止；但 content 传空字符串与纯空格均返回「成功」并落库，必填校验被绕过，提示文案也非「请描述您要咨询的问题」；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=INVALID_PARAM message=留言信息不能为空 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | 空串与纯空格留言落库：id=37:HEX=54435F434F4E5F42415345,id=38:HEX=,id=39:HEX=202020",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1204",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d1d8378c45218fb9a71374912958bf1c"
+    },
+    {
+      "id": "TC-CON-007",
+      "title": "问题描述长度校验-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「问题描述长度校验」：问题描述超过 500 字符时提示长度上限并阻止提交",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「问题描述长度校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-04",
+      "status": "未通过",
+      "actual": "501 字符留言返回「成功」并落库，未提示「问题描述不能超过 500 个字符」；70000 字符返回 DB_ERROR「数据库错误」，无长度上限与字段级提示；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | 501 字符留言落库长度=501",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1205",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "2e7ee43e08573c6b92191a7146c245d7"
+    },
+    {
+      "id": "TC-CON-008",
+      "title": "咨询方式选择-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「咨询方式选择」：咨询方式默认选中图文，可切换为语音，提交后会话页以标签区分",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「咨询方式选择」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-05",
+      "status": "跳过",
+      "actual": "跳过原因：chat_consultation_record 无咨询方式字段、insertChatInfo 无咨询方式参数，图文/语音选择与会话标签未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "12e2ab2665d9f623ef2c63e5069c2ba6"
+    },
+    {
+      "id": "TC-CON-009",
+      "title": "咨询附件上传校验-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「咨询附件上传校验」：上传图片或录制语音时校验文件类型、大小与时长，超限时提示并拒绝发送",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「咨询附件上传校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-06",
+      "status": "跳过",
+      "actual": "跳过原因：人工咨询接口无附件与语音字段（响应仅 imageNurseRescourceList/imagePatientRescourceList 空数组占位），无图片类型/大小与语音时长校验实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "54af5c13f07f3992d024cc003dc523ad"
+    },
+    {
+      "id": "TC-CON-010",
+      "title": "敏感问题自动转人工-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「敏感问题自动转人工」：AI 识别到药物剂量、用法频次 2 类敏感问题时主动转人工并带入原问题与上下文",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「敏感问题自动转人工」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-07",
+      "status": "跳过",
+      "actual": "跳过原因：系统无 AI 问答与敏感问题识别能力，Swagger 156 个接口核查无自动转人工实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "6d9624d9c02ead3e0189012fde91c216"
+    },
+    {
+      "id": "TC-CON-011",
+      "title": "模型不可用自动转人工-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「模型不可用自动转人工」：AI 模型服务不可用时主动转人工，患者无需重新描述问题",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「模型不可用自动转人工」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-08",
+      "status": "跳过",
+      "actual": "跳过原因：无 AI 模型服务健康检查与自动转人工实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "206c44100639cc6b847867833cc22d50"
+    },
+    {
+      "id": "TC-CON-012",
+      "title": "急症自动转人工与就医引导-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「急症自动转人工与就医引导」：患者出现急症或突发不适时转人工并优先提示立即就医，不因排队延误",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「急症自动转人工与就医引导」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-09",
+      "status": "跳过",
+      "actual": "跳过原因：无急症识别与立即就医引导实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "afe7a855f1b5d524a95d9c33746deb0c"
+    },
+    {
+      "id": "TC-CON-013",
+      "title": "按医患绑定关系转接会话-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「按医患绑定关系转接会话」：系统按患者与医护的绑定关系将会话转接至对应医护，医护端收到新会话提醒",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「按医患绑定关系转接会话」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-10",
+      "status": "跳过",
+      "actual": "跳过原因：无会话模型与转接动作，医护端无新会话提醒，转接未实现（仅留言按医患绑定关系写入接收护士 nurse_id=106）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "79774a6608989a66a1ef8e9eb5c5e288"
+    },
+    {
+      "id": "TC-CON-014",
+      "title": "医护接诊会话-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「医护接诊会话」：医护从待处理列表接入会话，会话状态由待接诊变为沟通中",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「医护接诊会话」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-11",
+      "status": "跳过",
+      "actual": "跳过原因：医护接诊未实现，护士端仅有留言板未回复列表 getNurseHistoryChat，无「接诊」动作与「待接诊→沟通中」状态流转",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9cf1648f7f1ecad52d09e1bb7838d433"
+    },
+    {
+      "id": "TC-CON-015",
+      "title": "医护接诊会话-默认列表加载",
       "module": "人工咨询服务",
       "priority": "P1",
       "type": "功能",
@@ -59,19 +459,19 @@
         "分页信息显示总条数与当前页",
         "无数据时显示空状态提示"
       ],
-      "trace": "F-RV-01",
-      "status": "未通过",
-      "actual": "默认列表 data.totalCount=1 与实际条数一致，但响应顶层 total=0，与 data.totalCount 矛盾，分页总数展示错误；实测：POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0",
+      "trace": "FR-CON-11",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「医护接诊会话」本身未实现或无独立操作，该关注点不构成单独判定",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "b4017fa8153992463e49475cdd5dcfa6",
-      "bugId": "118"
+      "signature": "f1eb4a45e3ec41a16762dbc88cf9c344"
     },
     {
-      "id": "TC-RV-003",
-      "title": "人工咨询服务列表查询-组合筛选",
+      "id": "TC-CON-016",
+      "title": "医护接诊会话-组合筛选",
       "module": "人工咨询服务",
       "priority": "P1",
       "type": "功能",
@@ -89,412 +489,19 @@
         "清空条件后结果集相应扩大",
         "无匹配数据时显示空结果提示，不报错"
       ],
-      "trace": "F-RV-01",
-      "status": "未通过",
-      "actual": "queryChatByNurse 接收 patientId 参数但后端 findChatedByNurse 仅按当前登录用户过滤、忽略 patientId，条件筛选无效；queryPatientChat 缺少分页/patientId 参数时返回 UNKNOWN_ERROR 而非逐字段提示；实测：POST /chatConsultationRecord/queryChatByNurse -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=0 list=0 | total=0 | POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=5 list=5 | total=0 | POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "66919de731b21a193fa89c404e917b9b",
-      "bugId": "119"
-    },
-    {
-      "id": "TC-RV-004",
-      "title": "新增人工咨询服务记录-正常流程",
-      "module": "人工咨询服务",
-      "priority": "P0",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「人工咨询服务」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「人工咨询服务」页面",
-        "执行「新增人工咨询服务记录」：填写字段并保存，触发唯一性校验",
-        "提交并保存",
-        "回到列表核对本次操作结果"
-      ],
-      "expected": [
-        "「新增人工咨询服务记录」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
-      ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "患者留言 TC_MSG_A 保存成功（patient_id=1、nurse_id=106、status=0、is_view=0 落库）；但同内容重复提交仍成功，库中生成 2 条相同留言，内容无唯一性约束；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "12412c28fdcd413f2f07466c8a6fb7a9",
-      "bugId": "120"
-    },
-    {
-      "id": "TC-RV-005",
-      "title": "新增人工咨询服务记录-必填为空",
-      "module": "人工咨询服务",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「人工咨询服务」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「人工咨询服务」页面并打开「新增人工咨询服务记录」表单",
-        "全部必填字段留空",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止，停留在当前页面",
-        "每个空字段高亮并提示「XX不能为空」",
-        "列表条数不变，数据库无新增记录"
-      ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "空请求返回 INVALID_PARAM「留言信息不能为空」，但 content 传空字符串绕过 @NotBlank 校验，成功落库一条 content 为空字符串的留言，必填校验不严谨；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=INVALID_PARAM message=留言信息不能为空 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "659c9a3c0f5111109905243999314e96",
-      "bugId": "121"
-    },
-    {
-      "id": "TC-RV-006",
-      "title": "新增人工咨询服务记录-格式非法或超长",
-      "module": "人工咨询服务",
-      "priority": "P1",
-      "type": "边界",
-      "precondition": [
-        "已登录系统，具备「人工咨询服务」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「人工咨询服务」页面并打开「新增人工咨询服务记录」表单",
-        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止并提示合法格式与长度",
-        "已填字段值保留，不清空",
-        "列表条数不变"
-      ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "超长内容（70000 字符，超出 text 65535 字节）返回 UNKNOWN_ERROR 无长度上限与字段级提示；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "3cac90a57337c9bfc454bad631cec360",
-      "bugId": "122"
-    },
-    {
-      "id": "TC-RV-007",
-      "title": "新增人工咨询服务记录-重复提交",
-      "module": "人工咨询服务",
-      "priority": "P2",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「人工咨询服务」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「人工咨询服务」页面并打开「新增人工咨询服务记录」表单",
-        "填写合法内容后连续点击保存两次",
-        "刷新列表核对记录数"
-      ],
-      "expected": [
-        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
-        "提示「请勿重复提交」或直接显示首次结果",
-        "列表与数据库均只有一条记录"
-      ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "相同留言连续提交两次均返回成功，库中生成 2 条重复留言，无重复提交幂等拦截；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=2 list=2 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "32e4572d0a2bffaaf168f210d716abb6",
-      "bugId": "123"
-    },
-    {
-      "id": "TC-RV-008",
-      "title": "编辑人工咨询服务记录-正常流程",
-      "module": "人工咨询服务",
-      "priority": "P0",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「人工咨询服务」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「人工咨询服务」页面",
-        "执行「编辑人工咨询服务记录」：修改可编辑字段并保存",
-        "提交并保存",
-        "回到列表核对本次操作结果"
-      ],
-      "expected": [
-        "「编辑人工咨询服务记录」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
-      ],
-      "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "预置留言 id=67；带 id 提交护士回复返回成功，库内 nurse_content 写入、status 由 0 变 1、is_view 由 0 变 1，患者历史列表状态同步为已回复；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "d497089564f27802a9a8f46f37c80c7d",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-009",
-      "title": "编辑人工咨询服务记录-必填为空",
-      "module": "人工咨询服务",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「人工咨询服务」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「人工咨询服务」页面并打开「编辑人工咨询服务记录」表单",
-        "全部必填字段留空",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止，停留在当前页面",
-        "每个空字段高亮并提示「XX不能为空」",
-        "列表条数不变，数据库无新增记录"
-      ],
-      "trace": "F-RV-03",
-      "status": "未通过",
-      "actual": "空请求返回 INVALID_PARAM「留言信息不能为空」；但带 id 回复时 content 传空字符串首次调用仍返回 success=true（实测 nurse_content 被置为 ''、status 由 0 变 1），必填校验被绕过，再次提交空回复返回非标准 success=false code=fail「失败」；正常回复后再次提交空回复又把 nurse_content 清空且返回成功；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=INVALID_PARAM message=留言信息不能为空 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=fail message=失败 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "0bc4ab9e9fff125dd9544cced61fec4f",
-      "bugId": "124"
-    },
-    {
-      "id": "TC-RV-010",
-      "title": "编辑人工咨询服务记录-格式非法或超长",
-      "module": "人工咨询服务",
-      "priority": "P1",
-      "type": "边界",
-      "precondition": [
-        "已登录系统，具备「人工咨询服务」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「人工咨询服务」页面并打开「编辑人工咨询服务记录」表单",
-        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止并提示合法格式与长度",
-        "已填字段值保留，不清空",
-        "列表条数不变"
-      ],
-      "trace": "F-RV-03",
-      "status": "未通过",
-      "actual": "对不存在留言 id=999998 回复仅返回 DB_ERROR「数据库错误」无业务提示；回复超长内容（70000 字符）返回 UNKNOWN_ERROR 无长度上限提示；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "2a37a8f77d6354f696605b0cff8f7883",
-      "bugId": "125"
-    },
-    {
-      "id": "TC-RV-011",
-      "title": "编辑人工咨询服务记录-重复提交",
-      "module": "人工咨询服务",
-      "priority": "P2",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「人工咨询服务」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「人工咨询服务」页面并打开「编辑人工咨询服务记录」表单",
-        "填写合法内容后连续点击保存两次",
-        "刷新列表核对记录数"
-      ],
-      "expected": [
-        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
-        "提示「请勿重复提交」或直接显示首次结果",
-        "列表与数据库均只有一条记录"
-      ],
-      "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "预置留言 id=67；相同回复连续提交两次均返回成功，库中仍仅 1 条记录且 nurse_content 为最后一次提交值，回复幂等；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=fail message=失败 | total=0 | POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "b79b6ecded3c18d5250ae7d77fec7937",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-012",
-      "title": "批量导入-正常流程",
-      "module": "人工咨询服务",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「人工咨询服务」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「人工咨询服务」页面",
-        "执行「批量导入」：按模板导入，失败行给出原因",
-        "提交并保存",
-        "回到列表核对本次操作结果"
-      ],
-      "expected": [
-        "「批量导入」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
-      ],
-      "trace": "F-RV-04",
+      "trace": "FR-CON-11",
       "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /chatConsultationRecord/* 仅 7 个消息收发与查询接口，未提供批量导入/模板下载/失败回执接口；批量导入正常流程无法执行；实测：Swagger 156 个接口核查确认无对应实现",
+      "actual": "跳过原因：所属功能点「医护接诊会话」本身未实现或无独立操作，该关注点不构成单独判定",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "ca5818a47935789f28bf9dd4c84e6b49",
-      "bugId": ""
+      "signature": "97673c9764de58c05e557cc4b8312f22"
     },
     {
-      "id": "TC-RV-013",
-      "title": "批量导入-模板导入成功",
-      "module": "人工咨询服务",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「人工咨询服务」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "下载最新导入模板",
-        "按模板填写 10 条合法数据并保存为 xlsx",
-        "上传并确认导入"
-      ],
-      "expected": [
-        "导入完成提示成功条数 10、失败 0",
-        "列表新增 10 条记录且字段与文件一致",
-        "操作日志记录导入人、时间、文件"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /chatConsultationRecord/* 仅 7 个消息收发与查询接口，未提供批量导入/模板下载/失败回执接口；模板下载与 10 条合法数据导入无法执行；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "420b955f0a79477dcb00146c5e5fc062",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-014",
-      "title": "批量导入-部分失败回执",
-      "module": "人工咨询服务",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「人工咨询服务」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "准备 5 条合法数据 + 2 条重复唯一键 + 1 条格式错误数据",
-        "上传并确认导入",
-        "下载失败回执"
-      ],
-      "expected": [
-        "合法 5 条成功入库",
-        "失败回执逐行给出失败原因与行号",
-        "失败行不影响合法行入库"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /chatConsultationRecord/* 仅 7 个消息收发与查询接口，未提供批量导入/模板下载/失败回执接口；部分失败回执无法执行；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "64bbd5c515868ddc2888bc406ca29aed",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-015",
-      "title": "批量导入-超出单次上限",
-      "module": "人工咨询服务",
-      "priority": "P2",
-      "type": "边界",
-      "precondition": [
-        "已登录系统，具备「人工咨询服务」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "构造超过单次上限 1 条的导入文件",
-        "上传并确认导入"
-      ],
-      "expected": [
-        "系统拒绝导入并提示单次上限",
-        "不产生部分入库的脏数据",
-        "提示文案说明拆分方式"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /chatConsultationRecord/* 仅 7 个消息收发与查询接口，未提供批量导入/模板下载/失败回执接口；单次导入上限无法验证；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "010983a3bccf10b48ac47d982abe4678",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-016",
-      "title": "状态变更与删除-正常流程",
-      "module": "人工咨询服务",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「人工咨询服务」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「人工咨询服务」页面",
-        "执行「状态变更与删除」：启用/停用/删除，按策略处理关联数据",
-        "提交并保存",
-        "回到列表核对本次操作结果"
-      ],
-      "expected": [
-        "「状态变更与删除」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
-      ],
-      "trace": "F-RV-05",
-      "status": "通过",
-      "actual": "预置留言 id=68（status=0 未回复）；护士回复后状态变为已回复（status=true）并在患者历史与按患者查询结果中生效；无独立状态变更接口（状态仅随回复流转）；实测：POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "dea1d95ab44da8da736a2433457fc9d2",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-017",
-      "title": "状态变更与删除-停用即时生效",
+      "id": "TC-CON-017",
+      "title": "医护接诊会话-停用即时生效",
       "module": "人工咨询服务",
       "priority": "P0",
       "type": "功能",
@@ -512,19 +519,19 @@
         "登录被拒绝并提示账号已停用",
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
-      "trace": "F-RV-05",
+      "trace": "FR-CON-11",
       "status": "跳过",
-      "actual": "chat_consultation_record 的 status 仅为消息状态（1 已回复/0 未回复），无启用/停用字段与停用接口，无法构造「停用即时生效」场景；留言本身创建成功；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
+      "actual": "跳过原因：所属功能点「医护接诊会话」本身未实现或无独立操作，该关注点不构成单独判定",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "df2f26006657b5c2b919a15a9010b47f",
-      "bugId": ""
+      "signature": "a9c97c121163b875ee0ece9005f0a742"
     },
     {
-      "id": "TC-RV-018",
-      "title": "状态变更与删除-删除策略",
+      "id": "TC-CON-018",
+      "title": "医护接诊会话-删除策略",
       "module": "人工咨询服务",
       "priority": "P1",
       "type": "功能",
@@ -542,198 +549,931 @@
         "逻辑删除时历史数据仍可查询但不可编辑",
         "唯一键能否复用与需求一致"
       ],
-      "trace": "F-RV-05",
-      "status": "未通过",
-      "actual": "Swagger 与源码均无聊天记录删除接口（仅 query/get/insert 七类），预置留言 id=70 无法删除、历史数据物理保留也不可清理，删除策略能力未实现；实测：POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
+      "trace": "FR-CON-11",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「医护接诊会话」本身未实现或无独立操作，该关注点不构成单独判定",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "838b389a92b25d8d86294d13391004b1",
-      "bugId": "207"
+      "signature": "358a5c836840bf85c820841e2b139374"
     },
     {
-      "id": "TC-RV-019",
-      "title": "异常场景-必填字段为空",
+      "id": "TC-CON-019",
+      "title": "医护离线留言或转派（E1）-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「医护离线留言或转派（E1）」：对应医护不在线时提示「当前医护人员不在线，可留言或转其他医护」，生成待处理记录",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「医护离线留言或转派（E1）」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-12",
+      "status": "跳过",
+      "actual": "跳过原因：无医护在线状态判定与转派接口，离线提示与转派能力未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "8fc461742c76bca8cc30f97aa42ee932"
+    },
+    {
+      "id": "TC-CON-020",
+      "title": "医患图文消息沟通-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「医患图文消息沟通」：会话双方发送与接收文字或图片消息，消息按时间升序展示且不丢失",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「医患图文消息沟通」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-13",
+      "status": "未通过",
+      "actual": "文字留言与护士单次回复可用（回复后 status=1、nurse_content 写入），但无图片消息（响应 image*RescourceList 恒空），且回复为覆盖式单字段：同一留言两次回复后 nurse_content 只保留后一次（TC_R2），非独立消息流；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | 回复一次后：nurse_content=TC_R1 status=1 is_view=1 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | 回复两次后：nurse_content=TC_R2 status=1",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1206",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "7d30e0ef8fc20c3ddfe1a05a5f0f36aa"
+    },
+    {
+      "id": "TC-CON-021",
+      "title": "医患语音消息沟通-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「医患语音消息沟通」：会话双方录制、发送与播放语音消息，支持查看收听记录",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「医患语音消息沟通」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-14",
+      "status": "跳过",
+      "actual": "跳过原因：无语音录制、发送、播放与收听记录实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "aef888bc7d2b0804ea639796b2290d06"
+    },
+    {
+      "id": "TC-CON-022",
+      "title": "会话历史记录查看-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「会话历史记录查看」：会话双方可回溯完整沟通记录，消息按时间升序排列且不可删除",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「会话历史记录查看」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-15",
+      "status": "未通过",
+      "actual": "患者历史 getPatientHistoryChat 与按患者查询 queryPatientChat 可回溯记录，系统亦无删除接口（记录只增不删），但列表按创建时间倒序返回，不满足「按时间升序排列」；实测：POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 data.totalCount=1 list=1 | POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 data.totalCount=5 list=5 | queryPatientChat(patientId=109) 返回 id 顺序：20,7,6,5,4（按 create_time 降序）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1207",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "6503364ddaaa698214553dbc0e72c50a"
+    },
+    {
+      "id": "TC-CON-023",
+      "title": "会话历史记录查看-停用即时生效",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-CON-15",
+      "status": "跳过",
+      "actual": "跳过原因：无会话状态流转与停用接口；实测：POST /chatConsultationRecord/insertChatInfo 缺 content -> INVALID_PARAM「留言信息不能为空」，但空字符串与纯空格均「成功」并落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1d7440d63063019c0a2ff24375f36f97"
+    },
+    {
+      "id": "TC-CON-024",
+      "title": "会话历史记录查看-删除策略",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-CON-15",
+      "status": "跳过",
+      "actual": "跳过原因：无会话/留言删除接口（记录只增不删）；实测：POST /chatConsultationRecord/insertChatInfo 缺 content -> INVALID_PARAM「留言信息不能为空」，但空字符串与纯空格均「成功」并落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "8f2fdf1b5c2468004cb5f652ded863c4"
+    },
+    {
+      "id": "TC-CON-025",
+      "title": "快捷回复发送-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P2",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「快捷回复发送」：医护端提供常用答复模板，点击后一键发送到会话",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「快捷回复发送」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-16",
+      "status": "跳过",
+      "actual": "跳过原因：无快捷回复模板与一键发送实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c055b4fff048ecc8e248f1fda84e1f86"
+    },
+    {
+      "id": "TC-CON-026",
+      "title": "结束会话填写处理结果-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「结束会话填写处理结果」：医护结束会话前须填写处理结果或指导建议，未填写时提示并阻止结束，填写完整后点击保存结束会话",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「结束会话填写处理结果」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-17",
+      "status": "跳过",
+      "actual": "跳过原因：无「结束会话」动作与处理结果字段，结束前必填校验未实现（护士回复仅单字段 nurse_content 覆盖式写入）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "6340a96e69f241dd3e267b5471f22130"
+    },
+    {
+      "id": "TC-CON-027",
+      "title": "结束会话填写处理结果-必填为空",
       "module": "人工咨询服务",
       "priority": "P0",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「人工咨询服务」操作权限",
-        "已准备触发「必填字段为空」的测试数据"
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「人工咨询服务」页面",
-        "构造场景：必填字段为空",
-        "执行提交操作"
+        "进入「人工咨询服务」页面并打开「结束会话填写处理结果」表单",
+        "全部必填字段留空",
+        "点击保存"
       ],
       "expected": [
-        "系统行为：阻止提交并高亮空字段 `[待确认]`",
-        "提示文案：「XX不能为空」",
-        "异常数据未被写入，操作日志有记录"
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
       ],
-      "trace": "异常与边界表",
-      "status": "未通过",
-      "actual": "缺 content 字段返回 INVALID_PARAM「留言信息不能为空」，但空字符串 content 未被拦截并落库空留言，必填为空校验存在绕过；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=INVALID_PARAM message=留言信息不能为空 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
+      "trace": "FR-CON-17",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「结束会话填写处理结果」本身未实现或无独立操作，该关注点不构成单独判定",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "74c48ff56dd04797b04968fdd8486d4d",
-      "bugId": "208"
+      "signature": "9daff36ff69f58b051a592962bc5aff5"
     },
     {
-      "id": "TC-RV-020",
-      "title": "异常场景-唯一字段重复",
+      "id": "TC-CON-028",
+      "title": "结束会话填写处理结果-格式非法或超长",
       "module": "人工咨询服务",
-      "priority": "P0",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面并打开「结束会话填写处理结果」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-CON-17",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「结束会话填写处理结果」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e2fcb551db20a7929d0137125464757c"
+    },
+    {
+      "id": "TC-CON-029",
+      "title": "结束会话填写处理结果-重复提交",
+      "module": "人工咨询服务",
+      "priority": "P2",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「人工咨询服务」操作权限",
-        "已准备触发「唯一字段重复」的测试数据"
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面并打开「结束会话填写处理结果」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-CON-17",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「结束会话填写处理结果」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "cf996effae5f2c33fc0124817a02437a"
+    },
+    {
+      "id": "TC-CON-030",
+      "title": "患者确认解决并归档-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
         "进入「人工咨询服务」页面",
-        "构造场景：唯一字段重复",
-        "执行提交操作"
+        "执行「患者确认解决并归档」：患者确认问题解决后会话结束并生成归档记录，归档含沟通记录与处理结果",
+        "提交并保存",
+        "回到列表核对本次操作结果"
       ],
       "expected": [
-        "系统行为：阻止保存并提示冲突值 `[待确认]`",
-        "提示文案：「该工号已存在」",
-        "异常数据未被写入，操作日志有记录"
+        "「患者确认解决并归档」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
       ],
-      "trace": "异常与边界表",
-      "status": "未通过",
-      "actual": "相同留言内容重复提交均成功，库中 2 条相同记录，无唯一字段冲突拦截；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
+      "trace": "FR-CON-18",
+      "status": "跳过",
+      "actual": "跳过原因：无会话归档与患者确认解决实现（无归档表与归档接口）",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "5fe7b42bff83136dcf7df359c32f1b7a",
-      "bugId": "209"
+      "signature": "97b6ca255ec68107bc9282ee5ca9fcf8"
     },
     {
-      "id": "TC-RV-021",
-      "title": "异常场景-格式非法或超长",
+      "id": "TC-CON-031",
+      "title": "归档记录查询与检索-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「归档记录查询与检索」：按患者、接诊医护、时间与会话状态检索归档记录并查看处理结果",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「归档记录查询与检索」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-19",
+      "status": "跳过",
+      "actual": "跳过原因：无归档记录与归档检索接口，未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "78b4bc46adb6a4545772f46d78463cba"
+    },
+    {
+      "id": "TC-CON-032",
+      "title": "归档记录查询与检索-默认列表加载",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-CON-19",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「归档记录查询与检索」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e0cb26dcc144bfc059a8f1e87283fa9d"
+    },
+    {
+      "id": "TC-CON-033",
+      "title": "归档记录查询与检索-组合筛选",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-CON-19",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「归档记录查询与检索」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ba0b9bf3ce652da3d7e52b21fc0986c7"
+    },
+    {
+      "id": "TC-CON-034",
+      "title": "归档记录查询与检索-停用即时生效",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-CON-19",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「归档记录查询与检索」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4d6556ff554721c8f4d050374c9b01f5"
+    },
+    {
+      "id": "TC-CON-035",
+      "title": "归档记录查询与检索-删除策略",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-CON-19",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「归档记录查询与检索」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ffb2b12389da03855f6e12d5bfcc0735"
+    },
+    {
+      "id": "TC-CON-036",
+      "title": "典型问题沉淀为宣教知识-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「典型问题沉淀为宣教知识」：医护对典型问题执行沉淀，生成待审核知识条目并记录来源会话编号",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「典型问题沉淀为宣教知识」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-20",
+      "status": "跳过",
+      "actual": "跳过原因：无典型问题沉淀接口；系统 /knowledgePush/addKnowledge 仅普通新增宣教知识，无来源会话编号关联与待审核流转",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9f0b4bb2a164428e5223bb43491caa02"
+    },
+    {
+      "id": "TC-CON-037",
+      "title": "医护超时未响应提醒-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「医护超时未响应提醒」：医护超时未响应时系统提醒医护，超过阈值提示患者已提醒或自动转派",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「医护超时未响应提醒」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-21",
+      "status": "跳过",
+      "actual": "跳过原因：无超时未响应提醒机制与定时任务实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1b75ee2ae2d3e55c626599519d310392"
+    },
+    {
+      "id": "TC-CON-038",
+      "title": "会话幂等与重复提交拦截-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「会话幂等与重复提交拦截」：携带相同幂等键连续提交时仅生成 1 条会话或 1 条消息，返回首次结果",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「会话幂等与重复提交拦截」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-22",
+      "status": "未通过",
+      "actual": "相同留言内容连续提交两次均返回「成功」，库中生成 2 条相同记录，无幂等键与重复提交拦截，未提示「请勿重复提交」；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | 相同留言连续提交 2 次后库中同名条数=2（应仅 1 条）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1208",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "44fe57068830bca15ae8b4c6bc4bb3e4"
+    },
+    {
+      "id": "TC-CON-039",
+      "title": "会话访问控制与越权拦截-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「会话访问控制与越权拦截」：仅患者本人与接诊医护可见会话，越权读取返回 403 并写入安全日志",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「会话访问控制与越权拦截」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-23",
+      "status": "未通过",
+      "actual": "未登录返回 LOGIN_ERROR「token为空」、伪造 token 返回「token失效，请重新登录」已拦截；但越权未拦截：管理员可按 patientId=109 读取任意患者 5 条会话记录，患者 token 可调用护士回复接口 insertChatInfo 带 id 冒充护士写入 nurse_content，queryById 无归属校验；无 403 与安全日志；实测：POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=False code=LOGIN_ERROR message=token失效，请重新登录 | POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 data.totalCount=5 list=5 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | 患者 token 调护士回复接口带 id 后：nurse_content=TC_PAT_REPLY status=1",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1209",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "71e10663acc257b4526346caad6ebc3e"
+    },
+    {
+      "id": "TC-CON-040",
+      "title": "会话操作审计留痕-正常流程",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "执行「会话操作审计留痕」：发起、转接、答复、归档与沉淀记录操作人、时间与结果，日志留存不少于 180 天",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「会话操作审计留痕」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-CON-24",
+      "status": "跳过",
+      "actual": "跳过原因：无操作日志表与日志查询接口，发起/转接/答复/归档/沉淀留痕与 180 天留存未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c9f71bdd703e1a183288109dafff2b04"
+    },
+    {
+      "id": "TC-CON-041",
+      "title": "异常场景-问题描述为空或纯空格",
       "module": "人工咨询服务",
       "priority": "P1",
       "type": "异常",
       "precondition": [
         "已登录系统，具备「人工咨询服务」操作权限",
-        "已准备触发「格式非法或超长」的测试数据"
+        "已准备触发「问题描述为空或纯空格」的测试数据"
       ],
       "steps": [
         "进入「人工咨询服务」页面",
-        "构造场景：格式非法或超长",
+        "构造场景：问题描述为空或纯空格",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：阻止提交并提示合法格式与长度 `[待确认]`",
-        "提示文案：「请输入 4-20 位字母或数字」",
+        "系统行为：阻止提交并高亮问题描述输入框",
+        "提示文案：请描述您要咨询的问题",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
       "status": "未通过",
-      "actual": "超长内容（70000 字符）返回 UNKNOWN_ERROR，未给出长度上限或字段级格式提示；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
+      "actual": "缺 content 返回 INVALID_PARAM「留言信息不能为空」，但 content 传空字符串与纯空格（\"   \"）均返回「成功」并落库，未提示「请描述您要咨询的问题」；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=INVALID_PARAM message=留言信息不能为空 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | 空串与纯空格留言落库：id=37:HEX=54435F434F4E5F42415345,id=38:HEX=,id=39:HEX=202020",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1210",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "6d3ddf50817c1a9b26ff2e8ab1c30b6b",
-      "bugId": "210"
+      "signature": "fbe10c9ed7e9a2ab6c80e7471571054c"
     },
     {
-      "id": "TC-RV-022",
-      "title": "异常场景-无权限访问",
-      "module": "人工咨询服务",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「人工咨询服务」操作权限",
-        "已准备触发「无权限访问」的测试数据"
-      ],
-      "steps": [
-        "进入「人工咨询服务」页面",
-        "构造场景：无权限访问",
-        "执行提交操作"
-      ],
-      "expected": [
-        "系统行为：拒绝操作并跳转提示页，记录越权日志 `[待确认]`",
-        "提示文案：「无操作权限」",
-        "异常数据未被写入，操作日志有记录"
-      ],
-      "trace": "异常与边界表",
-      "status": "通过",
-      "actual": "未携带 token 与伪造 token 访问均返回 LOGIN_ERROR 被拦截；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=LOGIN_ERROR message=token失效，请重新登录 | POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "7617500e0ee9ad996141773fb1201927",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-023",
-      "title": "异常场景-依赖数据不存在或已停用",
+      "id": "TC-CON-042",
+      "title": "异常场景-问题描述超过 500 字符",
       "module": "人工咨询服务",
       "priority": "P1",
       "type": "异常",
       "precondition": [
         "已登录系统，具备「人工咨询服务」操作权限",
-        "已准备触发「依赖数据不存在或已停用」的测试数据"
+        "已准备触发「问题描述超过 500 字符」的测试数据"
       ],
       "steps": [
         "进入「人工咨询服务」页面",
-        "构造场景：依赖数据不存在或已停用",
+        "构造场景：问题描述超过 500 字符",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：禁止选择并提示数据状态 `[待确认]`",
-        "提示文案：「该科室已停用」",
+        "系统行为：提示长度上限并阻止提交",
+        "提示文案：问题描述不能超过 500 个字符",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
       "status": "未通过",
-      "actual": "回复不存在的留言 id=999998 仅返回 DB_ERROR「数据库错误」无业务提示；查询不存在留言 queryById/999999 返回 BUSINESS_ERROR「留言不存在」，两处口径不一致且回复失败未明确提示依赖不存在；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | GET /chatConsultationRecord/queryById/999999 -> HTTP 200 | success=False code=BUSINESS_ERROR message=留言不存在",
+      "actual": "501 字符留言返回「成功」并落库，70000 字符返回 DB_ERROR「数据库错误」，未提示「问题描述不能超过 500 个字符」；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1211",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "79c2760d051e1f34154a5847dba795c4",
-      "bugId": "211"
+      "signature": "99b4248f42bd0b4b3cee33b2a6d74a10"
     },
     {
-      "id": "TC-RV-024",
-      "title": "异常场景-重复提交",
+      "id": "TC-CON-043",
+      "title": "异常场景-医护不在线",
       "module": "人工咨询服务",
-      "priority": "P0",
+      "priority": "P1",
       "type": "异常",
       "precondition": [
         "已登录系统，具备「人工咨询服务」操作权限",
-        "已准备触发「重复提交」的测试数据"
+        "已准备触发「医护不在线」的测试数据"
       ],
       "steps": [
         "进入「人工咨询服务」页面",
-        "构造场景：重复提交",
+        "构造场景：医护不在线",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：按幂等键拦截，返回首次处理结果 `[待确认]`",
-        "提示文案：「请勿重复提交」",
+        "系统行为：提示留言或转其他医护并生成待处理记录",
+        "提示文案：当前医护人员不在线，可留言或转其他医护",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未通过",
-      "actual": "相同请求连续提交均成功，生成重复留言，无防重或幂等机制；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
+      "status": "跳过",
+      "actual": "跳过原因：无医护在线状态判定与离线提示实现，系统统一以留言落库，无法触发「当前医护人员不在线，可留言或转其他医护」场景",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "4fd0a9f3b12cfe46f1d057d11a80aaba",
-      "bugId": "212"
+      "signature": "7b2ebd8ced260361e3d279d234bc3c16"
     },
     {
-      "id": "TC-RV-025",
+      "id": "TC-CON-044",
+      "title": "异常场景-无可用接诊医护",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」操作权限",
+        "已准备触发「无可用接诊医护」的测试数据"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "构造场景：无可用接诊医护",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：记录咨询请求并给出回复时限",
+        "提示文案：暂时无法转接人工，已为您记录，我们将在 2 小时内联系您",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "跳过",
+      "actual": "跳过原因：无接诊医护匹配与转接逻辑，无「暂时无法转接人工…2 小时内联系您」提示实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "8cc00eb7518f66f3363f7117ae31edc7"
+    },
+    {
+      "id": "TC-CON-045",
+      "title": "异常场景-上传图片超过 2MB 或格式非法",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」操作权限",
+        "已准备触发「上传图片超过 2MB 或格式非法」的测试数据"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "构造场景：上传图片超过 2MB 或格式非法",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：拒绝上传并保留已填内容",
+        "提示文案：仅支持 JPG / PNG 图片，大小不超过 2MB",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "跳过",
+      "actual": "跳过原因：人工咨询接口无图片附件字段与上传入口，无大小与格式校验实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "214a3dde49c20f27968f599d789fc360"
+    },
+    {
+      "id": "TC-CON-046",
+      "title": "异常场景-会话已转派或已结束",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」操作权限",
+        "已准备触发「会话已转派或已结束」的测试数据"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "构造场景：会话已转派或已结束",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：拒绝发送并提示刷新查看",
+        "提示文案：该会话已转派或已结束，请刷新查看",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "跳过",
+      "actual": "跳过原因：系统无会话转派与结束状态，无法构造已转派/已结束会话",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1c59a96506e432f4bc1935f953a3c45e"
+    },
+    {
+      "id": "TC-CON-047",
+      "title": "异常场景-结束会话未填处理结果",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」操作权限",
+        "已准备触发「结束会话未填处理结果」的测试数据"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "构造场景：结束会话未填处理结果",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止结束并定位处理结果输入框",
+        "提示文案：请填写处理结果或指导建议后再结束会话",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "跳过",
+      "actual": "跳过原因：无结束会话动作与处理结果字段，无法触发「未填写处理结果结束会话」场景",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1122de2fecda5850d00aac2746522337"
+    },
+    {
+      "id": "TC-CON-048",
+      "title": "异常场景-消息发送失败",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「人工咨询服务」操作权限",
+        "已准备触发「消息发送失败」的测试数据"
+      ],
+      "steps": [
+        "进入「人工咨询服务」页面",
+        "构造场景：消息发送失败",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：保留本地内容并允许重试",
+        "提示文案：发送失败，请重试",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "跳过",
+      "actual": "跳过原因：消息发送失败后的本地保留与重试属前端/网络层交互，接口层无失败回执与重试标识可核验",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "54c9d893561c8972f16c92e05000d421"
+    },
+    {
+      "id": "TC-CON-049",
       "title": "权限-未登录访问被拦截",
       "module": "人工咨询服务",
       "priority": "P0",
@@ -753,16 +1493,16 @@
       ],
       "trace": "RQ-SEC-01",
       "status": "通过",
-      "actual": "未登录访问返回 LOGIN_ERROR「token为空」被拦截；患者登录后可访问自身历史；管理员调用患者历史返回 BUSINESS_ERROR「不能查看问诊信息」（有角色隔离）；实测：POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=0 list=0 | total=0 | POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=0 list=0 | total=0",
+      "actual": "未登录访问患者历史返回 LOGIN_ERROR「token为空」，伪造 token 返回「token失效，请重新登录」，均不返回业务数据；实测：POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=False code=LOGIN_ERROR message=token失效，请重新登录",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "f43158f45b96b6dd5212ee193c12d033",
-      "bugId": ""
+      "signature": "c32e40171a9c4463cb1cbda82ea1dca0"
     },
     {
-      "id": "TC-RV-026",
+      "id": "TC-CON-050",
       "title": "权限-越权访问他人数据被拒绝",
       "module": "人工咨询服务",
       "priority": "P0",
@@ -782,209 +1522,129 @@
       ],
       "trace": "RQ-SEC-01",
       "status": "未通过",
-      "actual": "管理员可越权读取任意患者 id=109 的 5 条问诊记录（无归属隔离）；患者 token 可直接调用护士回复接口 insertChatInfo 并传 id 冒充护士回复、篡改 is_view/status；queryById 无归属与角色校验（基线记录 id=4 因 nurse_id=106 无对应用户记录返回 UNKNOWN_ERROR）；实测：POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=5 list=5 | total=0 | GET /chatConsultationRecord/queryById/4 -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
+      "actual": "管理员 token 可按 patientId=109 读取任意患者 5 条会话（无归属隔离）；患者 token 可调用护士回复接口 insertChatInfo 传 id 冒充护士回复并改写 nurse_content；queryById 无归属与角色校验；无 403 与安全日志；实测：POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 data.totalCount=5 list=5 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | 患者 token 调护士回复接口带 id 后：nurse_content=TC_PAT_REPLY status=1",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1212",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a632e39c22b2ea3301143ae04e8f7977",
-      "bugId": "213"
+      "signature": "c110dae7eecb2c640f9ebe7b6b7186e9"
     },
     {
-      "id": "TC-RV-027",
-      "title": "性能-RQ-UNV-01",
+      "id": "TC-CON-051",
+      "title": "性能-会话列表与消息查询响应时间",
       "module": "人工咨询服务",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]",
+        "测试环境数据量按测量条件准备：100 并发、100000 条会话数据",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]」条件发起请求并采集响应时间",
+        "按「100 并发、100000 条会话数据」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：列表查询性能",
+        "实测值满足目标：≤2 秒",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应压测/操作日志/脱敏实现可测；RQ-UNV-01（100 并发 10 万条 ≤2 秒）无法实测；实测：Swagger 156 个接口核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需压测环境（100 并发、100000 条会话数据）与统计/日志支撑，本轮未具备条件未实测；POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 data.totalCount=1 list=1",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "f9f59c05b77c2002e9084fc2a2c832c4",
-      "bugId": ""
+      "signature": "4b1f55c7c0d22dc411c8d973ce9c032d"
     },
     {
-      "id": "TC-RV-028",
-      "title": "性能-RQ-NFR-01",
+      "id": "TC-CON-052",
+      "title": "性能-复杂统计查询响应时间",
       "module": "人工咨询服务",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]",
+        "测试环境数据量按测量条件准备：会话量与响应时效统计",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]」条件发起请求并采集响应时间",
+        "按「会话量与响应时效统计」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：日志与审计",
+        "实测值满足目标：≤5 秒",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应压测/操作日志/脱敏实现可测；RQ-NFR-01（操作日志记录）无法实测；实测：Swagger 156 个接口核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需压测环境（100 并发、100000 条会话数据）与统计/日志支撑，本轮未具备条件未实测；POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 data.totalCount=1 list=1",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "74b9956b73ec5092fc7a8899078385c8",
-      "bugId": ""
+      "signature": "37500b768e8a4d3b911d41379c2cba7b"
     },
     {
-      "id": "TC-RV-029",
-      "title": "性能-RQ-SEC-01",
+      "id": "TC-CON-053",
+      "title": "性能-消息附件大小上限",
       "module": "人工咨询服务",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]",
+        "测试环境数据量按测量条件准备：图片消息上传",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]」条件发起请求并采集响应时间",
+        "按「图片消息上传」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：安全",
+        "实测值满足目标：2MB",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应压测/操作日志/脱敏实现可测；RQ-SEC-01（403/脱敏/加密通道）无法实测；实测：Swagger 156 个接口核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需压测环境（100 并发、100000 条会话数据）与统计/日志支撑，本轮未具备条件未实测；POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 data.totalCount=1 list=1",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "0a57e396bf9a7ed3d075f1f0c106e709",
-      "bugId": ""
+      "signature": "36d7b3de7758aae7fa6ba135804fa138"
     },
     {
-      "id": "TC-RV-030",
-      "title": "验收-给定合法输入，当提交新增，则保存成功且列表可见",
+      "id": "TC-CON-054",
+      "title": "性能-语音消息时长上限",
       "module": "人工咨询服务",
-      "priority": "P1",
-      "type": "功能",
+      "priority": "P2",
+      "type": "性能",
       "precondition": [
-        "测试环境已部署，前置数据已准备"
+        "测试环境数据量按测量条件准备：语音录制发送",
+        "压测工具与监控已就绪"
       ],
       "steps": [
-        "按验收标准执行：给定合法输入，当提交新增，则保存成功且列表可见",
-        "记录实际结果并与标准比对"
+        "按「语音录制发送」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
       ],
       "expected": [
-        "给定合法输入，当提交新增，则保存成功且列表可见",
-        "实际结果与验收标准一致，无偏差"
+        "实测值满足目标：60 秒",
+        "无超时与错误响应，CPU/内存无异常增长"
       ],
-      "trace": "AC-RV-01",
-      "status": "通过",
-      "actual": "给定合法内容提交患者留言成功，患者历史列表与管理员按患者查询均可见 id=79 且内容一致；实测：POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "3ffc1857348697c67fc46b7fbf28e4c2",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-031",
-      "title": "验收-给定唯一字段重复，当提交，则阻止保存并提示冲突值",
-      "module": "人工咨询服务",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定唯一字段重复，当提交，则阻止保存并提示冲突值",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定唯一字段重复，当提交，则阻止保存并提示冲突值",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-02",
-      "status": "未通过",
-      "actual": "相同留言内容重复提交均成功，未阻止保存，也无冲突字段/冲突值提示；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "c463a1fb1f542eef3f5e1572cb44f564",
-      "bugId": "214"
-    },
-    {
-      "id": "TC-RV-032",
-      "title": "验收-给定必填字段为空，当提交，则阻止并逐字段提示",
-      "module": "人工咨询服务",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定必填字段为空，当提交，则阻止并逐字段提示",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定必填字段为空，当提交，则阻止并逐字段提示",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-03",
-      "status": "未通过",
-      "actual": "缺字段时返回 INVALID_PARAM「留言信息不能为空」，但空字符串 content 未被拦截并成功落库空留言，未做到必填为空阻止并逐字段提示；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=INVALID_PARAM message=留言信息不能为空 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "ea22e3021348b496e98ff1204cf5e776",
-      "bugId": "215"
-    },
-    {
-      "id": "TC-RV-033",
-      "title": "验收-给定已停用记录，当尝试登录或操作，则被拒绝",
-      "module": "人工咨询服务",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定已停用记录，当尝试登录或操作，则被拒绝",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定已停用记录，当尝试登录或操作，则被拒绝",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-04",
+      "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "聊天记录无启用/停用状态与停用接口，status 仅为已回复/未回复消息状态，无法构造「已停用记录」验证拒绝操作；实测：Swagger 156 个接口核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需压测环境（100 并发、100000 条会话数据）与统计/日志支撑，本轮未具备条件未实测；POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 data.totalCount=1 list=1",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "23747e627ae45b68f04beef46824d54f",
-      "bugId": ""
+      "signature": "2cf5b57bde69e84b89c4c1bdfa154097"
     },
     {
-      "id": "TC-RV-034",
-      "title": "验收-给定导入文件含非法行，当导入，则合法行入库且失败…",
+      "id": "TC-CON-055",
+      "title": "验收-患者已绑定在线医护时提交文字咨询，生成 1 条待…",
       "module": "人工咨询服务",
       "priority": "P1",
       "type": "功能",
@@ -992,162 +1652,265 @@
         "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "按验收标准执行：给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
+        "按验收标准执行：患者已绑定在线医护时提交文字咨询，生成 1 条待接诊会话且医护端可见",
         "记录实际结果并与标准比对"
       ],
       "expected": [
-        "给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
+        "患者已绑定在线医护时提交文字咨询，生成 1 条待接诊会话且医护端可见",
         "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "AC-RV-05",
+      "trace": "AC-CON-01",
       "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /chatConsultationRecord/* 仅 7 个消息收发与查询接口，未提供批量导入/模板下载/失败回执接口；导入文件含非法行的验收场景无法执行；实测：Swagger 156 个接口核查确认无对应实现",
+      "actual": "跳过原因：无「待接诊」会话状态与医护端待处理列表，未生成待接诊会话；患者留言可提交落库见 TC-CON-002",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "7057e336cf5bcaee5949fb9b08ff7007",
-      "bugId": ""
+      "signature": "db7735925605090f7cb859b0dd98786e"
     },
     {
-      "id": "TC-RV-035",
-      "title": "规则校验-唯一字段冲突时阻止保存并提示具体冲突字段",
+      "id": "TC-CON-056",
+      "title": "验收-咨询正文为空点击发送提示「请描述您要咨询的问题」…",
       "module": "人工咨询服务",
       "priority": "P1",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「人工咨询服务」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
+        "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "在「人工咨询服务」页面执行与规则「唯一字段冲突时阻止保存并提示具体冲突…」相关的操作",
-        "观察系统处理结果与提示"
+        "按验收标准执行：咨询正文为空点击发送提示「请描述您要咨询的问题」并阻止提交",
+        "记录实际结果并与标准比对"
       ],
       "expected": [
-        "系统按规则处理：唯一字段冲突时阻止保存并提示具体冲突字段",
-        "无不满足规则的记录产生，日志可查"
+        "咨询正文为空点击发送提示「请描述您要咨询的问题」并阻止提交",
+        "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "R-RV-01",
+      "trace": "AC-CON-02",
       "status": "未通过",
-      "actual": "留言内容无唯一性校验，重复提交两次均成功，未阻止也未提示冲突；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
+      "actual": "缺 content 返回「留言信息不能为空」，但空字符串与纯空格留言均成功落库；提示文案也非「请描述您要咨询的问题」；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=INVALID_PARAM message=留言信息不能为空 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1213",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "86e4a0b2a3678825dbb86e37214f012f",
-      "bugId": "216"
+      "signature": "30db8228118ae59a5818a561ebded75b"
     },
     {
-      "id": "TC-RV-036",
-      "title": "规则校验-必填字段为空时阻止提交，逐字段给出提示",
+      "id": "TC-CON-057",
+      "title": "验收-上传 3MB 图片点击发送提示大小上限且不保存残…",
       "module": "人工咨询服务",
       "priority": "P1",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「人工咨询服务」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
+        "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "在「人工咨询服务」页面执行与规则「必填字段为空时阻止提交，逐字段给出提…」相关的操作",
-        "观察系统处理结果与提示"
+        "按验收标准执行：上传 3MB 图片点击发送提示大小上限且不保存残缺附件",
+        "记录实际结果并与标准比对"
       ],
       "expected": [
-        "系统按规则处理：必填字段为空时阻止提交，逐字段给出提示",
-        "无不满足规则的记录产生，日志可查"
+        "上传 3MB 图片点击发送提示大小上限且不保存残缺附件",
+        "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "R-RV-02",
-      "status": "未通过",
-      "actual": "缺字段返回 INVALID_PARAM 逐字段提示，但空字符串 content 未被拦截，必填校验规则不完整；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=False code=INVALID_PARAM message=留言信息不能为空 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "7461f51ce15ace994c52cba98c210639",
-      "bugId": "217"
-    },
-    {
-      "id": "TC-RV-037",
-      "title": "规则校验-状态变更即时生效：变更后下一次请求即按新状态校验…",
-      "module": "人工咨询服务",
-      "priority": "P1",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「人工咨询服务」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "在「人工咨询服务」页面执行与规则「状态变更即时生效：变更后下一次请求即…」相关的操作",
-        "观察系统处理结果与提示"
-      ],
-      "expected": [
-        "系统按规则处理：状态变更即时生效：变更后下一次请求即按新状态校验 `[待确认]`",
-        "无不满足规则的记录产生，日志可查"
-      ],
-      "trace": "R-RV-03",
-      "status": "通过",
-      "actual": "预置留言 id=87（status=false）；护士回复后下一次查询立即返回 status=true 与 nurseContent=TC_REPLY_H，状态变更即时生效；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | total=0 | POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "d234652cabd7f157242c667f343c7611",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-038",
-      "title": "规则校验-删除采用逻辑删除，历史数据保留可查 `[待确认]…",
-      "module": "人工咨询服务",
-      "priority": "P1",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「人工咨询服务」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "在「人工咨询服务」页面执行与规则「删除采用逻辑删除，历史数据保留可查 …」相关的操作",
-        "观察系统处理结果与提示"
-      ],
-      "expected": [
-        "系统按规则处理：删除采用逻辑删除，历史数据保留可查 `[待确认]`",
-        "无不满足规则的记录产生，日志可查"
-      ],
-      "trace": "R-RV-04",
-      "status": "未通过",
-      "actual": "无删除接口，聊天记录只增不删，不满足逻辑删除保留历史可查的要求（删除能力未实现）；实测：POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=5 list=5 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "66f102e9f2c8faaa33bbead882b86301",
-      "bugId": "218"
-    },
-    {
-      "id": "TC-RV-039",
-      "title": "规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…",
-      "module": "人工咨询服务",
-      "priority": "P1",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「人工咨询服务」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "在「人工咨询服务」页面执行与规则「导入部分成功：合法行入库，失败行返回…」相关的操作",
-        "观察系统处理结果与提示"
-      ],
-      "expected": [
-        "系统按规则处理：导入部分成功：合法行入库，失败行返回原因，单次上限 500 条 `[待确认]`",
-        "无不满足规则的记录产生，日志可查"
-      ],
-      "trace": "R-RV-05",
+      "trace": "AC-CON-03",
       "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /chatConsultationRecord/* 仅 7 个消息收发与查询接口，未提供批量导入/模板下载/失败回执接口；导入部分成功规则无法验证；实测：Swagger 156 个接口核查确认无对应实现",
+      "actual": "跳过原因：无咨询附件上传能力，3MB 图片上传提示大小上限且不保存残缺附件无法验证",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:40:01",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "c2c9275a0f899bb3cba72bc6984ad283",
-      "bugId": ""
+      "signature": "4f995182f29408a4a0d7f1540cc9ba96"
+    },
+    {
+      "id": "TC-CON-058",
+      "title": "验收-AI 识别敏感问题时自动转人工并带入原问题与上下…",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：AI 识别敏感问题时自动转人工并带入原问题与上下文",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "AI 识别敏感问题时自动转人工并带入原问题与上下文",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CON-04",
+      "status": "跳过",
+      "actual": "跳过原因：无 AI 问答与敏感问题识别，自动转人工并带入原问题与上下文未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f3e42ce7c6962f1bea47a37c9fe5c43d"
+    },
+    {
+      "id": "TC-CON-059",
+      "title": "验收-无可转派医护时提示 2 小时内联系并记录咨询请求",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：无可转派医护时提示 2 小时内联系并记录咨询请求",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "无可转派医护时提示 2 小时内联系并记录咨询请求",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CON-05",
+      "status": "跳过",
+      "actual": "跳过原因：无接诊医护匹配与转派，无可转派时提示 2 小时内联系并记录请求未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "fda63a46194b597b51434d8a933f65b7"
+    },
+    {
+      "id": "TC-CON-060",
+      "title": "验收-会话转派后原会话再发消息提示刷新查看，新消息归属…",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：会话转派后原会话再发消息提示刷新查看，新消息归属新接诊人",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "会话转派后原会话再发消息提示刷新查看，新消息归属新接诊人",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CON-06",
+      "status": "跳过",
+      "actual": "跳过原因：无会话转派能力，转派后原会话再发消息提示刷新无法验证",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "453ff504ccee5b2a15dcb1b42d7b587f"
+    },
+    {
+      "id": "TC-CON-061",
+      "title": "验收-会话结束后再发消息提示重新发起咨询",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：会话结束后再发消息提示重新发起咨询",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "会话结束后再发消息提示重新发起咨询",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CON-07",
+      "status": "跳过",
+      "actual": "跳过原因：无会话结束状态，结束后再发消息提示重新发起咨询无法验证",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b2a725bcf6c5842c0ae1dfe6ef98989c"
+    },
+    {
+      "id": "TC-CON-062",
+      "title": "验收-未登录访问咨询页面跳转登录页，越权读取他人会话返…",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：未登录访问咨询页面跳转登录页，越权读取他人会话返回 403",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "未登录访问咨询页面跳转登录页，越权读取他人会话返回 403",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CON-08",
+      "status": "未通过",
+      "actual": "未登录访问返回 LOGIN_ERROR「token为空」已拦截；但越权读取未被拒绝：管理员可按 patientId=109 读取任意患者 5 条会话，患者 token 可冒充护士回复，无 403 与安全日志；实测：POST /chatConsultationRecord/getPatientHistoryChat -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /chatConsultationRecord/queryPatientChat -> HTTP 200 | success=True code=SUCCESS message=成功 data.totalCount=5 list=5 | POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1214",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e7f0659355f13582f762ef22f26cf3ff"
+    },
+    {
+      "id": "TC-CON-063",
+      "title": "验收-会话库 100000 条数据、100 并发查询平…",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：会话库 100000 条数据、100 并发查询平均响应时间 ≤2 秒",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "会话库 100000 条数据、100 并发查询平均响应时间 ≤2 秒",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CON-09",
+      "status": "跳过",
+      "actual": "跳过原因：需 100000 条会话数据与 100 并发压测环境，本轮未具备条件未实测",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0c423b084b79dbfc7877c46802722485"
+    },
+    {
+      "id": "TC-CON-064",
+      "title": "验收-携带相同幂等键连续发送 2 次仅生成 1 条消息",
+      "module": "人工咨询服务",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：携带相同幂等键连续发送 2 次仅生成 1 条消息",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "携带相同幂等键连续发送 2 次仅生成 1 条消息",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-CON-10",
+      "status": "未通过",
+      "actual": "携带相同内容连续提交 2 次生成 2 条留言（库中同名条数=2），无幂等键，仅生成 1 条不成立；实测：POST /chatConsultationRecord/insertChatInfo -> HTTP 200 | success=True code=SUCCESS message=成功 | 相同留言连续提交 2 次后库中同名条数=2（应仅 1 条）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1215",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "85e191ca547bd04df2790f154390e44d"
     }
   ],
   "qualityGate": [
@@ -1155,13 +1918,13 @@
       "id": "TC-SC-01",
       "name": "用例数量",
       "ok": true,
-      "note": "共 39 条"
+      "note": "共 64 条"
     },
     {
       "id": "TC-SC-02",
       "name": "唯一性",
       "ok": true,
-      "note": "编号 39 个 / 标题 39 个"
+      "note": "编号 64 个 / 标题 64 个"
     },
     {
       "id": "TC-SC-03",

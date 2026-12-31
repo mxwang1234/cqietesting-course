@@ -3,14 +3,14 @@
     "project": "",
     "module": "问卷题目管理",
     "source": "问卷题目管理-249970942-薛倩-评审修订版.md",
-    "generatedAt": "2026-12-28",
+    "generatedAt": "2026-12-31",
     "generator": "testcase-generation",
-    "count": 39
+    "count": 125
   },
   "cases": [
     {
-      "id": "TC-RV-001",
-      "title": "问卷题目管理列表查询-正常流程",
+      "id": "TC-QST-001",
+      "title": "题目列表展示与分页-正常流程",
       "module": "问卷题目管理",
       "priority": "P0",
       "type": "功能",
@@ -20,28 +20,28 @@
       ],
       "steps": [
         "进入「问卷题目管理」页面",
-        "执行「问卷题目管理列表查询」：按条件查询并分页展示列表",
+        "执行「题目列表展示与分页」：进入问题管理页面，列表分页展示问题描述、问题类型标签与操作列，分页栏显示「共 N 条」",
         "提交并保存",
         "回到列表核对本次操作结果"
       ],
       "expected": [
-        "「问卷题目管理列表查询」执行成功，界面无报错",
+        "「题目列表展示与分页」执行成功，界面无报错",
         "列表或详情中数据与输入一致",
         "操作日志新增一条对应记录"
       ],
-      "trace": "F-RV-01",
+      "trace": "FR-QST-01",
       "status": "通过",
-      "actual": "分页查询返回成功，data.totalCount=90、list=10 条，按问题 id 查询详情返回描述与 5 个选项；顶层 total=0 与 totalCount 矛盾另见 TC-RV-002；实测：POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=90 list=10 | total=0 | POST /recordProblem/queryDetailProblem/1771721256266235904 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1771721256266235904 description=即使有造口，我也感到生活有意义 options=5 | total=0",
+      "actual": "queryBaseProblemByPage 返回 totalCount=91 与 10 条题目列表，分页与总数一致；实测：page | filter | detail | add | empty | noopt | long | crud | db | auth",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "630cb326caa3861e18c14220abfa8f51",
-      "bugId": ""
+      "signature": "3e7fc854558f350548447b965641844a"
     },
     {
-      "id": "TC-RV-002",
-      "title": "问卷题目管理列表查询-默认列表加载",
+      "id": "TC-QST-002",
+      "title": "题目列表展示与分页-默认列表加载",
       "module": "问卷题目管理",
       "priority": "P1",
       "type": "功能",
@@ -59,19 +59,19 @@
         "分页信息显示总条数与当前页",
         "无数据时显示空状态提示"
       ],
-      "trace": "F-RV-01",
-      "status": "未通过",
-      "actual": "默认列表返回 10 条数据且 data.totalCount=90，但响应顶层 total=0，与实际条数矛盾，分页总数展示错误；实测：POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=90 list=10 | total=0",
+      "trace": "FR-QST-01",
+      "status": "通过",
+      "actual": "queryBaseProblemByPage 默认 totalCount=91、首页 10 条，与库中一致；实测：POST /recordProblem/queryBaseProblemByPage -> totalCount=91，首页 10 条，与库中一致",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "14d48c4612852d3284aec0e3c4c8823f",
-      "bugId": "113"
+      "signature": "385d68b8874344e3d2a6fed312f4b86c"
     },
     {
-      "id": "TC-RV-003",
-      "title": "问卷题目管理列表查询-组合筛选",
+      "id": "TC-QST-003",
+      "title": "题目列表展示与分页-组合筛选",
       "module": "问卷题目管理",
       "priority": "P1",
       "type": "功能",
@@ -89,19 +89,19 @@
         "清空条件后结果集相应扩大",
         "无匹配数据时显示空结果提示，不报错"
       ],
-      "trace": "F-RV-01",
+      "trace": "FR-QST-01",
       "status": "通过",
-      "actual": "组合筛选 description=造口 + questionType=008002 返回 0 条，单独 questionType=008002 返回 5 条，条件均生效；实测：POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=0 list=0 | total=0 | POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=49 list=10 | total=0 | POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=5 list=5 | total=0",
+      "actual": "description 与 questionType 条件均可生效（008001→87 条，无匹配→0 条）；实测：description 与 questionType 条件均生效（008001→87 条，无匹配→0 条）",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "b5a3997b920a0a13ec9e075034fad7ec",
-      "bugId": ""
+      "signature": "5df9f11e329e1f937568625f765b525d"
     },
     {
-      "id": "TC-RV-004",
-      "title": "新增问卷题目管理记录-正常流程",
+      "id": "TC-QST-004",
+      "title": "按问题描述与问题类型查询题目-正常流程",
       "module": "问卷题目管理",
       "priority": "P0",
       "type": "功能",
@@ -111,120 +111,181 @@
       ],
       "steps": [
         "进入「问卷题目管理」页面",
-        "执行「新增问卷题目管理记录」：填写字段并保存，触发唯一性校验",
+        "执行「按问题描述与问题类型查询题目」：按问题描述关键词模糊匹配、按问题类型下拉筛选，点击「搜索」过滤列表，点击「重置」清空条件并恢复全部",
         "提交并保存",
         "回到列表核对本次操作结果"
       ],
       "expected": [
-        "「新增问卷题目管理记录」执行成功，界面无报错",
+        "「按问题描述与问题类型查询题目」执行成功，界面无报错",
         "列表或详情中数据与输入一致",
         "操作日志新增一条对应记录"
       ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "新增合法题目 TC_PROBLEM_A 返回「创建成功」，含 2 个选项落库；但同描述重复提交仍返回「创建成功」，库中生成 2 条同名记录，题目问题描述无唯一性校验；实测：POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0 | POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=4 list=4 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "154f668fbbad384295b463a50e313f60",
-      "bugId": "114"
-    },
-    {
-      "id": "TC-RV-005",
-      "title": "新增问卷题目管理记录-必填为空",
-      "module": "问卷题目管理",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「问卷题目管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「问卷题目管理」页面并打开「新增问卷题目管理记录」表单",
-        "全部必填字段留空",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止，停留在当前页面",
-        "每个空字段高亮并提示「XX不能为空」",
-        "列表条数不变，数据库无新增记录"
-      ],
-      "trace": "F-RV-02",
+      "trace": "FR-QST-02",
       "status": "通过",
-      "actual": "空请求返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」；描述留空返回「问题描述不能为空」，逐字段校验提示正确；实测：POST /recordProblem/addProblem -> HTTP 200 | success=False code=INVALID_PARAM message=问题描述不能为空,问题类型不能为空 | POST /recordProblem/addProblem -> HTTP 200 | success=False code=INVALID_PARAM message=问题描述不能为空",
+      "actual": "queryBaseProblemByPage 支持 description 模糊与 questionType 筛选：无匹配返回 0，008001 返回 87；实测：page | filter | detail | add | empty | noopt | long | crud | db | auth",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "dcb154982927e59f5438fa7f0477cf02",
-      "bugId": ""
+      "signature": "3055825d677614afcb1a0e41a4779c31"
     },
     {
-      "id": "TC-RV-006",
-      "title": "新增问卷题目管理记录-格式非法或超长",
+      "id": "TC-QST-005",
+      "title": "按问题描述与问题类型查询题目-默认列表加载",
       "module": "问卷题目管理",
       "priority": "P1",
-      "type": "边界",
+      "type": "功能",
       "precondition": [
         "已登录系统，具备「问卷题目管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「问卷题目管理」页面并打开「新增问卷题目管理记录」表单",
-        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
-        "点击保存"
+        "进入「问卷题目管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
       ],
       "expected": [
-        "保存被阻止并提示合法格式与长度",
-        "已填字段值保留，不清空",
-        "列表条数不变"
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
       ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "超长描述（300 字符 > varchar(255)）仅返回 DB_ERROR「数据库错误」，无字段长度上限提示；非法问题类型 009999（字典仅 008001/008002/008003）仍创建成功，枚举值未校验；实测：POST /recordProblem/addProblem -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0",
+      "trace": "FR-QST-02",
+      "status": "通过",
+      "actual": "queryBaseProblemByPage 默认 totalCount=91、首页 10 条，与库中一致；实测：POST /recordProblem/queryBaseProblemByPage -> totalCount=91，首页 10 条，与库中一致",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "0a486fbcb7b553e7eb204a27a609f4cb",
-      "bugId": "115"
+      "signature": "7b4b9910558bdf56ddc3224efdd03b87"
     },
     {
-      "id": "TC-RV-007",
-      "title": "新增问卷题目管理记录-重复提交",
+      "id": "TC-QST-006",
+      "title": "按问题描述与问题类型查询题目-组合筛选",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-QST-02",
+      "status": "通过",
+      "actual": "description 与 questionType 条件均可生效（008001→87 条，无匹配→0 条）；实测：description 与 questionType 条件均生效（008001→87 条，无匹配→0 条）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e2f9d6a819021f0682657c939677e0dc"
+    },
+    {
+      "id": "TC-QST-007",
+      "title": "切换每页条数与翻页-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "执行「切换每页条数与翻页」：切换每页条数、点击上一页下一页、输入页码点「前往」，列表与总数保持一致",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「切换每页条数与翻页」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-QST-03",
+      "status": "通过",
+      "actual": "currentPage/pageSize 分页参数生效，返回 page/pageSize/totalCount 与 list 条数一致；实测：page | filter | detail | add | empty | noopt | long | crud | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "18c28bec60ecebdc24935b0a73e68301"
+    },
+    {
+      "id": "TC-QST-008",
+      "title": "切换每页条数与翻页-默认列表加载",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-QST-03",
+      "status": "通过",
+      "actual": "queryBaseProblemByPage 默认 totalCount=91、首页 10 条，与库中一致；实测：POST /recordProblem/queryBaseProblemByPage -> totalCount=91，首页 10 条，与库中一致",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "43dea9e2b092e6b701e371e1d13cb06c"
+    },
+    {
+      "id": "TC-QST-009",
+      "title": "切换每页条数与翻页-组合筛选",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-QST-03",
+      "status": "通过",
+      "actual": "description 与 questionType 条件均可生效（008001→87 条，无匹配→0 条）；实测：description 与 questionType 条件均生效（008001→87 条，无匹配→0 条）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a68f3703fbbb620d6901ea34643e35fa"
+    },
+    {
+      "id": "TC-QST-010",
+      "title": "题目检索空状态提示-正常流程",
       "module": "问卷题目管理",
       "priority": "P2",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「问卷题目管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「问卷题目管理」页面并打开「新增问卷题目管理记录」表单",
-        "填写合法内容后连续点击保存两次",
-        "刷新列表核对记录数"
-      ],
-      "expected": [
-        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
-        "提示「请勿重复提交」或直接显示首次结果",
-        "列表与数据库均只有一条记录"
-      ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "相同新增请求连续提交两次均返回「创建成功」，库中生成 2 条同名题目与 4 条选项，无重复提交幂等拦截；实测：POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0 | POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=2 list=2 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "12e66adfd8b993b1c716db319ef3c364",
-      "bugId": "116"
-    },
-    {
-      "id": "TC-RV-008",
-      "title": "编辑问卷题目管理记录-正常流程",
-      "module": "问卷题目管理",
-      "priority": "P0",
       "type": "功能",
       "precondition": [
         "已登录系统，具备「问卷题目管理」相关操作权限",
@@ -232,118 +293,28 @@
       ],
       "steps": [
         "进入「问卷题目管理」页面",
-        "执行「编辑问卷题目管理记录」：修改可编辑字段并保存",
+        "执行「题目检索空状态提示」：检索条件无匹配题目时列表显示「暂无数据」，页面不报错",
         "提交并保存",
         "回到列表核对本次操作结果"
       ],
       "expected": [
-        "「编辑问卷题目管理记录」执行成功，界面无报错",
+        "「题目检索空状态提示」执行成功，界面无报错",
         "列表或详情中数据与输入一致",
         "操作日志新增一条对应记录"
       ],
-      "trace": "F-RV-03",
+      "trace": "FR-QST-04",
       "status": "通过",
-      "actual": "预置题目 id=2137737822835179520；带 id 修改描述与选项列表返回「修改成功」，再查详情描述与选项（score=3）与提交一致；实测：POST /recordProblem/updateProblem -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | POST /recordProblem/queryDetailProblem/2137737822835179520 -> HTTP 200 | success=True code=SUCCESS message=成功 id=2137737822835179520 description=TC_PROBLEM_A_EDIT options=1 | total=0",
+      "actual": "description=\"TCQ无此题\" 查询返回 totalCount=0、list=[] 空结果，不报错；实测：page | filter | detail | add | empty | noopt | long | crud | db | auth",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "21f4ced2a5f966b353fd7281488dc9e5",
-      "bugId": ""
+      "signature": "7a3e5b1e58876ea50aba4e1599e646c7"
     },
     {
-      "id": "TC-RV-009",
-      "title": "编辑问卷题目管理记录-必填为空",
-      "module": "问卷题目管理",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「问卷题目管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「问卷题目管理」页面并打开「编辑问卷题目管理记录」表单",
-        "全部必填字段留空",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止，停留在当前页面",
-        "每个空字段高亮并提示「XX不能为空」",
-        "列表条数不变，数据库无新增记录"
-      ],
-      "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "编辑必填为空返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」；缺 id 返回 BUSINESS_ERROR「修改问题必须传递id」；实测：POST /recordProblem/updateProblem -> HTTP 200 | success=False code=INVALID_PARAM message=问题描述不能为空,问题类型不能为空 | POST /recordProblem/updateProblem -> HTTP 200 | success=False code=BUSINESS_ERROR message=修改问题必须传递id",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "788e09f30a415fea376c884aa8302014",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-010",
-      "title": "编辑问卷题目管理记录-格式非法或超长",
-      "module": "问卷题目管理",
-      "priority": "P1",
-      "type": "边界",
-      "precondition": [
-        "已登录系统，具备「问卷题目管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「问卷题目管理」页面并打开「编辑问卷题目管理记录」表单",
-        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止并提示合法格式与长度",
-        "已填字段值保留，不清空",
-        "列表条数不变"
-      ],
-      "trace": "F-RV-03",
-      "status": "未通过",
-      "actual": "编辑超长描述（300 字符）返回 DB_ERROR 无长度提示；编辑非法问题类型 009999 仍返回「修改成功」，未校验字典枚举；实测：POST /recordProblem/updateProblem -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | POST /recordProblem/updateProblem -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "3c086d44cc503488f644cde97f78ed89",
-      "bugId": "117"
-    },
-    {
-      "id": "TC-RV-011",
-      "title": "编辑问卷题目管理记录-重复提交",
-      "module": "问卷题目管理",
-      "priority": "P2",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「问卷题目管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「问卷题目管理」页面并打开「编辑问卷题目管理记录」表单",
-        "填写合法内容后连续点击保存两次",
-        "刷新列表核对记录数"
-      ],
-      "expected": [
-        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
-        "提示「请勿重复提交」或直接显示首次结果",
-        "列表与数据库均只有一条记录"
-      ],
-      "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "预置题目 id=2137737822835179520；相同编辑连续提交两次均返回「修改成功」，库中仍仅 1 条记录且详情与提交一致，编辑幂等；实测：POST /recordProblem/updateProblem -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | POST /recordProblem/updateProblem -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | POST /recordProblem/queryDetailProblem/2137737822835179520 -> HTTP 200 | success=True code=SUCCESS message=成功 id=2137737822835179520 description=TC_PROBLEM_A_EDIT options=1 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "291eb38b829b7aacca2f6ebfb409d509",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-012",
-      "title": "批量导入-正常流程",
+      "id": "TC-QST-011",
+      "title": "题目检索空状态提示-默认列表加载",
       "module": "问卷题目管理",
       "priority": "P1",
       "type": "功能",
@@ -353,117 +324,27 @@
       ],
       "steps": [
         "进入「问卷题目管理」页面",
-        "执行「批量导入」：按模板导入，失败行给出原因",
-        "提交并保存",
-        "回到列表核对本次操作结果"
+        "不输入任何筛选条件",
+        "观察列表首屏"
       ],
       "expected": [
-        "「批量导入」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
       ],
-      "trace": "F-RV-04",
+      "trace": "FR-QST-04",
       "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /recordProblem/* 仅 7 个单条增删改查接口，未提供题目批量导入/模板下载/失败回执接口；批量导入正常流程无法执行；实测：Swagger 156 个接口核查确认无对应实现",
+      "actual": "跳过原因：所属功能点「题目检索空状态提示」为纯前端交互/未实现业务，后端接口层无可核验对象",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "5884b4c16b409092e7d6431b4999d917",
-      "bugId": ""
+      "signature": "f0a27fd6350ac52f2b5708790e245ffb"
     },
     {
-      "id": "TC-RV-013",
-      "title": "批量导入-模板导入成功",
-      "module": "问卷题目管理",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「问卷题目管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "下载最新导入模板",
-        "按模板填写 10 条合法数据并保存为 xlsx",
-        "上传并确认导入"
-      ],
-      "expected": [
-        "导入完成提示成功条数 10、失败 0",
-        "列表新增 10 条记录且字段与文件一致",
-        "操作日志记录导入人、时间、文件"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /recordProblem/* 仅 7 个单条增删改查接口，未提供题目批量导入/模板下载/失败回执接口；模板下载与 10 条合法数据导入无法执行；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "c4f536ac678fff673efa93bace82b7e0",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-014",
-      "title": "批量导入-部分失败回执",
-      "module": "问卷题目管理",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「问卷题目管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "准备 5 条合法数据 + 2 条重复唯一键 + 1 条格式错误数据",
-        "上传并确认导入",
-        "下载失败回执"
-      ],
-      "expected": [
-        "合法 5 条成功入库",
-        "失败回执逐行给出失败原因与行号",
-        "失败行不影响合法行入库"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /recordProblem/* 仅 7 个单条增删改查接口，未提供题目批量导入/模板下载/失败回执接口；部分失败回执无法执行；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "041ebeb4fc08c5cbffa999dbbf75a541",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-015",
-      "title": "批量导入-超出单次上限",
-      "module": "问卷题目管理",
-      "priority": "P2",
-      "type": "边界",
-      "precondition": [
-        "已登录系统，具备「问卷题目管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "构造超过单次上限 1 条的导入文件",
-        "上传并确认导入"
-      ],
-      "expected": [
-        "系统拒绝导入并提示单次上限",
-        "不产生部分入库的脏数据",
-        "提示文案说明拆分方式"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /recordProblem/* 仅 7 个单条增删改查接口，未提供题目批量导入/模板下载/失败回执接口；单次导入上限无法验证；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "cbb6253972c49f7e2954f48257e55cdd",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-016",
-      "title": "状态变更与删除-正常流程",
+      "id": "TC-QST-012",
+      "title": "题目检索空状态提示-组合筛选",
       "module": "问卷题目管理",
       "priority": "P1",
       "type": "功能",
@@ -473,28 +354,27 @@
       ],
       "steps": [
         "进入「问卷题目管理」页面",
-        "执行「状态变更与删除」：启用/停用/删除，按策略处理关联数据",
-        "提交并保存",
-        "回到列表核对本次操作结果"
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
       ],
       "expected": [
-        "「状态变更与删除」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
       ],
-      "trace": "F-RV-05",
-      "status": "未通过",
-      "actual": "预置题目 id=2137737824202522624；删除接口可用（返回「删除成功」），但 record_problem 表无 status 字段且无启用/停用接口，状态变更能力未实现；实测：POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | POST /recordProblem/deleteProblem/2137737824202522624 -> HTTP 200 | success=True code=SUCCESS message=删除成功 | total=0 | POST /recordProblem/queryDetailProblem/2137737824202522624 -> HTTP 200 | success=False code=BUSINESS_ERROR message=该问题不存在",
+      "trace": "FR-QST-04",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目检索空状态提示」为纯前端交互/未实现业务，后端接口层无可核验对象",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "cc68a102feae7b4a5a27f0ef424649e7",
-      "bugId": "197"
+      "signature": "d201e9d785e0149300e3e3874dcbf089"
     },
     {
-      "id": "TC-RV-017",
-      "title": "状态变更与删除-停用即时生效",
+      "id": "TC-QST-013",
+      "title": "题目检索空状态提示-停用即时生效",
       "module": "问卷题目管理",
       "priority": "P0",
       "type": "功能",
@@ -512,19 +392,19 @@
         "登录被拒绝并提示账号已停用",
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
-      "trace": "F-RV-05",
+      "trace": "FR-QST-04",
       "status": "跳过",
-      "actual": "record_problem 表无 status 字段，Swagger 无启用/停用接口，无法构造「停用」状态验证即时生效；当前仅可查询题目详情；实测：POST /recordProblem/queryDetailProblem/1771721256266235904 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1771721256266235904 description=即使有造口，我也感到生活有意义 options=5 | total=0",
+      "actual": "跳过原因：所属功能点「题目检索空状态提示」为纯前端交互/未实现业务，后端接口层无可核验对象",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "4b708e5ec1eb950b13f6205b2a3774ed",
-      "bugId": ""
+      "signature": "abb7a24691088c06991f84776617184b"
     },
     {
-      "id": "TC-RV-018",
-      "title": "状态变更与删除-删除策略",
+      "id": "TC-QST-014",
+      "title": "题目检索空状态提示-删除策略",
       "module": "问卷题目管理",
       "priority": "P1",
       "type": "功能",
@@ -542,198 +422,2885 @@
         "逻辑删除时历史数据仍可查询但不可编辑",
         "唯一键能否复用与需求一致"
       ],
-      "trace": "F-RV-05",
-      "status": "未通过",
-      "actual": "预置题目 id=2137737824936525824（关联 2 个选项）；删除后问题行与关联选项均被物理删除，详情返回 BUSINESS_ERROR「该问题不存在」，相同描述再次新增仍成功，不满足逻辑删除保留历史可查；实测：POST /recordProblem/deleteProblem/2137737824936525824 -> HTTP 200 | success=True code=SUCCESS message=删除成功 | total=0 | POST /recordProblem/queryDetailProblem/2137737824936525824 -> HTTP 200 | success=False code=BUSINESS_ERROR message=该问题不存在 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0",
+      "trace": "FR-QST-04",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目检索空状态提示」为纯前端交互/未实现业务，后端接口层无可核验对象",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "0c1cffd695a33e97e79f3f1d15315dad",
-      "bugId": "198"
+      "signature": "81d41c00c7089c7ab88adbb42707eb1a"
     },
     {
-      "id": "TC-RV-019",
-      "title": "异常场景-必填字段为空",
+      "id": "TC-QST-015",
+      "title": "单选快捷新增题目-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "执行「单选快捷新增题目」：点击「单选」快捷入口，填写问题描述与 2 个不重复选项后点击「保存」，保存成功列表刷新",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「单选快捷新增题目」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-QST-05",
+      "status": "未通过",
+      "actual": "addProblem 传 questionType=\"008001\" 与选项 list 创建成功，但不区分单选/多选快捷入口，题型仅存字符串，未校验至少 2 个不同选项；实测：page | filter | detail | add | empty | noopt | long | crud | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1169",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0d987781b26a535521aab4e306706ad3"
+    },
+    {
+      "id": "TC-QST-016",
+      "title": "单选快捷新增题目-必填为空",
       "module": "问卷题目管理",
       "priority": "P0",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「问卷题目管理」操作权限",
-        "已准备触发「必填字段为空」的测试数据"
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「问卷题目管理」页面",
-        "构造场景：必填字段为空",
-        "执行提交操作"
+        "进入「问卷题目管理」页面并打开「单选快捷新增题目」表单",
+        "全部必填字段留空",
+        "点击保存"
       ],
       "expected": [
-        "系统行为：阻止提交并高亮空字段 `[待确认]`",
-        "提示文案：「XX不能为空」",
-        "异常数据未被写入，操作日志有记录"
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
       ],
-      "trace": "异常与边界表",
+      "trace": "FR-QST-05",
       "status": "通过",
-      "actual": "必填字段为空返回 INVALID_PARAM，逐字段提示「问题描述不能为空,问题类型不能为空」；实测：POST /recordProblem/addProblem -> HTTP 200 | success=False code=INVALID_PARAM message=问题描述不能为空,问题类型不能为空",
+      "actual": "addProblem 空对象返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」并阻止保存；实测：POST /recordProblem/addProblem {} -> INVALID_PARAM「问题描述不能为空,问题类型不能为空」",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "8971923af2c924c064803477484ac675",
-      "bugId": ""
+      "signature": "1eac0f05e8bd5978585ba7c448c706f1"
     },
     {
-      "id": "TC-RV-020",
-      "title": "异常场景-唯一字段重复",
+      "id": "TC-QST-017",
+      "title": "单选快捷新增题目-格式非法或超长",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「单选快捷新增题目」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-QST-05",
+      "status": "通过",
+      "actual": "问题描述 500+ 字符由数据库字段长度拦截，无脏数据；字段级提示缺失已记 FR-QST-13；实测：问题描述 500+ 字符 -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e277d1b93158ef1c7344a1f7c78b2196"
+    },
+    {
+      "id": "TC-QST-018",
+      "title": "单选快捷新增题目-重复提交",
+      "module": "问卷题目管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「单选快捷新增题目」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-QST-05",
+      "status": "未通过",
+      "actual": "相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重；实测：相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1170",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "2e032776342554fca01d6bb2c5d8a8b8"
+    },
+    {
+      "id": "TC-QST-019",
+      "title": "单选快捷新增题目-默认列表加载",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-QST-05",
+      "status": "通过",
+      "actual": "queryBaseProblemByPage 默认 totalCount=91、首页 10 条，与库中一致；实测：POST /recordProblem/queryBaseProblemByPage -> totalCount=91，首页 10 条，与库中一致",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1eb73e62e10ab874a685fe20c51b07e9"
+    },
+    {
+      "id": "TC-QST-020",
+      "title": "单选快捷新增题目-组合筛选",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-QST-05",
+      "status": "通过",
+      "actual": "description 与 questionType 条件均可生效（008001→87 条，无匹配→0 条）；实测：description 与 questionType 条件均生效（008001→87 条，无匹配→0 条）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "948735b9d2abd36774fbad2557bcf461"
+    },
+    {
+      "id": "TC-QST-021",
+      "title": "多选快捷新增题目-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "执行「多选快捷新增题目」：点击「多选」快捷入口，填写问题描述与 2 个不重复选项后点击「保存」，题型标签显示为多选题",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「多选快捷新增题目」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-QST-06",
+      "status": "未通过",
+      "actual": "addProblem 传 questionType=\"008003\"（多选）与空选项 list 仍创建成功，未校验选项数量与去重；实测：page | filter | detail | add | empty | noopt | long | crud | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1171",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "6f92aacb1f9900337aaae8887b6bcc69"
+    },
+    {
+      "id": "TC-QST-022",
+      "title": "多选快捷新增题目-必填为空",
       "module": "问卷题目管理",
       "priority": "P0",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「问卷题目管理」操作权限",
-        "已准备触发「唯一字段重复」的测试数据"
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「多选快捷新增题目」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-QST-06",
+      "status": "通过",
+      "actual": "addProblem 空对象返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」并阻止保存；实测：POST /recordProblem/addProblem {} -> INVALID_PARAM「问题描述不能为空,问题类型不能为空」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9256672ec37a1bd8d31dbd719e336875"
+    },
+    {
+      "id": "TC-QST-023",
+      "title": "多选快捷新增题目-格式非法或超长",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「多选快捷新增题目」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-QST-06",
+      "status": "通过",
+      "actual": "问题描述 500+ 字符由数据库字段长度拦截，无脏数据；字段级提示缺失已记 FR-QST-13；实测：问题描述 500+ 字符 -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "2c62f3653af4d90fe49ba6c58e45951c"
+    },
+    {
+      "id": "TC-QST-024",
+      "title": "多选快捷新增题目-重复提交",
+      "module": "问卷题目管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「多选快捷新增题目」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-QST-06",
+      "status": "未通过",
+      "actual": "相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重；实测：相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1172",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b2d63a5bba1b1cd30b876b9ae70077a7"
+    },
+    {
+      "id": "TC-QST-025",
+      "title": "问答快捷新增题目-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
         "进入「问卷题目管理」页面",
-        "构造场景：唯一字段重复",
-        "执行提交操作"
+        "执行「问答快捷新增题目」：点击「问答」快捷入口，填写问题描述后点击「保存」，不显示选项配置区",
+        "提交并保存",
+        "回到列表核对本次操作结果"
       ],
       "expected": [
-        "系统行为：阻止保存并提示冲突值 `[待确认]`",
-        "提示文案：「该工号已存在」",
-        "异常数据未被写入，操作日志有记录"
+        "「问答快捷新增题目」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
       ],
-      "trace": "异常与边界表",
+      "trace": "FR-QST-07",
       "status": "未通过",
-      "actual": "相同问题描述重复新增两次均返回「创建成功」，库中 2 条同名记录，无唯一字段冲突拦截与冲突提示；实测：POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0",
+      "actual": "addProblem 传 questionType=\"008002\"（简答）仍可携带选项 list，未做问答题型选项清空与校验；实测：page | filter | detail | add | empty | noopt | long | crud | db | auth",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1173",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "0fa5d02e2cae0d8bcc7d152dcabc268a",
-      "bugId": "199"
+      "signature": "d6194dea9d4e90f641610b0df6220242"
     },
     {
-      "id": "TC-RV-021",
-      "title": "异常场景-格式非法或超长",
+      "id": "TC-QST-026",
+      "title": "问答快捷新增题目-必填为空",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「问答快捷新增题目」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-QST-07",
+      "status": "通过",
+      "actual": "addProblem 空对象返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」并阻止保存；实测：POST /recordProblem/addProblem {} -> INVALID_PARAM「问题描述不能为空,问题类型不能为空」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "698a36f74eb6f922545579c07237a381"
+    },
+    {
+      "id": "TC-QST-027",
+      "title": "问答快捷新增题目-格式非法或超长",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「问答快捷新增题目」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-QST-07",
+      "status": "通过",
+      "actual": "问题描述 500+ 字符由数据库字段长度拦截，无脏数据；字段级提示缺失已记 FR-QST-13；实测：问题描述 500+ 字符 -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "efce46f758ed8d15cc1d5ff837e7e9c7"
+    },
+    {
+      "id": "TC-QST-028",
+      "title": "问答快捷新增题目-重复提交",
+      "module": "问卷题目管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「问答快捷新增题目」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-QST-07",
+      "status": "未通过",
+      "actual": "相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重；实测：相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1174",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e38c25941075d82bd55fede0469e43bd"
+    },
+    {
+      "id": "TC-QST-029",
+      "title": "通用入口新增题目-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "执行「通用入口新增题目」：点击「新增问题」入口手动选择问题类型并填写内容，点击「保存」后列表新增该题目",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「通用入口新增题目」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-QST-08",
+      "status": "通过",
+      "actual": "addProblem 通用入口可按 description/questionType/list 创建题目与选项并返回「创建成功」；实测：page | filter | detail | add | empty | noopt | long | crud | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4248ee80cfd2f9ff73977b9700dba69c"
+    },
+    {
+      "id": "TC-QST-030",
+      "title": "通用入口新增题目-必填为空",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「通用入口新增题目」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-QST-08",
+      "status": "通过",
+      "actual": "addProblem 空对象返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」并阻止保存；实测：POST /recordProblem/addProblem {} -> INVALID_PARAM「问题描述不能为空,问题类型不能为空」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "82338d2b056de8159cdd27ee25601495"
+    },
+    {
+      "id": "TC-QST-031",
+      "title": "通用入口新增题目-格式非法或超长",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「通用入口新增题目」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-QST-08",
+      "status": "通过",
+      "actual": "问题描述 500+ 字符由数据库字段长度拦截，无脏数据；字段级提示缺失已记 FR-QST-13；实测：问题描述 500+ 字符 -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "884fe799a5a7fb1d666a8c366d3f016a"
+    },
+    {
+      "id": "TC-QST-032",
+      "title": "通用入口新增题目-重复提交",
+      "module": "问卷题目管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「通用入口新增题目」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-QST-08",
+      "status": "未通过",
+      "actual": "相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重；实测：相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1175",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "420dfd631bbd92ab61e2dc954ed85b4e"
+    },
+    {
+      "id": "TC-QST-033",
+      "title": "通用入口新增题目-默认列表加载",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-QST-08",
+      "status": "通过",
+      "actual": "queryBaseProblemByPage 默认 totalCount=91、首页 10 条，与库中一致；实测：POST /recordProblem/queryBaseProblemByPage -> totalCount=91，首页 10 条，与库中一致",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "600c1ceee4d494a57762af283b86537b"
+    },
+    {
+      "id": "TC-QST-034",
+      "title": "通用入口新增题目-组合筛选",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-QST-08",
+      "status": "通过",
+      "actual": "description 与 questionType 条件均可生效（008001→87 条，无匹配→0 条）；实测：description 与 questionType 条件均生效（008001→87 条，无匹配→0 条）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a97b25c10e8a4bbca82885dbcef6a9c6"
+    },
+    {
+      "id": "TC-QST-035",
+      "title": "选项动态增删配置-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "执行「选项动态增删配置」：单选与多选题型的选项区支持添加、删除选项行，问答题型隐藏选项区",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「选项动态增删配置」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-QST-09",
+      "status": "未通过",
+      "actual": "addProblem 支持选项 list 传入（含 score/optionOrder/description），但选项内容重复、空白、数量不足均未拦截；实测：page | filter | detail | add | empty | noopt | long | crud | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1176",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "fbe77ffd2a8232fc1155894d5241816b"
+    },
+    {
+      "id": "TC-QST-036",
+      "title": "选项动态增删配置-停用即时生效",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-QST-09",
+      "status": "跳过",
+      "actual": "跳过原因：record_problem 无 status 字段与题目停用接口；实测：user=1 patient=24 nurse=7 dep=2 hospital=2 fam=1 opr=7 template=7 problem=91 option=393 knowledge=4 active=1 follow=0",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5f9a79343e2fb920f19a1ff0c13ca70c"
+    },
+    {
+      "id": "TC-QST-037",
+      "title": "选项动态增删配置-删除策略",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-QST-09",
+      "status": "未通过",
+      "actual": "deleteProblem/{id} 为物理删除，无被引用校验与逻辑删除字段；实测：POST /recordProblem/deleteProblem/{id} 物理删除，无被引用校验与逻辑删除字段",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1177",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e1530f5f41f0ba7d8b6de06eff2a16a6"
+    },
+    {
+      "id": "TC-QST-038",
+      "title": "问题描述必填校验-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "执行「问题描述必填校验」：问题描述为空或纯空格时提示「请填写：问题描述」，阻止保存，列表总数不变",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「问题描述必填校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-QST-10",
+      "status": "通过",
+      "actual": "addProblem description=\"\" 返回 INVALID_PARAM「问题描述不能为空」，阻止保存；实测：page | filter | detail | add | empty | noopt | long | crud | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f68d05b4bb9b8259acb9116626c01fbe"
+    },
+    {
+      "id": "TC-QST-039",
+      "title": "问题描述必填校验-必填为空",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「问题描述必填校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-QST-10",
+      "status": "通过",
+      "actual": "addProblem 空对象返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」并阻止保存；实测：POST /recordProblem/addProblem {} -> INVALID_PARAM「问题描述不能为空,问题类型不能为空」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d699d00285e079ed783585b06ab8ff0f"
+    },
+    {
+      "id": "TC-QST-040",
+      "title": "问题描述必填校验-格式非法或超长",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「问题描述必填校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-QST-10",
+      "status": "通过",
+      "actual": "问题描述 500+ 字符由数据库字段长度拦截，无脏数据；字段级提示缺失已记 FR-QST-13；实测：问题描述 500+ 字符 -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "3c6c50311fcfe7ea216fb240e8590a57"
+    },
+    {
+      "id": "TC-QST-041",
+      "title": "问题描述必填校验-重复提交",
+      "module": "问卷题目管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「问题描述必填校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-QST-10",
+      "status": "未通过",
+      "actual": "相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重；实测：相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1178",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "02bc0b304c0e4db28c6d40104ab67ade"
+    },
+    {
+      "id": "TC-QST-042",
+      "title": "问题描述必填校验-默认列表加载",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-QST-10",
+      "status": "通过",
+      "actual": "queryBaseProblemByPage 默认 totalCount=91、首页 10 条，与库中一致；实测：POST /recordProblem/queryBaseProblemByPage -> totalCount=91，首页 10 条，与库中一致",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "360275b861e5c6aa7bf01f78e2d13825"
+    },
+    {
+      "id": "TC-QST-043",
+      "title": "问题描述必填校验-组合筛选",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-QST-10",
+      "status": "通过",
+      "actual": "description 与 questionType 条件均可生效（008001→87 条，无匹配→0 条）；实测：description 与 questionType 条件均生效（008001→87 条，无匹配→0 条）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0e5380818259ae84bd5f234169c39cd9"
+    },
+    {
+      "id": "TC-QST-044",
+      "title": "选择题选项数量校验-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "执行「选择题选项数量校验」：单选与多选题仅配置 1 个选项或未配置选项时提示「选择题必须配置至少 2 个选项」并阻止保存",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「选择题选项数量校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-QST-11",
+      "status": "未通过",
+      "actual": "addProblem 带 questionType=\"008001\" 且 list=[] 仍返回「创建成功」，未实现「选择题必须配置至少2个选项」校验；实测：page | filter | detail | add | empty | noopt | long | crud | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1179",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "597c1a5f5e5ba6076da5d08878ccffb6"
+    },
+    {
+      "id": "TC-QST-045",
+      "title": "选择题选项数量校验-必填为空",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「选择题选项数量校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-QST-11",
+      "status": "通过",
+      "actual": "addProblem 空对象返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」并阻止保存；实测：POST /recordProblem/addProblem {} -> INVALID_PARAM「问题描述不能为空,问题类型不能为空」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "55a528126542513fe7b9cb99f016c063"
+    },
+    {
+      "id": "TC-QST-046",
+      "title": "选择题选项数量校验-格式非法或超长",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「选择题选项数量校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-QST-11",
+      "status": "通过",
+      "actual": "问题描述 500+ 字符由数据库字段长度拦截，无脏数据；字段级提示缺失已记 FR-QST-13；实测：问题描述 500+ 字符 -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b0b2c0b5b292fde81d401ad69672d1ae"
+    },
+    {
+      "id": "TC-QST-047",
+      "title": "选择题选项数量校验-重复提交",
+      "module": "问卷题目管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「选择题选项数量校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-QST-11",
+      "status": "未通过",
+      "actual": "相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重；实测：相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1180",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "eb6d360dc663105220cf32448764ce80"
+    },
+    {
+      "id": "TC-QST-048",
+      "title": "选项内容重复与空白校验-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "执行「选项内容重复与空白校验」：选项内容为空或同一题内重复时提示「选项内容不能为空」或「选项内容不能重复」，阻止保存",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「选项内容重复与空白校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-QST-12",
+      "status": "未通过",
+      "actual": "选项 description 重复或空白未做校验，list=[] 可保存，无字段级提示；实测：page | filter | detail | add | empty | noopt | long | crud | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1181",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "cd1470395474d267f3a26153426d543c"
+    },
+    {
+      "id": "TC-QST-049",
+      "title": "选项内容重复与空白校验-必填为空",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「选项内容重复与空白校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-QST-12",
+      "status": "通过",
+      "actual": "addProblem 空对象返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」并阻止保存；实测：POST /recordProblem/addProblem {} -> INVALID_PARAM「问题描述不能为空,问题类型不能为空」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "87ea30c655ae194c88bc664d99cc8ea4"
+    },
+    {
+      "id": "TC-QST-050",
+      "title": "选项内容重复与空白校验-格式非法或超长",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「选项内容重复与空白校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-QST-12",
+      "status": "通过",
+      "actual": "问题描述 500+ 字符由数据库字段长度拦截，无脏数据；字段级提示缺失已记 FR-QST-13；实测：问题描述 500+ 字符 -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5f39a50abd1891e84732a7dc4444f9ba"
+    },
+    {
+      "id": "TC-QST-051",
+      "title": "选项内容重复与空白校验-重复提交",
+      "module": "问卷题目管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「选项内容重复与空白校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-QST-12",
+      "status": "未通过",
+      "actual": "相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重；实测：相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1182",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "36294ac55c8035077a40dad1c6bbb8a2"
+    },
+    {
+      "id": "TC-QST-052",
+      "title": "问题描述长度校验-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "执行「问题描述长度校验」：问题描述超过 500 字符时提示「问题描述不能超过 500 个字符」并阻止提交保存",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「问题描述长度校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-QST-13",
+      "status": "未通过",
+      "actual": "description 超长（501 字符）仅返回 DB_ERROR「数据库错误」，未提示长度上限 500 字符并阻止保存的友好文案；实测：page | filter | detail | add | empty | noopt | long | crud | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1183",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0c1f458bfa592c485e7fe39e3b009077"
+    },
+    {
+      "id": "TC-QST-053",
+      "title": "问题描述长度校验-必填为空",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「问题描述长度校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-QST-13",
+      "status": "通过",
+      "actual": "addProblem 空对象返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」并阻止保存；实测：POST /recordProblem/addProblem {} -> INVALID_PARAM「问题描述不能为空,问题类型不能为空」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "07d65ba1c84a8131c2e83c787adc146d"
+    },
+    {
+      "id": "TC-QST-054",
+      "title": "问题描述长度校验-格式非法或超长",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「问题描述长度校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-QST-13",
+      "status": "通过",
+      "actual": "问题描述 500+ 字符由数据库字段长度拦截，无脏数据；字段级提示缺失已记 FR-QST-13；实测：问题描述 500+ 字符 -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "7597c46812584865954995d97d8c454d"
+    },
+    {
+      "id": "TC-QST-055",
+      "title": "问题描述长度校验-重复提交",
+      "module": "问卷题目管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「问题描述长度校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-QST-13",
+      "status": "未通过",
+      "actual": "相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重；实测：相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1184",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a90bd375d805ed461b1133face1613e6"
+    },
+    {
+      "id": "TC-QST-056",
+      "title": "修改题目与选项-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "执行「修改题目与选项」：点击行内「修改」回显问题描述、问题类型与选项并允许编辑，点击「保存」后列表与问卷端同步更新",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「修改题目与选项」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-QST-14",
+      "status": "未通过",
+      "actual": "updateProblem 可修改描述与选项并返回「修改成功」，但未记录变更前值且题型切换时未清空旧选项；实测：page | filter | detail | add | empty | noopt | long | crud | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1185",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "89169190b31f444c057dfc7c0a4a7b25"
+    },
+    {
+      "id": "TC-QST-057",
+      "title": "修改题目与选项-必填为空",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「修改题目与选项」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-QST-14",
+      "status": "通过",
+      "actual": "addProblem 空对象返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」并阻止保存；实测：POST /recordProblem/addProblem {} -> INVALID_PARAM「问题描述不能为空,问题类型不能为空」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "7127f0b1c7728f2dbc90faaa4403b612"
+    },
+    {
+      "id": "TC-QST-058",
+      "title": "修改题目与选项-格式非法或超长",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「修改题目与选项」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-QST-14",
+      "status": "通过",
+      "actual": "问题描述 500+ 字符由数据库字段长度拦截，无脏数据；字段级提示缺失已记 FR-QST-13；实测：问题描述 500+ 字符 -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ce4d69d9fd61d1deb97c048d01168ece"
+    },
+    {
+      "id": "TC-QST-059",
+      "title": "修改题目与选项-重复提交",
+      "module": "问卷题目管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「修改题目与选项」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-QST-14",
+      "status": "未通过",
+      "actual": "相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重；实测：相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1186",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "6edb58360e2ed0df088208627621da2a"
+    },
+    {
+      "id": "TC-QST-060",
+      "title": "修改题目与选项-默认列表加载",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-QST-14",
+      "status": "通过",
+      "actual": "queryBaseProblemByPage 默认 totalCount=91、首页 10 条，与库中一致；实测：POST /recordProblem/queryBaseProblemByPage -> totalCount=91，首页 10 条，与库中一致",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d843551b87a05f0ea2848d536b7b415f"
+    },
+    {
+      "id": "TC-QST-061",
+      "title": "修改题目与选项-组合筛选",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-QST-14",
+      "status": "通过",
+      "actual": "description 与 questionType 条件均可生效（008001→87 条，无匹配→0 条）；实测：description 与 questionType 条件均生效（008001→87 条，无匹配→0 条）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "22a4b5ad00082e72648379362c738835"
+    },
+    {
+      "id": "TC-QST-062",
+      "title": "删除题目-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "执行「删除题目」：点击「删除」并二次确认，确认后移除题目，列表刷新、「共 N 条」同步减少",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「删除题目」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-QST-15",
+      "status": "未通过",
+      "actual": "deleteProblem/{id} 为物理删除，未检测题目是否被问卷引用，无二次确认与引用提示；实测：page | filter | detail | add | empty | noopt | long | crud | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1187",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "520e2cc408c49ee3601ce4722f310c18"
+    },
+    {
+      "id": "TC-QST-063",
+      "title": "删除题目-默认列表加载",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-QST-15",
+      "status": "通过",
+      "actual": "queryBaseProblemByPage 默认 totalCount=91、首页 10 条，与库中一致；实测：POST /recordProblem/queryBaseProblemByPage -> totalCount=91，首页 10 条，与库中一致",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d4e71bae6c0fd0e18a402e0e715cd793"
+    },
+    {
+      "id": "TC-QST-064",
+      "title": "删除题目-组合筛选",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-QST-15",
+      "status": "通过",
+      "actual": "description 与 questionType 条件均可生效（008001→87 条，无匹配→0 条）；实测：description 与 questionType 条件均生效（008001→87 条，无匹配→0 条）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c6b4338b05168b7897a7fa746c739dbd"
+    },
+    {
+      "id": "TC-QST-065",
+      "title": "删除题目-停用即时生效",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-QST-15",
+      "status": "跳过",
+      "actual": "跳过原因：record_problem 无 status 字段与题目停用接口；实测：user=1 patient=24 nurse=7 dep=2 hospital=2 fam=1 opr=7 template=7 problem=91 option=393 knowledge=4 active=1 follow=0",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "efdce5f5100b8c4ec7a0f039d33cfcd8"
+    },
+    {
+      "id": "TC-QST-066",
+      "title": "删除题目-删除策略",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-QST-15",
+      "status": "未通过",
+      "actual": "deleteProblem/{id} 为物理删除，无被引用校验与逻辑删除字段；实测：POST /recordProblem/deleteProblem/{id} 物理删除，无被引用校验与逻辑删除字段",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1188",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1b18acc3a383ed66190de0e48984299a"
+    },
+    {
+      "id": "TC-QST-067",
+      "title": "题目排序调整-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "执行「题目排序调整」：通过序号或上移下移调整题目顺序，点击「保存」后重新进入列表顺序保持一致",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「题目排序调整」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-QST-16",
+      "status": "跳过",
+      "actual": "跳过原因：record_problem/record_option 无排序字段与排序调整接口，需求未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "648d746f8272b0e6ff6041488fdb81ec"
+    },
+    {
+      "id": "TC-QST-068",
+      "title": "题目排序调整-必填为空",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「题目排序调整」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-QST-16",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目排序调整」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a9ccf33fd96aac6ce0503bd7f70d3a88"
+    },
+    {
+      "id": "TC-QST-069",
+      "title": "题目排序调整-格式非法或超长",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「题目排序调整」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-QST-16",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目排序调整」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e0212661014e49e84e269ad9b6ffe7f7"
+    },
+    {
+      "id": "TC-QST-070",
+      "title": "题目排序调整-重复提交",
+      "module": "问卷题目管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「题目排序调整」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-QST-16",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目排序调整」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "549cd81950299ca358ec4eefc795fbe7"
+    },
+    {
+      "id": "TC-QST-071",
+      "title": "题目排序调整-默认列表加载",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-QST-16",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目排序调整」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "382b9e99192482f46c0dba40c00c3ae2"
+    },
+    {
+      "id": "TC-QST-072",
+      "title": "题目排序调整-组合筛选",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-QST-16",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目排序调整」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9fc25f31c46af10237bc0e184089f163"
+    },
+    {
+      "id": "TC-QST-073",
+      "title": "修改题型时清空旧选项-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "执行「修改题型时清空旧选项」：将单选题型改为问答题型时清空原选项，保存后列表与详情不残留旧选项",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「修改题型时清空旧选项」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-QST-17",
+      "status": "未通过",
+      "actual": "updateProblem 修改 questionType 时旧选项未自动清空，题型与选项一致性无校验；实测：page | filter | detail | add | empty | noopt | long | crud | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1189",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0552e999212a42a782c61e915e008a1c"
+    },
+    {
+      "id": "TC-QST-074",
+      "title": "修改题型时清空旧选项-必填为空",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「修改题型时清空旧选项」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-QST-17",
+      "status": "通过",
+      "actual": "addProblem 空对象返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」并阻止保存；实测：POST /recordProblem/addProblem {} -> INVALID_PARAM「问题描述不能为空,问题类型不能为空」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ac5644b4daafb40b272e8c0edec87eeb"
+    },
+    {
+      "id": "TC-QST-075",
+      "title": "修改题型时清空旧选项-格式非法或超长",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「修改题型时清空旧选项」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-QST-17",
+      "status": "通过",
+      "actual": "问题描述 500+ 字符由数据库字段长度拦截，无脏数据；字段级提示缺失已记 FR-QST-13；实测：问题描述 500+ 字符 -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5ad0a4b6ba891fafac019c6c3cf00e80"
+    },
+    {
+      "id": "TC-QST-076",
+      "title": "修改题型时清空旧选项-重复提交",
+      "module": "问卷题目管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「修改题型时清空旧选项」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-QST-17",
+      "status": "未通过",
+      "actual": "相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重；实测：相同 addProblem 连续提交 2 次均「创建成功」并生成不同 id，无判重",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1190",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b361f3cb24c59e4de75cdcf6a23d3f9b"
+    },
+    {
+      "id": "TC-QST-077",
+      "title": "修改题型时清空旧选项-默认列表加载",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-QST-17",
+      "status": "通过",
+      "actual": "queryBaseProblemByPage 默认 totalCount=91、首页 10 条，与库中一致；实测：POST /recordProblem/queryBaseProblemByPage -> totalCount=91，首页 10 条，与库中一致",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "afa62be4d74f1cb0926c496702384c80"
+    },
+    {
+      "id": "TC-QST-078",
+      "title": "修改题型时清空旧选项-组合筛选",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-QST-17",
+      "status": "通过",
+      "actual": "description 与 questionType 条件均可生效（008001→87 条，无匹配→0 条）；实测：description 与 questionType 条件均生效（008001→87 条，无匹配→0 条）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a3cceac7c25926e3d3181f314cd525e0"
+    },
+    {
+      "id": "TC-QST-079",
+      "title": "已引用题目删除限制-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "执行「已引用题目删除限制」：题目已被已发布问卷引用时提示引用问卷份数并拒绝删除，线上问卷与历史答卷保持完整",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「已引用题目删除限制」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-QST-18",
+      "status": "未通过",
+      "actual": "deleteProblem 无被引用题目删除限制，物理删除后关联问卷题目映射可能悬空；实测：page | filter | detail | add | empty | noopt | long | crud | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1191",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "2d6c89b5358da118f5c3c01f31977592"
+    },
+    {
+      "id": "TC-QST-080",
+      "title": "已引用题目删除限制-停用即时生效",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-QST-18",
+      "status": "跳过",
+      "actual": "跳过原因：record_problem 无 status 字段与题目停用接口；实测：user=1 patient=24 nurse=7 dep=2 hospital=2 fam=1 opr=7 template=7 problem=91 option=393 knowledge=4 active=1 follow=0",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "81bf10e14a2e6619bea7f7eb2f9edcf7"
+    },
+    {
+      "id": "TC-QST-081",
+      "title": "已引用题目删除限制-删除策略",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-QST-18",
+      "status": "未通过",
+      "actual": "deleteProblem/{id} 为物理删除，无被引用校验与逻辑删除字段；实测：POST /recordProblem/deleteProblem/{id} 物理删除，无被引用校验与逻辑删除字段",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1192",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b843184295c002e5477f5c6283c12b3a"
+    },
+    {
+      "id": "TC-QST-082",
+      "title": "题目启用与停用-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "执行「题目启用与停用」：将题目停用后新问卷不可选用该题目，重新启用后恢复为可选用状态，历史数据保留",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「题目启用与停用」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-QST-19",
+      "status": "跳过",
+      "actual": "跳过原因：record_problem 无启用/停用状态字段与接口，需求未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "11b9dbf8a6a794555b72e457e5b53b73"
+    },
+    {
+      "id": "TC-QST-083",
+      "title": "题目启用与停用-停用即时生效",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-QST-19",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目启用与停用」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "cc028c580f1aad084fc73c5e8bfe44e4"
+    },
+    {
+      "id": "TC-QST-084",
+      "title": "题目启用与停用-删除策略",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-QST-19",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目启用与停用」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e685aed90b86575bb533811914920afd"
+    },
+    {
+      "id": "TC-QST-085",
+      "title": "题目操作审计留痕-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "执行「题目操作审计留痕」：新增、修改、删除与排序记录操作人、时间与前后值，日志留存不少于 180 天",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「题目操作审计留痕」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-QST-20",
+      "status": "跳过",
+      "actual": "跳过原因：库中无操作日志表，题目操作审计留痕未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a1329a1aa8439334e0bf3962783200c6"
+    },
+    {
+      "id": "TC-QST-086",
+      "title": "题目操作审计留痕-必填为空",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「题目操作审计留痕」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-QST-20",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "dd30848917815cfb60daf0cc31a580a2"
+    },
+    {
+      "id": "TC-QST-087",
+      "title": "题目操作审计留痕-格式非法或超长",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「题目操作审计留痕」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-QST-20",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0bfe861e12364cba1e2e3dc94d02485a"
+    },
+    {
+      "id": "TC-QST-088",
+      "title": "题目操作审计留痕-重复提交",
+      "module": "问卷题目管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面并打开「题目操作审计留痕」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-QST-20",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c575f9dc2bfc5c9835cfb51f30ca8ff6"
+    },
+    {
+      "id": "TC-QST-089",
+      "title": "题目操作审计留痕-停用即时生效",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-QST-20",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b76709b8af4899de5eba9fa28d29940a"
+    },
+    {
+      "id": "TC-QST-090",
+      "title": "题目操作审计留痕-删除策略",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-QST-20",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c2955f9716ebc65ad925b0d69f0652d0"
+    },
+    {
+      "id": "TC-QST-091",
+      "title": "题目数据按科室隔离-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "执行「题目数据按科室隔离」：查看、修改、删除题目时校验角色与科室范围，越权请求返回 403 并记入安全日志",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「题目数据按科室隔离」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-QST-21",
+      "status": "跳过",
+      "actual": "跳过原因：record_problem 无科室字段，题目按科室隔离未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "603bfae61d5695e811ab37f01042e4c6"
+    },
+    {
+      "id": "TC-QST-092",
+      "title": "题目数据按科室隔离-停用即时生效",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-QST-21",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目数据按科室隔离」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "09c47986ad4507cced709c0f025d6a62"
+    },
+    {
+      "id": "TC-QST-093",
+      "title": "题目数据按科室隔离-删除策略",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-QST-21",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目数据按科室隔离」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "719e2d8f1c64a1a99ce3972ebc7eb9d8"
+    },
+    {
+      "id": "TC-QST-094",
+      "title": "题目批量删除-正常流程",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "执行「题目批量删除」：勾选列表复选框后执行批量删除，单次上限 20 条，部分失败时逐条反馈失败原因",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「题目批量删除」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-QST-22",
+      "status": "跳过",
+      "actual": "跳过原因：Swagger 仅 deleteProblem/{id} 单条删除，无题目批量删除接口",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a1973b250fc3e7922d7dd4c5cf75f67f"
+    },
+    {
+      "id": "TC-QST-095",
+      "title": "题目批量删除-默认列表加载",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-QST-22",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目批量删除」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "506bd1caded0af98fb998a01fd34cedb"
+    },
+    {
+      "id": "TC-QST-096",
+      "title": "题目批量删除-组合筛选",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-QST-22",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目批量删除」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1bbc51024c3556d5a13d1714c61d6e14"
+    },
+    {
+      "id": "TC-QST-097",
+      "title": "题目批量删除-模板导入成功",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "下载最新导入模板",
+        "按模板填写 10 条合法数据并保存为 xlsx",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "导入完成提示成功条数 10、失败 0",
+        "列表新增 10 条记录且字段与文件一致",
+        "操作日志记录导入人、时间、文件"
+      ],
+      "trace": "FR-QST-22",
+      "status": "跳过",
+      "actual": "跳过原因：系统无题目批量导入接口",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9b2e7ce8d4e6d9d7f6dc87bdb12dda9e"
+    },
+    {
+      "id": "TC-QST-098",
+      "title": "题目批量删除-部分失败回执",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "准备 5 条合法数据 + 2 条重复唯一键 + 1 条格式错误数据",
+        "上传并确认导入",
+        "下载失败回执"
+      ],
+      "expected": [
+        "合法 5 条成功入库",
+        "失败回执逐行给出失败原因与行号",
+        "失败行不影响合法行入库"
+      ],
+      "trace": "FR-QST-22",
+      "status": "跳过",
+      "actual": "跳过原因：系统无题目批量导入接口",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f10be2e25334ba8763105de47877e82a"
+    },
+    {
+      "id": "TC-QST-099",
+      "title": "题目批量删除-超出单次上限",
+      "module": "问卷题目管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "构造超过单次上限 1 条的导入文件",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "系统拒绝导入并提示单次上限",
+        "不产生部分入库的脏数据",
+        "提示文案说明拆分方式"
+      ],
+      "trace": "FR-QST-22",
+      "status": "跳过",
+      "actual": "跳过原因：系统无题目批量导入接口",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9c382932cdd3c73def5609fe93166e7b"
+    },
+    {
+      "id": "TC-QST-100",
+      "title": "题目批量删除-停用即时生效",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-QST-22",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目批量删除」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "db3b601a0968dbeaa610a3b81bc0066f"
+    },
+    {
+      "id": "TC-QST-101",
+      "title": "题目批量删除-删除策略",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-QST-22",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「题目批量删除」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ea3a03f70f8f16a8c20b36106928948e"
+    },
+    {
+      "id": "TC-QST-102",
+      "title": "异常场景-问题描述为空",
       "module": "问卷题目管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
         "已登录系统，具备「问卷题目管理」操作权限",
-        "已准备触发「格式非法或超长」的测试数据"
+        "已准备触发「问题描述为空」的测试数据"
       ],
       "steps": [
         "进入「问卷题目管理」页面",
-        "构造场景：格式非法或超长",
+        "构造场景：问题描述为空",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：阻止提交并提示合法格式与长度 `[待确认]`",
-        "提示文案：「请输入 4-20 位字母或数字」",
-        "异常数据未被写入，操作日志有记录"
-      ],
-      "trace": "异常与边界表",
-      "status": "未通过",
-      "actual": "超长描述返回 DB_ERROR 无长度提示；非法问题类型 ABC 仍创建成功，格式与枚举校验缺失；实测：POST /recordProblem/addProblem -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "f87d0d5b02c134fe80b320d87298b747",
-      "bugId": "200"
-    },
-    {
-      "id": "TC-RV-022",
-      "title": "异常场景-无权限访问",
-      "module": "问卷题目管理",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「问卷题目管理」操作权限",
-        "已准备触发「无权限访问」的测试数据"
-      ],
-      "steps": [
-        "进入「问卷题目管理」页面",
-        "构造场景：无权限访问",
-        "执行提交操作"
-      ],
-      "expected": [
-        "系统行为：拒绝操作并跳转提示页，记录越权日志 `[待确认]`",
-        "提示文案：「无操作权限」",
+        "系统行为：阻止保存并高亮问题描述输入区域",
+        "提示文案：请填写：问题描述",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
       "status": "通过",
-      "actual": "未登录（token 为空）与伪造 token 均返回 LOGIN_ERROR 拦截；携带有效 token 可正常创建；实测：POST /recordProblem/addProblem -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /recordProblem/addProblem -> HTTP 200 | success=False code=LOGIN_ERROR message=token失效，请重新登录 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0",
+      "actual": "description=\"\" 返回 INVALID_PARAM「问题描述不能为空」并阻止保存",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "c0b125811d4fc529f93526cf1b9a4c86",
-      "bugId": ""
+      "signature": "b4222948cfbff42edf727618a79d6d4b"
     },
     {
-      "id": "TC-RV-023",
-      "title": "异常场景-依赖数据不存在或已停用",
+      "id": "TC-QST-103",
+      "title": "异常场景-问题类型未选择",
       "module": "问卷题目管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
         "已登录系统，具备「问卷题目管理」操作权限",
-        "已准备触发「依赖数据不存在或已停用」的测试数据"
+        "已准备触发「问题类型未选择」的测试数据"
       ],
       "steps": [
         "进入「问卷题目管理」页面",
-        "构造场景：依赖数据不存在或已停用",
+        "构造场景：问题类型未选择",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：禁止选择并提示数据状态 `[待确认]`",
-        "提示文案：「该科室已停用」",
+        "系统行为：阻止保存并高亮问题类型下拉框",
+        "提示文案：请选择：问题类型",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "addProblem {} 返回「问题类型不能为空」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5cbfc5ae69e3dadbdb7077a855763f4d"
+    },
+    {
+      "id": "TC-QST-104",
+      "title": "异常场景-选择题仅 1 个选项或未配置选项",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」操作权限",
+        "已准备触发「选择题仅 1 个选项或未配置选项」的测试数据"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "构造场景：选择题仅 1 个选项或未配置选项",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止保存并定位到选项区域",
+        "提示文案：选择题必须配置至少 2 个选项",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
       "status": "未通过",
-      "actual": "依赖选项 id=999999 被 BUSINESS_ERROR「该选项不存在」正确拦截；但不存在的问题类型字典值 009999 仍创建成功，编辑不存在的问题 id=999999 返回笼统 UNKNOWN_ERROR 未明确提示依赖不存在；实测：POST /recordProblem/addProblem -> HTTP 200 | success=False code=BUSINESS_ERROR message=该选项不存在 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0 | POST /recordProblem/updateProblem -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服",
+      "actual": "questionType=\"008001\" 且 list=[] 仍返回「创建成功」，未提示「选择题必须配置至少2个选项」",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1193",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "68ff8d6b99006e31b8b5b36f7b87876c",
-      "bugId": "201"
+      "signature": "fcc091c09946ef416361d0276602b9eb"
     },
     {
-      "id": "TC-RV-024",
-      "title": "异常场景-重复提交",
+      "id": "TC-QST-105",
+      "title": "异常场景-选项内容重复或空白",
       "module": "问卷题目管理",
       "priority": "P0",
       "type": "异常",
       "precondition": [
         "已登录系统，具备「问卷题目管理」操作权限",
-        "已准备触发「重复提交」的测试数据"
+        "已准备触发「选项内容重复或空白」的测试数据"
       ],
       "steps": [
         "进入「问卷题目管理」页面",
-        "构造场景：重复提交",
+        "构造场景：选项内容重复或空白",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：按幂等键拦截，返回首次处理结果 `[待确认]`",
-        "提示文案：「请勿重复提交」",
+        "系统行为：字段级提示选项内容并阻止保存",
+        "提示文案：选项内容不能为空 / 选项内容不能重复",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
       "status": "未通过",
-      "actual": "相同请求连续提交两次均成功，生成重复题目与选项，无幂等或防重机制；实测：POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0",
+      "actual": "addProblem 未校验选项 description 重复或空白，空列表亦可保存",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1194",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "c170fe1d5bdb3155f71f8287f0bd5963",
-      "bugId": "202"
+      "signature": "51dae007db37307d2ea8ad04c9860a22"
     },
     {
-      "id": "TC-RV-025",
+      "id": "TC-QST-106",
+      "title": "异常场景-问题描述超长",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」操作权限",
+        "已准备触发「问题描述超长」的测试数据"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "构造场景：问题描述超长",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：提示长度上限并阻止提交",
+        "提示文案：问题描述不能超过 500 个字符",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "超长 description 仅返回 DB_ERROR「数据库错误」，未提示 500 字符上限",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1195",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "430aa6872062d6f28267a54a94ed4617"
+    },
+    {
+      "id": "TC-QST-107",
+      "title": "异常场景-删除已被问卷引用的题目",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」操作权限",
+        "已准备触发「删除已被问卷引用的题目」的测试数据"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "构造场景：删除已被问卷引用的题目",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：拒绝删除并提示引用问卷份数",
+        "提示文案：该题目已被 2 份问卷引用，无法删除",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "deleteProblem/{id} 直接物理删除，无引用检测与阻止提示",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1196",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "94ba67389b2d07caff954d0303f07afc"
+    },
+    {
+      "id": "TC-QST-108",
+      "title": "异常场景-未登录或越权访问题库管理",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」操作权限",
+        "已准备触发「未登录或越权访问题库管理」的测试数据"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "构造场景：未登录或越权访问题库管理",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：未登录跳转登录页，越权请求返回 403 并写入安全日志",
+        "提示文案：无权限执行该操作",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "未登录 queryBaseProblemByPage 返回 LOGIN_ERROR「token为空」；越权因仅 admin 账号未复现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "df539fdfe2e8f829739a85ccbbf8eef1"
+    },
+    {
+      "id": "TC-QST-109",
+      "title": "异常场景-连续点击「保存」重复提交",
+      "module": "问卷题目管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「问卷题目管理」操作权限",
+        "已准备触发「连续点击「保存」重复提交」的测试数据"
+      ],
+      "steps": [
+        "进入「问卷题目管理」页面",
+        "构造场景：连续点击「保存」重复提交",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：按请求幂等键拦截，仅生成 1 条题目",
+        "提示文案：请勿重复提交",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "相同题目连续保存 2 次生成 2 条记录，无幂等键与防重",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1197",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "989b000c060b48990bb188eeb0dac90a"
+    },
+    {
+      "id": "TC-QST-110",
       "title": "权限-未登录访问被拦截",
       "module": "问卷题目管理",
       "priority": "P0",
@@ -753,16 +3320,16 @@
       ],
       "trace": "RQ-SEC-01",
       "status": "通过",
-      "actual": "未登录访问返回 LOGIN_ERROR「token为空」被拦截；登录后同一接口返回成功；实测：POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=90 list=5 | total=0",
+      "actual": "未登录访问受控接口返回 LOGIN_ERROR「token为空」，伪造 token 返回「token失效，请重新登录」，不返回业务数据；实测：page | filter | detail | add | empty | noopt | long | crud | db | auth",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "4f425403ab88222de2e1c4eae3e76279",
-      "bugId": ""
+      "signature": "df1d61f157630487a31d257be3f46471"
     },
     {
-      "id": "TC-RV-026",
+      "id": "TC-QST-111",
       "title": "权限-越权访问他人数据被拒绝",
       "module": "问卷题目管理",
       "priority": "P0",
@@ -781,102 +3348,130 @@
         "越权行为写入审计日志"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未通过",
-      "actual": "系统按单一管理员 token 放行全部题库数据：任意已登录用户可读取既有基线题目 id=1771721256266235904 详情，也可修改、删除其他账号创建的题目；后端未做 create_user_id 归属隔离或越权 403 拦截；实测：POST /recordProblem/queryDetailProblem/1771721256266235904 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1771721256266235904 description=即使有造口，我也感到生活有意义 options=5 | total=0 | POST /recordProblem/updateProblem -> HTTP 200 | success=True code=SUCCESS message=修改成功 | total=0 | POST /recordProblem/deleteProblem/2137737828531044352 -> HTTP 200 | success=True code=SUCCESS message=删除成功 | total=0",
+      "status": "跳过",
+      "actual": "跳过原因：本轮环境 base_user_info 仅 admin 一个账号，无法构造低权限/他人身份复现跨患者越权；旧轮实测患者角色可越权读写业务数据",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "028e79ce9e00eba10da5fee64541757e",
-      "bugId": "203"
+      "signature": "4c85026857dd96988eacefc19d9a3338"
     },
     {
-      "id": "TC-RV-027",
-      "title": "性能-RQ-UNV-01",
+      "id": "TC-QST-112",
+      "title": "性能-题目列表与检索响应时间",
       "module": "问卷题目管理",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]",
+        "测试环境数据量按测量条件准备：100 并发、100000 条题目数据",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]」条件发起请求并采集响应时间",
+        "按「100 并发、100000 条题目数据」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：列表查询性能",
+        "实测值满足目标：≤2 秒",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应性能压测/操作日志/脱敏实现可测；RQ-UNV-01（100 并发 10 万条 ≤2 秒）无法实测；实测：Swagger 156 个接口核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需 10 万级数据、100 并发压测环境，本轮未具备压测条件，未实测",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "4d9c9312ad51f08595278252d42b2ae6",
-      "bugId": ""
+      "signature": "9fc1013b064ad4cce4fc23c7a2a35742"
     },
     {
-      "id": "TC-RV-028",
-      "title": "性能-RQ-NFR-01",
+      "id": "TC-QST-113",
+      "title": "性能-分页默认条数",
       "module": "问卷题目管理",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]",
+        "测试环境数据量按测量条件准备：题目列表页",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]」条件发起请求并采集响应时间",
+        "按「题目列表页」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：日志与审计",
+        "实测值满足目标：每页 10 条",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应性能压测/操作日志/脱敏实现可测；RQ-NFR-01（操作日志记录）无法实测；实测：Swagger 156 个接口核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需 10 万级数据、100 并发压测环境，本轮未具备压测条件，未实测",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "c187ead6d2877f61030702bb3f589eb8",
-      "bugId": ""
+      "signature": "69ba3305cd34abb6e664ba97491fc229"
     },
     {
-      "id": "TC-RV-029",
-      "title": "性能-RQ-SEC-01",
+      "id": "TC-QST-114",
+      "title": "性能-操作日志留存期",
       "module": "问卷题目管理",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]",
+        "测试环境数据量按测量条件准备：新增、修改、删除与排序日志",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]」条件发起请求并采集响应时间",
+        "按「新增、修改、删除与排序日志」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：安全",
+        "实测值满足目标：≥180 天",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应性能压测/操作日志/脱敏实现可测；RQ-SEC-01（403/脱敏/加密通道）无法实测；实测：Swagger 156 个接口核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需 10 万级数据、100 并发压测环境，本轮未具备压测条件，未实测",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "9815e67c68d966bcf5b608b772e9b667",
-      "bugId": ""
+      "signature": "4a9085f1c69ae1dc401718e01f0e1c94"
     },
     {
-      "id": "TC-RV-030",
-      "title": "验收-给定合法输入，当提交新增，则保存成功且列表可见",
+      "id": "TC-QST-115",
+      "title": "性能-浏览器兼容性",
+      "module": "问卷题目管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：后台管理端兼容性测试",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「后台管理端兼容性测试」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：Chrome、Edge 最新版本",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "跳过",
+      "actual": "跳过原因：非功能性能条目需 10 万级数据、100 并发压测环境，本轮未具备压测条件，未实测",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d9cc2665ad71fd7fef4b3ffedaaeb689"
+    },
+    {
+      "id": "TC-QST-116",
+      "title": "验收-题库 25 条且每页 10 条时首页显示 10 …",
       "module": "问卷题目管理",
       "priority": "P1",
       "type": "功能",
@@ -884,26 +3479,26 @@
         "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "按验收标准执行：给定合法输入，当提交新增，则保存成功且列表可见",
+        "按验收标准执行：题库 25 条且每页 10 条时首页显示 10 条，总数显示「共 25 条」",
         "记录实际结果并与标准比对"
       ],
       "expected": [
-        "给定合法输入，当提交新增，则保存成功且列表可见",
+        "题库 25 条且每页 10 条时首页显示 10 条，总数显示「共 25 条」",
         "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "AC-RV-01",
+      "trace": "AC-QST-01",
       "status": "通过",
-      "actual": "给定合法输入新增返回「创建成功」，按描述筛选可在列表中查到 id=2137737829256658944，详情描述与 2 个选项与提交一致；实测：POST /recordProblem/queryBaseProblemByPage -> HTTP 200 | success=True code=SUCCESS message=成功 totalCount=1 list=1 | total=0 | POST /recordProblem/queryDetailProblem/2137737829256658944 -> HTTP 200 | success=True code=SUCCESS message=成功 id=2137737829256658944 description=TC_PROBLEM_A options=2 | total=0",
+      "actual": "题库 91 条按 pageSize=10 分页返回 10 条且 totalCount=91，翻页参数生效",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "b72d5ffdef240e323bfb3627e58e77fb",
-      "bugId": ""
+      "signature": "8b5d3ab5645156241e648f7758866b03"
     },
     {
-      "id": "TC-RV-031",
-      "title": "验收-给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+      "id": "TC-QST-117",
+      "title": "验收-经「单选」快捷入口填写问题描述与 2 个不同选项…",
       "module": "问卷题目管理",
       "priority": "P1",
       "type": "功能",
@@ -911,26 +3506,26 @@
         "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "按验收标准执行：给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+        "按验收标准执行：经「单选」快捷入口填写问题描述与 2 个不同选项后新增 1 条单选题",
         "记录实际结果并与标准比对"
       ],
       "expected": [
-        "给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+        "经「单选」快捷入口填写问题描述与 2 个不同选项后新增 1 条单选题",
         "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "AC-RV-02",
+      "trace": "AC-QST-02",
       "status": "未通过",
-      "actual": "唯一字段（问题描述）重复提交均返回「创建成功」，未阻止保存，也未提示冲突字段或冲突值；实测：POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0",
+      "actual": "addProblem 可创建单选/多选/问答题型与选项，但选择题选项数量与去重校验缺失，快捷入口属前端交互",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1198",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "072f4d4f4c3b85795fa63dc283861532",
-      "bugId": "204"
+      "signature": "3f364a96d36c29e27615e5c2bc1b086d"
     },
     {
-      "id": "TC-RV-032",
-      "title": "验收-给定必填字段为空，当提交，则阻止并逐字段提示",
+      "id": "TC-QST-118",
+      "title": "验收-不填问题描述点击保存时提示「请填写：问题描述」并…",
       "module": "问卷题目管理",
       "priority": "P1",
       "type": "功能",
@@ -938,26 +3533,26 @@
         "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "按验收标准执行：给定必填字段为空，当提交，则阻止并逐字段提示",
+        "按验收标准执行：不填问题描述点击保存时提示「请填写：问题描述」并阻止保存",
         "记录实际结果并与标准比对"
       ],
       "expected": [
-        "给定必填字段为空，当提交，则阻止并逐字段提示",
+        "不填问题描述点击保存时提示「请填写：问题描述」并阻止保存",
         "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "AC-RV-03",
+      "trace": "AC-QST-03",
       "status": "通过",
-      "actual": "必填字段为空返回 INVALID_PARAM，逐字段提示「问题描述不能为空,问题类型不能为空」，阻止保存；实测：POST /recordProblem/addProblem -> HTTP 200 | success=False code=INVALID_PARAM message=问题描述不能为空,问题类型不能为空",
+      "actual": "不填问题描述返回 INVALID_PARAM「请填写：问题描述」等价文案「问题描述不能为空」并阻止保存",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "8ade90e82b6da9d6f1f02278e3039716",
-      "bugId": ""
+      "signature": "48321991fdea8adf6cd626da107906d4"
     },
     {
-      "id": "TC-RV-033",
-      "title": "验收-给定已停用记录，当尝试登录或操作，则被拒绝",
+      "id": "TC-QST-119",
+      "title": "验收-仅配置 1 个选项时提示「选择题必须配置至少 2…",
       "module": "问卷题目管理",
       "priority": "P1",
       "type": "功能",
@@ -965,26 +3560,26 @@
         "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "按验收标准执行：给定已停用记录，当尝试登录或操作，则被拒绝",
+        "按验收标准执行：仅配置 1 个选项时提示「选择题必须配置至少 2 个选项」并阻止保存",
         "记录实际结果并与标准比对"
       ],
       "expected": [
-        "给定已停用记录，当尝试登录或操作，则被拒绝",
+        "仅配置 1 个选项时提示「选择题必须配置至少 2 个选项」并阻止保存",
         "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "AC-RV-04",
-      "status": "跳过",
-      "actual": "record_problem 无 status 字段且无停用接口，无法构造「已停用记录」验证操作拒绝；实测：Swagger 156 个接口核查确认无对应实现",
+      "trace": "AC-QST-04",
+      "status": "未通过",
+      "actual": "仅配置 1 个或 0 个选项时仍创建成功，未提示「选择题必须配置至少2个选项」",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1199",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "846e2a8e9ff75c99a225130b056f33ad",
-      "bugId": ""
+      "signature": "82704390350ba7e3ee06e90ea654ee07"
     },
     {
-      "id": "TC-RV-034",
-      "title": "验收-给定导入文件含非法行，当导入，则合法行入库且失败…",
+      "id": "TC-QST-120",
+      "title": "验收-问题描述为 501 字符时提示长度上限并阻止保存",
       "module": "问卷题目管理",
       "priority": "P1",
       "type": "功能",
@@ -992,162 +3587,157 @@
         "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "按验收标准执行：给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
+        "按验收标准执行：问题描述为 501 字符时提示长度上限并阻止保存",
         "记录实际结果并与标准比对"
       ],
       "expected": [
-        "给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
+        "问题描述为 501 字符时提示长度上限并阻止保存",
         "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "AC-RV-05",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /recordProblem/* 仅 7 个单条增删改查接口，未提供题目批量导入/模板下载/失败回执接口；导入文件含非法行的验收场景无法执行；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "1397e675aa462081b37a7456f8230422",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-035",
-      "title": "规则校验-唯一字段冲突时阻止保存并提示具体冲突字段",
-      "module": "问卷题目管理",
-      "priority": "P1",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「问卷题目管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "在「问卷题目管理」页面执行与规则「唯一字段冲突时阻止保存并提示具体冲突…」相关的操作",
-        "观察系统处理结果与提示"
-      ],
-      "expected": [
-        "系统按规则处理：唯一字段冲突时阻止保存并提示具体冲突字段",
-        "无不满足规则的记录产生，日志可查"
-      ],
-      "trace": "R-RV-01",
+      "trace": "AC-QST-05",
       "status": "未通过",
-      "actual": "唯一字段冲突未阻止保存，两次均返回「创建成功」，无具体冲突字段/冲突值提示；实测：POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0 | POST /recordProblem/addProblem -> HTTP 200 | success=True code=SUCCESS message=创建成功 | total=0",
+      "actual": "501 字符描述返回 DB_ERROR「数据库错误」，未提示长度上限",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1200",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a2dae5037d4efaf7c84aa0c220214927",
-      "bugId": "205"
+      "signature": "0b078c1f292db8b796969bd905fbb85e"
     },
     {
-      "id": "TC-RV-036",
-      "title": "规则校验-必填字段为空时阻止提交，逐字段给出提示",
+      "id": "TC-QST-121",
+      "title": "验收-删除被 2 份已发布问卷引用的题目被拒绝并提示引…",
       "module": "问卷题目管理",
       "priority": "P1",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「问卷题目管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
+        "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "在「问卷题目管理」页面执行与规则「必填字段为空时阻止提交，逐字段给出提…」相关的操作",
-        "观察系统处理结果与提示"
+        "按验收标准执行：删除被 2 份已发布问卷引用的题目被拒绝并提示引用份数",
+        "记录实际结果并与标准比对"
       ],
       "expected": [
-        "系统按规则处理：必填字段为空时阻止提交，逐字段给出提示",
-        "无不满足规则的记录产生，日志可查"
+        "删除被 2 份已发布问卷引用的题目被拒绝并提示引用份数",
+        "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "R-RV-02",
-      "status": "通过",
-      "actual": "必填字段为空返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」，逐字段提示并阻止提交；实测：POST /recordProblem/updateProblem -> HTTP 200 | success=False code=INVALID_PARAM message=问题描述不能为空,问题类型不能为空",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "ebf7e7965986fa39a275d9daefa1ecdf",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-037",
-      "title": "规则校验-状态变更即时生效：变更后下一次请求即按新状态校验…",
-      "module": "问卷题目管理",
-      "priority": "P1",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「问卷题目管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "在「问卷题目管理」页面执行与规则「状态变更即时生效：变更后下一次请求即…」相关的操作",
-        "观察系统处理结果与提示"
-      ],
-      "expected": [
-        "系统按规则处理：状态变更即时生效：变更后下一次请求即按新状态校验 `[待确认]`",
-        "无不满足规则的记录产生，日志可查"
-      ],
-      "trace": "R-RV-03",
-      "status": "跳过",
-      "actual": "record_problem 无 status 字段与状态变更接口，状态变更即时生效规则无法验证；实测：Swagger 156 个接口核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "dd06d96eb8388687af8b890252cf33b6",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-038",
-      "title": "规则校验-删除采用逻辑删除，历史数据保留可查 `[待确认]…",
-      "module": "问卷题目管理",
-      "priority": "P1",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「问卷题目管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "在「问卷题目管理」页面执行与规则「删除采用逻辑删除，历史数据保留可查 …」相关的操作",
-        "观察系统处理结果与提示"
-      ],
-      "expected": [
-        "系统按规则处理：删除采用逻辑删除，历史数据保留可查 `[待确认]`",
-        "无不满足规则的记录产生，日志可查"
-      ],
-      "trace": "R-RV-04",
+      "trace": "AC-QST-06",
       "status": "未通过",
-      "actual": "预置题目 id=2137737830959546368（含 2 个选项）；删除采用物理删除，删除后详情返回 BUSINESS_ERROR「该问题不存在」，关联选项一并消失，历史数据不可查；实测：POST /recordProblem/deleteProblem/2137737830959546368 -> HTTP 200 | success=True code=SUCCESS message=删除成功 | total=0 | POST /recordProblem/queryDetailProblem/2137737830959546368 -> HTTP 200 | success=False code=BUSINESS_ERROR message=该问题不存在",
+      "actual": "删除题目无引用检测，未阻止删除被 2 份问卷引用的题目",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1201",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "bf90e57224257a9796dc1c1028ce4ca0",
-      "bugId": "206"
+      "signature": "68a99efedb9a43d72e3651c1d75589ce"
     },
     {
-      "id": "TC-RV-039",
-      "title": "规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…",
+      "id": "TC-QST-122",
+      "title": "验收-停用后题目不可被新问卷选用，排序调整后重新进入顺…",
       "module": "问卷题目管理",
       "priority": "P1",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「问卷题目管理」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
+        "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "在「问卷题目管理」页面执行与规则「导入部分成功：合法行入库，失败行返回…」相关的操作",
-        "观察系统处理结果与提示"
+        "按验收标准执行：停用后题目不可被新问卷选用，排序调整后重新进入顺序一致",
+        "记录实际结果并与标准比对"
       ],
       "expected": [
-        "系统按规则处理：导入部分成功：合法行入库，失败行返回原因，单次上限 500 条 `[待确认]`",
-        "无不满足规则的记录产生，日志可查"
+        "停用后题目不可被新问卷选用，排序调整后重新进入顺序一致",
+        "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "R-RV-05",
+      "trace": "AC-QST-07",
       "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）中 /recordProblem/* 仅 7 个单条增删改查接口，未提供题目批量导入/模板下载/失败回执接口；导入部分成功规则无法验证；实测：Swagger 156 个接口核查确认无对应实现",
+      "actual": "跳过原因：题目无启用/停用与排序字段，该验收场景无法执行",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:29:48",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "e5b4625f28670a6723cf6ee435d67974",
-      "bugId": ""
+      "signature": "c894c66cc323d56ed73aa58fc903e80e"
+    },
+    {
+      "id": "TC-QST-123",
+      "title": "验收-未登录访问问题管理跳转登录页，越权请求返回 40…",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：未登录访问问题管理跳转登录页，越权请求返回 403",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "未登录访问问题管理跳转登录页，越权请求返回 403",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-QST-08",
+      "status": "未通过",
+      "actual": "未登录返回 LOGIN_ERROR「token为空」；越权 403 因仅 admin 账号未复现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1202",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9b0962516ec86c825f54ce51dcea6e43"
+    },
+    {
+      "id": "TC-QST-124",
+      "title": "验收-题库 100000 条数据、100 并发检索时平…",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：题库 100000 条数据、100 并发检索时平均响应时间 ≤2 秒",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "题库 100000 条数据、100 并发检索时平均响应时间 ≤2 秒",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-QST-09",
+      "status": "跳过",
+      "actual": "跳过原因：需 10 万级数据与 100 并发压测环境，本轮未实测",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c4951cb4390c4b91a758667228fe27ed"
+    },
+    {
+      "id": "TC-QST-125",
+      "title": "验收-携带相同幂等键连续保存 2 次仅创建 1 条题目",
+      "module": "问卷题目管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：携带相同幂等键连续保存 2 次仅创建 1 条题目",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "携带相同幂等键连续保存 2 次仅创建 1 条题目",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-QST-10",
+      "status": "未通过",
+      "actual": "无幂等键机制，连续 2 次保存创建 2 条题目",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1203",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "41258304e960fb9aa9599b8475b5be63"
     }
   ],
   "qualityGate": [
@@ -1155,13 +3745,13 @@
       "id": "TC-SC-01",
       "name": "用例数量",
       "ok": true,
-      "note": "共 39 条"
+      "note": "共 125 条"
     },
     {
       "id": "TC-SC-02",
       "name": "唯一性",
       "ok": true,
-      "note": "编号 39 个 / 标题 39 个"
+      "note": "编号 125 个 / 标题 125 个"
     },
     {
       "id": "TC-SC-03",

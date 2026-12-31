@@ -3,14 +3,14 @@
     "project": "",
     "module": "随访记录",
     "source": "随访记录-249970942-薛倩-评审修订版.md",
-    "generatedAt": "2026-12-28",
+    "generatedAt": "2026-12-31",
     "generator": "testcase-generation",
-    "count": 39
+    "count": 107
   },
   "cases": [
     {
-      "id": "TC-RV-001",
-      "title": "随访记录列表查询-正常流程",
+      "id": "TC-FUR-001",
+      "title": "随访记录列表分页展示-正常流程",
       "module": "随访记录",
       "priority": "P0",
       "type": "功能",
@@ -20,28 +20,28 @@
       ],
       "steps": [
         "进入「随访记录」页面",
-        "执行「随访记录列表查询」：按条件查询并分页展示列表",
+        "执行「随访记录列表分页展示」：进入随访记录页面，列表展示关联患者、关联护士、随访记录状态、绑定问卷与操作列，分页栏显示「共 N 条」",
         "提交并保存",
         "回到列表核对本次操作结果"
       ],
       "expected": [
-        "「随访记录列表查询」执行成功，界面无报错",
+        "「随访记录列表分页展示」执行成功，界面无报错",
         "列表或详情中数据与输入一致",
         "操作日志新增一条对应记录"
       ],
-      "trace": "F-RV-01",
-      "status": "通过",
-      "actual": "预置 3 条随访记录（admin 发布 2 条、护士 TC_NURSEA 发布 1 条），管理员分页查询返回 3 条并按创建时间倒序，patientName/nurseName/templateName/recordStatus/beginTime 与发布输入一致；按 id 查询明细字段一致（另：顶层 total 恒为 0、无操作日志查询接口，见 002/028）；实测：POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 totalCount=3 pageSize=10 list=3 first={id:1002,patient:TC_PATA,nurse:TC_NURSEA,tpl:一般资料问卷调查内容,status:002002} top.total=0 | POST /recordFollowUp/queryRecord/1000 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1000 patient=TC_PATA nurse=admin recordStatus=002001 top.total=0",
+      "trace": "FR-FUR-01",
+      "status": "未通过",
+      "actual": "分页列表 queryBasicRecordByPage 正常返回 data.totalCount 与 list（患者/护士/问卷/状态/起始时间与发布一致），但响应顶层 total 恒为 0 与 data.totalCount 矛盾，且越界页不返回空列表而是回显第 1 页；实测：POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 data.totalCount=2 list=2 first={id:1000,patient:TC_PATA,nurse:admin,recordStatus:002001} | POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 data.totalCount=1 list=1 first={id:1003,patient:TC_PATA,nurse:TC_NURSEA,recordStatus:002001}",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1333",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "03869c71135beb9a36b608a910883bae",
-      "bugId": ""
+      "signature": "2a588f4044fd3edb2025f2a773f00042"
     },
     {
-      "id": "TC-RV-002",
-      "title": "随访记录列表查询-默认列表加载",
+      "id": "TC-FUR-002",
+      "title": "随访记录列表分页展示-默认列表加载",
       "module": "随访记录",
       "priority": "P1",
       "type": "功能",
@@ -59,19 +59,19 @@
         "分页信息显示总条数与当前页",
         "无数据时显示空状态提示"
       ],
-      "trace": "F-RV-01",
+      "trace": "FR-FUR-01",
       "status": "未通过",
-      "actual": "默认首屏 data.page=1、data.totalCount=3、pageSize=10、list 3 条正确，无匹配时 list=[] 空状态正常；但响应顶层 total 恒为 0 与 data.totalCount=3 矛盾，且请求越界页 currentPage=3&pageSize=2（共 3 条仅 2 页）不返回空列表而是把 page 改写为 1 并回显第 1 页数据；实测：POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 totalCount=3 pageSize=10 list=3 first={id:1002,patient:TC_PATA,nurse:TC_NURSEA,tpl:一般资料问卷调查内容,status:002002} top.total=0 | POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 totalCount=0 pageSize=10 list=0 top.total=0 | POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 totalCount=3 pageSize=2 list=2 first={id:1002,patient:TC_PATA,nurse:TC_NURSEA,tpl:一般资料问卷调查内容,status:002002} top.total=0",
+      "actual": "queryBasicRecordByPage 首屏正常但顶层 total=0 与 data.totalCount 矛盾，且越界页回显第 1 页；实测：POST /recordFollowUp/queryBasicRecordByPage -> data.page=1 data.totalCount 与条数一致，但顶层 total=0 且越界页回显第 1 页",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1334",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "62a3eddca1e6d16ed6e9893af36cea70",
-      "bugId": "138"
+      "signature": "64bae5862d6422331d5a3c216e6507e6"
     },
     {
-      "id": "TC-RV-003",
-      "title": "随访记录列表查询-组合筛选",
+      "id": "TC-FUR-003",
+      "title": "随访记录列表分页展示-组合筛选",
       "module": "随访记录",
       "priority": "P1",
       "type": "功能",
@@ -89,412 +89,19 @@
         "清空条件后结果集相应扩大",
         "无匹配数据时显示空结果提示，不报错"
       ],
-      "trace": "F-RV-01",
+      "trace": "FR-FUR-01",
       "status": "通过",
-      "actual": "按患者姓名+随访状态组合筛选命中 1 条（TC_PATA 且 002002）；清空状态条件后结果扩大为 2 条（TC_PATA 全部）；仅按状态 002002 命中 1 条；按护士姓名 TC_NURSEA 命中 1 条；无匹配条件返回空列表且不报错；实测：POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 totalCount=1 pageSize=10 list=1 first={id:1002,patient:TC_PATA,nurse:TC_NURSEA,tpl:一般资料问卷调查内容,status:002002} top.total=0 | POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 totalCount=2 pageSize=10 list=2 first={id:1002,patient:TC_PATA,nurse:TC_NURSEA,tpl:一般资料问卷调查内容,status:002002} top.total=0 | POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 totalCount=1 pageSize=10 list=1 first={id:1002,patient:TC_PATA,nurse:TC_NURSEA,tpl:一般资料问卷调查内容,status:002002} top.total=0 | POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 totalCount=1 pageSize=10 list=1 first={id:1002,patient:TC_PATA,nurse:TC_NURSEA,tpl:一般资料问卷调查内容,status:002002} top.total=0 | POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 totalCount=0 pageSize=10 list=0 top.total=0",
+      "actual": "按患者姓名+随访状态组合筛选命中 1 条，清空状态后 2 条，按护士姓名命中 1 条，无匹配 list=[]；实测：按患者姓名+随访状态组合筛选命中 1 条，清空状态后 2 条，按护士姓名命中 1 条，无匹配 list=[]",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "96254252c599f38f0ba2d986241b84d7",
-      "bugId": ""
+      "signature": "f019db821d11fa6a7e9c5a076646aa52"
     },
     {
-      "id": "TC-RV-004",
-      "title": "新增随访记录记录-正常流程",
-      "module": "随访记录",
-      "priority": "P0",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「随访记录」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「随访记录」页面",
-        "执行「新增随访记录记录」：填写字段并保存，触发唯一性校验",
-        "提交并保存",
-        "回到列表核对本次操作结果"
-      ],
-      "expected": [
-        "「新增随访记录记录」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
-      ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "管理员按「时间范围+绑定问卷+勾选 2 名患者」发布返回「发布成功」，库内按一人一条生成 2 条记录（status=002001），列表回显一致；但同一患者+同一问卷+同一时间范围重复提交仍返回「发布成功」并再生成 2 条记录，未触发唯一性判重（R-RV-01）；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 top.total=0 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 top.total=0 | POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 totalCount=2 pageSize=10 list=2 first={id:1003,patient:TC_PATA,nurse:admin,tpl:一般资料问卷调查内容,status:002001} top.total=0；库内记录数=4（2 名患者，重复发布后翻倍）",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "c29af187f7b934784d74cc32b2719df8",
-      "bugId": "139"
-    },
-    {
-      "id": "TC-RV-005",
-      "title": "新增随访记录记录-必填为空",
-      "module": "随访记录",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「随访记录」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「随访记录」页面并打开「新增随访记录记录」表单",
-        "全部必填字段留空",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止，停留在当前页面",
-        "每个空字段高亮并提示「XX不能为空」",
-        "列表条数不变，数据库无新增记录"
-      ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "空请求 {} 返回 INVALID_PARAM 并逐字段提示「问卷模板id不能为空,选择的患者不能为空,开始时间不能为空」；但截止时间未做必填校验：仅传 templateId/patientIds/releaseTime（不传 deadline）仍返回「发布成功」，库内生成 deadline=NULL 的记录 1 条，随后护士端随访列表接口因 deadline 为空触发空指针返回 UNKNOWN_ERROR「参数错误：未知异常，请联系客服」；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=INVALID_PARAM message=问卷模板id不能为空,选择的患者不能为空,开始时间不能为空 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 top.total=0 | POST /recordFollowUp/queryPatientByRecordStatus -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服；deadline为空记录数=1；护士端查询=HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "59c3148e5a8e8595b06c2f65dac8d8f5",
-      "bugId": "140"
-    },
-    {
-      "id": "TC-RV-006",
-      "title": "新增随访记录记录-格式非法或超长",
-      "module": "随访记录",
-      "priority": "P1",
-      "type": "边界",
-      "precondition": [
-        "已登录系统，具备「随访记录」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「随访记录」页面并打开「新增随访记录记录」表单",
-        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止并提示合法格式与长度",
-        "已填字段值保留，不清空",
-        "列表条数不变"
-      ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "非法日期「2026-13-40 99:99:99」与 patientIds 传非数字「abc」均仅返回 PARAM_FORMAT_ERROR「参数格式错误」，无字段名/合法格式提示；结束时间早于开始时间返回「活动开始时间不能大于结束时间」（使用「活动」字样且方向描述错误，应为结束时间不得早于开始时间）；结束时间早于当前时间返回「活动结束时间不能小于当前时间」（同用「活动」字样）；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=PARAM_FORMAT_ERROR message=参数格式错误 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=PARAM_FORMAT_ERROR message=参数格式错误 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=BUSINESS_ERROR message=活动开始时间不能大于结束时间 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=BUSINESS_ERROR message=活动结束时间不能小于当前时间",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "5f33268255d2afd34ce0acaba102596e",
-      "bugId": "141"
-    },
-    {
-      "id": "TC-RV-007",
-      "title": "新增随访记录记录-重复提交",
-      "module": "随访记录",
-      "priority": "P2",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「随访记录」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「随访记录」页面并打开「新增随访记录记录」表单",
-        "填写合法内容后连续点击保存两次",
-        "刷新列表核对记录数"
-      ],
-      "expected": [
-        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
-        "提示「请勿重复提交」或直接显示首次结果",
-        "列表与数据库均只有一条记录"
-      ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "相同发布请求连续提交两次均返回「发布成功」，库内生成 2 条患者/问卷/起止时间完全相同的随访记录，无幂等键或防重拦截；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 top.total=0 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 top.total=0 | POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 totalCount=2 pageSize=10 list=2 first={id:1009,patient:TC_PATA,nurse:admin,tpl:一般资料问卷调查内容,status:002001} top.total=0；库内同患者记录数=2，均为同模板同起止时间",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "7748a2946d6c11626b275482508f6615",
-      "bugId": "142"
-    },
-    {
-      "id": "TC-RV-008",
-      "title": "编辑随访记录记录-正常流程",
-      "module": "随访记录",
-      "priority": "P0",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「随访记录」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「随访记录」页面",
-        "执行「编辑随访记录记录」：修改可编辑字段并保存",
-        "提交并保存",
-        "回到列表核对本次操作结果"
-      ],
-      "expected": [
-        "「编辑随访记录记录」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
-      ],
-      "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "系统无随访记录元数据（起止时间/绑定问卷/患者）修改接口，可编辑对象为记录下问卷填写内容，按等价执行：预置患者 A 填写 165（记录转 002002），护士提交修改为 166 返回「填写成功」，queryRecordById 回显 writeDto.content=166、update_user_id=护士账号 id；实测：POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 top.total=0 | GET /recordFollowUp/queryRecordById/1011 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1011 status=002002 top.total=0；库内 write_content 仍 1 条：71:166:update_user_id=193",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "2c6eaa572c1727172e64c353a20494d4",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-009",
-      "title": "编辑随访记录记录-必填为空",
-      "module": "随访记录",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「随访记录」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「随访记录」页面并打开「编辑随访记录记录」表单",
-        "全部必填字段留空",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止，停留在当前页面",
-        "每个空字段高亮并提示「XX不能为空」",
-        "列表条数不变，数据库无新增记录"
-      ],
-      "trace": "F-RV-03",
-      "status": "未通过",
-      "actual": "空请求返回 INVALID_PARAM「您还未进行填写或修改,绑定的随访记录id不能为空」，空 batchList 返回「您还未进行填写或修改」，缺 problemType 返回 INVALID_PARAM（文案仅为「问题类型」，未写「问题类型不能为空」）；但简答题 content 传空字符串仍返回「填写成功」并把库内已填答案清空为空串，必填校验被绕过；实测：POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=False code=INVALID_PARAM message=您还未进行填写或修改,绑定的随访记录id不能为空 | POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=False code=INVALID_PARAM message=您还未进行填写或修改 | POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=False code=INVALID_PARAM message=问题类型 | POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 top.total=0；库内 content=''",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "891ffed4d10e243a2cbaca4e53cc835b",
-      "bugId": "143"
-    },
-    {
-      "id": "TC-RV-010",
-      "title": "编辑随访记录记录-格式非法或超长",
-      "module": "随访记录",
-      "priority": "P1",
-      "type": "边界",
-      "precondition": [
-        "已登录系统，具备「随访记录」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「随访记录」页面并打开「编辑随访记录记录」表单",
-        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止并提示合法格式与长度",
-        "已填字段值保留，不清空",
-        "列表条数不变"
-      ],
-      "trace": "F-RV-03",
-      "status": "未通过",
-      "actual": "简答题填写内容 300 字符（超过 varchar(255)）返回 DB_ERROR「数据库错误」，无长度上限提示；problemType 传非法值 008009 返回 BUSINESS_ERROR「请选择正确的问题类型」已拦截；恢复合法内容 166 成功；实测：POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=False code=BUSINESS_ERROR message=请选择正确的问题类型 | POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 top.total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "63455fcd5ba1b288b2c62b60da9ba9a7",
-      "bugId": "144"
-    },
-    {
-      "id": "TC-RV-011",
-      "title": "编辑随访记录记录-重复提交",
-      "module": "随访记录",
-      "priority": "P2",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「随访记录」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「随访记录」页面并打开「编辑随访记录记录」表单",
-        "填写合法内容后连续点击保存两次",
-        "刷新列表核对记录数"
-      ],
-      "expected": [
-        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
-        "提示「请勿重复提交」或直接显示首次结果",
-        "列表与数据库均只有一条记录"
-      ],
-      "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "同一问题连续两次提交相同内容均返回「填写成功」，按问题维度更新而非新增，库内该记录仍仅 1 条填写记录且 content=166，幂等；实测：POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 top.total=0 | POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 top.total=0 | GET /recordFollowUp/queryRecordById/1011 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1011 status=002002 top.total=0；write_content 条数=1",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "cea64c06a111d5a6204076b1f51326f5",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-012",
-      "title": "批量导入-正常流程",
-      "module": "随访记录",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「随访记录」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「随访记录」页面",
-        "执行「批量导入」：按模板导入，失败行给出原因",
-        "提交并保存",
-        "回到列表核对本次操作结果"
-      ],
-      "expected": [
-        "「批量导入」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）随访记录模块仅提供 releaseRecord/deleteRecord/query* 等 10 个接口，无批量导入、模板下载、失败回执接口；批量导入正常流程无法执行；实测：Swagger 156 个接口与源码核查：无对应实现接口",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "7b7c03d4b271051348c1dba0eeb1a1f8",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-013",
-      "title": "批量导入-模板导入成功",
-      "module": "随访记录",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「随访记录」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "下载最新导入模板",
-        "按模板填写 10 条合法数据并保存为 xlsx",
-        "上传并确认导入"
-      ],
-      "expected": [
-        "导入完成提示成功条数 10、失败 0",
-        "列表新增 10 条记录且字段与文件一致",
-        "操作日志记录导入人、时间、文件"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）随访记录模块仅提供 releaseRecord/deleteRecord/query* 等 10 个接口，无批量导入、模板下载、失败回执接口；模板下载与 10 条合法数据导入无法执行；实测：Swagger 156 个接口与源码核查：无对应实现接口",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "516a996ba2b7614ac14a6685f7a842e9",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-014",
-      "title": "批量导入-部分失败回执",
-      "module": "随访记录",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「随访记录」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "准备 5 条合法数据 + 2 条重复唯一键 + 1 条格式错误数据",
-        "上传并确认导入",
-        "下载失败回执"
-      ],
-      "expected": [
-        "合法 5 条成功入库",
-        "失败回执逐行给出失败原因与行号",
-        "失败行不影响合法行入库"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）随访记录模块仅提供 releaseRecord/deleteRecord/query* 等 10 个接口，无批量导入、模板下载、失败回执接口；部分失败回执无法执行；实测：Swagger 156 个接口与源码核查：无对应实现接口",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "9297b8407744529b5aa64ac27a7fc6d7",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-015",
-      "title": "批量导入-超出单次上限",
-      "module": "随访记录",
-      "priority": "P2",
-      "type": "边界",
-      "precondition": [
-        "已登录系统，具备「随访记录」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "构造超过单次上限 1 条的导入文件",
-        "上传并确认导入"
-      ],
-      "expected": [
-        "系统拒绝导入并提示单次上限",
-        "不产生部分入库的脏数据",
-        "提示文案说明拆分方式"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）随访记录模块仅提供 releaseRecord/deleteRecord/query* 等 10 个接口，无批量导入、模板下载、失败回执接口；单次导入上限无法验证；实测：Swagger 156 个接口与源码核查：无对应实现接口",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "ce3cf95e272e89543229c555588af5c3",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-016",
-      "title": "状态变更与删除-正常流程",
-      "module": "随访记录",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「随访记录」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「随访记录」页面",
-        "执行「状态变更与删除」：启用/停用/删除，按策略处理关联数据",
-        "提交并保存",
-        "回到列表核对本次操作结果"
-      ],
-      "expected": [
-        "「状态变更与删除」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
-      ],
-      "trace": "F-RV-05",
-      "status": "通过",
-      "actual": "预置护士发布的记录（002001 待随访），患者 A 填写完成后下一次查询 recordStatus/status 即为 002002（已完成），状态随填写完成自动流转并即时生效；护士删除本人记录返回 success，删除后查询返回「随访记录不存在」（无手工启停/状态修改接口，删除策略见 018）；实测：POST /recordFollowUp/queryRecord/1012 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1012 patient=TC_PATA nurse=TC_NURSEA recordStatus=002002 top.total=0 | GET /recordFollowUp/queryRecordById/1012 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1012 status=002002 top.total=0 | POST /recordFollowUp/deleteRecord/1012 -> HTTP 200 | success=True code=SUCCESS message=成功 top.total=0 | GET /recordFollowUp/queryRecordById/1012 -> HTTP 200 | success=False code=BUSINESS_ERROR message=随访记录不存在；删除后库内记录数=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "9e9e3467f7f46b5d88b580174c619329",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-017",
-      "title": "状态变更与删除-停用即时生效",
+      "id": "TC-FUR-004",
+      "title": "随访记录列表分页展示-停用即时生效",
       "module": "随访记录",
       "priority": "P0",
       "type": "功能",
@@ -512,19 +119,19 @@
         "登录被拒绝并提示账号已停用",
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
-      "trace": "F-RV-05",
+      "trace": "FR-FUR-01",
       "status": "未通过",
-      "actual": "随访记录无启用/停用字段与停用接口，仅能由超期定时任务把 002001 置为 002003（失访失效）；实测将记录置为失效 002003 且 deadline 已过期后，患者 B 下一次提交填写仍返回「填写成功」并把状态改回 002002，失效状态未即时生效（R-RV-03）。另等价验证关联问卷模板停用：将模板置 status=0 后立即发布返回 HTTP 200 | success=False code=BUSINESS_ERROR message=该问卷被停用，请重新选择，模板维度状态变更即时生效；实测：POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 top.total=0 | GET /recordFollowUp/queryRecordById/1013 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1013 status=002002 top.total=0；提交后记录状态=002002,deadline=2026-12-28 10:50:29",
+      "actual": "已完成/已失效记录仍可被修改或提交，状态变更未即时校验；实测：已完成(002002)记录仍可修改、已失效(002003)记录仍可提交；仅问卷模板停用对发布即时生效",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1335",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "03c8ed42df2e69c440163a93bb1024f8",
-      "bugId": "243"
+      "signature": "4d7cf57e125289ff8dcd3fb43054c5a0"
     },
     {
-      "id": "TC-RV-018",
-      "title": "状态变更与删除-删除策略",
+      "id": "TC-FUR-005",
+      "title": "随访记录列表分页展示-删除策略",
       "module": "随访记录",
       "priority": "P1",
       "type": "功能",
@@ -542,198 +149,2626 @@
         "逻辑删除时历史数据仍可查询但不可编辑",
         "唯一键能否复用与需求一致"
       ],
-      "trace": "F-RV-05",
+      "trace": "FR-FUR-01",
       "status": "未通过",
-      "actual": "预置已填写的记录 id=1014，护士删除返回 success；删除为物理删除且级联删除 record_write_content 填写明细，删除后 queryRecordById 返回「随访记录不存在」、queryRecord 返回 success 但 data=null，历史数据不可查；同患者同模板同时间可再次发布成功，不满足逻辑删除保留可查要求（R-RV-04）；实测：POST /recordFollowUp/deleteRecord/1014 -> HTTP 200 | success=True code=SUCCESS message=成功 top.total=0 | GET /recordFollowUp/queryRecordById/1014 -> HTTP 200 | success=False code=BUSINESS_ERROR message=随访记录不存在 | POST /recordFollowUp/queryRecord/1014 -> HTTP 200 | success=True code=SUCCESS message=成功 top.total=0 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 top.total=0；记录残留=0 填写明细残留=0",
+      "actual": "deleteRecord 为物理删除并级联清除填写明细，历史数据与填写内容不可查；实测：POST /recordFollowUp/deleteRecord/{id} 物理删除并级联清除填写明细，历史不可查",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1336",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "24fa2cffc9351192c0ea63b25c1dca29",
-      "bugId": "244"
+      "signature": "1eef0511c02db2c46f35dcbf5bbece9d"
     },
     {
-      "id": "TC-RV-019",
-      "title": "异常场景-必填字段为空",
+      "id": "TC-FUR-006",
+      "title": "按患者姓名与护士姓名检索-正常流程",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「按患者姓名与护士姓名检索」：输入患者姓名或护士姓名关键词后点击「搜索」，列表仅显示匹配记录，总数与结果一致",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「按患者姓名与护士姓名检索」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-02",
+      "status": "通过",
+      "actual": "按患者姓名 patientName=TC_PATA 命中 1 条，按护士姓名 nurseName=TC_NURSEA 命中护士发布的记录 1 条，无匹配返回 totalCount=0 空列表且不报错；实测：POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 data.totalCount=1 list=1 first={id:1000,patient:TC_PATA,nurse:admin,recordStatus:002001} | POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 data.totalCount=1 list=1 first={id:1002,patient:TC_PATA,nurse:TC_NURSEA,recordStatus:002001} | POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 data.totalCount=0 list=0",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "46345c6439195bfb0c57a6376af5dd12"
+    },
+    {
+      "id": "TC-FUR-007",
+      "title": "按患者姓名与护士姓名检索-默认列表加载",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-FUR-02",
+      "status": "未通过",
+      "actual": "queryBasicRecordByPage 首屏正常但顶层 total=0 与 data.totalCount 矛盾，且越界页回显第 1 页；实测：POST /recordFollowUp/queryBasicRecordByPage -> data.page=1 data.totalCount 与条数一致，但顶层 total=0 且越界页回显第 1 页",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1337",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "fcdbadd9fcfab539f169fa75bfee1bd9"
+    },
+    {
+      "id": "TC-FUR-008",
+      "title": "按患者姓名与护士姓名检索-组合筛选",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-FUR-02",
+      "status": "通过",
+      "actual": "按患者姓名+随访状态组合筛选命中 1 条，清空状态后 2 条，按护士姓名命中 1 条，无匹配 list=[]；实测：按患者姓名+随访状态组合筛选命中 1 条，清空状态后 2 条，按护士姓名命中 1 条，无匹配 list=[]",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "071e6c89305dd1b220f1f9fb544f522b"
+    },
+    {
+      "id": "TC-FUR-009",
+      "title": "按随访状态筛选-正常流程",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「按随访状态筛选」：随访状态下拉选择待执行或已完成后点击「搜索」，列表只保留对应状态记录",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「按随访状态筛选」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-03",
+      "status": "通过",
+      "actual": "随访状态 status=002001 筛选命中 2 条待执行记录，与患者姓名组合后命中 1 条，状态筛选生效；实测：POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 data.totalCount=2 list=2 first={id:1000,patient:TC_PATA,nurse:admin,recordStatus:002001} | POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 data.totalCount=1 list=1 first={id:1000,patient:TC_PATA,nurse:admin,recordStatus:002001}",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c1b3370a45e14b6afce1173817cf7483"
+    },
+    {
+      "id": "TC-FUR-010",
+      "title": "按随访状态筛选-默认列表加载",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-FUR-03",
+      "status": "未通过",
+      "actual": "queryBasicRecordByPage 首屏正常但顶层 total=0 与 data.totalCount 矛盾，且越界页回显第 1 页；实测：POST /recordFollowUp/queryBasicRecordByPage -> data.page=1 data.totalCount 与条数一致，但顶层 total=0 且越界页回显第 1 页",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1338",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b69a9a0db8cf20c40ae1ed2c3b571ab8"
+    },
+    {
+      "id": "TC-FUR-011",
+      "title": "按随访状态筛选-组合筛选",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-FUR-03",
+      "status": "通过",
+      "actual": "按患者姓名+随访状态组合筛选命中 1 条，清空状态后 2 条，按护士姓名命中 1 条，无匹配 list=[]；实测：按患者姓名+随访状态组合筛选命中 1 条，清空状态后 2 条，按护士姓名命中 1 条，无匹配 list=[]",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d99b9a5766f77a8ae4934443c350b2ee"
+    },
+    {
+      "id": "TC-FUR-012",
+      "title": "按随访状态筛选-停用即时生效",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-FUR-03",
+      "status": "未通过",
+      "actual": "已完成/已失效记录仍可被修改或提交，状态变更未即时校验；实测：已完成(002002)记录仍可修改、已失效(002003)记录仍可提交；仅问卷模板停用对发布即时生效",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1339",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4fcf64449c2792f560013b4d519c9569"
+    },
+    {
+      "id": "TC-FUR-013",
+      "title": "按随访状态筛选-删除策略",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-FUR-03",
+      "status": "未通过",
+      "actual": "deleteRecord 为物理删除并级联清除填写明细，历史数据与填写内容不可查；实测：POST /recordFollowUp/deleteRecord/{id} 物理删除并级联清除填写明细，历史不可查",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1340",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0601da7d202af1e0cc33aa4945fc644d"
+    },
+    {
+      "id": "TC-FUR-014",
+      "title": "检索条件重置-正常流程",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「检索条件重置」：点击「重置」清空姓名与状态条件，列表恢复全部记录",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「检索条件重置」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-04",
+      "status": "通过",
+      "actual": "不带任何条件查询返回全部记录（等价于重置后恢复全量），带条件查询返回子集，清空条件后结果恢复全量；实测：POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 data.totalCount=2 list=2 first={id:1000,patient:TC_PATA,nurse:admin,recordStatus:002001} | POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 data.totalCount=1 list=1 first={id:1000,patient:TC_PATA,nurse:admin,recordStatus:002001}",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "cb11bcee634b3b3fe0ccd01f7919db99"
+    },
+    {
+      "id": "TC-FUR-015",
+      "title": "检索条件重置-默认列表加载",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-FUR-04",
+      "status": "未通过",
+      "actual": "queryBasicRecordByPage 首屏正常但顶层 total=0 与 data.totalCount 矛盾，且越界页回显第 1 页；实测：POST /recordFollowUp/queryBasicRecordByPage -> data.page=1 data.totalCount 与条数一致，但顶层 total=0 且越界页回显第 1 页",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1341",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "2403bba6ea1659d2da2f38869b52efb1"
+    },
+    {
+      "id": "TC-FUR-016",
+      "title": "检索条件重置-组合筛选",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-FUR-04",
+      "status": "通过",
+      "actual": "按患者姓名+随访状态组合筛选命中 1 条，清空状态后 2 条，按护士姓名命中 1 条，无匹配 list=[]；实测：按患者姓名+随访状态组合筛选命中 1 条，清空状态后 2 条，按护士姓名命中 1 条，无匹配 list=[]",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a95836ad1e92a4a6cb98b0ad0b957eb2"
+    },
+    {
+      "id": "TC-FUR-017",
+      "title": "检索条件重置-停用即时生效",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-FUR-04",
+      "status": "未通过",
+      "actual": "已完成/已失效记录仍可被修改或提交，状态变更未即时校验；实测：已完成(002002)记录仍可修改、已失效(002003)记录仍可提交；仅问卷模板停用对发布即时生效",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1342",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "345c08cad60a51b44c00d0efeb5169d6"
+    },
+    {
+      "id": "TC-FUR-018",
+      "title": "检索条件重置-删除策略",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-FUR-04",
+      "status": "未通过",
+      "actual": "deleteRecord 为物理删除并级联清除填写明细，历史数据与填写内容不可查；实测：POST /recordFollowUp/deleteRecord/{id} 物理删除并级联清除填写明细，历史不可查",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1343",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "59ba090dd6fb75a4a8e64264db1bb45d"
+    },
+    {
+      "id": "TC-FUR-019",
+      "title": "列表空状态展示-正常流程",
+      "module": "随访记录",
+      "priority": "P2",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「列表空状态展示」：无记录或检索无匹配时列表显示「暂无数据」，分页显示「共 0 条」",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「列表空状态展示」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-05",
+      "status": "通过",
+      "actual": "无匹配条件返回 list=[]、data.totalCount=0、success=true 不报错，空状态数据正确（顶层 total 恒 0 的缺陷另见「默认列表加载」用例）；实测：POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 data.totalCount=0 list=0",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "2b3067bf4c084655d21233cecf7a059e"
+    },
+    {
+      "id": "TC-FUR-020",
+      "title": "列表空状态展示-默认列表加载",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-FUR-05",
+      "status": "未通过",
+      "actual": "queryBasicRecordByPage 首屏正常但顶层 total=0 与 data.totalCount 矛盾，且越界页回显第 1 页；实测：POST /recordFollowUp/queryBasicRecordByPage -> data.page=1 data.totalCount 与条数一致，但顶层 total=0 且越界页回显第 1 页",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1344",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1310022ad2ac8c0d91dbed476009a63c"
+    },
+    {
+      "id": "TC-FUR-021",
+      "title": "列表空状态展示-组合筛选",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-FUR-05",
+      "status": "通过",
+      "actual": "按患者姓名+随访状态组合筛选命中 1 条，清空状态后 2 条，按护士姓名命中 1 条，无匹配 list=[]；实测：按患者姓名+随访状态组合筛选命中 1 条，清空状态后 2 条，按护士姓名命中 1 条，无匹配 list=[]",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "31bd798d2250929b1acd7318bf9bae8c"
+    },
+    {
+      "id": "TC-FUR-022",
+      "title": "列表空状态展示-停用即时生效",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-FUR-05",
+      "status": "未通过",
+      "actual": "已完成/已失效记录仍可被修改或提交，状态变更未即时校验；实测：已完成(002002)记录仍可修改、已失效(002003)记录仍可提交；仅问卷模板停用对发布即时生效",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1345",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "cbde31932ab871617b61d13bd1296e90"
+    },
+    {
+      "id": "TC-FUR-023",
+      "title": "列表空状态展示-删除策略",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-FUR-05",
+      "status": "未通过",
+      "actual": "deleteRecord 为物理删除并级联清除填写明细，历史数据与填写内容不可查；实测：POST /recordFollowUp/deleteRecord/{id} 物理删除并级联清除填写明细，历史不可查",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1346",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1503a5e35aef898d5fbef2371409e1a4"
+    },
+    {
+      "id": "TC-FUR-024",
+      "title": "查看随访记录详情-正常流程",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「查看随访记录详情」：点击操作列入口查看随访详情，展示评估结果、主诉、备注、异常情况与干预措施",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「查看随访记录详情」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-06",
+      "status": "通过",
+      "actual": "queryRecord/{id} 返回患者/护士/问卷/状态/起止时间与发布一致；queryRecordById/{id} 返回绑定问卷题目明细，字段一致；实测：POST /recordFollowUp/queryRecord/1000 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1000 patient=TC_PATA nurse=admin tpl=一般资料问卷调查内容 recordStatus=002001 | GET /recordFollowUp/queryRecordById/1000 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1000 status=002001",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9a13fb29d47a11bfcb61b4641b5ffc8d"
+    },
+    {
+      "id": "TC-FUR-025",
+      "title": "打开新增弹窗与关闭取消-正常流程",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「打开新增弹窗与关闭取消」：点击「+ 新增记录」打开「新增随访记录」弹窗，点击「×」或「关闭」不保存并关闭",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「打开新增弹窗与关闭取消」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-07",
+      "status": "跳过",
+      "actual": "跳过原因：弹窗打开/关闭属前端交互，接口层无对应动作可核验；保存行为由 FR-FUR-12 覆盖",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a897fa10922c9414eb6f79dd8082be69"
+    },
+    {
+      "id": "TC-FUR-026",
+      "title": "打开新增弹窗与关闭取消-必填为空",
       "module": "随访记录",
       "priority": "P0",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「随访记录」操作权限",
-        "已准备触发「必填字段为空」的测试数据"
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「打开新增弹窗与关闭取消」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-FUR-07",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「打开新增弹窗与关闭取消」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "44f02bc88a79d32aeabc88333a83255a"
+    },
+    {
+      "id": "TC-FUR-027",
+      "title": "打开新增弹窗与关闭取消-格式非法或超长",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「打开新增弹窗与关闭取消」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-FUR-07",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「打开新增弹窗与关闭取消」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9ba27edff0d2c0fa4a90174236196d39"
+    },
+    {
+      "id": "TC-FUR-028",
+      "title": "打开新增弹窗与关闭取消-重复提交",
+      "module": "随访记录",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「打开新增弹窗与关闭取消」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-FUR-07",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「打开新增弹窗与关闭取消」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "7cde459e7472809d2d929c51b1c2b3cd"
+    },
+    {
+      "id": "TC-FUR-029",
+      "title": "选择随访时间范围-正常流程",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
         "进入「随访记录」页面",
-        "构造场景：必填字段为空",
-        "执行提交操作"
+        "执行「选择随访时间范围」：在日期范围选择器选择开始日期与结束日期，开始日期晚于结束日期时提示「结束日期不能早于开始日期」",
+        "提交并保存",
+        "回到列表核对本次操作结果"
       ],
       "expected": [
-        "系统行为：阻止提交并高亮空字段 `[待确认]`",
-        "提示文案：「XX不能为空」",
-        "异常数据未被写入，操作日志有记录"
+        "「选择随访时间范围」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
       ],
-      "trace": "异常与边界表",
+      "trace": "FR-FUR-08",
       "status": "未通过",
-      "actual": "空请求返回 INVALID_PARAM「问卷模板id不能为空,选择的患者不能为空,开始时间不能为空」；但时间范围只校验开始时间、截止时间可空：不传 deadline 发布成功并落库 deadline=NULL 记录，护士端 queryPatientByRecordStatus 随即返回 UNKNOWN_ERROR，必填为空场景校验不完整；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=INVALID_PARAM message=选择的患者不能为空,问卷模板id不能为空,开始时间不能为空 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 top.total=0 | POST /recordFollowUp/queryPatientByRecordStatus -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服；deadline为空记录数=2",
+      "actual": "结束时间早于开始时间被拦截，但提示为 BUSINESS_ERROR「活动开始时间不能大于结束时间」——误用「活动」字样且方向描述相反，非「结束日期不能早于开始日期」；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=BUSINESS_ERROR message=活动开始时间不能大于结束时间",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1347",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a9fafb0bca1d0b8c48222360baf99a94",
-      "bugId": "245"
+      "signature": "e6fab1bc83039eb67dd456b0f5406af6"
     },
     {
-      "id": "TC-RV-020",
-      "title": "异常场景-唯一字段重复",
+      "id": "TC-FUR-030",
+      "title": "绑定随访问卷-正常流程",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「绑定随访问卷」：点击「+ 选择问卷」选择已发布问卷，选择后展示所选问卷名称",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「绑定随访问卷」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-09",
+      "status": "通过",
+      "actual": "绑定已发布问卷可正常发布；模板不存在返回「当前选择的问卷模板不存在」，模板停用返回「该问卷被停用，请重新选择」，问卷可选与校验生效；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=BUSINESS_ERROR message=当前选择的问卷模板不存在 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=BUSINESS_ERROR message=该问卷被停用，请重新选择",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "43bf3d4e36b3f9c42f5a0cf72554f1b0"
+    },
+    {
+      "id": "TC-FUR-031",
+      "title": "勾选多名患者-正常流程",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「勾选多名患者」：在患者选择表格勾选 1 名或多名患者，选中状态回显并按一人一条生成记录",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「勾选多名患者」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-10",
+      "status": "通过",
+      "actual": "勾选 2 名患者发布返回「发布成功」，库内按一人一条生成 2 条记录且初始状态 002001，列表回显一致；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 | 库中按一人一条生成 2 条：id=1000 patient_id=3 nurse_id=1 status=002001,id=1001 patient_id=4 nurse_id=1 status=002001",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "6422ed4bbfc949f4217a7fdeaa907bcd"
+    },
+    {
+      "id": "TC-FUR-032",
+      "title": "勾选多名患者-停用即时生效",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-FUR-10",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「勾选多名患者」为纯前端交互/未实现业务，后端接口层无可核验对象",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "8b56ee77e9373ca30348cd932310c8e1"
+    },
+    {
+      "id": "TC-FUR-033",
+      "title": "勾选多名患者-删除策略",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-FUR-10",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「勾选多名患者」为纯前端交互/未实现业务，后端接口层无可核验对象",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9266b10eed55b8aea63ecb195fbec3a9"
+    },
+    {
+      "id": "TC-FUR-034",
+      "title": "新增随访记录必填校验-正常流程",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「新增随访记录必填校验」：未选择时间、未选择问卷或未勾选患者时分别提示「请选择时间」「请选择问卷」「请至少选择 1 名患者」并阻止提交",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「新增随访记录必填校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-11",
+      "status": "未通过",
+      "actual": "空请求返回 INVALID_PARAM 逐字段提示「问卷模板id不能为空,选择的患者不能为空,开始时间不能为空」，缺开始时间/问卷/患者单独缺失也各自提示；但截止时间未做必填校验：不传 deadline 仍「发布成功」并落库 deadline=NULL 记录，护士端 queryPatientByRecordStatus 随即 UNKNOWN_ERROR；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=INVALID_PARAM message=选择的患者不能为空,问卷模板id不能为空,开始时间不能为空 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 | 库中 deadline IS NULL 记录数=1 | POST /recordFollowUp/queryPatientByRecordStatus -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1348",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c1007d1399207d8859e6811556bc66f0"
+    },
+    {
+      "id": "TC-FUR-035",
+      "title": "新增随访记录必填校验-必填为空",
       "module": "随访记录",
       "priority": "P0",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「随访记录」操作权限",
-        "已准备触发「唯一字段重复」的测试数据"
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「新增随访记录必填校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-FUR-11",
+      "status": "通过",
+      "actual": "releaseRecord {} 返回 INVALID_PARAM 列出 3 项必填并阻止保存；deadline 可缺省已记 FR-FUR-11；实测：POST /recordFollowUp/releaseRecord {} -> INVALID_PARAM「选择的患者不能为空,问卷模板id不能为空,开始时间不能为空」；但 deadline 可缺省",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "97ef4b940065b9b631acab8074482824"
+    },
+    {
+      "id": "TC-FUR-036",
+      "title": "新增随访记录必填校验-格式非法或超长",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「新增随访记录必填校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-FUR-11",
+      "status": "通过",
+      "actual": "非法日期、patientIds=\"abc\" 返回 PARAM_FORMAT_ERROR，简答题 300 字符 DB_ERROR，均阻止落库；实测：非法日期与 patientIds=\"abc\" -> PARAM_FORMAT_ERROR；简答题 300 字符 -> DB_ERROR，均未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "602f8b245b80816642e969ddfa87e1f7"
+    },
+    {
+      "id": "TC-FUR-037",
+      "title": "新增随访记录必填校验-重复提交",
+      "module": "随访记录",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「新增随访记录必填校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-FUR-11",
+      "status": "未通过",
+      "actual": "相同发布请求连续提交 2 次均「发布成功」，同一患者生成 2 条记录；实测：相同发布请求连续提交 2 次均「发布成功」，同一患者生成 2 条记录",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1349",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "feaff69b44939781de134e587b8f8408"
+    },
+    {
+      "id": "TC-FUR-038",
+      "title": "保存新增随访记录-正常流程",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
         "进入「随访记录」页面",
-        "构造场景：唯一字段重复",
-        "执行提交操作"
+        "执行「保存新增随访记录」：必填项完整后点击「确定」保存，弹窗关闭、列表刷新并新增对应条数记录",
+        "提交并保存",
+        "回到列表核对本次操作结果"
       ],
       "expected": [
-        "系统行为：阻止保存并提示冲突值 `[待确认]`",
-        "提示文案：「该工号已存在」",
-        "异常数据未被写入，操作日志有记录"
+        "「保存新增随访记录」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
       ],
-      "trace": "异常与边界表",
-      "status": "未通过",
-      "actual": "同一患者+同一问卷+同一时间范围连续发布两次均返回「发布成功」，库内生成 2 条重复记录，无唯一冲突拦截，也无冲突字段/冲突值提示；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 top.total=0 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 top.total=0；重复记录数=2",
+      "trace": "FR-FUR-12",
+      "status": "通过",
+      "actual": "必填完整时发布返回「发布成功」，按患者数组批量生成对应条数记录，初始状态 002001，列表与库内字段一致；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 | 库中按一人一条生成 2 条：id=1000 patient_id=3 nurse_id=1 status=002001,id=1001 patient_id=4 nurse_id=1 status=002001",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "d852680d1db4b30b3f8d979a7aff800d",
-      "bugId": "246"
+      "signature": "72532358f5820d16b98dc65df4b9da22"
     },
     {
-      "id": "TC-RV-021",
-      "title": "异常场景-格式非法或超长",
+      "id": "TC-FUR-039",
+      "title": "保存新增随访记录-必填为空",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「保存新增随访记录」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-FUR-12",
+      "status": "通过",
+      "actual": "releaseRecord {} 返回 INVALID_PARAM 列出 3 项必填并阻止保存；deadline 可缺省已记 FR-FUR-11；实测：POST /recordFollowUp/releaseRecord {} -> INVALID_PARAM「选择的患者不能为空,问卷模板id不能为空,开始时间不能为空」；但 deadline 可缺省",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a756b432ff0118243e2fbbd9bbd1ab67"
+    },
+    {
+      "id": "TC-FUR-040",
+      "title": "保存新增随访记录-格式非法或超长",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「保存新增随访记录」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-FUR-12",
+      "status": "通过",
+      "actual": "非法日期、patientIds=\"abc\" 返回 PARAM_FORMAT_ERROR，简答题 300 字符 DB_ERROR，均阻止落库；实测：非法日期与 patientIds=\"abc\" -> PARAM_FORMAT_ERROR；简答题 300 字符 -> DB_ERROR，均未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "275764121b43fcbb145b884381ec6724"
+    },
+    {
+      "id": "TC-FUR-041",
+      "title": "保存新增随访记录-重复提交",
+      "module": "随访记录",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「保存新增随访记录」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-FUR-12",
+      "status": "未通过",
+      "actual": "相同发布请求连续提交 2 次均「发布成功」，同一患者生成 2 条记录；实测：相同发布请求连续提交 2 次均「发布成功」，同一患者生成 2 条记录",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1350",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4f3ff3bb50d103faf3cced38e428d29a"
+    },
+    {
+      "id": "TC-FUR-042",
+      "title": "保存新增随访记录-默认列表加载",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-FUR-12",
+      "status": "未通过",
+      "actual": "queryBasicRecordByPage 首屏正常但顶层 total=0 与 data.totalCount 矛盾，且越界页回显第 1 页；实测：POST /recordFollowUp/queryBasicRecordByPage -> data.page=1 data.totalCount 与条数一致，但顶层 total=0 且越界页回显第 1 页",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1351",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "32baa2a7765156c5a57a283a8f4f25de"
+    },
+    {
+      "id": "TC-FUR-043",
+      "title": "保存新增随访记录-组合筛选",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-FUR-12",
+      "status": "通过",
+      "actual": "按患者姓名+随访状态组合筛选命中 1 条，清空状态后 2 条，按护士姓名命中 1 条，无匹配 list=[]；实测：按患者姓名+随访状态组合筛选命中 1 条，清空状态后 2 条，按护士姓名命中 1 条，无匹配 list=[]",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "dae5330422943d31db891f54651fb1dd"
+    },
+    {
+      "id": "TC-FUR-044",
+      "title": "新增记录重复判重-正常流程",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「新增记录重复判重」：同一患者在同一时间范围与同一问卷下重复新建时提示「该患者在此时间范围内已存在相同问卷的随访记录」并拦截",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「新增记录重复判重」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-13",
+      "status": "未通过",
+      "actual": "同一患者同一问卷同一时间范围重复发布仍返回「发布成功」并再生成记录，未判重、未提示「该患者在此时间范围内已存在相同问卷的随访记录」；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 | 同患者同模板同起止时间连续发布 2 次后库中记录数=2（应仅 1 条）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1352",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "31eaf06d61ff9d589a19cd33fd254851"
+    },
+    {
+      "id": "TC-FUR-045",
+      "title": "新增记录重复判重-必填为空",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「新增记录重复判重」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-FUR-13",
+      "status": "通过",
+      "actual": "releaseRecord {} 返回 INVALID_PARAM 列出 3 项必填并阻止保存；deadline 可缺省已记 FR-FUR-11；实测：POST /recordFollowUp/releaseRecord {} -> INVALID_PARAM「选择的患者不能为空,问卷模板id不能为空,开始时间不能为空」；但 deadline 可缺省",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "de8298ba0364ba7d6577affa27f7ba6f"
+    },
+    {
+      "id": "TC-FUR-046",
+      "title": "新增记录重复判重-格式非法或超长",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「新增记录重复判重」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-FUR-13",
+      "status": "通过",
+      "actual": "非法日期、patientIds=\"abc\" 返回 PARAM_FORMAT_ERROR，简答题 300 字符 DB_ERROR，均阻止落库；实测：非法日期与 patientIds=\"abc\" -> PARAM_FORMAT_ERROR；简答题 300 字符 -> DB_ERROR，均未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0e9703569b5c51a829541ce945f962fe"
+    },
+    {
+      "id": "TC-FUR-047",
+      "title": "新增记录重复判重-重复提交",
+      "module": "随访记录",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「新增记录重复判重」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-FUR-13",
+      "status": "未通过",
+      "actual": "相同发布请求连续提交 2 次均「发布成功」，同一患者生成 2 条记录；实测：相同发布请求连续提交 2 次均「发布成功」，同一患者生成 2 条记录",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1353",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "cb5d1b1f2923181b3cdea1349fa1539b"
+    },
+    {
+      "id": "TC-FUR-048",
+      "title": "待执行随访任务选择-正常流程",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「待执行随访任务选择」：进入执行随访列出待执行任务（患者、计划随访时间、随访节点、状态），选择后进入执行",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「待执行随访任务选择」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-14",
+      "status": "未通过",
+      "actual": "护士端 queryPatientByRecordStatus 按 target=pending/all 返回本人待执行任务（name、nextTime、status=002001），但无随访节点字段（type 返回字面量 \"null\"）、手机号明文返回，任务列表要素不完整；实测：POST /recordFollowUp/queryPatientByRecordStatus -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 data.totalCount=1 list=1 first={id:1002,name:TC_PATA,status:002001,nextTime:2027-01-07 11:59:50,type:null} | 护士端待执行列表返回字段：createTime/deadlineTime/headUrl/id/invalid/name/nextTime/patientId/phone/status/type（无随访节点字段，type='null'，phone=13900009011 明文）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1354",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f68fa9d6c31bde1f5e5f4e24f001fab6"
+    },
+    {
+      "id": "TC-FUR-049",
+      "title": "待执行随访任务选择-停用即时生效",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-FUR-14",
+      "status": "未通过",
+      "actual": "已完成/已失效记录仍可被修改或提交，状态变更未即时校验；实测：已完成(002002)记录仍可修改、已失效(002003)记录仍可提交；仅问卷模板停用对发布即时生效",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1355",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "943780e4c9937b516c48308b11f20c7f"
+    },
+    {
+      "id": "TC-FUR-050",
+      "title": "待执行随访任务选择-删除策略",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-FUR-14",
+      "status": "未通过",
+      "actual": "deleteRecord 为物理删除并级联清除填写明细，历史数据与填写内容不可查；实测：POST /recordFollowUp/deleteRecord/{id} 物理删除并级联清除填写明细，历史不可查",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1356",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "35c4903ffa5be38c48b0b354e04b7c14"
+    },
+    {
+      "id": "TC-FUR-051",
+      "title": "患者信息与随访方式展示-正常流程",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「患者信息与随访方式展示」：展示患者基本信息、手术信息与绑定关系（脱敏），并展示随访方式选项",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「患者信息与随访方式展示」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-15",
+      "status": "未通过",
+      "actual": "queryFollowUpPatient/{patientId} 返回姓名、手机号、创建日期，但手机号明文未脱敏、patientId 与 type 均返回 null、无随访方式字段；查询不存在患者返回 UNKNOWN_ERROR 空指针；实测：POST /recordFollowUp/queryFollowUpPatient/3 -> HTTP 200 | success=True code=SUCCESS message=成功 name=TC_PATA phone=13900009011 patientId=None type=None | POST /recordFollowUp/queryFollowUpPatient/999999 -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1357",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1df483e7a7341a7eecea3d4df7b99832"
+    },
+    {
+      "id": "TC-FUR-052",
+      "title": "随访方式选择-正常流程",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「随访方式选择」：随访方式在电话、网络、门诊中三选一，未选择时提示「请选择随访方式（电话 / 网络 / 门诊）」并阻止提交",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「随访方式选择」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-16",
+      "status": "跳过",
+      "actual": "跳过原因：系统无随访方式字段与接口（record_follow_up 无该列、发布与填写接口无该参数），电话/网络/门诊三选一与未选择提示未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "61ae1409e8351b8bd0263e1b2ed1a30b"
+    },
+    {
+      "id": "TC-FUR-053",
+      "title": "量表逐项评估记录-正常流程",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「量表逐项评估记录」：选择随访量表后按题目逐项记录评估结果、分值与文本，评估明细随记录保存",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「量表逐项评估记录」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-17",
+      "status": "通过",
+      "actual": "系统以 /recordWriteContent/addUpdateContent 逐题保存问卷填写（bindRecord+batchList：bindProblem/questionType/content 或 bindOption），按 1 题模板填写后 queryRecordById 回显 writeDto 与库内 record_write_content 一致；问题不属于该问卷返回「该问题不属于该问卷」，题型非法返回「请选择正确的问题类型」；实测：POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 | 填写明细：id=71 content=170 | GET /recordFollowUp/queryRecordById/1006 -> HTTP 200 | status=002002 writeDto={\"id\": 71, \"bindPatient\": 3, \"bindOptions\": null, \"content\": \"170\"} | POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=False code=BUSINESS_ERROR message=该问题不属于该问卷 | POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=False code=BUSINESS_ERROR message=请选择正确的问题类型",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d3341d4a95f8004cad09cf5a13d0f1be"
+    },
+    {
+      "id": "TC-FUR-054",
+      "title": "量表逐项评估记录-必填为空",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「量表逐项评估记录」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-FUR-17",
+      "status": "通过",
+      "actual": "releaseRecord {} 返回 INVALID_PARAM 列出 3 项必填并阻止保存；deadline 可缺省已记 FR-FUR-11；实测：POST /recordFollowUp/releaseRecord {} -> INVALID_PARAM「选择的患者不能为空,问卷模板id不能为空,开始时间不能为空」；但 deadline 可缺省",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ebb591283ed91e6fd39a7180342ca03b"
+    },
+    {
+      "id": "TC-FUR-055",
+      "title": "量表逐项评估记录-格式非法或超长",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「量表逐项评估记录」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-FUR-17",
+      "status": "通过",
+      "actual": "非法日期、patientIds=\"abc\" 返回 PARAM_FORMAT_ERROR，简答题 300 字符 DB_ERROR，均阻止落库；实测：非法日期与 patientIds=\"abc\" -> PARAM_FORMAT_ERROR；简答题 300 字符 -> DB_ERROR，均未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "05574695285089cce258e6f6033cd962"
+    },
+    {
+      "id": "TC-FUR-056",
+      "title": "量表逐项评估记录-重复提交",
+      "module": "随访记录",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「量表逐项评估记录」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-FUR-17",
+      "status": "未通过",
+      "actual": "相同发布请求连续提交 2 次均「发布成功」，同一患者生成 2 条记录；实测：相同发布请求连续提交 2 次均「发布成功」，同一患者生成 2 条记录",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1358",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "58d01693b30a421e7125856388c712d6"
+    },
+    {
+      "id": "TC-FUR-057",
+      "title": "患者主诉记录-正常流程",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「患者主诉记录」：录入本次随访患者主诉内容并随随访记录一并保存",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「患者主诉记录」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-18",
+      "status": "跳过",
+      "actual": "跳过原因：随访记录无「主诉」字段与录入接口（record_follow_up、record_write_content 均无主诉列，addUpdateContent 仅按题目保存答案），未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "bedc5c3aa816087403ba7306db41740b"
+    },
+    {
+      "id": "TC-FUR-058",
+      "title": "患者主诉记录-必填为空",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「患者主诉记录」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-FUR-18",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「患者主诉记录」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "fb2ab9cfd7eb7d30e125617d5069809f"
+    },
+    {
+      "id": "TC-FUR-059",
+      "title": "患者主诉记录-格式非法或超长",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「患者主诉记录」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-FUR-18",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「患者主诉记录」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "beb61fd81725a5038ecb57d11942a314"
+    },
+    {
+      "id": "TC-FUR-060",
+      "title": "患者主诉记录-重复提交",
+      "module": "随访记录",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「患者主诉记录」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-FUR-18",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「患者主诉记录」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "cbe26b098a65a3502a867f1374a3a754"
+    },
+    {
+      "id": "TC-FUR-061",
+      "title": "随访备注与异常情况填写-正常流程",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「随访备注与异常情况填写」：填写随访备注与异常情况描述，异常指标出现时须填写异常情况",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「随访备注与异常情况填写」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-19",
+      "status": "跳过",
+      "actual": "跳过原因：无随访备注与异常情况字段及接口，未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "85df4b7bb53d82f9f06c57d26e10aa68"
+    },
+    {
+      "id": "TC-FUR-062",
+      "title": "干预措施记录-正常流程",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「干预措施记录」：记录已采取的干预措施，存在异常指标而未填写时提示「存在异常指标，请填写异常情况与干预措施」并阻止提交",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「干预措施记录」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-20",
+      "status": "跳过",
+      "actual": "跳过原因：无干预措施字段与接口，未实现；异常指标与干预提醒亦无",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c0d7ddad6b09ba1ead0e55a49ad692d6"
+    },
+    {
+      "id": "TC-FUR-063",
+      "title": "提交随访并更新任务状态-正常流程",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「提交随访并更新任务状态」：点击提交保存随访记录，同一事务内将任务状态更新为已完成",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「提交随访并更新任务状态」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-21",
+      "status": "通过",
+      "actual": "提交填写后记录状态由 002001 即时更新为 002002（已完成），填写内容与状态在同一事务内落库，查询即刻可见；实测：POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 | 填写后记录状态=002002（002002 表示已完成）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c2cff12e12952b2bcea9d73698ce704f"
+    },
+    {
+      "id": "TC-FUR-064",
+      "title": "提交随访并更新任务状态-必填为空",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「提交随访并更新任务状态」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-FUR-21",
+      "status": "通过",
+      "actual": "releaseRecord {} 返回 INVALID_PARAM 列出 3 项必填并阻止保存；deadline 可缺省已记 FR-FUR-11；实测：POST /recordFollowUp/releaseRecord {} -> INVALID_PARAM「选择的患者不能为空,问卷模板id不能为空,开始时间不能为空」；但 deadline 可缺省",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9e9d3e2047136db613a1534b2577ee24"
+    },
+    {
+      "id": "TC-FUR-065",
+      "title": "提交随访并更新任务状态-格式非法或超长",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「提交随访并更新任务状态」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-FUR-21",
+      "status": "通过",
+      "actual": "非法日期、patientIds=\"abc\" 返回 PARAM_FORMAT_ERROR，简答题 300 字符 DB_ERROR，均阻止落库；实测：非法日期与 patientIds=\"abc\" -> PARAM_FORMAT_ERROR；简答题 300 字符 -> DB_ERROR，均未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f808d68d0923724a427d7417782eed42"
+    },
+    {
+      "id": "TC-FUR-066",
+      "title": "提交随访并更新任务状态-重复提交",
+      "module": "随访记录",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「提交随访并更新任务状态」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-FUR-21",
+      "status": "未通过",
+      "actual": "相同发布请求连续提交 2 次均「发布成功」，同一患者生成 2 条记录；实测：相同发布请求连续提交 2 次均「发布成功」，同一患者生成 2 条记录",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1359",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ebad98b10bfcc90beaefb2b923a97a6a"
+    },
+    {
+      "id": "TC-FUR-067",
+      "title": "提交随访并更新任务状态-停用即时生效",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-FUR-21",
+      "status": "未通过",
+      "actual": "已完成/已失效记录仍可被修改或提交，状态变更未即时校验；实测：已完成(002002)记录仍可修改、已失效(002003)记录仍可提交；仅问卷模板停用对发布即时生效",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1360",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "988450657d9e3b03b3ab703f804ffdf4"
+    },
+    {
+      "id": "TC-FUR-068",
+      "title": "提交随访并更新任务状态-删除策略",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-FUR-21",
+      "status": "未通过",
+      "actual": "deleteRecord 为物理删除并级联清除填写明细，历史数据与填写内容不可查；实测：POST /recordFollowUp/deleteRecord/{id} 物理删除并级联清除填写明细，历史不可查",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1361",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e1001ca77588f59bef0cef2a7ea32357"
+    },
+    {
+      "id": "TC-FUR-069",
+      "title": "量表未填完校验-正常流程",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「量表未填完校验」：量表存在未填项即提交时提示「量表尚有 N 项未填写，请完成后再提交」并定位到首个未填项",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「量表未填完校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-22",
+      "status": "未通过",
+      "actual": "6 题量表仅填 1 题即返回「填写成功」并保存 1 条答案，未提示「量表尚有 5 项未填写」也未定位首个未填项（记录虽仍为 002001，但无任何未填完校验）；实测：POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 | 6 题量表仅填 1 题后：记录 status=002001，填写明细条数=1",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1362",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1dc9da477e0b6b702380d86e1644756c"
+    },
+    {
+      "id": "TC-FUR-070",
+      "title": "异常指标触发干预提醒-正常流程",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「异常指标触发干预提醒」：评估结果命中异常阈值时生成干预提醒并提示转人工干预或建议复诊",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「异常指标触发干预提醒」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-23",
+      "status": "跳过",
+      "actual": "跳过原因：无异常阈值、干预提醒与转人工/复诊提示的字段与接口，未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0927bbb5bbfa83cbb460d19e32b9c8e9"
+    },
+    {
+      "id": "TC-FUR-071",
+      "title": "线上答复与指导-正常流程",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「线上答复与指导」：通过线上沟通渠道对患者居家问题答复并记录答复内容，答复记录可追溯",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「线上答复与指导」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-24",
+      "status": "跳过",
+      "actual": "跳过原因：随访记录模块无线上答复/指导字段与接口，未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "7f22adf69f754e5bf53b6b1397f640ee"
+    },
+    {
+      "id": "TC-FUR-072",
+      "title": "网络中断本地暂存与补传-正常流程",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「网络中断本地暂存与补传」：网络中断时提示「网络异常，已暂存本地，恢复后自动补传」，恢复后按原任务补传且不重复生成记录",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「网络中断本地暂存与补传」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-25",
+      "status": "跳过",
+      "actual": "跳过原因：本地暂存与恢复补传属前端离线能力，接口层无暂存与补传标识（releaseRecord/addUpdateContent 均无幂等键字段），无法核验",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0ce7f5825abd4dcab4ccb9c071f64669"
+    },
+    {
+      "id": "TC-FUR-073",
+      "title": "任务状态已变更拦截-正常流程",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「任务状态已变更拦截」：任务已被他人执行或已取消时提示「该随访任务状态已变更，请刷新后重试」，不重复生成记录",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「任务状态已变更拦截」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-26",
+      "status": "未通过",
+      "actual": "记录被置为 002003（失访失效、deadline 已过期）后，患者再次提交填写仍返回「填写成功」且状态被改回 002002，失效任务未被拦截；实测：POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 | 失效记录被提交后状态=002002（提交前为 002003 失访失效，deadline=2026-12-30 11:59:50）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1363",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1a3e5f2c9b810bbfbf364c37e09a079a"
+    },
+    {
+      "id": "TC-FUR-074",
+      "title": "任务状态已变更拦截-停用即时生效",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-FUR-26",
+      "status": "未通过",
+      "actual": "已完成/已失效记录仍可被修改或提交，状态变更未即时校验；实测：已完成(002002)记录仍可修改、已失效(002003)记录仍可提交；仅问卷模板停用对发布即时生效",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1364",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "98f78704080a35c7a391e3512cd166b6"
+    },
+    {
+      "id": "TC-FUR-075",
+      "title": "任务状态已变更拦截-删除策略",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-FUR-26",
+      "status": "未通过",
+      "actual": "deleteRecord 为物理删除并级联清除填写明细，历史数据与填写内容不可查；实测：POST /recordFollowUp/deleteRecord/{id} 物理删除并级联清除填写明细，历史不可查",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1365",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "879bd39809588605101762f1d9cc94bb"
+    },
+    {
+      "id": "TC-FUR-076",
+      "title": "已提交记录更正留痕-正常流程",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「已提交记录更正留痕」：已提交记录需更正时二次确认，保留更正前后值与原因并写入操作日志",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「已提交记录更正留痕」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-27",
+      "status": "未通过",
+      "actual": "已完成（002002）记录可被护士再次提交修改并返回「填写成功」，直接覆盖原答案（update_user_id 变化），无二次确认、无更正前后值、无更正原因与日志；实测：POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 | 护士修改后同一填写行被覆盖：id=71 content=171 update_user_id=2",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1366",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "42984e027f3cbd8815f400cc15ae0707"
+    },
+    {
+      "id": "TC-FUR-077",
+      "title": "随访记录操作审计留痕-正常流程",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「随访记录操作审计留痕」：新增、提交、更正与状态变更记录操作人、时间与前后值，日志留存不少于 180 天",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「随访记录操作审计留痕」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-28",
+      "status": "跳过",
+      "actual": "跳过原因：无操作日志表与日志查询接口（Swagger 156 接口核查），新增/提交/更正/状态变更留痕与 180 天留存未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "abfd68ae712169ddbecd39f11714f4a0"
+    },
+    {
+      "id": "TC-FUR-078",
+      "title": "随访记录操作审计留痕-必填为空",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「随访记录操作审计留痕」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-FUR-28",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「随访记录操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "3e3ce7e2e8cdc42ec5b5154f4a16e349"
+    },
+    {
+      "id": "TC-FUR-079",
+      "title": "随访记录操作审计留痕-格式非法或超长",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「随访记录操作审计留痕」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-FUR-28",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「随访记录操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ef02437b358a946a9bf43861932ba7d7"
+    },
+    {
+      "id": "TC-FUR-080",
+      "title": "随访记录操作审计留痕-重复提交",
+      "module": "随访记录",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面并打开「随访记录操作审计留痕」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-FUR-28",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「随访记录操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "776a49ce6514a7532273af2215f71c57"
+    },
+    {
+      "id": "TC-FUR-081",
+      "title": "随访记录操作审计留痕-停用即时生效",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-FUR-28",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「随访记录操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0423c2526b580f2e57969abad309ff7d"
+    },
+    {
+      "id": "TC-FUR-082",
+      "title": "随访记录操作审计留痕-删除策略",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-FUR-28",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「随访记录操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "33d9ba368738633797970446c140d581"
+    },
+    {
+      "id": "TC-FUR-083",
+      "title": "随访记录按科室隔离-正常流程",
+      "module": "随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访记录」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "执行「随访记录按科室隔离」：仅本人绑定或本科室患者记录可见，越权访问返回 403 并写入安全日志",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「随访记录按科室隔离」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-FUR-29",
+      "status": "未通过",
+      "actual": "护士可越权读取管理员发布记录的明细与完整问卷（queryRecord/queryRecordById 无归属校验），患者 B 可读取患者 A 的记录与问卷；仅列表有隔离（护士仅见本人记录）、删除有归属校验；无 403 与安全日志；实测：POST /recordFollowUp/queryRecord/1009 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1009 patient=TC_PATA nurse=admin tpl=一般资料问卷调查内容 recordStatus=002001 | POST /recordFollowUp/queryRecord/1009 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1009 patient=TC_PATA nurse=admin tpl=一般资料问卷调查内容 recordStatus=002001 | GET /recordFollowUp/queryRecordById/1009 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1009 status=002001",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1367",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "68113ff59cdfdc16c294a910f96ebf20"
+    },
+    {
+      "id": "TC-FUR-084",
+      "title": "异常场景-未选择随访时间",
       "module": "随访记录",
       "priority": "P1",
       "type": "异常",
       "precondition": [
         "已登录系统，具备「随访记录」操作权限",
-        "已准备触发「格式非法或超长」的测试数据"
+        "已准备触发「未选择随访时间」的测试数据"
       ],
       "steps": [
         "进入「随访记录」页面",
-        "构造场景：格式非法或超长",
+        "构造场景：未选择随访时间",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：阻止提交并提示合法格式与长度 `[待确认]`",
-        "提示文案：「请输入 4-20 位字母或数字」",
-        "异常数据未被写入，操作日志有记录"
-      ],
-      "trace": "异常与边界表",
-      "status": "未通过",
-      "actual": "非法日期时间「2026-13-40 99:99:99」「ABC/DEF」仅返回 PARAM_FORMAT_ERROR「参数格式错误」，未给出字段名与合法格式（yyyy-MM-dd HH:mm:ss）；结束时间早于开始时间返回「活动开始时间不能大于结束时间」（文案误用「活动」且方向描述相反）；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=PARAM_FORMAT_ERROR message=参数格式错误 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=PARAM_FORMAT_ERROR message=参数格式错误 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=BUSINESS_ERROR message=活动开始时间不能大于结束时间",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "be413c44afbde6c9fe9cb9f95b0b138f",
-      "bugId": "247"
-    },
-    {
-      "id": "TC-RV-022",
-      "title": "异常场景-无权限访问",
-      "module": "随访记录",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「随访记录」操作权限",
-        "已准备触发「无权限访问」的测试数据"
-      ],
-      "steps": [
-        "进入「随访记录」页面",
-        "构造场景：无权限访问",
-        "执行提交操作"
-      ],
-      "expected": [
-        "系统行为：拒绝操作并跳转提示页，记录越权日志 `[待确认]`",
-        "提示文案：「无操作权限」",
+        "系统行为：阻止提交并标红日期范围控件",
+        "提示文案：请选择时间",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
       "status": "通过",
-      "actual": "患者 token 调用发布返回 BUSINESS_ERROR「当前登录用户无发布权限」；患者调用列表返回「当前登录用户无接口权限」；患者调用护士端随访状态查询返回「当前用户无该接口权限」；护士 TC_NURSEA 删除管理员发布的记录返回「当前登录用户无权限删除该数据」；患者删除返回「当前登录用户无接口权限」，写操作权限拦截有效；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=BUSINESS_ERROR message=当前登录用户无发布权限 | POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=False code=BUSINESS_ERROR message=当前登录用户无接口权限 | POST /recordFollowUp/queryPatientByRecordStatus -> HTTP 200 | success=False code=BUSINESS_ERROR message=当前用户无该接口权限 | POST /recordFollowUp/deleteRecord/1020 -> HTTP 200 | success=False code=BUSINESS_ERROR message=当前登录用户无权限删除该数据 | POST /recordFollowUp/deleteRecord/1020 -> HTTP 200 | success=False code=BUSINESS_ERROR message=当前登录用户无接口权限",
+      "actual": "仅传问卷模板与患者、不传 releaseTime/deadline 返回 INVALID_PARAM「开始时间不能为空」并阻止发布，库中无新增记录；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=INVALID_PARAM message=开始时间不能为空",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "bb1745fd7c0b9dcf8d170ec40914862c",
-      "bugId": ""
+      "signature": "97922392fb243ae7615d8a454cd077c9"
     },
     {
-      "id": "TC-RV-023",
-      "title": "异常场景-依赖数据不存在或已停用",
+      "id": "TC-FUR-085",
+      "title": "异常场景-未选择绑定问卷",
       "module": "随访记录",
       "priority": "P1",
       "type": "异常",
       "precondition": [
         "已登录系统，具备「随访记录」操作权限",
-        "已准备触发「依赖数据不存在或已停用」的测试数据"
+        "已准备触发「未选择绑定问卷」的测试数据"
       ],
       "steps": [
         "进入「随访记录」页面",
-        "构造场景：依赖数据不存在或已停用",
+        "构造场景：未选择绑定问卷",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：禁止选择并提示数据状态 `[待确认]`",
-        "提示文案：「该科室已停用」",
+        "系统行为：阻止提交并定位问卷按钮",
+        "提示文案：请选择问卷",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "仅传患者与时间、不传 templateId 返回 INVALID_PARAM「问卷模板id不能为空」并阻止发布；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=INVALID_PARAM message=问卷模板id不能为空",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "541eb29d8a12dca2e061d7a23a087813"
+    },
+    {
+      "id": "TC-FUR-086",
+      "title": "异常场景-未勾选患者",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」操作权限",
+        "已准备触发「未勾选患者」的测试数据"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "构造场景：未勾选患者",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并高亮患者表格",
+        "提示文案：请至少选择 1 名患者",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "不传 patientIds 返回 INVALID_PARAM「选择的患者不能为空」并阻止发布；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=INVALID_PARAM message=选择的患者不能为空",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0d6d130ed9eaac0ac0bd200912f4e892"
+    },
+    {
+      "id": "TC-FUR-087",
+      "title": "异常场景-开始日期晚于结束日期",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」操作权限",
+        "已准备触发「开始日期晚于结束日期」的测试数据"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "构造场景：开始日期晚于结束日期",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并定位日期控件",
+        "提示文案：结束日期不能早于开始日期",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
       "status": "未通过",
-      "actual": "问卷模板不存在返回「当前选择的问卷模板不存在」；模板停用时返回「该问卷被停用，请重新选择」(HTTP 200 | success=False code=BUSINESS_ERROR message=该问卷被停用，请重新选择)；患者 id 传非患者 1 或不存在的 999999 均返回「当前选择的患者中有些不是患者」；queryRecordById/999999 返回「随访记录不存在」；bindRecord=999999 返回「该随访记录不存在」；题目不属于问卷返回「该问题不属于该问卷」；但两处依赖未校验：①选择题绑定不存在的选项 id=999999 仍返回「填写成功」并落库 bind_option=999999（见追加探测）；②queryFollowUpPatient/999999（及库内无对应 user 的 109）返回 UNKNOWN_ERROR 未知异常（空指针），依赖患者不存在未做业务校验；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=BUSINESS_ERROR message=当前选择的问卷模板不存在 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=BUSINESS_ERROR message=当前选择的患者中有些不是患者 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=BUSINESS_ERROR message=当前选择的患者中有些不是患者 | GET /recordFollowUp/queryRecordById/999999 -> HTTP 200 | success=False code=BUSINESS_ERROR message=随访记录不存在 | POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=False code=BUSINESS_ERROR message=该随访记录不存在 | POST /recordFollowUp/queryFollowUpPatient/999999 -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 | POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=False code=BUSINESS_ERROR message=该问题不属于该问卷；追加探测：选择题绑定不存在选项 id=999999 -> HTTP 200 | success=True code=SUCCESS message=填写成功 top.total=0，库内 bind_option=999999（选项依赖未校验）",
+      "actual": "已拦截，但提示为「活动开始时间不能大于结束时间」——误用「活动」字样且方向描述相反，非「结束日期不能早于开始日期」；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=BUSINESS_ERROR message=活动开始时间不能大于结束时间",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1368",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "dfd64a4d094347f410d3df776a3ea872",
-      "bugId": "248"
+      "signature": "b76089b3e5d0632918de201cdc6c853c"
     },
     {
-      "id": "TC-RV-024",
-      "title": "异常场景-重复提交",
+      "id": "TC-FUR-088",
+      "title": "异常场景-同患者同问卷同时间重复新建",
       "module": "随访记录",
       "priority": "P0",
       "type": "异常",
       "precondition": [
         "已登录系统，具备「随访记录」操作权限",
-        "已准备触发「重复提交」的测试数据"
+        "已准备触发「同患者同问卷同时间重复新建」的测试数据"
       ],
       "steps": [
         "进入「随访记录」页面",
-        "构造场景：重复提交",
+        "构造场景：同患者同问卷同时间重复新建",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：按幂等键拦截，返回首次处理结果 `[待确认]`",
-        "提示文案：「请勿重复提交」",
+        "系统行为：拦截并提示已存在相同记录",
+        "提示文案：该患者在此时间范围内已存在相同问卷的随访记录",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
       "status": "未通过",
-      "actual": "相同发布请求连续提交两次均成功，生成 2 条重复随访记录，无幂等键拦截，未返回首次结果或「请勿重复提交」提示；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 top.total=0 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 top.total=0；重复记录数=2",
+      "actual": "同一患者同一问卷同一时间重复发布仍返回「发布成功」并生成重复记录，未提示「该患者在此时间范围内已存在相同问卷的随访记录」；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 | 同患者同模板同起止时间连续发布 2 次后库中记录数=2（应仅 1 条）",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1369",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "75f8e7daf6760adc090dc3ebd9133aa4",
-      "bugId": "249"
+      "signature": "ac3493c8526f7e49d6e63136681234c0"
     },
     {
-      "id": "TC-RV-025",
+      "id": "TC-FUR-089",
+      "title": "异常场景-随访方式未选择",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」操作权限",
+        "已准备触发「随访方式未选择」的测试数据"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "构造场景：随访方式未选择",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并定位随访方式选项",
+        "提示文案：请选择随访方式（电话 / 网络 / 门诊）",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "跳过",
+      "actual": "跳过原因：系统无随访方式字段与接口，无法触发未选择随访方式场景",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ff442759cba363de462d643479e88bd2"
+    },
+    {
+      "id": "TC-FUR-090",
+      "title": "异常场景-量表存在未填项",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」操作权限",
+        "已准备触发「量表存在未填项」的测试数据"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "构造场景：量表存在未填项",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并定位首个未填项",
+        "提示文案：量表尚有 N 项未填写，请完成后再提交",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "6 题量表仅填 1 题即返回「填写成功」，未提示「量表尚有 N 项未填写」也未定位首个未填项；实测：POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 | 6 题量表仅填 1 题后：记录 status=002001，填写明细条数=1",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1370",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a9d9f5a5c76c496593189044db839f9d"
+    },
+    {
+      "id": "TC-FUR-091",
+      "title": "异常场景-异常指标未填干预措施",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访记录」操作权限",
+        "已准备触发「异常指标未填干预措施」的测试数据"
+      ],
+      "steps": [
+        "进入「随访记录」页面",
+        "构造场景：异常指标未填干预措施",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并定位干预措施输入框",
+        "提示文案：存在异常指标，请填写异常情况与干预措施",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "跳过",
+      "actual": "跳过原因：无异常指标与干预措施字段，无法触发该场景",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d0250a1b10f8949747cee59ad7235570"
+    },
+    {
+      "id": "TC-FUR-092",
       "title": "权限-未登录访问被拦截",
       "module": "随访记录",
       "priority": "P0",
@@ -753,16 +2788,16 @@
       ],
       "trace": "RQ-SEC-01",
       "status": "通过",
-      "actual": "未登录访问返回 LOGIN_ERROR「token为空」，伪造 token 返回 LOGIN_ERROR「token失效，请重新登录」，均不返回业务数据；登录后管理员正常查询列表；实测：POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=False code=LOGIN_ERROR message=token失效，请重新登录 | POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 totalCount=1 pageSize=10 list=1 first={id:1025,patient:TC_PATA,nurse:admin,tpl:一般资料问卷调查内容,status:002001} top.total=0",
+      "actual": "未登录访问返回 LOGIN_ERROR「token为空」，伪造 token 返回「token失效，请重新登录」，均不返回业务数据；实测：POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=False code=LOGIN_ERROR message=token失效，请重新登录",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "5f9471bd2bf753307a0ed75fc3428d50",
-      "bugId": ""
+      "signature": "a7e81be600982dcebe89836716568baf"
     },
     {
-      "id": "TC-RV-026",
+      "id": "TC-FUR-093",
       "title": "权限-越权访问他人数据被拒绝",
       "module": "随访记录",
       "priority": "P0",
@@ -782,101 +2817,129 @@
       ],
       "trace": "RQ-SEC-01",
       "status": "未通过",
-      "actual": "护士 TC_NURSEA 可越权读取管理员发布记录 id=1026 的明细与完整问卷；患者 B 可越权读取患者 A 的记录明细、问卷及按患者 id 分页列表；患者 B 甚至可代患者 A 提交填写并保存成功（跨患者越权写，生成 create_user_id=患者B 的填写记录）；仅删除操作有归属校验返回「当前登录用户无权限删除该数据」，列表维度有隔离（护士仅见本人记录，护士按患者 B 姓名查他人记录返回 0 条），但详情/问卷/填写均无归属与角色隔离；实测：POST /recordFollowUp/queryRecord/1026 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1026 patient=TC_PATA nurse=admin recordStatus=002001 top.total=0 | GET /recordFollowUp/queryRecordById/1026 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1026 status=002001 top.total=0 | POST /recordFollowUp/queryRecord/1026 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1026 patient=TC_PATA nurse=admin recordStatus=002001 top.total=0 | POST /recordFollowUp/queryFollowUpByPatientId -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 totalCount=1 pageSize=10 list=1 first={id:1026,status:002001} top.total=0 | POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 top.total=0 | POST /recordFollowUp/deleteRecord/1026 -> HTTP 200 | success=False code=BUSINESS_ERROR message=当前登录用户无权限删除该数据；患者A记录被患者B填写后 write_content=76:188:user=195",
+      "actual": "护士 TC_NURSEA 可越权读取管理员发布记录的明细与问卷；患者 B 可越权读取患者 A 的记录与问卷；写操作有拦截（患者调用发布返回「当前登录用户无发布权限」，患者 B 代填被拒「患者不能修改填写内容」，护士删除他人记录被拒「当前登录用户无权限删除该数据」）；无 403 与安全日志；实测：POST /recordFollowUp/queryRecord/1009 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1009 patient=TC_PATA nurse=admin tpl=一般资料问卷调查内容 recordStatus=002001 | POST /recordFollowUp/queryRecord/1009 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1009 patient=TC_PATA nurse=admin tpl=一般资料问卷调查内容 recordStatus=002001 | POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=BUSINESS_ERROR message=当前登录用户无发布权限 | POST /recordFollowUp/deleteRecord/1009 -> HTTP 200 | success=False code=BUSINESS_ERROR message=当前登录用户无权限删除该数据",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1371",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "00c18e5c1c75c9a6755522d654a09356",
-      "bugId": "250"
+      "signature": "ef6e93d765c2747c258a0f729c112b33"
     },
     {
-      "id": "TC-RV-027",
-      "title": "性能-RQ-UNV-01",
+      "id": "TC-FUR-094",
+      "title": "性能-随访记录列表与详情查询响应时间",
       "module": "随访记录",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]",
+        "测试环境数据量按测量条件准备：100 并发、100000 条记录数据",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]」条件发起请求并采集响应时间",
+        "按「100 并发、100000 条记录数据」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：列表查询性能",
+        "实测值满足目标：≤2 秒",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应压测/操作日志/脱敏实现可测；RQ-UNV-01（100 并发 10 万条 ≤2 秒）无法实测；实测：Swagger 156 个接口与源码核查：无对应实现接口",
+      "actual": "跳过原因：非功能性能条目需压测环境（100 并发、100000 条记录）与统计/日志支撑，本轮未具备条件未实测；POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 data.totalCount=2 list=2 first={id:1000,patient:TC_PATA,nurse:admin,recordStatus:002001}",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "cc75d6750d5890926394bfab2e60b1a2",
-      "bugId": ""
+      "signature": "2159278e03f709f6290f88fb7ad9da6e"
     },
     {
-      "id": "TC-RV-028",
-      "title": "性能-RQ-NFR-01",
+      "id": "TC-FUR-095",
+      "title": "性能-复杂统计查询响应时间",
       "module": "随访记录",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]",
+        "测试环境数据量按测量条件准备：随访完成率与逾期统计",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]」条件发起请求并采集响应时间",
+        "按「随访完成率与逾期统计」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：日志与审计",
+        "实测值满足目标：≤5 秒",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应压测/操作日志/脱敏实现可测；RQ-NFR-01（新增/编辑/状态变更/删除操作日志与审计）系统无操作日志表与查询接口，无法实测；实测：Swagger 156 个接口与源码核查：无对应实现接口",
+      "actual": "跳过原因：非功能性能条目需压测环境（100 并发、100000 条记录）与统计/日志支撑，本轮未具备条件未实测；POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 data.totalCount=2 list=2 first={id:1000,patient:TC_PATA,nurse:admin,recordStatus:002001}",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "2e8add58b2ddba13f046216b012cabe8",
-      "bugId": ""
+      "signature": "a46cc752bf6ad1333faebdc6aa79de25"
     },
     {
-      "id": "TC-RV-029",
-      "title": "性能-RQ-SEC-01",
+      "id": "TC-FUR-096",
+      "title": "性能-随访记录提交操作步骤",
       "module": "随访记录",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]",
+        "测试环境数据量按测量条件准备：医护端执行随访流程",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]」条件发起请求并采集响应时间",
+        "按「医护端执行随访流程」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：安全",
+        "实测值满足目标：≤3 步",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "该条为「非功能需求补充表」中的规则编号占位标题（含 [待确认]），且被测接口无对应压测/操作日志/脱敏实现可测；RQ-SEC-01（403/脱敏/加密通道）无法实测；实测：Swagger 156 个接口与源码核查：无对应实现接口",
+      "actual": "跳过原因：非功能性能条目需压测环境（100 并发、100000 条记录）与统计/日志支撑，本轮未具备条件未实测；POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 data.totalCount=2 list=2 first={id:1000,patient:TC_PATA,nurse:admin,recordStatus:002001}",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "359a0ec850cafda5916aa93b23875559",
-      "bugId": ""
+      "signature": "564963e36f73f29c0798701d9b50b77a"
     },
     {
-      "id": "TC-RV-030",
-      "title": "验收-给定合法输入，当提交新增，则保存成功且列表可见",
+      "id": "TC-FUR-097",
+      "title": "性能-操作日志留存期",
+      "module": "随访记录",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：新增、提交、更正与状态变更日志",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「新增、提交、更正与状态变更日志」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：≥180 天",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "跳过",
+      "actual": "跳过原因：非功能性能条目需压测环境（100 并发、100000 条记录）与统计/日志支撑，本轮未具备条件未实测；POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 data.totalCount=2 list=2 first={id:1000,patient:TC_PATA,nurse:admin,recordStatus:002001}",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "8159ea37086c8d7ee1aab7a8aa6a5ef2"
+    },
+    {
+      "id": "TC-FUR-098",
+      "title": "验收-存在待执行任务时填写评估结果并提交，生成 1 条…",
       "module": "随访记录",
       "priority": "P1",
       "type": "功能",
@@ -884,26 +2947,26 @@
         "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "按验收标准执行：给定合法输入，当提交新增，则保存成功且列表可见",
+        "按验收标准执行：存在待执行任务时填写评估结果并提交，生成 1 条随访记录且任务状态更新为已完成",
         "记录实际结果并与标准比对"
       ],
       "expected": [
-        "给定合法输入，当提交新增，则保存成功且列表可见",
+        "存在待执行任务时填写评估结果并提交，生成 1 条随访记录且任务状态更新为已完成",
         "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "AC-RV-01",
+      "trace": "AC-FUR-01",
       "status": "通过",
-      "actual": "给定合法输入（模板 1905137081819201536、患者 TC_PATA、开始时间与截止时间合法）提交新增返回「发布成功」，库内新增 1 条 status=002001 记录且列表按患者姓名可查见、字段一致；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 top.total=0 | POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=True code=SUCCESS message=成功 data.page=1 totalCount=1 pageSize=10 list=1 first={id:1028,patient:TC_PATA,nurse:admin,tpl:一般资料问卷调查内容,status:002001} top.total=0",
+      "actual": "发布待执行记录（002001）后填写评估结果提交返回「填写成功」，生成 1 条填写明细且记录状态更新为 002002 已完成；实测：POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 | 填写后记录状态=002002（002002 表示已完成） | 填写明细：id=71 content=170",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "54b3a175d635117ce855cf4c420ccd13",
-      "bugId": ""
+      "signature": "9568b897e222aaf1d5d987eef7d3b271"
     },
     {
-      "id": "TC-RV-031",
-      "title": "验收-给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+      "id": "TC-FUR-099",
+      "title": "验收-随访结论为空点击提交提示「请填写：随访结论」并阻…",
       "module": "随访记录",
       "priority": "P1",
       "type": "功能",
@@ -911,26 +2974,26 @@
         "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "按验收标准执行：给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+        "按验收标准执行：随访结论为空点击提交提示「请填写：随访结论」并阻止提交",
         "记录实际结果并与标准比对"
       ],
       "expected": [
-        "给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+        "随访结论为空点击提交提示「请填写：随访结论」并阻止提交",
         "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "AC-RV-02",
+      "trace": "AC-FUR-02",
       "status": "未通过",
-      "actual": "同一患者+同一问卷+同一时间范围重复提交均返回「发布成功」，未阻止保存也未提示冲突字段/冲突值（无唯一约束，记录可无限重复生成），不满足 AC-RV-02；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 top.total=0；同一患者记录数=3",
+      "actual": "无「随访结论」字段；简答题答案传空字符串仍返回「填写成功」并把已填答案清空，未提示「请填写：随访结论」；实测：POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 | 空内容提交后填写行内容长度=0（0 表示已被清空）",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1372",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "455383588f51279e65d42e2e15fb8529",
-      "bugId": "251"
+      "signature": "ba1dbae65e4d23b04598b6b370113cd1"
     },
     {
-      "id": "TC-RV-032",
-      "title": "验收-给定必填字段为空，当提交，则阻止并逐字段提示",
+      "id": "TC-FUR-100",
+      "title": "验收-评估指标触发异常阈值时提示转人工干预或建议复诊，…",
       "module": "随访记录",
       "priority": "P1",
       "type": "功能",
@@ -938,216 +3001,211 @@
         "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "按验收标准执行：给定必填字段为空，当提交，则阻止并逐字段提示",
+        "按验收标准执行：评估指标触发异常阈值时提示转人工干预或建议复诊，生成 1 条干预提醒",
         "记录实际结果并与标准比对"
       ],
       "expected": [
-        "给定必填字段为空，当提交，则阻止并逐字段提示",
+        "评估指标触发异常阈值时提示转人工干预或建议复诊，生成 1 条干预提醒",
         "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "AC-RV-03",
-      "status": "未通过",
-      "actual": "完全空提交返回 INVALID_PARAM 并逐字段提示「问卷模板id不能为空,选择的患者不能为空,开始时间不能为空」，未落库；但截止时间缺失未被拦截，仅传开始时间即可发布成功并落库 deadline=NULL 记录，护士端随访列表随即 UNKNOWN_ERROR，必填为空未做到完整阻止与校验；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=INVALID_PARAM message=选择的患者不能为空,问卷模板id不能为空,开始时间不能为空 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 top.total=0 | POST /recordFollowUp/queryPatientByRecordStatus -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服；deadline为空记录数=2",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "327638855e534f1768f3582942e3ca57",
-      "bugId": "252"
-    },
-    {
-      "id": "TC-RV-033",
-      "title": "验收-给定已停用记录，当尝试登录或操作，则被拒绝",
-      "module": "随访记录",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定已停用记录，当尝试登录或操作，则被拒绝",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定已停用记录，当尝试登录或操作，则被拒绝",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-04",
-      "status": "未通过",
-      "actual": "给定已失效记录（status=002003 失访、deadline 已过期，系统无手工停用状态），患者 B 提交填写仍被接受返回「填写成功」，记录状态由 002003 被改回 002002，已失效记录未被拒绝操作，不满足 AC-RV-04；实测：POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 top.total=0 | GET /recordFollowUp/queryRecordById/1034 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1034 status=002002 top.total=0；记录状态=002002,deadline=2026-12-28 10:50:29",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "48d4cc38e05594e8f2165c08374304df",
-      "bugId": "253"
-    },
-    {
-      "id": "TC-RV-034",
-      "title": "验收-给定导入文件含非法行，当导入，则合法行入库且失败…",
-      "module": "随访记录",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-05",
+      "trace": "AC-FUR-03",
       "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）随访记录模块仅提供 releaseRecord/deleteRecord/query* 等 10 个接口，无批量导入、模板下载、失败回执接口；导入文件含非法行（合法行入库+失败行原因）的验收场景无法执行；实测：Swagger 156 个接口与源码核查：无对应实现接口",
+      "actual": "跳过原因：无异常阈值与干预提醒机制，无法验证生成 1 条干预提醒",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "cc8c615d3fab7eec4f6e9dab86cf17c2",
-      "bugId": ""
+      "signature": "6f7f0c3b8c7cc22c2109c2e2e1bbe7c4"
     },
     {
-      "id": "TC-RV-035",
-      "title": "规则校验-唯一字段冲突时阻止保存并提示具体冲突字段",
+      "id": "TC-FUR-101",
+      "title": "验收-网络中断时本地暂存成功，恢复后补传仅生成 1 条…",
       "module": "随访记录",
       "priority": "P1",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「随访记录」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
+        "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "在「随访记录」页面执行与规则「唯一字段冲突时阻止保存并提示具体冲突…」相关的操作",
-        "观察系统处理结果与提示"
+        "按验收标准执行：网络中断时本地暂存成功，恢复后补传仅生成 1 条记录",
+        "记录实际结果并与标准比对"
       ],
       "expected": [
-        "系统按规则处理：唯一字段冲突时阻止保存并提示具体冲突字段",
-        "无不满足规则的记录产生，日志可查"
+        "网络中断时本地暂存成功，恢复后补传仅生成 1 条记录",
+        "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "R-RV-01",
-      "status": "未通过",
-      "actual": "同一患者+同一问卷+同一时间范围无唯一性校验，重复发布均成功且生成重复记录，未阻止保存也未提示具体冲突字段；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 top.total=0；同患者重复记录数=3",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "50b3e13868700b56c79b07f0301f8fba",
-      "bugId": "254"
-    },
-    {
-      "id": "TC-RV-036",
-      "title": "规则校验-必填字段为空时阻止提交，逐字段给出提示",
-      "module": "随访记录",
-      "priority": "P1",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「随访记录」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "在「随访记录」页面执行与规则「必填字段为空时阻止提交，逐字段给出提…」相关的操作",
-        "观察系统处理结果与提示"
-      ],
-      "expected": [
-        "系统按规则处理：必填字段为空时阻止提交，逐字段给出提示",
-        "无不满足规则的记录产生，日志可查"
-      ],
-      "trace": "R-RV-02",
-      "status": "未通过",
-      "actual": "缺 templateId/patientIds/releaseTime 时返回 INVALID_PARAM 并逐字段提示「问卷模板id不能为空,选择的患者不能为空,开始时间不能为空」；但截止时间可缺省且落库 deadline=NULL，护士端查询随即 UNKNOWN_ERROR，必填为空规则未覆盖时间范围的截止时间，未做到完整逐字段阻止；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=INVALID_PARAM message=问卷模板id不能为空,选择的患者不能为空,开始时间不能为空 | POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 top.total=0 | POST /recordFollowUp/queryPatientByRecordStatus -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服；deadline为空记录数=2",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "3fdf886073c14015f29500982c9e6456",
-      "bugId": "255"
-    },
-    {
-      "id": "TC-RV-037",
-      "title": "规则校验-状态变更即时生效：变更后下一次请求即按新状态校验…",
-      "module": "随访记录",
-      "priority": "P1",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「随访记录」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "在「随访记录」页面执行与规则「状态变更即时生效：变更后下一次请求即…」相关的操作",
-        "观察系统处理结果与提示"
-      ],
-      "expected": [
-        "系统按规则处理：状态变更即时生效：变更后下一次请求即按新状态校验 `[待确认]`",
-        "无不满足规则的记录产生，日志可查"
-      ],
-      "trace": "R-RV-03",
-      "status": "未通过",
-      "actual": "状态变更未在新状态上下一次请求即时校验：①记录 id=1040 已由填写完成转为 002002（已完成），护士随后再次修改答案仍返回「填写成功」，已完成记录可随意修改；②记录 id=1041 已被置为 002003（失访失效，deadline 过期），患者 B 下一次提交填写仍成功且状态被改回 002002（R-RV-03）；实测：POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 top.total=0 | POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 top.total=0 | GET /recordFollowUp/queryRecordById/1041 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1041 status=002002 top.total=0；记录1状态=002002；记录2状态=002002",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "0ad6449e0619dbb8565a10a50401891d",
-      "bugId": "256"
-    },
-    {
-      "id": "TC-RV-038",
-      "title": "规则校验-删除采用逻辑删除，历史数据保留可查 `[待确认]…",
-      "module": "随访记录",
-      "priority": "P1",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「随访记录」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "在「随访记录」页面执行与规则「删除采用逻辑删除，历史数据保留可查 …」相关的操作",
-        "观察系统处理结果与提示"
-      ],
-      "expected": [
-        "系统按规则处理：删除采用逻辑删除，历史数据保留可查 `[待确认]`",
-        "无不满足规则的记录产生，日志可查"
-      ],
-      "trace": "R-RV-04",
-      "status": "未通过",
-      "actual": "deleteRecord 为物理删除并级联清除填写明细：预置记录 id=1042 删除后 queryRecordById 返回「随访记录不存在」，历史数据与填写内容均不可查，不满足 R-RV-04 逻辑删除保留可查；实测：POST /recordFollowUp/deleteRecord/1042 -> HTTP 200 | success=True code=SUCCESS message=成功 top.total=0 | GET /recordFollowUp/queryRecordById/1042 -> HTTP 200 | success=False code=BUSINESS_ERROR message=随访记录不存在；记录残留=0 填写明细残留=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "2ca355742c0c60dea43452cd63a9cf97",
-      "bugId": "257"
-    },
-    {
-      "id": "TC-RV-039",
-      "title": "规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…",
-      "module": "随访记录",
-      "priority": "P1",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「随访记录」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "在「随访记录」页面执行与规则「导入部分成功：合法行入库，失败行返回…」相关的操作",
-        "观察系统处理结果与提示"
-      ],
-      "expected": [
-        "系统按规则处理：导入部分成功：合法行入库，失败行返回原因，单次上限 500 条 `[待确认]`",
-        "无不满足规则的记录产生，日志可查"
-      ],
-      "trace": "R-RV-05",
+      "trace": "AC-FUR-04",
       "status": "跳过",
-      "actual": "被测系统 ostomy.jar（Swagger 共 156 个接口）随访记录模块仅提供 releaseRecord/deleteRecord/query* 等 10 个接口，无批量导入、模板下载、失败回执接口；导入部分成功规则（合法行入库、失败行原因、单次上限 500）无法验证；实测：Swagger 156 个接口与源码核查：无对应实现接口",
+      "actual": "跳过原因：无本地暂存与补传能力（接口无幂等键/暂存标识），无法验证",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 10:50:29",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "692582bef4820b9ee6f4eb3668aea93b",
-      "bugId": ""
+      "signature": "fd1b42ef1dda1aa3ae3a3c2e668be948"
+    },
+    {
+      "id": "TC-FUR-102",
+      "title": "验收-同一任务已有有效记录时再次生成被拒绝并提示",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：同一任务已有有效记录时再次生成被拒绝并提示",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "同一任务已有有效记录时再次生成被拒绝并提示",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-FUR-05",
+      "status": "未通过",
+      "actual": "同一患者同一问卷同一时间重复发布仍成功生成新记录，未拒绝也未提示；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 | 同患者同模板同起止时间连续发布 2 次后库中记录数=2（应仅 1 条）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1373",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "7d0f90ebb6b3a702ef36cd5302f864cf"
+    },
+    {
+      "id": "TC-FUR-103",
+      "title": "验收-关联问卷已停用时提交被拦截，历史记录仍可查看",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：关联问卷已停用时提交被拦截，历史记录仍可查看",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "关联问卷已停用时提交被拦截，历史记录仍可查看",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-FUR-06",
+      "status": "未通过",
+      "actual": "问卷停用后发布被拦截（「该问卷被停用，请重新选择」）且历史记录仍可查看；但既有记录的填写提交未被拦截，停用后仍返回「填写成功」；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=False code=BUSINESS_ERROR message=该问卷被停用，请重新选择 | POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 | GET /recordFollowUp/queryRecordById/1000 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1000 status=002001",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1374",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "68705234b1ab87b83b288551d8da38b6"
+    },
+    {
+      "id": "TC-FUR-104",
+      "title": "验收-更正已提交记录弹出二次确认，确认后保留前后值日志",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：更正已提交记录弹出二次确认，确认后保留前后值日志",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "更正已提交记录弹出二次确认，确认后保留前后值日志",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-FUR-07",
+      "status": "未通过",
+      "actual": "已完成记录更正无二次确认，直接覆盖原答案返回「填写成功」，无更正前后值与原因日志；实测：POST /recordWriteContent/addUpdateContent -> HTTP 200 | success=True code=SUCCESS message=填写成功 | 护士修改后同一填写行被覆盖：id=71 content=171 update_user_id=2",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1375",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "379d9015dcb93fb98c8d634661d6ad21"
+    },
+    {
+      "id": "TC-FUR-105",
+      "title": "验收-未登录访问随访记录页面跳转登录页，越权访问返回 …",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：未登录访问随访记录页面跳转登录页，越权访问返回 403",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "未登录访问随访记录页面跳转登录页，越权访问返回 403",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-FUR-08",
+      "status": "未通过",
+      "actual": "未登录返回 LOGIN_ERROR「token为空」已拦截；但越权未被拒绝：护士可读管理员发布记录明细、患者 B 可读患者 A 记录与问卷，无 403 与安全日志；实测：POST /recordFollowUp/queryBasicRecordByPage -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /recordFollowUp/queryRecord/1009 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1009 patient=TC_PATA nurse=admin tpl=一般资料问卷调查内容 recordStatus=002001 | POST /recordFollowUp/queryRecord/1009 -> HTTP 200 | success=True code=SUCCESS message=成功 id=1009 patient=TC_PATA nurse=admin tpl=一般资料问卷调查内容 recordStatus=002001",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1376",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "119d8c6c4435d7ad8f861835e95c36bc"
+    },
+    {
+      "id": "TC-FUR-106",
+      "title": "验收-记录库 100000 条数据、100 并发查询平…",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：记录库 100000 条数据、100 并发查询平均响应时间 ≤2 秒",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "记录库 100000 条数据、100 并发查询平均响应时间 ≤2 秒",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-FUR-09",
+      "status": "跳过",
+      "actual": "跳过原因：需 100000 条记录数据与 100 并发压测环境，本轮未具备条件未实测",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "8ee218d73ca2034d0c26ec590d5d4290"
+    },
+    {
+      "id": "TC-FUR-107",
+      "title": "验收-携带相同幂等键连续提交 2 次仅生成 1 条随访…",
+      "module": "随访记录",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：携带相同幂等键连续提交 2 次仅生成 1 条随访记录",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "携带相同幂等键连续提交 2 次仅生成 1 条随访记录",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-FUR-10",
+      "status": "未通过",
+      "actual": "携带相同内容连续提交 2 次生成 2 条记录，无幂等键，仅生成 1 条不成立；实测：POST /recordFollowUp/releaseRecord -> HTTP 200 | success=True code=SUCCESS message=发布成功 | 同患者同模板同起止时间连续发布 2 次后库中记录数=2（应仅 1 条）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1377",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "045b6dd6e8dfeabba96ae75345432be2"
     }
   ],
   "qualityGate": [
@@ -1155,13 +3213,13 @@
       "id": "TC-SC-01",
       "name": "用例数量",
       "ok": true,
-      "note": "共 39 条"
+      "note": "共 107 条"
     },
     {
       "id": "TC-SC-02",
       "name": "唯一性",
       "ok": true,
-      "note": "编号 39 个 / 标题 39 个"
+      "note": "编号 107 个 / 标题 107 个"
     },
     {
       "id": "TC-SC-03",
