@@ -1,0 +1,1019 @@
+{
+  "meta": {
+    "project": "造口访问系统",
+    "module": "不需要登录接口文档",
+    "source": "造口手术项目-性能测试用例.md",
+    "generatedAt": "2026-12-31",
+    "generator": "performance-test (generate-and-evaluate)",
+    "apiDocs": "",
+    "modules": [
+      "不需要登录接口文档"
+    ],
+    "count": 25
+  },
+  "cases": [
+    {
+      "id": "TC-PT-001",
+      "title": "医院下拉列表-正常调用",
+      "module": "不需要登录接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8091 已启动",
+        "接口文档可访问",
+        "无需登录 token"
+      ],
+      "steps": [
+        "请求：GET /noauth/ddlist",
+        "请求头部：Content-Type: application/json",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 为医院数组，至少含 id、name 字段（实测 id=1, name=重庆医科大学附属第一医院、id=2, name=重庆医科大学附属第二人民医院）"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200，code=SUCCESS，data 含 id=1 重庆医科大学附属第一医院、id=2 重庆医科大学附属第二人民医院",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:17:39",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "451c7033457766055ebfc0f1f170a44d",
+      "bugId": "",
+      "apiPath": "/noauth/ddlist",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为医院数组，至少含 id、name 字段（实测 id=1, name=重庆医科大学附属第一医院、id=2, name=重庆医科大学附属第二人民医院）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-002",
+      "title": "手机号登录-正常调用",
+      "module": "不需要登录接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端已启动",
+        "存在可登录用户 15088889999 / 123456",
+        "手机号登录类型码 010002"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"123456\"}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data.token 非空、data.userId=1、data.id=1、data.role=005888"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200，success=true，code=SUCCESS，data.token 非空，userId=1、id=1、role=005888",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:17:59",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "0f27fda0240fea92e55622257430d0c1",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"123456\"}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data.token 非空、data.userId=1、data.id=1、data.role=005888",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-003",
+      "title": "用户信息查询-正常调用",
+      "module": "不需要登录接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已执行 TC-PT-002 取得有效 token",
+        "将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/getMyInfo",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data.name=admin、data.userId=1、data.headUrl 非空（实测 upload/header1.jpg）"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200，code=SUCCESS，data.name=admin、data.userId=1、data.headUrl=upload/header1.jpg",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:18:01",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "991e4ee4e8291f1b9e57645fa0af5fd8",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/getMyInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data.name=admin、data.userId=1、data.headUrl 非空（实测 upload/header1.jpg）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-004",
+      "title": "用户分页列表-正常调用",
+      "module": "不需要登录接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已执行 TC-PT-002 取得有效 token",
+        "将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "total 为总条数（实测 1）",
+        "data 为数组，项含 id、userName、phoneNumber、role、roleName、status（实测 userName=admin、roleName=管理员、status=true）"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200，code=SUCCESS，total=1；首条 id=1、userName=admin、roleName=管理员、status=true",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:18:03",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "0e83bfd1f67f5b6e3423174358f5e43e",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；total 为总条数（实测 1）；data 为数组，项含 id、userName、phoneNumber、role、roleName、status（实测 userName=admin、roleName=管理员、status=true）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-005",
+      "title": "患者分页列表-正常调用",
+      "module": "不需要登录接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已执行 TC-PT-002 取得有效 token",
+        "将 token 放入 Authorization",
+        "患者数据已按需准备"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "响应含 success、code、message、total、data",
+        "data 为数组（当前环境为空数组 []）、total 为总条数"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200，code=SUCCESS，total=0，data 为数组（长度 0）",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:18:05",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "f68cbd894bd1f5fcf69703f50ebb8067",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；响应含 success、code、message、total、data；data 为数组（当前环境为空数组 []）、total 为总条数",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-006",
+      "title": "随访记录分页查询-正常调用",
+      "module": "不需要登录接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已执行 TC-PT-002 取得有效 token",
+        "将 token 放入 Authorization",
+        "随访记录数据已准备"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryBasicRecordByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 含 page、totalCount、pageSize、list 四个字段，list 条数 ≤ pageSize"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200，code=SUCCESS，data 含 page=1、totalCount=0、pageSize=10、list 长度 0（≤pageSize）",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:19:19",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "94c65141b8ac607fc47a54b461a289e5",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryBasicRecordByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 含 page、totalCount、pageSize、list 四个字段，list 条数 ≤ pageSize",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-007",
+      "title": "问卷模板分页查询-正常调用",
+      "module": "不需要登录接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已执行 TC-PT-002 取得有效 token",
+        "将 token 放入 Authorization",
+        "问卷模板数据已存在"
+      ],
+      "steps": [
+        "请求：POST /recordTemplate/queryTemplateByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10,\"title\":\"\",\"type\":\"\"}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 含 page、totalCount、pageSize、list（实测 totalCount=7，list 项含 id、title、desc、type、nurseName）"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200，code=SUCCESS，totalCount=7，data 含 page/totalCount/pageSize/list，首条 title=OAI-20量表",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:19:21",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "316fb28a75ee4fc49b58631157d3d629",
+      "bugId": "",
+      "apiPath": "/recordTemplate/queryTemplateByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10,\"title\":\"\",\"type\":\"\"}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 含 page、totalCount、pageSize、list（实测 totalCount=7，list 项含 id、title、desc、type、nurseName）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-008",
+      "title": "知识推送文章分页查询-正常调用",
+      "module": "不需要登录接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已执行 TC-PT-002 取得有效 token",
+        "将 token 放入 Authorization",
+        "知识文章数据已存在"
+      ],
+      "steps": [
+        "请求：POST /knowledgePush/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10,\"title\":\"\",\"status\":\"000002\"}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 含 page、totalCount、pageSize、list（实测 totalCount=4，list 项含 id、title、publisherName、reading、attention、status、fileurl）"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200，code=SUCCESS，totalCount=4，data 含 page/totalCount/pageSize/list；首条 id=2、title=造口袋正确佩戴的方法和技巧",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:19:23",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "af93714f1f5c4a7bdffc46475103d451",
+      "bugId": "",
+      "apiPath": "/knowledgePush/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10,\"title\":\"\",\"status\":\"000002\"}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 含 page、totalCount、pageSize、list（实测 totalCount=4，list 项含 id、title、publisherName、reading、attention、status、fileurl）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-009",
+      "title": "用户信息查询-未携带 token",
+      "module": "不需要登录接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "造口后端已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/getMyInfo",
+        "请求头部：Content-Type: application/json（无 Authorization）",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空",
+        "data 不返回用户信息"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200，success=false，code=LOGIN_ERROR，message=token为空，data=null",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:20:00",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "f5ff20f625af271fe6e39247c4592cfd",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/getMyInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json（无 Authorization）",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data 不返回用户信息",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-010",
+      "title": "用户信息查询-无效 token",
+      "module": "不需要登录接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "造口后端已启动",
+        "Authorization 传入非法或已过期 token，如 invalid.token.here"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/getMyInfo",
+        "请求头部：Content-Type: application/json<br>Authorization: invalid.token.here",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token失效，请重新登录",
+        "data 不返回用户信息"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200，success=false，code=LOGIN_ERROR，message=token失效，请重新登录，data=null",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:20:02",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "e836a483fda69c198307ed224f209291",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/getMyInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: invalid.token.here",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token失效，请重新登录；data 不返回用户信息",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-011",
+      "title": "手机号登录-缺少密码",
+      "module": "不需要登录接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "造口后端已启动",
+        "请求体故意省略 password 字段"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\"}"
+      ],
+      "expected": [
+        "success=false、code=BUSINESS_ERROR、message=密码不能为空",
+        "不返回 token"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200，success=false，code=BUSINESS_ERROR，message=密码不能为空，未返回 token",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:20:04",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "3aae979529187a52ba89b705234d6922",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=BUSINESS_ERROR、message=密码不能为空；不返回 token",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-012",
+      "title": "手机号登录-密码错误",
+      "module": "不需要登录接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "造口后端已启动",
+        "手机号正确但密码错误"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"000000\"}"
+      ],
+      "expected": [
+        "success=false、code=BUSINESS_ERROR、message=密码错误",
+        "不返回 token"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200，success=false，code=BUSINESS_ERROR，message=密码错误，未返回 token",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:20:06",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "75524e838448025fee1c76f165c2d40c",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"000000\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=BUSINESS_ERROR、message=密码错误；不返回 token",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-013",
+      "title": "手机号登录-非法手机号",
+      "module": "不需要登录接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "造口后端已启动",
+        "phoneNumber 传入非数字字符串 abc"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"010002\",\"phoneNumber\":\"abc\",\"password\":\"123456\"}"
+      ],
+      "expected": [
+        "success=false、code=BUSINESS_ERROR、message=用户未注册",
+        "不返回 token、无 5xx"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200，success=false，code=BUSINESS_ERROR，message=用户未注册，未返回 token，无 5xx",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:20:08",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "6e29fe82fc3089f8c9a574f8c0da3003",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"010002\",\"phoneNumber\":\"abc\",\"password\":\"123456\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=BUSINESS_ERROR、message=用户未注册；不返回 token、无 5xx",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-014",
+      "title": "随访记录分页查询-缺少当前页",
+      "module": "不需要登录接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已执行 TC-PT-002 取得有效 token",
+        "请求体故意省略 currentPage 字段"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryBasicRecordByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=false、code=INVALID_PARAM、message=当前页不能为空",
+        "data 不返回随访记录列表"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200，success=false，code=INVALID_PARAM，message=当前页不能为空，data=null",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:20:50",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "f33cd110627276a1e34ec39d87b0e229",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryBasicRecordByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=INVALID_PARAM、message=当前页不能为空；data 不返回随访记录列表",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-015",
+      "title": "批量发布随访记录-缺少开始时间与患者",
+      "module": "不需要登录接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已执行 TC-PT-002 取得有效 token",
+        "准备合法 templateId（实测 1771866699482660864）",
+        "请求体不传 releaseTime 且 patientIds 为空数组"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/releaseRecord",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"templateId\":1771866699482660864,\"patientIds\":[]}"
+      ],
+      "expected": [
+        "success=false、code=INVALID_PARAM、message=开始时间不能为空,请至少选择一条数据",
+        "不生成随访记录"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200，success=false，code=INVALID_PARAM，message=开始时间不能为空,请至少选择一条数据，未生成随访记录",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:20:52",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "94f1d879bf848760dc1cbd71e3561615",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/releaseRecord",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"templateId\":1771866699482660864,\"patientIds\":[]}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=INVALID_PARAM、message=开始时间不能为空,请至少选择一条数据；不生成随访记录",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-016",
+      "title": "手机号登录-性能基准",
+      "module": "不需要登录接口文档",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "造口后端已启动",
+        "性能环境就绪",
+        "20 个并发用户",
+        "持续 5 分钟",
+        "登录请求体使用已注册测试账号"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"123456\"}"
+      ],
+      "expected": [
+        "每次响应 code=SUCCESS、data.token 非空",
+        "**P95 ≤ 1000ms、错误率 0、TPS ≥ 20**",
+        "无 5xx、无连接超时"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "20并发60s抽样：TPS 59.9，P95 40.0ms，错误率 0%，满足 P95≤1000ms、TPS≥20",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:20:54",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "5c7556032d24f2dc163493574362d03a",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"123456\"}",
+      "statusCode": "200",
+      "expectedBody": "每次响应 code=SUCCESS、data.token 非空；**P95 ≤ 1000ms、错误率 0、TPS ≥ 20**；无 5xx、无连接超时",
+      "caseTemplate": "接口测试用例设计模板",
+      "concurrency": "20",
+      "duration": "5 分钟",
+      "p95Threshold": "≤ 1000ms",
+      "errorRateThreshold": "0",
+      "tpsThreshold": "≥ 20 TPS"
+    },
+    {
+      "id": "TC-PT-017",
+      "title": "医院下拉列表-性能基准",
+      "module": "不需要登录接口文档",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "造口后端已启动",
+        "性能环境就绪",
+        "20 个并发用户",
+        "持续 5 分钟",
+        "无需 token"
+      ],
+      "steps": [
+        "请求：GET /noauth/ddlist",
+        "请求头部：Content-Type: application/json",
+        "请求参数：无"
+      ],
+      "expected": [
+        "code=SUCCESS 且 data 为医院数组",
+        "**P95 ≤ 500ms、错误率 0、TPS ≥ 50**",
+        "无 5xx、无连接超时"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "20并发60s抽样：TPS 69.9，P95 34.4ms，错误率 0%，满足 P95≤500ms、TPS≥50",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:20:56",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "79caedf3e5c12718af00397cbfd5c116",
+      "bugId": "",
+      "apiPath": "/noauth/ddlist",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "code=SUCCESS 且 data 为医院数组；**P95 ≤ 500ms、错误率 0、TPS ≥ 50**；无 5xx、无连接超时",
+      "caseTemplate": "接口测试用例设计模板",
+      "concurrency": "20",
+      "duration": "5 分钟",
+      "p95Threshold": "≤ 500ms",
+      "errorRateThreshold": "0",
+      "tpsThreshold": "≥ 50 TPS"
+    },
+    {
+      "id": "TC-PT-018",
+      "title": "患者分页列表-性能负载",
+      "module": "不需要登录接口文档",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "已执行 TC-PT-002 取得有效 token",
+        "患者数据 ≥ 1 万条",
+        "100 个并发用户",
+        "持续 5 分钟"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":20}"
+      ],
+      "expected": [
+        "每次响应 success=true、code=SUCCESS、message=成功",
+        "data 为数组且长度 ≤ pageSize、total 与数据量一致",
+        "**P95 ≤ 2000ms、错误率 0、TPS ≥ 20**",
+        "无 5xx、无连接超时"
+      ],
+      "trace": "需求功能点",
+      "status": "跳过",
+      "actual": "跳过：当前环境患者总数 0 条，未满足前置数据 ≥1 万条，未执行该负载场景",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:20:58",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "9735881c773f396f5d205ad840a79527",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":20}",
+      "statusCode": "200",
+      "expectedBody": "每次响应 success=true、code=SUCCESS、message=成功；data 为数组且长度 ≤ pageSize、total 与数据量一致；**P95 ≤ 2000ms、错误率 0、TPS ≥ 20**；无 5xx、无连接超时",
+      "caseTemplate": "接口测试用例设计模板",
+      "concurrency": "100",
+      "duration": "5 分钟",
+      "p95Threshold": "≤ 2000ms",
+      "errorRateThreshold": "0",
+      "tpsThreshold": "≥ 20 TPS"
+    },
+    {
+      "id": "TC-PT-019",
+      "title": "随访记录分页查询-性能负载",
+      "module": "不需要登录接口文档",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "已取得有效 token",
+        "随访记录 ≥ 10 万条",
+        "100 个并发用户",
+        "持续 5 分钟",
+        "混合不同状态（002001/002002/002003）与患者名称条件"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryBasicRecordByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":20,\"patientName\":\"\",\"nurseName\":\"\",\"status\":\"002002\"}"
+      ],
+      "expected": [
+        "每次响应 success=true、code=SUCCESS、message=成功",
+        "data 含 page、totalCount、pageSize、list 且 list 条数 ≤ pageSize",
+        "**P95 ≤ 2000ms、错误率 0、TPS ≥ 20**",
+        "无 5xx、无连接超时"
+      ],
+      "trace": "需求功能点",
+      "status": "跳过",
+      "actual": "跳过：当前环境随访记录 0 条，未满足前置数据 ≥10 万条，未执行该负载场景",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:21:37",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "a5aa617fa39226abedf9456daf4a4f1e",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryBasicRecordByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":20,\"patientName\":\"\",\"nurseName\":\"\",\"status\":\"002002\"}",
+      "statusCode": "200",
+      "expectedBody": "每次响应 success=true、code=SUCCESS、message=成功；data 含 page、totalCount、pageSize、list 且 list 条数 ≤ pageSize；**P95 ≤ 2000ms、错误率 0、TPS ≥ 20**；无 5xx、无连接超时",
+      "caseTemplate": "接口测试用例设计模板",
+      "concurrency": "100",
+      "duration": "5 分钟",
+      "p95Threshold": "≤ 2000ms",
+      "errorRateThreshold": "0",
+      "tpsThreshold": "≥ 20 TPS"
+    },
+    {
+      "id": "TC-PT-020",
+      "title": "随访记录分页查询-稳定性",
+      "module": "不需要登录接口文档",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "已取得有效 token",
+        "随访记录 ≥ 10 万条",
+        "50 个并发用户",
+        "持续运行 30 分钟",
+        "压测期间循环切换页码（1～50 页）与状态条件"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryBasicRecordByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":20,\"status\":\"002001\"}"
+      ],
+      "expected": [
+        "每次响应 success=true、code=SUCCESS、message=成功",
+        "data 结构保持 {page, totalCount, pageSize, list}",
+        "**P95 ≤ 2000ms、错误率 0、TPS ≥ 10**",
+        "错误率不随运行时间上升，堆内存与数据库连接数无持续上涨，无 OOM、无 5xx"
+      ],
+      "trace": "需求功能点",
+      "status": "跳过",
+      "actual": "跳过：随访记录 0 条，未满足 ≥10 万条前置数据及 30 分钟稳定性运行条件，未执行",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:21:39",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "0ea0b277db595a86b432c465b5a514fc",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryBasicRecordByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":20,\"status\":\"002001\"}",
+      "statusCode": "200",
+      "expectedBody": "每次响应 success=true、code=SUCCESS、message=成功；data 结构保持 {page, totalCount, pageSize, list}；**P95 ≤ 2000ms、错误率 0、TPS ≥ 10**；错误率不随运行时间上升，堆内存与数据库连接数无持续上涨，无 OOM、无 5xx",
+      "caseTemplate": "接口测试用例设计模板",
+      "concurrency": "50",
+      "duration": "30 分钟",
+      "p95Threshold": "≤ 2000ms",
+      "errorRateThreshold": "0",
+      "tpsThreshold": "≥ 10 TPS"
+    },
+    {
+      "id": "TC-PT-021",
+      "title": "批量发布随访记录-性能负载",
+      "module": "不需要登录接口文档",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "已取得有效 token",
+        "已通过 /recordTemplate/queryTemplateByPage 取得有效 templateId（实测 1771866699482660864）",
+        "已造 50 名以上患者 id",
+        "50 个并发用户",
+        "持续 5 分钟"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/releaseRecord",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"templateId\":1771866699482660864,\"patientIds\":[1,2,3,...共50个已存在患者id],\"releaseTime\":\"2026-12-31 10:00:00\",\"deadline\":\"2027-01-07 10:00:00\"}"
+      ],
+      "expected": [
+        "每次响应 success=true、code=SUCCESS、message=成功",
+        "data 为空（ResultBase\\<Void\\>）",
+        "每次请求为 50 名患者各生成 1 条随访记录，无重复、无遗漏",
+        "**P95 ≤ 3000ms、错误率 0、TPS ≥ 10**",
+        "无 5xx、无死锁、无脏数据"
+      ],
+      "trace": "需求功能点",
+      "status": "跳过",
+      "actual": "跳过：当前环境患者 0 名，无法提供 50 个已存在患者 id，未执行写接口压测",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:21:41",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "80ce64d66ccd2202e9b12c46cd2b54c3",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/releaseRecord",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"templateId\":1771866699482660864,\"patientIds\":[1,2,3,...共50个已存在患者id],\"releaseTime\":\"2026-12-31 10:00:00\",\"deadline\":\"2027-01-07 10:00:00\"}",
+      "statusCode": "200",
+      "expectedBody": "每次响应 success=true、code=SUCCESS、message=成功；data 为空（ResultBase\\<Void\\>）；每次请求为 50 名患者各生成 1 条随访记录，无重复、无遗漏；**P95 ≤ 3000ms、错误率 0、TPS ≥ 10**；无 5xx、无死锁、无脏数据",
+      "caseTemplate": "接口测试用例设计模板",
+      "concurrency": "50",
+      "duration": "5 分钟",
+      "p95Threshold": "≤ 3000ms",
+      "errorRateThreshold": "0",
+      "tpsThreshold": "≥ 10 TPS"
+    },
+    {
+      "id": "TC-PT-022",
+      "title": "问卷模板分页查询-性能负载",
+      "module": "不需要登录接口文档",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "已取得有效 token",
+        "问卷模板数据已存在（实测 7 条，压测前建议造数至 1000 条）",
+        "100 个并发用户",
+        "持续 5 分钟"
+      ],
+      "steps": [
+        "请求：POST /recordTemplate/queryTemplateByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10,\"title\":\"\",\"type\":\"\"}"
+      ],
+      "expected": [
+        "每次响应 success=true、code=SUCCESS、message=成功",
+        "data 含 page、totalCount、pageSize、list，项含 id、title、type、nurseName",
+        "**P95 ≤ 2000ms、错误率 0、TPS ≥ 20**",
+        "无 5xx"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "100并发60s抽样：TPS 55.0，P95 186.4ms，错误率 0%，满足 P95≤2000ms、TPS≥20",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:21:43",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "2cf9e1509b505cc0fd074929c69ec122",
+      "bugId": "",
+      "apiPath": "/recordTemplate/queryTemplateByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10,\"title\":\"\",\"type\":\"\"}",
+      "statusCode": "200",
+      "expectedBody": "每次响应 success=true、code=SUCCESS、message=成功；data 含 page、totalCount、pageSize、list，项含 id、title、type、nurseName；**P95 ≤ 2000ms、错误率 0、TPS ≥ 20**；无 5xx",
+      "caseTemplate": "接口测试用例设计模板",
+      "concurrency": "100",
+      "duration": "5 分钟",
+      "p95Threshold": "≤ 2000ms",
+      "errorRateThreshold": "0",
+      "tpsThreshold": "≥ 20 TPS"
+    },
+    {
+      "id": "TC-PT-023",
+      "title": "知识推送文章分页查询-性能负载",
+      "module": "不需要登录接口文档",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "已取得有效 token",
+        "知识文章数据已存在（实测 4 条，压测前建议造数至 1000 条）",
+        "100 个并发用户",
+        "持续 5 分钟"
+      ],
+      "steps": [
+        "请求：POST /knowledgePush/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10,\"title\":\"\",\"status\":\"000002\"}"
+      ],
+      "expected": [
+        "每次响应 success=true、code=SUCCESS、message=成功",
+        "data 含 page、totalCount、pageSize、list，项含 id、title、publisherName、reading、status",
+        "**P95 ≤ 2000ms、错误率 0、TPS ≥ 20**",
+        "无 5xx"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "100并发60s抽样：TPS 55.0，P95 448.7ms，错误率 0%，满足 P95≤2000ms、TPS≥20",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:21:45",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "cb2f76df01905e594339c131ced61d8f",
+      "bugId": "",
+      "apiPath": "/knowledgePush/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10,\"title\":\"\",\"status\":\"000002\"}",
+      "statusCode": "200",
+      "expectedBody": "每次响应 success=true、code=SUCCESS、message=成功；data 含 page、totalCount、pageSize、list，项含 id、title、publisherName、reading、status；**P95 ≤ 2000ms、错误率 0、TPS ≥ 20**；无 5xx",
+      "caseTemplate": "接口测试用例设计模板",
+      "concurrency": "100",
+      "duration": "5 分钟",
+      "p95Threshold": "≤ 2000ms",
+      "errorRateThreshold": "0",
+      "tpsThreshold": "≥ 20 TPS"
+    },
+    {
+      "id": "TC-PT-024",
+      "title": "数据字典全量查询-性能负载",
+      "module": "不需要登录接口文档",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "已取得有效 token",
+        "数据字典项已初始化（实测 data 含 099 等类型编码）",
+        "100 个并发用户",
+        "持续 5 分钟"
+      ],
+      "steps": [
+        "请求：GET /dataDictionary/getAllDictionary",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "每次响应 success=true、code=SUCCESS、message=成功",
+        "data 为按字典类型编码分组的 Map（如键 099 对应字典项数组）",
+        "**P95 ≤ 2000ms、错误率 0、TPS ≥ 20**",
+        "无 5xx"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "100并发60s抽样：TPS 55.0，P95 351.8ms，错误率 0%，满足 P95≤2000ms、TPS≥20",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:22:43",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "e026049c8359357b4a4db3e3e89cac2a",
+      "bugId": "",
+      "apiPath": "/dataDictionary/getAllDictionary",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "每次响应 success=true、code=SUCCESS、message=成功；data 为按字典类型编码分组的 Map（如键 099 对应字典项数组）；**P95 ≤ 2000ms、错误率 0、TPS ≥ 20**；无 5xx",
+      "caseTemplate": "接口测试用例设计模板",
+      "concurrency": "100",
+      "duration": "5 分钟",
+      "p95Threshold": "≤ 2000ms",
+      "errorRateThreshold": "0",
+      "tpsThreshold": "≥ 20 TPS"
+    },
+    {
+      "id": "TC-PT-025",
+      "title": "公益活动分页查询-性能负载",
+      "module": "不需要登录接口文档",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "已取得有效 token",
+        "活动数据已存在（实测 1 条，压测前建议造数至 1000 条）",
+        "100 个并发用户",
+        "持续 5 分钟"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10,\"title\":\"\",\"status\":\"000002\"}"
+      ],
+      "expected": [
+        "每次响应 success=true、code=SUCCESS、message=成功",
+        "data 含 page、totalCount、pageSize、list，项含 id、title、publisherName、reading、status、beginTime、endTime、fileurl",
+        "**P95 ≤ 2000ms、错误率 0、TPS ≥ 20**",
+        "无 5xx"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "100并发60s抽样：TPS 55.0，P95 147.9ms，错误率 0%，满足 P95≤2000ms、TPS≥20",
+      "executor": "吴子安",
+      "studentId": "249971134",
+      "executedAt": "2026-12-31 10:22:45",
+      "deviceId": "831B-1CC7-0E7B-7E9D",
+      "signature": "91336694c6b3c6e840d5d720928cda63",
+      "bugId": "",
+      "apiPath": "/activeInfo/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10,\"title\":\"\",\"status\":\"000002\"}",
+      "statusCode": "200",
+      "expectedBody": "每次响应 success=true、code=SUCCESS、message=成功；data 含 page、totalCount、pageSize、list，项含 id、title、publisherName、reading、status、beginTime、endTime、fileurl；**P95 ≤ 2000ms、错误率 0、TPS ≥ 20**；无 5xx",
+      "caseTemplate": "接口测试用例设计模板",
+      "concurrency": "100",
+      "duration": "5 分钟",
+      "p95Threshold": "≤ 2000ms",
+      "errorRateThreshold": "0",
+      "tpsThreshold": "≥ 20 TPS"
+    }
+  ]
+}
