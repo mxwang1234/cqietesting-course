@@ -1,0 +1,92 @@
+# typed: strict
+# frozen_string_literal: true
+
+require "context"
+
+module ObserverPathnameExtension
+  extend T::Helpers
+  extend Context
+
+  requires_ancestor { Pathname }
+
+  class << self
+    sig { params(n: Integer).void }
+    attr_writer :n
+
+    sig { params(d: Integer).void }
+    attr_writer :d
+  end
+
+  sig { returns(Integer) }
+  def self.n
+    @n ||= 0
+  end
+
+  sig { returns(Integer) }
+  def self.d
+    @d ||= 0
+  end
+
+  sig { void }
+  def self.reset_counts!
+    @n = T.let(0, T.nilable(Integer))
+    @d = T.let(0, T.nilable(Integer))
+    @put_verbose_trimmed_warning = T.let(false, T.nilable(T::Boolean))
+  end
+
+  sig { returns(Integer) }
+  def self.total
+    n + d
+  end
+
+  sig { returns([Integer, Integer]) }
+  def self.counts
+    [n, d]
+  end
+
+  MAXIMUM_VERBOSE_OUTPUT = 100
+  private_constant :MAXIMUM_VERBOSE_OUTPUT
+
+  sig { returns(T::Boolean) }
+  def self.verbose?
+    return super unless ENV["CI"]
+    return false unless super
+
+    if total < MAXIMUM_VERBOSE_OUTPUT
+      true
+    else
+      unless @put_verbose_trimmed_warning
+        puts "Only the first #{MAXIMUM_VERBOSE_OUTPUT} operations were output."
+        @put_verbose_trimmed_warning = true
+      end
+      false
+    end
+  end
+
+  sig { void }
+  def unlink
+    super
+    puts "rm #{self}" if ObserverPathnameExtension.verbose?
+    ObserverPathnameExtension.n += 1
+  end
+
+  sig { void }
+  def mkpath
+    super
+    puts "mkdir -p #{self}" if ObserverPathnameExtension.verbose?
+  end
+
+  sig { void }
+  def rmdir
+    super
+    puts "rmdir #{self}" if ObserverPathnameExtension.verbose?
+    ObserverPathnameExtension.d += 1
+  end
+
+  sig { params(src: Pathname).void }
+  def make_relative_symlink(src)
+    super
+    puts "ln -s #{src.relative_path_from(dirname)} #{basename}" if ObserverPathnameExtension.verbose?
+    ObserverPathnameExtension.n += 1
+  end
+end

@@ -1,0 +1,164 @@
+# typed: true
+# frozen_string_literal: true
+
+require "cmd/exec"
+require "cmd/shared_examples/args_parse"
+
+RSpec.describe Homebrew::Cmd::Exec do
+  it_behaves_like "parseable arguments"
+
+  describe "exec" do
+    def formula_name = "test-executable"
+    def executable_name = "test-executable-tool"
+    def shell_cellar = HOMEBREW_CELLAR
+    def db = HOMEBREW_CACHE/"api/internal/executables.txt"
+    let(:active_executable) { shell_cellar/"#{formula_name}/2.10/bin/#{executable_name}" }
+    let(:env_executable) { shell_cellar/"#{env_formula_name}/1.0/bin/test-env-tool" }
+    let(:installable_executable_name) { "test-installable-tool" }
+    let(:fake_brew) { HOMEBREW_TEMP/"brew-exec-test/brew" }
+    let(:inline_script) { HOMEBREW_TEMP/"brew-exec-test/script.sh" }
+
+    def env_formula_name = "test-env"
+    def installable_formula_name = "test-installable"
+
+    sig { params(args: String).returns(SystemCommand::Result) }
+    def exec_command(*args)
+      SystemCommand.run("/bin/bash", args: [
+        "-c", <<~SH,
+          source "$HOMEBREW_LIBRARY/Homebrew/utils/os.sh"
+          source "$HOMEBREW_LIBRARY/Homebrew/utils.sh"
+          source "$1"
+          shift
+          homebrew-exec "$@"
+        SH
+        "bash", HOMEBREW_LIBRARY_PATH/"cmd/exec.sh", *args
+      ], print_stderr: false)
+    end
+
+    before do
+      ENV["HOMEBREW_BREW_FILE"] = fake_brew.to_s
+      ENV["HOMEBREW_LIBRARY"] = HOMEBREW_LIBRARY_PATH.parent.to_s
+      ENV["HOMEBREW_PREFIX"] = HOMEBREW_PREFIX.to_s
+      ENV["HOMEBREW_CELLAR"] = shell_cellar.to_s
+      ENV["HOMEBREW_CACHE"] = HOMEBREW_CACHE.to_s
+      ENV["HOMEBREW_TEMP"] = HOMEBREW_TEMP.to_s
+      ENV.delete("HOMEBREW_COLOR")
+      ENV.delete("GITHUB_ACTIONS")
+      (HOMEBREW_PREFIX/"bin").mkpath
+      FileUtils.ln_sf HOMEBREW_LIBRARY_PATH.parent.parent/"bin/brew", HOMEBREW_PREFIX/"bin/brew"
+
+      db.dirname.mkpath
+      db.write(<<~EOS)
+        test-uninstalled(1.0.0):#{executable_name}
+        #{formula_name}(1.0.0):#{executable_name}
+        #{installable_formula_name}(1.0.0):#{installable_executable_name}
+      EOS
+
+      old_executable = shell_cellar/"#{formula_name}/2.9/bin/#{executable_name}"
+      old_executable.dirname.mkpath
+      old_executable.write("#!/bin/sh\necho old-version\n")
+      FileUtils.chmod 0755, old_executable
+
+      active_executable.dirname.mkpath
+      active_executable.write("#!/bin/sh\necho active-version \"$@\"\n")
+      FileUtils.chmod 0755, active_executable
+
+      (HOMEBREW_PREFIX/"opt").mkpath
+      FileUtils.ln_sf active_executable.dirname.parent, HOMEBREW_PREFIX/"opt/#{formula_name}"
+
+      env_executable.dirname.mkpath
+      env_executable.write("#!/bin/sh\necho env-version \"$@\"\n")
+      FileUtils.chmod 0755, env_executable
+      FileUtils.ln_sf env_executable.dirname.parent, HOMEBREW_PREFIX/"opt/#{env_formula_name}"
+
+      linked_executable = HOMEBREW_PREFIX/"bin/#{executable_name}"
+      linked_executable.write("#!/bin/sh\necho linked-provider\n")
+      FileUtils.chmod 0755, linked_executable
+
+      fake_brew.dirname.mkpath
+      inline_script.write(<<~SH)
+        #!/bin/sh
+        #{executable_name} "$@"
+        test-env-tool "$@"
+      SH
+      FileUtils.chmod 0755, inline_script
+
+      fake_brew.write(<<~SH)
+        #!/bin/sh
+        case "$1" in
+          deps)
+            exit 0
+            ;;
+          install)
+            echo fake install stdout
+            echo fake install stderr >&2
+            mkdir -p "#{shell_cellar}/#{installable_formula_name}/1.0.0/bin" "#{HOMEBREW_PREFIX}/opt"
+            cat > "#{shell_cellar}/#{installable_formula_name}/1.0.0/bin/#{installable_executable_name}" <<'EOS'
+        #!/bin/sh
+        echo installable-version "$@"
+        EOS
+            chmod 755 "#{shell_cellar}/#{installable_formula_name}/1.0.0/bin/#{installable_executable_name}"
+            ln -sfn "#{shell_cellar}/#{installable_formula_name}/1.0.0" "#{HOMEBREW_PREFIX}/opt/#{installable_formula_name}"
+            ;;
+          *)
+            echo "unexpected brew call: $*" >&2
+            exit 1
+            ;;
+        esac
+      SH
+      FileUtils.chmod 0755, fake_brew
+    end
+
+    after do
+      FileUtils.rm_rf shell_cellar/formula_name
+      FileUtils.rm_rf shell_cellar/env_formula_name
+      FileUtils.rm_rf shell_cellar/installable_formula_name
+      FileUtils.rm_rf HOMEBREW_PREFIX/"opt/#{formula_name}"
+      FileUtils.rm_rf HOMEBREW_PREFIX/"opt/#{env_formula_name}"
+      FileUtils.rm_rf HOMEBREW_PREFIX/"opt/#{installable_formula_name}"
+      FileUtils.rm_f HOMEBREW_PREFIX/"bin/#{executable_name}"
+      FileUtils.rm_rf fake_brew.dirname
+    end
+
+    def expect_active_version(env, *args, output:)
+      expect { expect(brew_sh(*args, env)).to be_a_success }.to output(output).to_stdout.and output("").to_stderr
+    end
+
+    it "runs commands in formula environments and supports the x alias", :aggregate_failures, :integration_test do
+      brew_sh_env = {
+        "HOMEBREW_BREW_SH" => (HOMEBREW_PREFIX/"bin/brew").to_s,
+        "HOMEBREW_TEMP"    => HOMEBREW_TEMP.to_s,
+        "HOMEBREW_COLOR"   => nil,
+        "GITHUB_ACTIONS"   => nil,
+      }
+      expect_active_version(brew_sh_env, "exec", executable_name, "arg", output: "active-version arg\n")
+      expect_active_version(brew_sh_env, "x", "--formulae=#{formula_name}", executable_name,
+                            output: "active-version\n")
+    end
+
+    it "runs a script with all the explicit formulae in its environment" do
+      result = exec_command("--formulae=#{formula_name}, #{env_formula_name}", "--", inline_script.to_s, "arg")
+      expect(result).to be_a_success.and have_attributes(stdout: "active-version arg\nenv-version arg\n", stderr: "")
+    end
+
+    test_each_hash({
+      "--formulae" => "a comma-separated formula list",
+      "--sandbox"  => "a writable path",
+    }) do |option, requirement|
+      it "rejects an empty #{option} argument" do
+        expect(exec_command("#{option}=", executable_name))
+          .to be_a_failure.and have_attributes(stdout: "", stderr: "Error: `#{option}` requires #{requirement}.\n")
+      end
+    end
+
+    it "installs a missing provider before running its executable" do
+      stderr = <<~EOS
+        ==> Installing `#{installable_formula_name}` because it provides `#{installable_executable_name}`.
+        fake install stdout
+        fake install stderr
+      EOS
+      expect(exec_command(installable_executable_name, "arg"))
+        .to be_a_success.and have_attributes(stdout: "installable-version arg\n", stderr:)
+    end
+  end
+end

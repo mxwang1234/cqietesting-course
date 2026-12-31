@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用户管理需求细化文档-249971242-张玉莹.md 评审报告</title>
+<style>
+:root{
+  --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0;
+  --card:#f6f8fa; --green:#1a7f37; --amber:#9a6700; --red:#cf222e;
+  --blue:#0969da; --orange:#bc4c00; --gray:#6e7781;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  font-size:16px;line-height:1.75;}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 30px 80px;}
+header.top{border-bottom:3px solid var(--blue);padding-bottom:14px;margin-bottom:18px;}
+h1{font-size:28px;margin:0 0 6px;}
+.sub{color:var(--muted);font-size:15px;}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);
+  padding:10px 0;margin-bottom:20px;z-index:9;}
+nav a{display:inline-block;margin:0 12px 0 0;color:var(--blue);text-decoration:none;font-size:15px;}
+nav a:hover{text-decoration:underline;}
+section{margin:0 0 34px;scroll-margin-top:60px;}
+h2{font-size:22px;margin:0 0 14px;padding-left:10px;border-left:5px solid var(--blue);}
+h3{font-size:18px;margin:20px 0 8px;}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:15px;
+  table-layout:fixed;word-break:break-word;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--card);font-weight:600;}
+.badge{display:inline-block;padding:3px 12px;border-radius:14px;color:#fff;font-size:15px;font-weight:600;}
+.pass{background:var(--green)} .conditional{background:var(--amber)} .reject{background:var(--red)}
+.sev{display:inline-block;padding:1px 9px;border-radius:10px;color:#fff;font-size:14px;}
+.sev-阻断{background:var(--red)} .sev-严重{background:var(--orange)}
+.sev-一般{background:var(--blue)} .sev-建议{background:var(--gray)}
+code{background:#eef1f4;padding:1px 6px;border-radius:4px;font-size:14px;}
+blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:15px;}
+.kpi{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 6px;}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:10px 16px;min-width:130px;}
+.kpi b{display:block;font-size:24px;}
+.bar{background:#eaeef2;border-radius:6px;height:12px;overflow:hidden;}
+.bar span{display:block;height:100%;background:var(--blue);}
+.ok{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);
+  padding:10px 14px;border-radius:6px;margin:10px 0;font-size:15px;}
+.diff{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+  overflow:auto;font-size:13px;line-height:1.65;font-family:Consolas,"Courier New",monospace;}
+.diff-add{display:block;background:#e6ffec;color:#116329;}
+.diff-del{display:block;background:#ffebe9;color:#cf222e;}
+.diff-hunk{display:block;color:#0969da;font-weight:600;}
+.diff-ctx{display:block;color:#59636e;}
+details summary{cursor:pointer;font-weight:600;color:var(--blue);margin:10px 0;}
+@media print{nav{display:none} section{page-break-inside:avoid} body{font-size:14px}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>用户管理需求细化文档-249971242-张玉莹.md 需求评审报告</h1>
+<div class="sub">模块：用户管理需求 ｜ 评审日期：2026-12-28 ｜ 评审工具：requirement-review 规则引擎</div>
+</header>
+<nav>
+<a href="#summary">评审结论</a>
+<a href="#diff">前后对比</a>
+<a href="#scores">六维评分</a>
+<a href="#stats">问题分布</a>
+<a href="#findings">问题清单</a>
+<a href="#highlights">需求质量亮点</a>
+<a href="#revision">需求说明修订结果</a>
+<a href="#selfcheck">自校验结果</a>
+<a href="#basis">评审依据</a>
+</nav>
+<section id="summary"><h2>评审结论</h2>
+<p>结论：<span class="badge pass">通过</span> ｜ 总分：<b>100.0</b> / 100</p>
+<div class="kpi">
+<div><b>0</b>阻断</div>
+<div><b>0</b>严重</div>
+<div><b>0</b>一般</div>
+<div><b>0</b>建议</div>
+</div>
+<div class="note">用户管理需求细化文档-249971242-张玉莹.md 共 0 条问题（阻断 0、严重 0、一般 0、建议 0）。未发现阻断与严重问题，可用于测试设计。</div>
+</section>
+<section id="diff"><h2>与上次评审对比</h2>
+<p>已检测到上次评审报告，以下为本次评审与上次评审的前后对比。</p>
+<table><tr><th style="width:22%">指标</th><th>上次评审</th><th>本次评审</th><th>变化</th></tr>
+<tr><td>结论</td><td>退回修改</td><td>通过</td><td>已变化</td></tr>
+<tr><td>总分</td><td>79.8</td><td>100.0</td><td>+20.2</td></tr>
+<tr><td>问题总数</td><td>12</td><td>0</td><td>-12</td></tr>
+<tr><td>阻断</td><td>0</td><td>0</td><td>+0</td></tr>
+<tr><td>严重</td><td>6</td><td>0</td><td>-6</td></tr>
+<tr><td>一般</td><td>4</td><td>0</td><td>-4</td></tr>
+<tr><td>建议</td><td>2</td><td>0</td><td>-2</td></tr>
+</table>
+<h3>已解决问题（上次有、本次无，共 12 条）</h3>
+<table><tr><th style="width:24%">规则编号</th><th>上次问题与影响</th></tr>
+<tr><td>RQ-STRUCT-04</td><td>缺少字段表，字段级校验、边界值与等价类无法设计</td></tr>
+<tr><td>RQ-STRUCT-12</td><td>未声明跨模块依赖，联动类用例必然遗漏</td></tr>
+<tr><td>RQ-SEC-01</td><td>安全措施不足，仅命中：未登录跳转</td></tr>
+<tr><td>RQ-FUNC-01</td><td>异常覆盖不全，缺少：必填为空、唯一冲突、格式或超长非法、重复提交</td></tr>
+<tr><td>RQ-DATA-03</td><td>提到唯一性但未写唯一范围与判重口径</td></tr>
+<tr><td>RQ-TEST-01</td><td>待确认项缺少建议口径或确认方（6 行），无法关闭</td></tr>
+<tr><td>RQ-FUNC-02</td><td>存在启用/停用状态但未定义状态流转与生效时点</td></tr>
+<tr><td>RQ-FUNC-03</td><td>提到删除但未定义删除策略，关联数据与唯一键复用无法验证</td></tr>
+<tr><td>RQ-TERM-01</td><td>「账号」与「用户名」混用，同一实体两种叫法会导致用例与实现歧义</td></tr>
+<tr><td>RQ-FUNC-04</td><td>导入/批量功能缺少：导入模板字段、单次导入上限</td></tr>
+<tr><td>RQ-STRUCT-10</td><td>版本与变更信息不完整，缺少：版本、变更记录</td></tr>
+<tr><td>RQ-AMB-04</td><td>文档使用 UC/FR/Q 等代号但无术语表，外部读者无法准确理解</td></tr>
+</table>
+<h3>新增问题（上次无、本次有，共 0 条）</h3>
+<div class="note">没有新增问题。</div>
+<h3>仍存在的问题（两次评审都有，共 0 条）</h3>
+<div class="note">上次的问题已全部解决。</div>
+<h3>需求文档 md 修改对比</h3>
+<details><summary>查看需求文档 md 逐行修改明细（新增 207 行，删除 40 行）</summary><pre class="diff"><span class="diff-ctx">--- 上次评审版本</span>
+<span class="diff-ctx">+++ 本次评审版本</span>
+<span class="diff-hunk">@@ -1,48 +1,215 @@</span>
+<span class="diff-ctx"> # 用户管理需求（SYS-01）</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 文档信息</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> | 项目 | 内容 |</span>
+<span class="diff-ctx"> |---|---|</span>
+<span class="diff-del">-| 日期 | 2026-12-22 |</span>
+<span class="diff-del">-| 学号/姓名 | 249971242 / 张玉莹 |</span>
+<span class="diff-del">-| 依据编号 | SYS-01 / UC-SYS-01 |</span>
+<span class="diff-del">-| 状态 | 按现有需求材料细化；业务规则待课堂评审确认 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 1. 目标、角色与边界</span>
+<span class="diff-add">+| 版本号 | V1.1 |</span>
+<span class="diff-add">+| 编写日期 | 2026-12-22 |</span>
+<span class="diff-add">+| 修订日期 | 2026-12-28 |</span>
+<span class="diff-add">+| 编写人 | 249971242 / 张玉莹 |</span>
+<span class="diff-add">+| 依据编号 | SYS-01 / UC-SYS-01；边界参考 UC-SYS-02 ~ UC-SYS-05 |</span>
+<span class="diff-add">+| 状态 | 依据 2026-12-28 需求评审报告完成整改；账号规则、OpenID、重置密码与批量操作待评审确认 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 变更记录</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 版本 | 日期 | 修订人 | 修订内容 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| V1.0 | 2026-12-22 | 249971242 / 张玉莹 | 按现有需求材料建立初稿，列出 7 项功能点与 6 项页面观察问题 |</span>
+<span class="diff-add">+| V1.1 | 2026-12-28 | 249971242 / 张玉莹 | 依据评审报告 F01–F12 补充字段与校验、编号化业务规则、跨模块依赖、角色权限、非功能与安全、六类异常与边界、启用/停用流转、删除策略、唯一判重口径、待确认建议口径、版本信息与术语表 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 1. 目标、角色与范围</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.1 业务定位</span>
+<span class="diff-add">+</span>
+<span class="diff-ctx"> 系统管理员在具备用户管理权限后维护后台用户账号。范围包括列表查询、新增、编辑、停用、重置密码和删除；角色、菜单、字典和日志本身属于其他 SYS 用例。</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## 2. 功能需求</span>
+<span class="diff-del">-| 编号 | 功能 | 细化要求 |</span>
+<span class="diff-add">+### 1.2 范围与边界</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+本模块负责：后台用户账号的列表查询与筛选、新增建号与默认密码初始化、资料编辑、停用与恢复启用、密码重置、删除拦截与逻辑删除、账号唯一性校验、操作留痕与权限控制。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+本模块不负责：角色管理、菜单管理、数据字典管理、日志管理（UC-SYS-02 ~ UC-SYS-05）；医护人员基本信息与患者绑定关系维护（ORG-03 / UC-ORG-06）；科室与医院主数据维护（ORG-01、ORG-02）；认证令牌签发与会话策略的实现（登录认证模块）。本模块不提供批量导入与批量导出、批量停用与批量删除；若后续扩展批量导入，须先定义导入模板字段、单次导入上限、部分成功策略与失败反馈方式，当前不在本模块范围（Q-06）。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 1.3 术语与缩写表</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 术语/代号 | 含义与本文用法 |</span>
+<span class="diff-add">+|---|---|</span>
+<span class="diff-add">+| SYS-01 | 《开发需求文档_含用例格式的需求文档》系统管理下「用户管理」功能编号 |</span>
+<span class="diff-add">+| UC-SYS-01 | 用例「用户管理」，高优先级、低使用频度（日常运维） |</span>
+<span class="diff-add">+| UC-SYS-02 ~ UC-SYS-05 | 角色管理、菜单管理、字典管理、日志管理用例，与本文边界相邻 |</span>
+<span class="diff-add">+| ORG-01 / ORG-02 / ORG-03 | 医院管理、科室管理、医护人员基本信息功能编号 |</span>
+<span class="diff-add">+| UC-ORG-06 | 用例「患者基本信息管理」，与用户账号存在关联边界 |</span>
+<span class="diff-add">+| SYS-05 | 系统日志与审计需求编号 |</span>
+<span class="diff-add">+| U-01 ~ U-06 | 页面观察问题的追踪编号，见第 10 章 |</span>
+<span class="diff-add">+| Q-01 ~ Q-06 | 本文待确认事项编号，见第 9.2 节 |</span>
+<span class="diff-add">+| R-SYS-01 ~ R-SYS-08 | 本文业务规则编号，见第 4 章 |</span>
+<span class="diff-add">+| EX-01 ~ EX-10 | 本文异常与边界编号，见第 6 章 |</span>
+<span class="diff-add">+| SEC-01 ~ SEC-05 | 本文安全要求编号，见第 8.2 节 |</span>
+<span class="diff-add">+| NFR-01 ~ NFR-06 | 本文非功能需求编号，见第 8.1 节 |</span>
+<span class="diff-add">+| AC-01 ~ AC-08 | 本文验收标准编号，见第 9.1 节 |</span>
+<span class="diff-add">+| 账号 | 后台用户登录标识的统一称谓；页面与课堂记录中的「用户名」与本文「账号」等价，本文统一使用「账号」 |</span>
+<span class="diff-add">+| OpenID | 页面中出现的第三方身份标识字段，来源、用途与编辑规则 [待确认]（Q-02） |</span>
+<span class="diff-add">+| 默认密码 | 新增账号时由系统初始化的密码，生成规则、交付方式与首次登录处理 [待确认]（Q-04） |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 2. 角色与权限</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 角色 | 查看列表 | 新增/编辑账号 | 停用/恢复启用 | 重置密码 | 删除账号 | 数据范围 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 系统管理员 | 允许 | 允许 | 允许 | 允许 | 允许 | 全系统账号；具体可管理角色上限 [待确认]（Q-04） | UC-SYS-01 |</span>
+<span class="diff-add">+| 科室管理员 | 允许 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 本科室账号只读；是否授予管理权限 [待确认]（Q-04） | 建议口径，待 Q-04 确认 |</span>
+<span class="diff-add">+| 医护人员、患者 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 无 | 建议口径，待 Q-04 确认 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+矩阵中「拒绝」指系统不展示对应菜单与操作入口，并拒绝直接发起的请求；越权请求按 SEC-02 处理。系统管理员自身账号的停用与删除须有至少 1 个保留的管理员账号，避免锁死系统入口（R-SYS-08）。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 3. 功能需求</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 功能 | 细化要求 | 参与者 | 优先级 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| SYS-01-01 | 查询列表 | 显示账号、姓名、角色、状态；按姓名、角色、状态筛选；无结果显示空状态；分页与排序规则 [待确认]（Q-06）。 | 系统管理员 | 高 | UC-SYS-01 |</span>
+<span class="diff-add">+| SYS-01-02 | 新增账号 | 填写账号、姓名、手机号、所属科室、角色等；必填项和账号唯一性校验通过后建号并初始化默认密码。 | 系统管理员 | 高 | UC-SYS-01 |</span>
+<span class="diff-add">+| SYS-01-03 | 编辑资料 | 修改允许编辑的字段并刷新列表；字段清单及修改账号对登录身份的影响 [待确认]（Q-01）。 | 系统管理员 | 高 | UC-SYS-01 备选 A1 |</span>
+<span class="diff-add">+| SYS-01-04 | 停用账号 | 停用后阻止后续登录；已有会话是否立即失效 [待确认]（Q-04）；状态流转见第 6.1 节。 | 系统管理员 | 高 | UC-SYS-01 备选 A1 |</span>
+<span class="diff-add">+| SYS-01-05 | 重置密码 | 管理员可发起重置并得到结果；密码生成、交付、期限和首次登录处理 [待确认]（Q-04）。 | 系统管理员 | 高 | UC-SYS-01 备选 A1 |</span>
+<span class="diff-add">+| SYS-01-06 | 删除账号 | 删除存在业务关联的用户时按用例提示建议停用，避免破坏历史关联；删除策略见 6.2 节。 | 系统管理员 | 高 | UC-SYS-01 异常 E2 |</span>
+<span class="diff-add">+| SYS-01-07 | 操作留痕 | 新增、修改、停用、重置密码、删除等关键操作可追溯；字段依日志规则。 | 系统管理员 | 高 | UC-SYS-01、SYS-05 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 4. 业务规则</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 规则 | 关联功能点 | 关联异常与问题 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| R-SYS-01 | 账号在**全系统唯一**，去首尾空格并忽略英文字母大小写后判重；停用或逻辑删除后账号不复用。 | SYS-01-02、SYS-01-03 | EX-02、EX-10；Q-01 |</span>
+<span class="diff-add">+| R-SYS-02 | 新增账号提交的必填字段为空时拒绝提交并逐项指出字段，不创建账号。 | SYS-01-02 | EX-01 |</span>
+<span class="diff-add">+| R-SYS-03 | 手机号按第 5 章规则校验，加密存储，列表展示按 `138****5678` 脱敏，日志与导出不输出明文。 | SYS-01-01、SYS-01-02、SYS-01-03 | EX-03；Q-03 |</span>
+<span class="diff-add">+| R-SYS-04 | 角色与所属科室须引用有效主数据，已停用或被删除的角色、科室不得作为新增或编辑取值。 | SYS-01-02、SYS-01-03 | EX-05 |</span>
+<span class="diff-add">+| R-SYS-05 | 账号停用后阻止新登录；已有会话失效时机按 Q-04 确认结果执行；恢复启用后按原角色与科室权限恢复访问。 | SYS-01-04 | 6.1 节；Q-04 |</span>
+<span class="diff-add">+| R-SYS-06 | 删除存在业务关联（如医护人员资料、绑定关系、随访记录、操作日志）的账号时被阻止，提示「该用户存在关联数据，建议停用而非删除」。 | SYS-01-06 | EX-05、6.2 节 |</span>
+<span class="diff-add">+| R-SYS-07 | 无业务关联的账号采用逻辑删除；删除后账号不进入列表、禁止登录，历史日志与关联记录保留可查。 | SYS-01-06 | 6.2 节 |</span>
+<span class="diff-add">+| R-SYS-08 | 新增、编辑、停用、重置密码、删除操作均记录操作者、操作时间、目标账号、操作类型与结果，日志保留不少于 180 天；系统须保留至少 1 个可用管理员账号。 | SYS-01-07 | NFR-06 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 5. 字段与校验</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 字段 | 必填 | 类型/长度 | 校验规则 | 默认值 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 账号 | 是 | 字符串，4–30 个字符 | 仅允许英文字母、数字、下划线；全系统唯一、去首尾空格并忽略大小写判重；停用或逻辑删除后不复用；字符集及长度 [待确认]（Q-01） | 无 | 用户输入（UC-SYS-01） |</span>
+<span class="diff-add">+| 姓名 | 是 | 字符串，2–30 个字符 | 仅允许中文、英文字母、空格与间隔号；首尾空格处理与长度上限 [待确认]（Q-01） | 无 | 用户输入（UC-SYS-01） |</span>
+<span class="diff-add">+| 手机号 | 是 | 字符串，11 位数字 | 第 1 位为 1、第 2 位为 3–9；加密存储，展示按 5.1 节脱敏；是否全系统唯一 [待确认]（Q-03） | 无 | 用户输入（UC-SYS-01） |</span>
+<span class="diff-add">+| 所属科室 | 是 | 字符串，有效科室标识 | 须存在于有效科室主数据；已停用科室不可选；医院与科室归属关系 [待确认]（Q-03） | 无 | 科室管理（ORG-02） |</span>
+<span class="diff-add">+| 角色 | 是 | 字符串，有效角色标识 | 须存在于有效角色主数据；单选或多选 [待确认]（Q-03） | 无 | 角色管理（UC-SYS-02） |</span>
+<span class="diff-add">+| 状态 | 是 | 枚举：启用 / 停用 | 新建默认为「启用」；状态流转见 6.1 节 | 启用 | 系统默认 |</span>
+<span class="diff-add">+| 默认密码 | 是（系统生成） | 字符串，长度与强度 [待确认]（Q-04） | 满足确认后的密码强度规则；不回显明文、加密存储；首次登录处理 [待确认]（Q-04） | 系统生成 | 系统初始化（UC-SYS-01） |</span>
+<span class="diff-add">+| 头像 | 否 | 图片，格式与大小上限 [待确认]（Q-03） | 仅允许确认后的图片格式，超限拒绝上传 | 系统默认头像 | 页面字段 / 用户资料 |</span>
+<span class="diff-add">+| OpenID | 否 | 字符串，长度与格式 [待确认]（Q-02） | 是否唯一、是否可编辑、与微信绑定关系 [待确认]（Q-02） | 空 | 页面字段 / 待确认来源 |</span>
+<span class="diff-add">+| 所属医院 | 条件展示 | 字符串，有效医院标识 | 由所属科室主数据带出时只读；是否允许手工选择与必填性 [待确认]（Q-03） | 由科室带出（建议） | 医院管理（ORG-01） |</span>
+<span class="diff-add">+| 姓名筛选条件 | 否 | 字符串，最长 30 个字符 | 匹配方式按 Q-06 确认结果执行 | 空 | 用户输入 |</span>
+<span class="diff-add">+| 角色筛选条件 | 否 | 字符串，有效角色标识 | 须为有效角色枚举值 | 空 | 用户选择 |</span>
+<span class="diff-add">+| 状态筛选条件 | 否 | 枚举：启用 / 停用 | 仅允许枚举内取值 | 空 | 用户选择 |</span>
+<span class="diff-add">+| 当前页码 | 是 | 正整数 | 从 1 开始，越界回退策略 [待确认]（Q-06） | 1 | 系统默认 / 用户翻页 |</span>
+<span class="diff-add">+| 每页条数 | 是 | 正整数，取值集合 [待确认]（Q-06） | 仅允许确认后的取值集合，非法值拒绝 | 10（建议，待 Q-06 确认） | 系统默认 / 用户选择 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 5.1 敏感数据规则</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+手机号等联系方式在列表中按 `138****5678` 形式脱敏展示，存储环节加密，操作日志与导出文件（若后续扩展）同样脱敏，不输出明文。密码不回显明文、加密存储，重置密码的交付过程须避免明文长期留存（Q-04）。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 6. 异常与边界处理</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 异常/边界类别 | 触发场景 | 系统处理 | 关联规则 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| EX-01 | 必填为空 | 新增或编辑时账号、姓名、手机号、所属科室、角色任一必填项为空 | 拒绝提交并逐项提示「XX不能为空」，不保存数据 | R-SYS-02 |</span>
+<span class="diff-add">+| EX-02 | 唯一冲突 | 新增或编辑的账号与现有账号判重一致；或停用、逻辑删除后再次使用同一账号 | 拒绝提交并提示「账号已存在」，保留原账号不变 | R-SYS-01 |</span>
+<span class="diff-add">+| EX-03 | 格式或超长非法 | 账号含非法字符或长度超出区间；手机号不满足 11 位规则；姓名超长或含非法字符；头像格式或大小超限 | 拒绝提交并指出具体字段与允许格式，不保存数据 | R-SYS-03 |</span>
+<span class="diff-add">+| EX-04 | 无权限 | 未登录访问用户管理，或非管理员尝试调用新增、编辑、停用、重置密码、删除操作 | 未登录跳转登录页；越权请求返回 403 并记录安全日志 | SEC-01、SEC-02 |</span>
+<span class="diff-add">+| EX-05 | 依赖不存在或已停用 | 提交的角色、所属科室或所属医院不存在或已停用；删除存在业务关联的账号 | 拒绝提交并提示依赖不可用；关联账号删除按 E2 提示「该用户存在关联数据，建议停用而非删除」 | R-SYS-04、R-SYS-06 |</span>
+<span class="diff-add">+| EX-06 | 依赖数据缺失 | 角色或科室主数据为空，新增表单无可选项 | 相关控件为空并提示「暂无可选角色/科室」，阻止提交 | R-SYS-04 |</span>
+<span class="diff-add">+| EX-07 | 重复提交 | 在首次新增/编辑/重置密码请求未返回时连续点击提交 | 以同一请求标识做防重处理，仅执行一次操作，不叠加错误提示 | R-SYS-08 |</span>
+<span class="diff-add">+| EX-08 | 页码边界 | 当前页码大于总页数，或每页条数非法 | 非法每页条数拒绝并提示；页码越界回退策略 [待确认]（Q-06） | SYS-01-01 |</span>
+<span class="diff-add">+| EX-09 | 空状态 | 无匹配筛选结果，或列表中无用户账号 | 显示「无符合条件的用户」空状态提示，不显示空白页 | SYS-01-01 |</span>
+<span class="diff-add">+| EX-10 | 管理员自锁 | 停用或删除系统中最后一个启用状态的管理员账号 | 阻止操作并提示「须保留至少 1 个可用管理员账号」 | R-SYS-08 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 6.1 启用/停用状态流转与生效时点</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 状态迁移 | 触发条件 | 生效时点 | 迁移后登录与操作影响 | 历史数据处理 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| 启用 → 停用 | 系统管理员执行停用并写操作日志 | 保存成功后即时阻止新登录；已有会话失效时机按 Q-04 确认结果执行 | 停用账号不得登录系统，不得执行任何管理或业务操作 | 历史业务记录、绑定关系与操作日志保留可查 |</span>
+<span class="diff-add">+| 停用 → 启用 | 系统管理员执行恢复启用并写操作日志 | 保存成功后即时生效 | 按原角色与科室权限恢复登录与操作；原密码是否仍有效按 Q-04 确认结果执行 | 历史数据保持连续，不重建账号 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 6.2 删除策略</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+本模块采用**逻辑删除**，不执行物理删除。无业务关联的账号逻辑删除后从列表与登录入口移除，账号在全系统不复用；存在业务关联（医护人员资料、绑定关系、随访记录、操作日志）的账号按 UC-SYS-01 异常 E2 阻止删除并建议停用（R-SYS-06、R-SYS-07）。关联数据与操作日志保留可查。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 7. 跨模块依赖与外部数据</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 依赖模块/数据 | 依赖内容 | 不可用或异常时的影响与处理 |</span>
+<span class="diff-ctx"> |---|---|---|</span>
+<span class="diff-del">-| SYS-01-01 | 查询列表 | 显示账号、姓名、角色、状态；按姓名、角色、状态筛选；无结果显示空状态。 |</span>
+<span class="diff-del">-| SYS-01-02 | 新增账号 | 填写账号、姓名、手机号、所属科室、角色等；必填项和账号唯一性校验通过后建号并初始化默认密码。 |</span>
+<span class="diff-del">-| SYS-01-03 | 编辑资料 | 修改允许编辑的字段并刷新列表；字段清单及修改账号对登录身份的影响待确认。 |</span>
+<span class="diff-del">-| SYS-01-04 | 停用账号 | 停用后阻止后续登录；已有会话是否立即失效待确认。 |</span>
+<span class="diff-del">-| SYS-01-05 | 重置密码 | 管理员可发起重置并得到结果；密码生成、交付、期限和首次登录处理待确认。 |</span>
+<span class="diff-del">-| SYS-01-06 | 删除账号 | 删除存在业务关联的用户时按用例提示建议停用，避免破坏历史关联。 |</span>
+<span class="diff-del">-| SYS-01-07 | 操作留痕 | 新增、修改、停用、重置密码、删除等关键操作可追溯；字段依日志规则。 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 3. 流程、规则与验收</span>
+<span class="diff-del">-1. 管理员进入“系统管理—用户管理”，系统按权限展示账号列表。</span>
+<span class="diff-del">-2. 管理员查询/筛选，或选择新增、编辑、停用、重置密码、删除。</span>
+<span class="diff-del">-3. 提交时校验必填字段、账号唯一性和已确认的字段规则；失败指出原因且不保存。</span>
+<span class="diff-del">-4. 成功后更新资料/状态、刷新列表并提示结果；关键操作写日志。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 无权限不得执行管理操作；账号重复、必填缺失或格式不合格时拒绝提交。</span>
+<span class="diff-del">-- 删除存在业务关联的账号时阻止直接删除并建议停用。</span>
+<span class="diff-del">-- 有权限者可按姓名/角色/状态查询；新增合法用户成功，非法数据被拒绝；操作结果可追溯。</span>
+<span class="diff-del">-- 账号范围、手机号规则、医院/科室归属、角色数量及个人信息脱敏按评审结果确定，不臆定。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 4. 页面观察问题（问题已记录，规则/整改方案待定）</span>
+<span class="diff-del">-| 编号 | 已发现问题 | 待确认事项 |</span>
+<span class="diff-add">+| 登录认证与会话 | 当前登录管理员身份、登录态、会话有效期、停用会话失效策略 | 未登录跳转登录页；会话失效时不执行管理操作；停用后会话处理按 Q-04 确认结果执行 |</span>
+<span class="diff-add">+| 角色管理（UC-SYS-02） | 角色编码、角色名称、角色有效状态 | 已停用或不存在的角色不得作为新增/编辑取值（EX-05）；角色数据为空时阻止提交（EX-06） |</span>
+<span class="diff-add">+| 科室管理（ORG-02）与医院管理（ORG-01） | 科室标识、医院标识、有效状态及科室与医院的归属关系 | 已停用科室/医院不可选；所属医院由科室带出时按 Q-03 确认口径展示 |</span>
+<span class="diff-add">+| 医护人员基本信息（ORG-03 / UC-ORG-06） | 用户账号与医护人员资料的关联、绑定医护人员关系 | 存在关联时阻止删除并建议停用（R-SYS-06），保留历史可查 |</span>
+<span class="diff-add">+| 随访管理与消息管理 | 账号在随访记录、操作留痕、消息记录中的引用 | 关联记录保留可查，账号停用不改变历史记录的归属展示 |</span>
+<span class="diff-add">+| 系统日志与审计（SYS-05 / UC-SYS-05） | 新增、编辑、停用、重置密码、删除操作留痕 | 日志写入失败不阻断主操作，但记录系统告警供排查 |</span>
+<span class="diff-add">+| 数据字典（UC-SYS-04） | 状态枚举等字典取值 | 字典不可用时筛选控件置空并提示，不展示已停用枚举 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 8. 非功能需求与安全要求</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.1 非功能需求</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 类别 | 指标与验证口径 |</span>
+<span class="diff-ctx"> |---|---|---|</span>
+<span class="diff-del">-| U-01 | 用户名中文、英文及特殊字符范围和长度未定义。 | 字符集、长度、空格、大小写、重复判定及统一校验。 |</span>
+<span class="diff-del">-| U-02 | 页面出现 OpenID，但用途和来源未说明。 | 是否绑定微信、由谁生成、必填/唯一/可编辑性及后台账号是否使用。 |</span>
+<span class="diff-del">-| U-03 | 姓名长度/字符规则以及角色、状态取值不完整。 | 姓名约束、角色单/多选和范围、状态枚举及转换。 |</span>
+<span class="diff-del">-| U-04 | 密码重置后的设置、通知及首次登录处理未说明。 | 安全重置流程、临时密码期限和会话处理。 |</span>
+<span class="diff-del">-| U-05 | 列表全选状态及批量操作未说明。 | 跨页全选、允许的批量操作及确认方式。 |</span>
+<span class="diff-del">-| U-06 | 页面字段（头像、OpenID、用户名、医院、手机号、角色）与需求清单不完全一致。 | 字段来源、必填/可编辑性及医院/科室关系。 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-以上现象/需求缺口按课堂记录登记；规则及修复方案待定。</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## 5. 来源</span>
+<span class="diff-del">-《开发需求文档_含用例格式的需求文档.html》4.1.1 UC-SYS-01；《用户管理模块问题.pages》及页面观察（2026-12-22）。</span>
+<span class="diff-add">+| NFR-01 | 性能·列表加载 | 20 并发用户、10000 条账号数据条件下，首屏列表加载响应时间 ≤2 秒 |</span>
+<span class="diff-add">+| NFR-02 | 性能·筛选 | 20 并发用户、10000 条账号数据条件下，按姓名/角色/状态筛选响应时间 ≤1.5 秒 |</span>
+<span class="diff-add">+| NFR-03 | 性能·提交 | 20 并发用户条件下，新增、编辑、停用、重置密码单次提交响应时间 ≤1.5 秒 |</span>
+<span class="diff-add">+| NFR-04 | 可靠性 | 系统月可用性 ≥99.9%；提交失败时保持原数据不变并返回可识别错误提示 |</span>
+<span class="diff-add">+| NFR-05 | 兼容性 | 支持 Chrome、Edge、Safari 最近 2 个主版本；在 1440×900 与 1920×1080 分辨率下列表与表单控件完整可见 |</span>
+<span class="diff-add">+| NFR-06 | 可维护与日志审计 | 记录操作者、操作时间、目标账号、操作类型、操作结果；日志保留不少于 180 天，可按操作者与日期检索 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 8.2 安全要求</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 要求 |</span>
+<span class="diff-add">+|---|---|</span>
+<span class="diff-add">+| SEC-01 | 未登录跳转：未登录或会话超时访问用户管理页面时，跳转登录页，不返回账号列表数据 |</span>
+<span class="diff-add">+| SEC-02 | 越权拒绝：非管理员访问用户管理页面或直接发起新增、编辑、停用、重置密码、删除请求时，服务端校验权限并返回 403，同时记录安全日志 |</span>
+<span class="diff-add">+| SEC-03 | 敏感操作二次确认：停用、重置密码、删除操作须弹出二次确认弹窗，展示目标账号与操作类型，确认后才提交；确认文案与权限校验规则按 Q-04 确认结果执行 |</span>
+<span class="diff-add">+| SEC-04 | 传输加密：客户端与服务端之间的请求及响应使用 HTTPS，TLS 版本不低于 1.2 |</span>
+<span class="diff-add">+| SEC-05 | 敏感数据保护：手机号按 5.1 节脱敏展示、加密存储，密码不回显明文且加密存储，日志与导出文件不出现明文手机号或密码 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 9. 验收标准与待确认事项</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 9.1 验收标准</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 关联需求 | 给定 | 当 | 则 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| AC-01 | SYS-01-01、SEC-02 | 系统管理员已登录并具备用户管理权限 | 进入「系统管理—用户管理」 | 展示账号、姓名、角色、状态列表，仅包含有权访问的账号 |</span>
+<span class="diff-add">+| AC-02 | SYS-01-01、R-SYS-03 | 列表中存在不同姓名、角色、状态的账号 | 按姓名、角色、状态组合筛选 | 仅返回同时满足各条件的账号；无匹配时显示「无符合条件的用户」 |</span>
+<span class="diff-add">+| AC-03 | SYS-01-02、R-SYS-01、R-SYS-02 | 管理员已登录 | 提交必填项完整且账号未重复的合法新增数据 | 创建账号成功，初始化默认密码，刷新列表并写入操作日志 |</span>
+<span class="diff-add">+| AC-04 | SYS-01-02、EX-01、EX-02 | 管理员已登录 | 提交必填为空或账号已重复的新增数据 | 拒绝提交并指出具体原因，列表中不出现新账号 |</span>
+<span class="diff-add">+| AC-05 | SYS-01-03、SYS-01-04、R-SYS-05 | 存在启用状态的账号 | 编辑允许编辑的字段，或执行停用操作 | 列表刷新显示新值或停用状态；停用后阻止新登录，操作写入日志 |</span>
+<span class="diff-add">+| AC-06 | SYS-01-05、SEC-05 | 存在启用或停用状态的账号 | 管理员发起重置密码 | 返回重置结果，不回显明文密码，操作写入日志 |</span>
+<span class="diff-add">+| AC-07 | SYS-01-06、R-SYS-06、R-SYS-07 | 存在关联业务数据的账号；存在无关联业务数据的账号 | 分别尝试删除两类账号 | 有关联者被阻止并提示「该用户存在关联数据，建议停用而非删除」；无关联者逻辑删除且不进入列表 |</span>
+<span class="diff-add">+| AC-08 | EX-04、SEC-01、SEC-05 | 用户未登录或为非管理员；管理员查看含手机号的列表 | 直接访问用户管理 URL，或查看列表展示字段 | 未登录跳转登录页，非管理员返回 403；手机号按 `138****5678` 形式展示 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+### 9.2 待确认事项清单</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 待确认事项 | 建议口径 | 确认方 | 是否阻断用例设计 | 关联章节/规则 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| Q-01 | 账号、姓名的字符集、长度、空格、大小写与重复判定；编辑时允许修改的字段清单及修改账号对登录身份的影响 | 账号仅英文字母、数字、下划线，4–30 字符，全系统唯一且去首尾空格、忽略大小写判重；姓名 2–30 字符；登录账号字段不可编辑，其他资料可编辑 | 产品/开发/授课老师 | 是 | 第 5 章；R-SYS-01、U-01 |</span>
+<span class="diff-add">+| Q-02 | OpenID 的用途、来源、是否绑定微信、必填/唯一/可编辑性及后台账号是否使用 | 后台账号登录不依赖 OpenID；OpenID 为只读展示字段，仅在与微信身份打通时由外部授权写入，选填且不参与账号判重 | 产品/开发 | 是 | 第 5 章；U-02 |</span>
+<span class="diff-add">+| Q-03 | 姓名约束、角色单选或多选与取值范围、状态枚举、手机号唯一性、头像与医院/科室归属规则 | 姓名 2–30 字符；角色单选、取自有效角色主数据；状态枚举为启用/停用；手机号建议全系统唯一；头像仅 JPG/PNG 且 ≤2 MB；所属医院由科室主数据带出只读 | 产品/测试 | 是 | 第 2、5 章；R-SYS-03、R-SYS-04、U-03、U-06 |</span>
+<span class="diff-add">+| Q-04 | 停用后已有会话失效时机、密码重置的生成/交付/期限/首次登录处理、科室管理员权限与二次确认文案 | 停用即时阻止新登录，已有会话在 5 分钟内失效；重置生成 12 位随机临时密码，通过站内通知交付，24 小时内有效，首次登录强制改密；二次确认展示目标账号与操作类型 | 产品/开发/测试 | 是 | 第 2、6.1、8.2 节；R-SYS-05、SEC-03、U-04 |</span>
+<span class="diff-add">+| Q-05 | 删除拦截与逻辑删除策略中关联数据范围、账号复用与历史日志保留口径 | 关联范围含医护人员资料、绑定关系、随访记录、操作日志；逻辑删除后账号全系统不复用，历史记录与日志保留可查 | 产品/开发 | 否 | 第 6.2 节；R-SYS-06、R-SYS-07 |</span>
+<span class="diff-add">+| Q-06 | 列表分页、排序、姓名匹配方式、跨页全选与批量操作范围；若扩展批量导入的模板字段与单次上限 | 每页条数 10/20/50，姓名忽略首尾空格做模糊匹配；当前版本不提供跨页全选与批量操作；若后续扩展批量导入，须先定义导入模板字段、单次导入上限 500 条、部分成功策略与逐行失败反馈 | 产品/授课老师 | 否 | 第 1.2、5、6 章；U-05 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 10. 页面观察问题（问题已记录，规则/整改方案待定）</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 已发现问题 | 建议口径 | 确认方 | 是否阻断用例设计 | 归属与追踪 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| U-01 | 用户名中文、英文及特殊字符范围和长度未定义。 | 按 Q-01 统一「账号」字符集、长度、空格、大小写与判重口径，前后端使用同一套校验规则 | 产品/开发/授课老师 | 是 | 字符集、长度、空格、大小写、重复判定及统一校验 |</span>
+<span class="diff-add">+| U-02 | 页面出现 OpenID，但用途和来源未说明。 | 按 Q-02 明确 OpenID 只读展示、选填、不参与后台账号判重，并说明外部授权写入来源 | 产品/开发 | 是 | 是否绑定微信、由谁生成、必填/唯一/可编辑性及后台账号是否使用 |</span>
+<span class="diff-add">+| U-03 | 姓名长度/字符规则以及角色、状态取值不完整。 | 按 Q-03 冻结姓名约束、角色单/多选与范围、状态枚举 | 产品/开发 | 是 | 姓名约束、角色单/多选和范围、状态枚举及转换 |</span>
+<span class="diff-add">+| U-04 | 密码重置后的设置、通知及首次登录处理未说明。 | 按 Q-04 明确临时密码生成、交付渠道、有效期、首次登录强制改密与会话处理 | 产品/开发/测试 | 是 | 安全重置流程、临时密码期限和会话处理 |</span>
+<span class="diff-add">+| U-05 | 列表全选状态及批量操作未说明。 | 当前版本不提供跨页全选与批量操作；若后续扩展按 Q-06 补齐范围、单次上限、二次确认与失败反馈 | 产品/授课老师 | 否 | 跨页全选、允许的批量操作及确认方式 |</span>
+<span class="diff-add">+| U-06 | 页面字段（头像、OpenID、用户名、医院、手机号、角色）与需求清单不完全一致。 | 按第 5 章字段表对齐页面与需求清单，逐项标明必填、可编辑性与医院/科室关系 | 产品/开发 | 否 | 字段来源、必填/可编辑性及医院/科室关系 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+以上现象/需求缺口按课堂记录登记；规则及修复方案待定，开发问题单继续追踪。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 11. 来源</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+《开发需求文档_含用例格式的需求文档.html》4.1.1 UC-SYS-01、系统管理模块边界与安全需求、SYS-05；《用户管理模块问题.pages》及页面观察（2026-12-22）；《用户管理需求细化文档-249971242-张玉莹-评审报告.html》（2026-12-28，F01–F12）。</span></pre></details>
+</section>
+<section id="scores"><h2>六维评分</h2><table>
+<tr><th>维度</th><th>权重</th><th>得分</th><th>进度</th><th>主要扣分依据</th></tr>
+<tr><td>结构与完整性</td><td>25%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>无歧义与一致性</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可验证与可测试</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>数据与约束</td><td>15%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>非功能与安全</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可追溯与变更受控</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+</table>
+<div class="note">评分只反映可机械判定的问题；人工复核补充的语义问题计入结论与问题清单，不修改脚本分数。</div>
+</section>
+<section id="stats"><h2>问题分布</h2>
+<h3>按级别</h3><table><tr><th>级别</th><th>数量</th><th>占比</th></tr>
+<tr><td><span class="sev sev-阻断">阻断</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-严重">严重</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-一般">一般</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-建议">建议</span></td><td>0</td><td>0%</td></tr>
+</table>
+<h3>按类别</h3><table><tr><th>维度</th><th>数量</th></tr>
+<tr><td>结构与完整性</td><td>0</td></tr>
+<tr><td>无歧义与一致性</td><td>0</td></tr>
+<tr><td>可验证与可测试</td><td>0</td></tr>
+<tr><td>数据与约束</td><td>0</td></tr>
+<tr><td>非功能与安全</td><td>0</td></tr>
+<tr><td>可追溯与变更受控</td><td>0</td></tr>
+</table></section>
+<section id="findings"><h2>问题清单（共 0 条）</h2>
+<table><tr><th style="width:52px">编号</th><th style="width:132px">规则编号</th><th style="width:64px">级别</th><th style="width:58px">行号</th><th>原文证据</th><th>问题与影响</th><th>整改建议</th></tr>
+</table></section>
+<section id="highlights"><h2>需求质量亮点</h2><table>
+<tr><th>检查项</th><th>状态</th><th>说明</th></tr>
+<tr><td>模块范围与边界</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-01</td></tr>
+<tr><td>需求可追溯</td><td class="ok">已具备</td><td>对应规则 RQ-TRACE-01</td></tr>
+<tr><td>异常与边界覆盖</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-05、RQ-FUNC-01</td></tr>
+<tr><td>字段与校验</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-04、RQ-DATA-01、RQ-DATA-02</td></tr>
+<tr><td>非功能需求</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-08、RQ-NFR-01、RQ-UNV-01</td></tr>
+<tr><td>验收标准</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-09</td></tr>
+</table></section>
+<section id="revision"><h2>需求说明修订结果</h2>
+<p>修订版文档：<code>用户管理需求细化文档-249971242-张玉莹-评审修订版.md</code></p>
+<h3>已自动补充内容</h3><ul>
+<li>模块范围与边界、依赖说明</li>
+<li>功能点清单（F-RV-xx）与业务规则编号（R-RV-xx）</li>
+<li>字段与校验补充表、异常与边界补充表</li>
+<li>权限与数据范围矩阵、非功能需求补充表、验收标准补充表</li>
+<li>待确认事项清单与评审变更记录</li>
+</ul>
+<h3>需人工确认项</h3><ul>
+<li>产品确认唯一性判重范围与停用生效时点</li>
+<li>开发确认依赖不可用时的提示与降级行为</li>
+<li>测试确认待确认项中标注为阻断用例设计的条目</li>
+</ul>
+</section>
+<section id="selfcheck"><h2>自校验结果</h2><table>
+<tr><th style="width:80px">编号</th><th>检查项</th><th style="width:80px">结果</th><th>说明</th></tr>
+<tr><td>SC-01</td><td>问题要素完整</td><td class="ok">通过</td><td>全部问题含规则/级别/证据/影响/建议</td></tr>
+<tr><td>SC-02</td><td>级别合法</td><td class="ok">通过</td><td>级别取值均在 阻断/严重/一般/建议 内</td></tr>
+<tr><td>SC-03</td><td>统计一致</td><td class="ok">通过</td><td>统计 0 条、清单 0 行</td></tr>
+<tr><td>SC-04</td><td>章节完整</td><td class="ok">通过</td><td>9 个章节齐全</td></tr>
+<tr><td>SC-05</td><td>标签闭合</td><td class="ok">通过</td><td>section 9/9，table 8/8，details 1/1</td></tr>
+<tr><td>SC-06</td><td>无占位残留</td><td class="ok">通过</td><td>未发现未替换标记</td></tr>
+<tr><td>SC-07</td><td>报告文件有效</td><td class="ok">通过</td><td>报告 47296 字节</td></tr>
+<tr><td>SC-08</td><td>修订版已生成</td><td class="ok">通过</td><td>修订版 30841 字节 / 原文 24137 字节</td></tr>
+<tr><td>SC-09</td><td>修订记录存在</td><td class="ok">通过</td><td>含评审变更记录章节</td></tr>
+<tr><td>SC-10</td><td>阻断项清零</td><td class="ok">通过</td><td>修订版重扫阻断项 0 个</td></tr>
+<tr><td>SC-11</td><td>问题收敛</td><td class="ok">通过</td><td>重扫严重项 0 / 原文 0</td></tr>
+<tr><td>SC-12</td><td>待确认标注</td><td class="ok">通过</td><td>自动补充项均带 [待确认]</td></tr>
+</table>
+<p>自校验结论：<b>通过</b></p>
+</section>
+<section id="basis"><h2>评审依据</h2><ul>
+<li>ISO/IEC/IEEE 29148:2018 系统工程—生命周期过程—需求工程（需求质量特征）</li>
+<li>INCOSE Requirements Quality 42 Rules（写作规则：无歧义、可验证、单一条目）</li>
+<li>GB/T 9385-2008 计算机软件需求规格说明规范</li>
+<li>ISO/IEC 25010 系统与软件质量模型（性能、安全、可靠、兼容、可维护）</li>
+<li>ISO/IEC/IEEE 29119 软件测试文档规范（验收标准与用例映射）</li>
+<li>本技能 references/评审规则库.md 中的中文模糊词词典与六级门禁</li>
+</ul></section>
+</div></body></html>

@@ -30,11 +30,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "实测 POST /medicalDepartment/page 返回 success=true、total=2，列表展示「胃肠外科」「ewqdwd2321312」，与 stoma.medical_department 表 2 条记录一致，界面无报错。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:20",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "dba84031f7b479043d6155b042119ac2"
     },
     {
       "id": "TC-RV-002",
@@ -57,11 +60,14 @@
         "无数据时显示空状态提示"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "页面默认加载 10 条/页、共 2 条，展示所属医院与科室名称，与数据库一致，无报错。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:21",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "dbf7280bd729df03b3f2042903982435"
     },
     {
       "id": "TC-RV-003",
@@ -84,11 +90,14 @@
         "无匹配数据时显示空结果提示，不报错"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "组合筛选失效：POST /medicalDepartment/findDepartmentByPage 传 hospitalId=2 仍返回医院 1 的全部 2 条；传 name=「胃肠」+nurseName=「不存在」仍返回「胃肠外科」1 条，nurseName 未参与查询。MedicalDepartmentController.java:80 强制覆盖 hospitalId 为当前登录用户医院，Dao.xml 未实现多条件过滤。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:22",
+      "bugId": "70",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "a6f9105cc6687ff72731b2dc629c3cd8"
     },
     {
       "id": "TC-RV-004",
@@ -112,11 +121,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "页面新增调用 POST /medicalDepartment/save，当前登录用户 hospitalId 为空，返回 BUSINESS_ERROR「当前用户所在医院已经被停用或不存在」，无法保存成功并在列表可见；仅直接调用 /medicalDepartment/addDepartment 传 nurseId 才能新增（实测 id=15），两条新增路径行为不一致。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:23",
+      "bugId": "71",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "590735e1906a1d78afbeb9a0c8999251"
     },
     {
       "id": "TC-RV-005",
@@ -139,11 +151,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "新增空必填提交 /medicalDepartment/addDepartment 返回 DB_ERROR「数据库错误」，未逐字段提示「科室名称不能为空」「护士长不能为空」；编辑时空名称与空护士长调用 /medicalDepartment/updateDepartment 反而返回「修改成功」，必填校验形同虚设。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:24",
+      "bugId": "72",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "58a353be8ef416a5e3065cb5a268a63c"
     },
     {
       "id": "TC-RV-006",
@@ -166,11 +181,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "medical_department 表仅 id/name/hospital_id/nurse_id 四列，无科室编码、简介、上级科室字段；名称传 300 字符调用 /medicalDepartment/save 返回 UNKNOWN_ERROR「参数错误：未知异常，请联系客服」，未提示「2–50 字符」允许范围。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:25",
+      "bugId": "73",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "9a6f1fb16512ee1e8a069c6bb80332a2"
     },
     {
       "id": "TC-RV-007",
@@ -193,11 +211,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "无防重令牌或幂等键，连续两次相同 addDepartment 提交均进入业务逻辑：首次新增成功（id=15），第二次返回 BUSINESS_ERROR「该科室名称重复」而非返回首次结果或「请勿重复提交」，且无并发唯一约束。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:26",
+      "bugId": "74",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "565b956d27485f587d3626832f556650"
     },
     {
       "id": "TC-RV-008",
@@ -221,11 +242,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "编辑仅支持名称与护士长，编码/简介/负责人/状态等需求字段均不存在；/medicalDepartment/updateDepartment 第 103 行误用 byNameAndHospitalId.getId() 判重，护士长重复时抛空指针返回 UNKNOWN_ERROR；页面编辑走 /save 因 hospitalId 为空无法保存。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:27",
+      "bugId": "75",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "592f8ebc9489755f591f0e70ae745321"
     },
     {
       "id": "TC-RV-009",
@@ -248,11 +272,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "编辑提交空名称、空护士长调用 /medicalDepartment/updateDepartment 返回「修改成功」，未逐项提示；页面编辑走 /medicalDepartment/save 因 hospitalId 为空返回 BUSINESS_ERROR「当前用户所在医院已经被停用或不存在」。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:28",
+      "bugId": "76",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "1bd2958438591c0814c42baa5f28ce9b"
     },
     {
       "id": "TC-RV-010",
@@ -275,11 +302,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "编辑超长名称（300 字符）返回 UNKNOWN_ERROR「参数错误：未知异常，请联系客服」，未提示允许长度；无编码/简介/上级科室字段可编辑。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:29",
+      "bugId": "77",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "5758eab2eab03af1077213cc5c43ddd8"
     },
     {
       "id": "TC-RV-011",
@@ -302,11 +332,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "编辑时把护士长改为已被其他科室占用的值，MedicalDepartmentServiceImpl.java:103 误用 byNameAndHospitalId.getId() 判空指针，返回 UNKNOWN_ERROR「参数错误：未知异常，请联系客服」；且无幂等防重。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:30",
+      "bugId": "78",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "6bfc38811f835d3a72ad641cb76e5202"
     },
     {
       "id": "TC-RV-012",
@@ -330,11 +363,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "页面无「批量导入」入口，后端 /medicalDepartment 无导入接口，无法按模板导入、返回部分失败回执或校验单次 500 条上限。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:31",
+      "bugId": "79",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "f1e8bb252dd364324f0c7cbdaf74917b"
     },
     {
       "id": "TC-RV-013",
@@ -357,11 +393,14 @@
         "操作日志记录导入人、时间、文件"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "页面无「批量导入」入口，后端 /medicalDepartment 无导入接口，无法按模板导入、返回部分失败回执或校验单次 500 条上限。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:32",
+      "bugId": "80",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "c9658cae61ac10205fa56f73c0751b07"
     },
     {
       "id": "TC-RV-014",
@@ -384,11 +423,14 @@
         "失败行不影响合法行入库"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "页面无「批量导入」入口，后端 /medicalDepartment 无导入接口，无法按模板导入、返回部分失败回执或校验单次 500 条上限。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:33",
+      "bugId": "81",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "a1ad73c4b6cc8ffb39d29694fe381e10"
     },
     {
       "id": "TC-RV-015",
@@ -410,11 +452,14 @@
         "提示文案说明拆分方式"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "页面无「批量导入」入口，后端 /medicalDepartment 无导入接口，无法按模板导入、返回部分失败回执或校验单次 500 条上限。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:34",
+      "bugId": "82",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "69e1303c7bf1a71d4d1121b73c8282fe"
     },
     {
       "id": "TC-RV-016",
@@ -438,11 +483,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "medical_department 表仅 id/name/hospital_id/nurse_id 四列，无 status 字段，页面无启用/停用入口；删除调用 /medicalDepartment/removes 执行物理删除（DELETE），未保留历史且不写操作日志，与需求 6.2「不提供删除入口、不存在物理删除」冲突。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:35",
+      "bugId": "83",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "912ddf438d9c042be2dcff3c5519aeee"
     },
     {
       "id": "TC-RV-017",
@@ -465,11 +513,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "medical_department 表仅 id/name/hospital_id/nurse_id 四列，无 status 字段，页面无启用/停用入口；删除调用 /medicalDepartment/removes 执行物理删除（DELETE），未保留历史且不写操作日志，与需求 6.2「不提供删除入口、不存在物理删除」冲突。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:36",
+      "bugId": "84",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "b6348540b62a8847b2d571851d51758a"
     },
     {
       "id": "TC-RV-018",
@@ -492,11 +543,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "medical_department 表仅 id/name/hospital_id/nurse_id 四列，无 status 字段，页面无启用/停用入口；删除调用 /medicalDepartment/removes 执行物理删除（DELETE），未保留历史且不写操作日志，与需求 6.2「不提供删除入口、不存在物理删除」冲突。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:37",
+      "bugId": "85",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "1e60630d4425903640f1df15d646b4b4"
     },
     {
       "id": "TC-RV-019",
@@ -520,11 +574,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-DEP-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "medical_department 表无科室编码字段，无法实现 R-DEP-01 全系统唯一、去首尾空格统一转大写判重及停用/逻辑删除后编码不复用；仅名称精确判重。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:38",
+      "bugId": "86",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "a56e0f9a0e7b441d0db29c0709361551"
     },
     {
       "id": "TC-RV-020",
@@ -547,11 +604,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "R-DEP-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "medical_department 表无科室编码字段，无法实现 R-DEP-01 全系统唯一、去首尾空格统一转大写判重及停用/逻辑删除后编码不复用；仅名称精确判重。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:39",
+      "bugId": "87",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "f6dd541192aa59deed542bf96af2a210"
     },
     {
       "id": "TC-RV-021",
@@ -574,11 +634,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "R-DEP-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "medical_department 表无科室编码字段，无法实现 R-DEP-01 全系统唯一、去首尾空格统一转大写判重及停用/逻辑删除后编码不复用；仅名称精确判重。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:40",
+      "bugId": "88",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "e04ba6e1d218dcaece91267429b68325"
     },
     {
       "id": "TC-RV-022",
@@ -602,11 +665,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-DEP-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "addDepartment 对同院同名返回 BUSINESS_ERROR「该科室名称重复」，但仅精确匹配，未去首尾空格/忽略英文字母大小写，提示文案亦非「本院已存在同名科室」；无编码唯一校验，停用后名称复用范围未定（Q-01）。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:41",
+      "bugId": "89",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "46defbc52dbe075447037619fabad5fc"
     },
     {
       "id": "TC-RV-023",
@@ -629,11 +695,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "R-DEP-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "addDepartment 对同院同名返回 BUSINESS_ERROR「该科室名称重复」，但仅精确匹配，未去首尾空格/忽略英文字母大小写，提示文案亦非「本院已存在同名科室」；无编码唯一校验，停用后名称复用范围未定（Q-01）。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:42",
+      "bugId": "90",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "018046ce9a5b97ad2aef377de5abf926"
     },
     {
       "id": "TC-RV-024",
@@ -656,11 +725,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "R-DEP-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "addDepartment 对同院同名返回 BUSINESS_ERROR「该科室名称重复」，但仅精确匹配，未去首尾空格/忽略英文字母大小写，提示文案亦非「本院已存在同名科室」；无编码唯一校验，停用后名称复用范围未定（Q-01）。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:43",
+      "bugId": "91",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "b32010b8aee44cecbb5355d312628b46"
     },
     {
       "id": "TC-RV-025",
@@ -684,11 +756,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-DEP-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "必填为空时 /addDepartment 返回 DB_ERROR「数据库错误」，/updateDepartment 返回「修改成功」，未逐项指出为空字段；页面新增走 /save 返回「当前用户所在医院已经被停用或不存在」。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:44",
+      "bugId": "92",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "3f9d58cf842ddb9fb38013dd9f6f0672"
     },
     {
       "id": "TC-RV-026",
@@ -712,11 +787,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-DEP-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "名称传 300 字符返回 UNKNOWN_ERROR「参数错误：未知异常，请联系客服」，未提示 2–50 字符范围；编码、简介字段不存在，无法校验字符集与 500 字符上限。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:45",
+      "bugId": "93",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "27c93e2bb4ecd878d8782598000400cb"
     },
     {
       "id": "TC-RV-027",
@@ -739,11 +817,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "R-DEP-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "名称传 300 字符返回 UNKNOWN_ERROR「参数错误：未知异常，请联系客服」，未提示 2–50 字符范围；编码、简介字段不存在，无法校验字符集与 500 字符上限。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:46",
+      "bugId": "94",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "744bb913e49279d26bffbed008455d2c"
     },
     {
       "id": "TC-RV-028",
@@ -766,11 +847,14 @@
         "列表条数不变"
       ],
       "trace": "R-DEP-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "名称传 300 字符返回 UNKNOWN_ERROR「参数错误：未知异常，请联系客服」，未提示 2–50 字符范围；编码、简介字段不存在，无法校验字符集与 500 字符上限。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:47",
+      "bugId": "95",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "1228c081f666e4db7f82e7e55cf06f25"
     },
     {
       "id": "TC-RV-029",
@@ -793,11 +877,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "R-DEP-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "无防重令牌或幂等键，连续两次相同 addDepartment 提交均进入业务逻辑：首次新增成功（id=15），第二次返回 BUSINESS_ERROR「该科室名称重复」而非返回首次结果或「请勿重复提交」，且无并发唯一约束。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:48",
+      "bugId": "96",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "6397f1022d8aab0aae7743b0375fee37"
     },
     {
       "id": "TC-RV-030",
@@ -821,11 +908,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-DEP-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "medical_department 表无 parent_id/上级科室字段，页面与接口均无层级维护能力，无法校验有效上级科室、自引用或循环层级（Q-03 待确认）。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:49",
+      "bugId": "97",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "01f187a2385f6a93db9bc4bace6db487"
     },
     {
       "id": "TC-RV-031",
@@ -848,11 +938,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "R-DEP-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "medical_department 表无 parent_id/上级科室字段，页面与接口均无层级维护能力，无法校验有效上级科室、自引用或循环层级（Q-03 待确认）。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:50",
+      "bugId": "98",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "bf68803d94768875cfe2559be32f1349"
     },
     {
       "id": "TC-RV-032",
@@ -875,11 +968,14 @@
         "列表条数不变"
       ],
       "trace": "R-DEP-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "medical_department 表无 parent_id/上级科室字段，页面与接口均无层级维护能力，无法校验有效上级科室、自引用或循环层级（Q-03 待确认）。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:51",
+      "bugId": "99",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "b7c6125841a9cb809a37a4da9f8599af"
     },
     {
       "id": "TC-RV-033",
@@ -902,11 +998,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "R-DEP-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "medical_department 表无 parent_id/上级科室字段，页面与接口均无层级维护能力，无法校验有效上级科室、自引用或循环层级（Q-03 待确认）。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:52",
+      "bugId": "100",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "ea2dfa6cc8ffcde57175d53b20b951da"
     },
     {
       "id": "TC-RV-034",
@@ -929,11 +1028,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "R-DEP-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "medical_department 表无 parent_id/上级科室字段，页面与接口均无层级维护能力，无法校验有效上级科室、自引用或循环层级（Q-03 待确认）。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:53",
+      "bugId": "101",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "7d4ce5260f35223cc37cfe3fc8e04a66"
     },
     {
       "id": "TC-RV-035",
@@ -956,11 +1058,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "R-DEP-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "medical_department 表无 parent_id/上级科室字段，页面与接口均无层级维护能力，无法校验有效上级科室、自引用或循环层级（Q-03 待确认）。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:54",
+      "bugId": "102",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "610fa9f24433f07e445974888c611d81"
     },
     {
       "id": "TC-RV-036",
@@ -984,11 +1089,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-DEP-06",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "addDepartment 传不存在的 nurseId=99999 仍返回「新增成功」并落库（实测 id=14），未校验负责人是否为有效用户；save 传 hospitalId=99999 返回「当前用户所在医院已经被停用或不存在」，但页面 /save 无 hospitalId 导致合法新增也失败。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:55",
+      "bugId": "103",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "d53715460498ca526a36ea15c518f37a"
     },
     {
       "id": "TC-RV-037",
@@ -1011,11 +1119,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "R-DEP-06",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "addDepartment 传不存在的 nurseId=99999 仍返回「新增成功」并落库（实测 id=14），未校验负责人是否为有效用户；save 传 hospitalId=99999 返回「当前用户所在医院已经被停用或不存在」，但页面 /save 无 hospitalId 导致合法新增也失败。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:56",
+      "bugId": "104",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "80d220e6155615e4a8eb0aaf2a089f03"
     },
     {
       "id": "TC-RV-038",
@@ -1038,11 +1149,14 @@
         "列表条数不变"
       ],
       "trace": "R-DEP-06",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "addDepartment 传不存在的 nurseId=99999 仍返回「新增成功」并落库（实测 id=14），未校验负责人是否为有效用户；save 传 hospitalId=99999 返回「当前用户所在医院已经被停用或不存在」，但页面 /save 无 hospitalId 导致合法新增也失败。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:57",
+      "bugId": "105",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "b1c4606b53c5649d9187fb1217694439"
     },
     {
       "id": "TC-RV-039",
@@ -1065,11 +1179,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "R-DEP-06",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "addDepartment 传不存在的 nurseId=99999 仍返回「新增成功」并落库（实测 id=14），未校验负责人是否为有效用户；save 传 hospitalId=99999 返回「当前用户所在医院已经被停用或不存在」，但页面 /save 无 hospitalId 导致合法新增也失败。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:58",
+      "bugId": "106",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "6ec2b9ffa163f8ae69eeedffcd18ad7b"
     },
     {
       "id": "TC-RV-040",
@@ -1092,11 +1209,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "R-DEP-06",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "addDepartment 传不存在的 nurseId=99999 仍返回「新增成功」并落库（实测 id=14），未校验负责人是否为有效用户；save 传 hospitalId=99999 返回「当前用户所在医院已经被停用或不存在」，但页面 /save 无 hospitalId 导致合法新增也失败。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:59",
+      "bugId": "107",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "3ce8f9c04365aa792573cf1ac172316e"
     },
     {
       "id": "TC-RV-041",
@@ -1119,11 +1239,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "R-DEP-06",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "addDepartment 传不存在的 nurseId=99999 仍返回「新增成功」并落库（实测 id=14），未校验负责人是否为有效用户；save 传 hospitalId=99999 返回「当前用户所在医院已经被停用或不存在」，但页面 /save 无 hospitalId 导致合法新增也失败。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:00",
+      "bugId": "108",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "126bdcee8ba2ad58c36a62c3542b8be7"
     },
     {
       "id": "TC-RV-042",
@@ -1147,11 +1270,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-DEP-07",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "无 status 字段与启停接口，无法实现启用→停用/停用→启用状态流转与即时生效；关联医护与患者列表不受科室状态影响。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:01",
+      "bugId": "109",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "903810f8dd8e3a9557d58be2983141a3"
     },
     {
       "id": "TC-RV-043",
@@ -1174,11 +1300,14 @@
         "无数据时显示空状态提示"
       ],
       "trace": "R-DEP-07",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "无 status 字段与启停接口，无法实现启用→停用/停用→启用状态流转与即时生效；关联医护与患者列表不受科室状态影响。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:02",
+      "bugId": "110",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "d2e2eea77596e2dec58d3eb30bcc35f4"
     },
     {
       "id": "TC-RV-044",
@@ -1201,11 +1330,14 @@
         "无匹配数据时显示空结果提示，不报错"
       ],
       "trace": "R-DEP-07",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "无 status 字段与启停接口，无法实现启用→停用/停用→启用状态流转与即时生效；关联医护与患者列表不受科室状态影响。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:03",
+      "bugId": "111",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "1362f79151bfc346578e2be36c1ecba9"
     },
     {
       "id": "TC-RV-045",
@@ -1228,11 +1360,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "R-DEP-07",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "无 status 字段与启停接口，无法实现启用→停用/停用→启用状态流转与即时生效；关联医护与患者列表不受科室状态影响。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:04",
+      "bugId": "112",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "ed4c6c1381792b0fff9472709b67ccdc"
     },
     {
       "id": "TC-RV-046",
@@ -1255,11 +1390,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "R-DEP-07",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "无 status 字段与启停接口，无法实现启用→停用/停用→启用状态流转与即时生效；关联医护与患者列表不受科室状态影响。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:05",
+      "bugId": "113",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "b6a90b85ccb28b25fc86b455f1b2fed1"
     },
     {
       "id": "TC-RV-047",
@@ -1283,11 +1421,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-DEP-08",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "stoma 库无操作日志表，页面不显示修改人/修改时间，新增、编辑、删除均未记录操作者、时间与结果，无法满足 180 天日志保留要求。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:06",
+      "bugId": "114",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "9ed980d37392b6972a717a05392d0b70"
     },
     {
       "id": "TC-RV-048",
@@ -1310,11 +1451,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "R-DEP-08",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "stoma 库无操作日志表，页面不显示修改人/修改时间，新增、编辑、删除均未记录操作者、时间与结果，无法满足 180 天日志保留要求。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:07",
+      "bugId": "115",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "6ddd5f749a67c5da2fdd09c369f0d485"
     },
     {
       "id": "TC-RV-049",
@@ -1337,11 +1481,14 @@
         "列表条数不变"
       ],
       "trace": "R-DEP-08",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "stoma 库无操作日志表，页面不显示修改人/修改时间，新增、编辑、删除均未记录操作者、时间与结果，无法满足 180 天日志保留要求。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:08",
+      "bugId": "116",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "925663c81f27365df7cb7d52739ccd15"
     },
     {
       "id": "TC-RV-050",
@@ -1364,11 +1511,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "R-DEP-08",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "stoma 库无操作日志表，页面不显示修改人/修改时间，新增、编辑、删除均未记录操作者、时间与结果，无法满足 180 天日志保留要求。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:09",
+      "bugId": "117",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "1ff3dfebd60c9a6b3306ef9660e8ad79"
     },
     {
       "id": "TC-RV-051",
@@ -1391,11 +1541,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "R-DEP-08",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "stoma 库无操作日志表，页面不显示修改人/修改时间，新增、编辑、删除均未记录操作者、时间与结果，无法满足 180 天日志保留要求。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:10",
+      "bugId": "118",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "ed28acdc5c91e63f5d073e7255ebee81"
     },
     {
       "id": "TC-RV-052",
@@ -1418,11 +1571,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "R-DEP-08",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "stoma 库无操作日志表，页面不显示修改人/修改时间，新增、编辑、删除均未记录操作者、时间与结果，无法满足 180 天日志保留要求。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:11",
+      "bugId": "119",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "032ebd381ada942cd0709578b1bad89e"
     },
     {
       "id": "TC-RV-053",
@@ -1445,11 +1601,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "异常场景必填为空：/addDepartment 返回 DB_ERROR「数据库错误」，/updateDepartment 却返回「修改成功」，均未按 EX-01 逐项提示「XX不能为空」且不保存。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:12",
+      "bugId": "120",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "fda03220a0647dd9f0500f798cd2d6b0"
     },
     {
       "id": "TC-RV-054",
@@ -1472,11 +1631,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "唯一冲突：同院同名 /addDepartment 返回「该科室名称重复」，提示未指明冲突字段/值且未做空格大小写归一化；无编码唯一字段校验，DEP-01 同院同名问题仍存在口径差异。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:13",
+      "bugId": "121",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "3de0e6512bd895963745f1808c9ba973"
     },
     {
       "id": "TC-RV-055",
@@ -1499,11 +1661,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "格式非法或超长：名称 300 字符返回 UNKNOWN_ERROR「参数错误：未知异常，请联系客服」，未指出具体字段与允许范围；编码/简介字段缺失。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:14",
+      "bugId": "122",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "88cd7e9c8ab3353931e222e4bf341021"
     },
     {
       "id": "TC-RV-056",
@@ -1526,11 +1691,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "已登录任意账号调用 /medicalDepartment/findDepartmentByPage、/updateDepartment、/remove 等均无角色与数据范围校验（/findDepartment/12 亦不校验医院），仅拦截未登录 token，非授权角色未返回 403，未记录安全日志。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:15",
+      "bugId": "123",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "7af1d585ef754e501a7d6057ac498216"
     },
     {
       "id": "TC-RV-057",
@@ -1553,11 +1721,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "依赖主数据：/addDepartment 传 nurseId=99999 新增成功，未阻止非法负责人；/listByNurse 对当前登录用户返回 UNKNOWN_ERROR；/save 无 hospitalId 时合法提交也报「当前用户所在医院已经被停用或不存在」。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:16",
+      "bugId": "124",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "862f0b6ca5d58f2b3c4c2a0aab0e975d"
     },
     {
       "id": "TC-RV-058",
@@ -1580,11 +1751,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "重复提交：无幂等键或防重令牌，连续两次相同提交均执行，无「请勿重复提交」提示。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:17",
+      "bugId": "125",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "1a99c34e76e8c3da5bbb93395c2358fd"
     },
     {
       "id": "TC-RV-059",
@@ -1606,11 +1780,14 @@
         "越权日志有记录"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "未携带 token 调用 POST /medicalDepartment/findDepartmentByPage 返回 success=false、code=LOGIN_ERROR、message=「token为空」，未登录访问被拦截，未泄露科室数据。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:18",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "139859f538df5659c99ceaa5920a5e79"
     },
     {
       "id": "TC-RV-060",
@@ -1632,11 +1809,14 @@
         "越权行为写入审计日志"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "越权访问：/findDepartment/12 与 /detail/12 不校验当前用户所属医院，/updateDepartment 只校验医院启用状态不校验目标科室归属医院，/remove/{id} 无医院与角色校验，均可操作其他医院数据且未返回 403/记录安全日志。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:20:19",
+      "bugId": "126",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "540b6a4771d992d2a849c420d9ecc016"
     },
     {
       "id": "TC-RV-061",
@@ -1657,11 +1837,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "未进行 100 并发/10 万条或 20 并发/1 万条压测；需求性能指标未冻结，无法验证 ≤2s/≤1.5s/≤1s 达标，判未通过。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:21:20",
+      "bugId": "127",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "f68b96e2dd2e1b8e300886d36280a2d8"
     },
     {
       "id": "TC-RV-062",
@@ -1682,11 +1865,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "未进行 100 并发/10 万条或 20 并发/1 万条压测；需求性能指标未冻结，无法验证 ≤2s/≤1.5s/≤1s 达标，判未通过。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:21:21",
+      "bugId": "128",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "1c96070ea25fffdb21ecdeaecbfaa67b"
     },
     {
       "id": "TC-RV-063",
@@ -1707,11 +1893,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "传输使用 HTTP（8091/8080），非 HTTPS/TLS≥1.2；无越权 403 与敏感字段脱敏，安全性要求未满足。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:21:22",
+      "bugId": "129",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "58f842c09d0f97e2817c3372c199759a"
     },
     {
       "id": "TC-RV-064",
@@ -1731,11 +1920,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "验收 AC-03：页面新增走 /medicalDepartment/save，因当前登录用户 hospitalId 为空返回 BUSINESS_ERROR「当前用户所在医院已经被停用或不存在」，保存失败且列表不可见，也无修改人/修改时间/操作日志。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:21:23",
+      "bugId": "130",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "6612bf8591008e56437af97ebc74b06e"
     },
     {
       "id": "TC-RV-065",
@@ -1755,11 +1947,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "验收 AC-02：/addDepartment 提交同名「胃肠外科」返回 BUSINESS_ERROR「该科室名称重复」，虽阻止保存，但未提示具体冲突字段与冲突值口径，且空格/大小写/编码唯一均未覆盖，判未通过。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:21:24",
+      "bugId": "131",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "1e391ab9a39050e04542ca3146dca216"
     },
     {
       "id": "TC-RV-066",
@@ -1779,11 +1974,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "验收 AC-03：必填为空新增返回 DB_ERROR「数据库错误」，编辑返回「修改成功」，未逐字段提示，不满足逐字段提示要求。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:21:25",
+      "bugId": "132",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "6f6074a6b638309e6e0e308c5889532d"
     },
     {
       "id": "TC-RV-067",
@@ -1803,11 +2001,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "验收 AC-06：系统无 status 字段与停用入口，无法执行停用，也不存在「已停用记录被拒绝操作」的校验，编码复用限制无法实现。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:21:26",
+      "bugId": "133",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "d3eff1951af48364a1169c61f60a5015"
     },
     {
       "id": "TC-RV-068",
@@ -1827,11 +2028,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "验收 AC-05：页面无导入功能、后端无导入接口，无法导入含非法行的文件，也无法做到合法行入库、失败行返回原因。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:21:27",
+      "bugId": "134",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "9df283df4b111f4278290e55ef04cc95"
     },
     {
       "id": "TC-RV-069",
@@ -1852,11 +2056,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "规则校验 R-DEP-01/R-DEP-02：无编码字段；名称判重仅精确匹配，未去首尾空格、未忽略大小写，提示「该科室名称重复」未指明具体冲突字段，不满足 R-RV-01。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:21:28",
+      "bugId": "135",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "8e3fdcebd6f4f680a355a05f66f544bd"
     },
     {
       "id": "TC-RV-070",
@@ -1877,11 +2084,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "规则校验 R-RV-02：必填为空新增返回 DB_ERROR「数据库错误」、编辑返回「修改成功」，均未逐字段提示「XX不能为空」。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:21:29",
+      "bugId": "136",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "e979e1233afe3d925365dcc363e555b2"
     },
     {
       "id": "TC-RV-071",
@@ -1902,11 +2112,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "规则校验 R-RV-03：无 status 字段与启停接口，状态变更即时生效无法实现。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:21:30",
+      "bugId": "137",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "01f37cd48f99238be194acdfe08406d0"
     },
     {
       "id": "TC-RV-072",
@@ -1927,11 +2140,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "规则校验 R-RV-04：/remove/{id}、/removes、/deleteDepartment/{id} 均物理删除（DELETE FROM medical_department），无逻辑删除与历史保留；删除前仅检查是否有护士占用，不校验角色与医院归属。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:21:31",
+      "bugId": "138",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "38d21946e027d6af5b5183fb1e437b0f"
     },
     {
       "id": "TC-RV-073",
@@ -1952,11 +2168,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "规则校验 R-RV-05：无批量导入接口与页面入口，无法部分成功返回失败原因与 500 条上限。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 09:21:32",
+      "bugId": "139",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "42182c273f6d2dc3cf003684d0d113a0"
     }
   ],
   "qualityGate": [

@@ -1,0 +1,83 @@
+# frozen_string_literal: true
+
+require "English"
+require "rake"
+require "shellwords"
+
+RUBYDOC_DIR = "#{__dir__}/rubydoc".freeze
+
+task default: :build
+
+desc "Generate documentation with YARD"
+task :yard do
+  cd "#{__dir__}/../Library/Homebrew" do
+    # Highlighting source takes most of the time and only matters when publishing
+    highlight = "--no-highlight" if %w[pull_request merge_group].include?(ENV["GITHUB_EVENT_NAME"])
+    sh "bundle exec yard doc #{highlight} --output #{RUBYDOC_DIR}"
+  end
+end
+
+desc "Build the site."
+task :build do
+  sh "bundle exec jekyll build"
+end
+
+desc "Run Markdownlint to validate the Markdown style."
+task :lint do
+  markdown_files = `git ls-files '*.md'`.lines(chomp: true).grep_v(/Manpage\.md/)
+  raise "git ls-files '*.md' failed" unless $CHILD_STATUS.success?
+  next if markdown_files.empty?
+
+  lint_files = markdown_files - %w[docs/index.md index.md]
+  sh "mdl", *lint_files unless lint_files.empty?
+  cd(__dir__) { sh "mdl --style index.mdl_style.rb index.md" } if File.exist?("#{__dir__}/index.md")
+  sh "grep -L '^last_review_date:' #{markdown_files.shelljoin} | " \
+     "xargs -I {} echo 'File {} is missing last_review_date frontmatter.'"
+end
+
+desc "Run HTMLProofer to validate the HTML output."
+task test: :build do
+  require "html-proofer"
+
+  user_agent = [ENV.fetch("HOMEBREW_USER_AGENT", nil), "HTMLProofer/#{HTMLProofer::VERSION}"].compact.join(" ")
+  HTMLProofer.check_directory(
+    "./_site",
+    parallel:            { in_threads: 4 },
+    typhoeus:            {
+      headers: {
+        "User-Agent" => user_agent,
+      },
+    },
+    favicon:             true,
+    ignore_status_codes: [0, 403, 429],
+    check_favicon:       true,
+    check_opengraph:     true,
+    check_html:          true,
+    check_img_http:      true,
+    enforce_https:       true,
+    ignore_files:        [
+      /Kickstarter-Supporters/,
+      %r{/rubydoc/},
+    ],
+    ignore_urls:         [
+      "/",
+      %r{https://docs\.brew\.sh/},
+      %r{\Ahttps://(?:build|www)\.macports\.org},
+      %r{/rubydoc/},
+      %r{https://github.com/},
+      %r{https://homebrew.1password.com/},
+      %r{https://gist.github.com/},
+      "https://metacpan.org/pod/local::lib",
+      %r{https://www\.virustotal\.com/?},
+      %r{https://pypi.org/?},
+      "https://itunes.apple.com/us/app/xcode/id497799835",
+      %r{\Ahttps://ubuntu\.com/project/docs/release-team/list-of-releases/?\z},
+    ],
+    cache:               {
+      timeframe: {
+        external: "1d",
+        internal: "1h",
+      },
+    },
+  ).run
+end

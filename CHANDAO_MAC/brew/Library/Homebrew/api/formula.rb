@@ -1,0 +1,178 @@
+# typed: strict
+# frozen_string_literal: true
+
+require "cacheable"
+require "api"
+require "api/source_download"
+require "api/formula/formula_struct_generator"
+
+module Homebrew
+  module API
+    # Helper functions for using the formula JSON API.
+    module Formula
+      extend T::Generic
+      extend Cacheable
+
+      Cache = type_template { { fixed: T::Hash[String, T.untyped] } }
+
+      DEFAULT_API_FILENAME = "formula.jws.json"
+
+      private_class_method :cache
+
+      sig { returns(Pathname) }
+      def self.cached_json_file_path
+        HOMEBREW_CACHE_API/DEFAULT_API_FILENAME
+      end
+
+      sig {
+        params(download_queue: DownloadQueueType, stale_seconds: T.nilable(Integer), enqueue: T::Boolean)
+          .returns([T.any(T::Array[T.untyped], T::Hash[String, T.untyped]), T::Boolean])
+      }
+      def self.fetch_api!(download_queue: nil, stale_seconds: nil, enqueue: false)
+        Homebrew::API.fetch_json_api_file DEFAULT_API_FILENAME, stale_seconds:, download_queue:, enqueue:
+      end
+
+      sig {
+        params(download_queue: DownloadQueueType, stale_seconds: T.nilable(Integer), enqueue: T::Boolean)
+          .returns([T.any(T::Array[T.untyped], T::Hash[String, T.untyped]), T::Boolean])
+      }
+      def self.fetch_tap_migrations!(download_queue: nil, stale_seconds: nil, enqueue: false)
+        Homebrew::API.fetch_json_api_file "formula_tap_migrations.jws.json", stale_seconds:, download_queue:, enqueue:
+      end
+
+      sig { returns(T::Boolean) }
+      def self.download_and_cache_data!
+        json_formulae, updated = fetch_api!
+
+        cache["aliases"] = {}
+        cache["renames"] = {}
+        cache["formulae"] = json_formulae.to_h do |json_formula|
+          json_formula["aliases"].each do |alias_name|
+            cache["aliases"][alias_name] = json_formula["name"]
+          end
+          (json_formula["oldnames"] || [json_formula["oldname"]].compact).each do |oldname|
+            cache["renames"][oldname] = json_formula["name"]
+          end
+
+          [json_formula["name"], json_formula.except("name")]
+        end
+
+        updated
+      end
+      private_class_method :download_and_cache_data!
+
+      sig { returns(T::Hash[String, T.untyped]) }
+      def self.all_formulae
+        unless cache.key?("formulae")
+          json_updated = download_and_cache_data!
+          write_names_and_aliases(regenerate: json_updated)
+        end
+
+        cache.fetch("formulae")
+      end
+
+      sig { returns(T::Hash[String, String]) }
+      def self.all_aliases
+        unless cache.key?("aliases")
+          json_updated = download_and_cache_data!
+          write_names_and_aliases(regenerate: json_updated)
+        end
+
+        cache.fetch("aliases")
+      end
+
+      sig { returns(T::Hash[String, T.untyped]) }
+      def self.tap_migrations
+        unless cache.key?("tap_migrations")
+          json_migrations, = fetch_tap_migrations!
+          cache["tap_migrations"] = json_migrations
+        end
+
+        cache.fetch("tap_migrations")
+      end
+
+      sig { params(regenerate: T::Boolean).void }
+      def self.write_names_and_aliases(regenerate: false)
+        download_and_cache_data! unless cache.key?("formulae")
+
+        Homebrew::API.write_names_file!("formula", regenerate:) { all_formulae.keys }
+        Homebrew::API.write_aliases_file!("formula", regenerate:) { all_aliases }
+        Homebrew::API.write_executables_file!(regenerate:, source: cached_json_file_path) { all_formulae }
+      end
+
+      sig {
+        params(
+          formula:        ::Formula,
+          path:           String,
+          checksum:       T.nilable(Checksum),
+          download_queue: DownloadQueueType,
+          enqueue:        T::Boolean,
+        ).returns(Homebrew::API::SourceDownload)
+      }
+      def self.source_download_path(formula, path, checksum: nil, download_queue: nil, enqueue: false)
+        if checksum.nil? && (sha256 = formula.local_patch_checksums[path])
+          checksum = Checksum.new(sha256)
+        end
+        if checksum.blank?
+          raise CannotInstallFormulaError,
+                "#{formula.full_name}: no checksum in API metadata for #{path}.\n" \
+                "Run `brew update` to refresh the API metadata and try again."
+        end
+
+        download = Homebrew::API::SourceDownload.for_path(
+          tap: formula.tap&.full_name || "Homebrew/homebrew-core", git_head: formula.tap_git_head || "HEAD",
+          path:, checksum:, formula:
+        )
+
+        if enqueue
+          require "download_queue"
+          download_queue ||= Homebrew::DownloadQueue.default
+          download_queue.enqueue(download)
+        else
+          download.fetch_verified
+        end
+
+        download
+      end
+
+      sig {
+        params(
+          formula:        ::Formula,
+          download_queue: DownloadQueueType,
+          enqueue:        T::Boolean,
+        ).returns(Homebrew::API::SourceDownload)
+      }
+      def self.source_download(formula, download_queue: nil, enqueue: false)
+        path = formula.ruby_source_path || "Formula/#{formula.name}.rb"
+        source_download_path(formula, path, checksum: formula.ruby_source_checksum, download_queue:, enqueue:)
+      end
+
+      sig { params(formula: ::Formula).returns(::Formula) }
+      def self.source_download_formula(formula)
+        download = source_download(formula)
+
+        unless download.symlink_location.exist?
+          raise CannotInstallFormulaError,
+                "#{formula.full_name} source code not found at #{download.symlink_location}. " \
+                "Try `rm -rf $(brew --cache)/api-source` and retrying."
+        end
+
+        source_formula = Formulary.from_path(download.symlink_location,
+                                             formula.active_spec_sym,
+                                             alias_path: formula.alias_path,
+                                             flags:      formula.class.build_flags)
+
+        source_formula.resources.each do |resource|
+          resource.patches.grep(LocalPatch) do |patch|
+            source_download_path(formula, patch.file.to_s)
+          end
+        end
+        source_formula.patchlist.grep(LocalPatch) do |patch|
+          source_download_path(formula, patch.file.to_s)
+        end
+
+        source_formula
+      end
+    end
+  end
+end

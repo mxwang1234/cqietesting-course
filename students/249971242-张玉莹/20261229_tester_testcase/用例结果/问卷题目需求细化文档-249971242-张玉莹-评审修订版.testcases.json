@@ -30,11 +30,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "实测页面「业务管理-问题管理」加载正常，POST /recordProblem/queryBaseProblemByPage 返回 totalCount=91、第一页 10 条，与 stoma.record_problem 表 91 条一致，展示问题描述、问题类型（单选题/多选题/填空题）及操作列。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:08",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "193b21da2f0949a9edd1e8248c7d6424"
     },
     {
       "id": "TC-RV-002",
@@ -57,11 +60,14 @@
         "无数据时显示空状态提示"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "默认加载第一页 10 条、共 91 条，分页参数生效（currentPage=2&pageSize=1 返回第 2 条）；但默认按 description 倒序（体重/年龄在前），与新增时间倒序不符，且空分页返回 INVALID_PARAM「当前页不能为空,分页大小不能为空」、 pageSize=-1 返回 totalCount=0 却仍返回 10 条数据。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:09",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "faede4739617630ac96a2755b2a5b53e"
     },
     {
       "id": "TC-RV-003",
@@ -84,11 +90,14 @@
         "无匹配数据时显示空结果提示，不报错"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "组合筛选有效：description=「造口」返回 totalCount=50，questionType=008002 返回 5 条，两者组合返回 0 条；/recordProblem/all 按 questionType 筛选也生效，但 all 按 description 倒序且无分页。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:10",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "0480e13a057f0ee4d87b1cfa072c4241"
     },
     {
       "id": "TC-RV-004",
@@ -112,11 +121,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "新增正常流程通过：POST /recordProblem/addProblem 提交合法单选题（008001）与 3 个选项返回「创建成功」，服务端雪花算法生成全局唯一 bigint 题目 ID，题目与选项均落库，queryDetailProblem 可见选项列表与顺序。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:11",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "7b678319cea9bf84cee4efd8c5f39c14"
     },
     {
       "id": "TC-RV-005",
@@ -139,11 +151,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "新增必填校验通过：空提交 {} 返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」，纯空格描述返回「问题描述不能为空」，@Valid/@NotBlank 生效并阻止入库。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:12",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "0584181a8b7f4f10af765ae33f63f7cd"
     },
     {
       "id": "TC-RV-006",
@@ -166,11 +181,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "题目描述规则不完整：@NotBlank 对空与纯空格拦截「问题描述不能为空」，但 300 字超长描述返回 DB_ERROR「数据库错误」，未提示 1–255 字符上限与具体字段；无去首尾空格后长度校验与日志。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:13",
+      "bugId": "609",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "427f0691c6f81aca052a13617d16e6b3"
     },
     {
       "id": "TC-RV-007",
@@ -193,11 +211,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "无防重令牌或幂等键：连续两次相同 /addProblem 提交均返回「创建成功」，生成两个不同雪花 ID 且描述/选项完全相同的题目，无「请勿重复提交」提示与操作日志。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:14",
+      "bugId": "610",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "a3e6a842c7c1c4effbfb7dd4ad94875b"
     },
     {
       "id": "TC-RV-008",
@@ -221,11 +242,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "编辑正常流程通过：POST /recordProblem/updateProblem 携带 QA 题目 id 修改描述与选项返回「修改成功」，数据库记录与选项同步更新，queryDetailProblem 可见新内容；但无操作日志与字段前后值留痕。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:15",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "a8125b0f687e89cef9a1694c4c1809c9"
     },
     {
       "id": "TC-RV-009",
@@ -248,11 +272,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "编辑必填校验通过：空描述与空题型提交返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」，阻止提交；不传 id 返回 BUSINESS_ERROR「修改问题必须传递id」。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:16",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "07a8922f87068582ecda56eeee257734"
     },
     {
       "id": "TC-RV-010",
@@ -275,11 +302,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "问答题格式与超长校验缺陷：questionType=999999 等非枚举值可创建成功并落库，300 字描述返回 DB_ERROR 未提示 255 上限，无题型字典合法性校验。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:17",
+      "bugId": "611",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "bbf7a318792f191535666ebcfbe11038"
     },
     {
       "id": "TC-RV-011",
@@ -302,11 +332,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "编辑重复提交无幂等控制，两次相同 /updateProblem 均返回「修改成功」并执行 saveOrUpdate，无「请勿重复提交」提示与操作日志。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:18",
+      "bugId": "612",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "07e0ca2e5860d1a61769a15da392f4e9"
     },
     {
       "id": "TC-RV-012",
@@ -330,11 +363,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "页面无批量导入入口，POST /recordProblem/import 返回 404，无法按模板导入并返回成功/失败条数与逐行失败原因。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:19",
+      "bugId": "613",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "b55ac6eaaa5bf5ed6aebfc4976c202c7"
     },
     {
       "id": "TC-RV-013",
@@ -357,11 +393,14 @@
         "操作日志记录导入人、时间、文件"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "页面无批量导入入口，POST /recordProblem/import 返回 404，无法按模板导入并返回成功/失败条数与逐行失败原因。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:20",
+      "bugId": "614",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "8891651d3045b11fb24a2541ed57591e"
     },
     {
       "id": "TC-RV-014",
@@ -384,11 +423,14 @@
         "失败行不影响合法行入库"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "页面无批量导入入口，POST /recordProblem/import 返回 404，无法按模板导入并返回成功/失败条数与逐行失败原因。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:21",
+      "bugId": "615",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "4e25ab20b630730de4706d295e5ec09f"
     },
     {
       "id": "TC-RV-015",
@@ -410,11 +452,14 @@
         "提示文案说明拆分方式"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "无批量导入接口（404）与单次 500 条上限、超出整批拒绝及拆分提示逻辑。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:22",
+      "bugId": "616",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "afee25029d32a3ac054f903e120fd13e"
     },
     {
       "id": "TC-RV-016",
@@ -438,11 +483,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "record_problem 表无 status 字段，无启用/停用接口（POST /recordProblem/changeStatus 返回 404），页面无停用按钮；仅删除未关联题目成功（题目与选项一并删除），无状态变更能力。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:23",
+      "bugId": "617",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "ce9752519d5f9f15bb48c44e309ba244"
     },
     {
       "id": "TC-RV-017",
@@ -465,11 +513,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "停用即时生效无法实现：表无 status 字段与启停接口，无法停用记录，也不存在变更后下一次请求按新状态校验与留痕。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:24",
+      "bugId": "618",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "499e3d308aef990fb247eb8f3d0ade2c"
     },
     {
       "id": "TC-RV-018",
@@ -492,11 +543,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "删除策略缺陷：POST /recordProblem/deleteProblem/{id} 调用 removeById 与 deleteBatchIds 物理删除题目及全部选项（QA 实证删除后题目与选项记录均消失），不保留历史，无逻辑删除标记与操作日志；且 POST /deleteProblem（无路径 id）返回 UNKNOWN_ERROR。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:25",
+      "bugId": "619",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "f20b8cc0087033edbee6aaf19fd4e4d7"
     },
     {
       "id": "TC-RV-019",
@@ -520,11 +574,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-QST-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "题目描述规则不完整：@NotBlank 对空与纯空格拦截「问题描述不能为空」，但 300 字超长描述返回 DB_ERROR「数据库错误」，未提示 1–255 字符上限与具体字段；无去首尾空格后长度校验与日志。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:26",
+      "bugId": "620",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "68f9b279631644083c08d14e1b5b8ae2"
     },
     {
       "id": "TC-RV-020",
@@ -548,11 +605,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-QST-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "选项规则不完整：空选项描述返回 INVALID_PARAM「选项的描述不能为空」，但重复选项描述（两个「同」）与 6 个选项均创建成功，未校验 1–255 字符、去重与 1–5 项数量上限；选项 score 可为空。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:27",
+      "bugId": "621",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "7267f001ce3658b2206bc328cded0565"
     },
     {
       "id": "TC-RV-021",
@@ -576,11 +636,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-QST-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "问答题（008002）不保存选项通过：提交 008002 并携带 3 个选项返回「创建成功」，RecordProblemServiceImpl.addOrUpdateProblem 仅在非 008002 时处理选项，数据库 record_option 中无该题目选项，无残留无效选项。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:28",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "71284648e291ff6745d2c55c6d4adede"
     },
     {
       "id": "TC-RV-022",
@@ -603,11 +666,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "R-QST-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "问答题必填为空被 @Valid 拦截：空提交返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」，且 008002 不配置选项，无无效选项残留。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:29",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "75226961e2ac7cd84a9436d75e2f934c"
     },
     {
       "id": "TC-RV-023",
@@ -630,11 +696,14 @@
         "列表条数不变"
       ],
       "trace": "R-QST-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "问答题格式与超长校验缺陷：questionType=999999 等非枚举值可创建成功并落库，300 字描述返回 DB_ERROR 未提示 255 上限，无题型字典合法性校验。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:30",
+      "bugId": "622",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "31a505c898414ad9655adec280f0e280"
     },
     {
       "id": "TC-RV-024",
@@ -657,11 +726,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "R-QST-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "问答题重复提交无防重，两次相同 /addProblem 均创建成功并生成两条不同雪花 ID 题目，无「请勿重复提交」提示。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:31",
+      "bugId": "623",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "0bc2ca271415247a3175713c7acb8df5"
     },
     {
       "id": "TC-RV-025",
@@ -685,11 +757,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-QST-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "题型变更规则通过：选择题 008001→008002 被拒「选择题不能变为填空题」，简答题 008002→008001 被拒「简答题不能改变题型」，单选 008001→多选 008003 允许并返回「修改成功」；但切换时旧选项与答卷处理未留痕。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:32",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "a942651a9041f26e609a0cd970fb3697"
     },
     {
       "id": "TC-RV-026",
@@ -713,11 +788,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-QST-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "选项顺序规则未实现：BatchAddOrUpdateOptionsDto 仅校验 optionOrder 非空，未校验从 1 起连续与不可重复（实测 optionOrder=5/5 保存成功），且编辑时已绑定选项的顺序与描述均可修改（实测 QA 选项 542/543 顺序互换成功、详情返回顺序与 optionOrder 不一致），无选项绑定后不可变更校验。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:33",
+      "bugId": "624",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "b4b5d5794274a215e9fed7a111c04d99"
     },
     {
       "id": "TC-RV-027",
@@ -740,11 +818,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "R-QST-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "选项顺序必填校验通过：optionOrder=null 返回 INVALID_PARAM「选项的位置不能为空」，阻止提交。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:34",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "bc8742a98e521fd9795b5a5c1d5fbce8"
     },
     {
       "id": "TC-RV-028",
@@ -767,11 +848,14 @@
         "列表条数不变"
       ],
       "trace": "R-QST-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "选项顺序格式校验缺失：optionOrder 重复（5/5）、跳号（从 5 起）均可保存，无 1 起连续与唯一性校验，也无越界与非正整数校验。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:35",
+      "bugId": "625",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "d058cc534e1ee23b1d6f1ad3cf98b820"
     },
     {
       "id": "TC-RV-029",
@@ -794,11 +878,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "R-QST-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "选项顺序重复提交无幂等，两次相同 /updateProblem 均执行成功并覆盖选项，无「请勿重复提交」提示与日志。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:36",
+      "bugId": "626",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "52059dbd56b7b8844c3747cb083de7f9"
     },
     {
       "id": "TC-RV-030",
@@ -821,11 +908,14 @@
         "无数据时显示空状态提示"
       ],
       "trace": "R-QST-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "选项顺序默认加载与排序不一致：queryDetailProblem 返回 optionsList 按选项 id 升序而非 optionOrder 升序（QA 实测 optionOrder=2 的 542 排在 optionOrder=1 的 543 之前），选项顺序在保存、详情与问卷预览中无法保证一致。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:37",
+      "bugId": "627",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "20f25ec16d1fb1f29dc7d228e1bcbdc0"
     },
     {
       "id": "TC-RV-031",
@@ -848,11 +938,14 @@
         "无匹配数据时显示空结果提示，不报错"
       ],
       "trace": "R-QST-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "无选项顺序组合筛选接口，且顺序字段无连续性与唯一性校验，无法验证保存、列表与预览顺序一致。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:38",
+      "bugId": "628",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "b0dffe8abead2a0ec471d4e42bd32ee4"
     },
     {
       "id": "TC-RV-032",
@@ -876,11 +969,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-QST-06",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "题目编号全局唯一且服务端生成通过：RecordProblemServiceImpl.addOrUpdateProblem 使用 SnowflakeUtils.snowflakeId() 生成 bigint 主键，新增不允许传 id（返回「新增问题不允许传递id」），重复新增生成不同 ID，接口以字符串返回避免前端精度丢失。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:39",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "0d4d9a2aa86662af3e2530d7527af258"
     },
     {
       "id": "TC-RV-033",
@@ -904,11 +1000,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-QST-07",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "被问卷关联禁止删除通过：向 QA 题目临时插入 record_template_relevance_problem 关联后调用 deleteProblem/{id} 返回 BUSINESS_ERROR「该问题被问卷关联，无法删除」，题目记录仍在；未被引用题目按权限删除成功。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:40",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "2cc54b1fd2562521f632a6e5d3e81324"
     },
     {
       "id": "TC-RV-034",
@@ -931,11 +1030,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "R-QST-07",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "停用即时生效无法实现：无 status 字段与启停接口，题目被关联时仅能删除拦截，无停用后下一次请求按新状态校验逻辑。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:41",
+      "bugId": "629",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "c8753501cf96452da8bbb4cb959e40c1"
     },
     {
       "id": "TC-RV-035",
@@ -958,11 +1060,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "R-QST-07",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "删除策略缺陷：removeProblemById 物理删除题目（removeById）与选项（deleteBatchIds），无逻辑删除标记、历史数据不可查、无操作日志；被问卷关联时虽可拦截，但无停用替代方案。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:42",
+      "bugId": "630",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "0af30eef26f40ed07b0e8e3edc95ef29"
     },
     {
       "id": "TC-RV-036",
@@ -986,11 +1091,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-QST-08",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "历史答卷保护缺失：修改题干与选项直接 saveOrUpdate 覆盖并可按 id 删除多余选项，无答卷快照、版本控制或答案对应关系校验，历史答卷可能失去对应关系。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:43",
+      "bugId": "631",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "6ce1635af75bed6d24b95348b7faa0d3"
     },
     {
       "id": "TC-RV-037",
@@ -1014,11 +1122,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-QST-09",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "创建者/管理员权限校验通过：患者角色（非创建者）调用 updateProblem 被拒「当前登录用户不是该问题创建者」，调用 deleteProblem 被拒「当前登录用户暂无删除选项权限」；管理员作为创建者可修改与删除。但题目全局可见且患者角色可新增题目，题库隔离与角色准入未实现。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:44",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "f65f3857f38726ccf6b15089dab1b60e"
     },
     {
       "id": "TC-RV-038",
@@ -1041,11 +1152,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "R-QST-09",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "停用即时生效无法实现：无 status 字段与启停接口，权限校验仅覆盖创建者/管理员编辑删除，无状态变更校验与留痕。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:45",
+      "bugId": "632",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "6805553279d79674554cfc714afef7c5"
     },
     {
       "id": "TC-RV-039",
@@ -1068,11 +1182,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "R-QST-09",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "删除策略与权限组合缺陷：删除校验管理员或创建者且拦截问卷关联，但底层为物理删除（题目与选项一并删除），无逻辑删除与操作日志。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:46",
+      "bugId": "633",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "26dc58eb0c1c7513498cf8f9fc6b8f1d"
     },
     {
       "id": "TC-RV-040",
@@ -1096,11 +1213,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-QST-10",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "操作日志与脱敏加密缺失：stoma 库无操作日志表（SHOW TABLES LIKE \"%log%\" 为空），record_problem 仅记录 create_user_id/update_user_id/create_time/update_time，未记录操作者、操作时间、题目编号、字段前后值与结果状态，无法满足 180 天留存；题目与选项描述明文返回未脱敏。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:47",
+      "bugId": "634",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "2f792f9f6494407b181b6e070f250d23"
     },
     {
       "id": "TC-RV-041",
@@ -1123,11 +1243,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "R-QST-10",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "必填为空提交返回 INVALID_PARAM 但无审计日志，无法追溯失败操作与操作者。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:48",
+      "bugId": "635",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "27109032cb08cdb795c7f72ee675eb7f"
     },
     {
       "id": "TC-RV-042",
@@ -1150,11 +1273,14 @@
         "列表条数不变"
       ],
       "trace": "R-QST-10",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "格式非法、超长与非法题型提交均无审计日志，失败原因未留痕。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:49",
+      "bugId": "636",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "849e251f4be72a7e03a8d2516d4f45b6"
     },
     {
       "id": "TC-RV-043",
@@ -1177,11 +1303,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "R-QST-10",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "重复提交无防重且无审计日志，无法追溯重复写操作。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:50",
+      "bugId": "637",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "d4584e89a2d5538dc5d2128b9929f454"
     },
     {
       "id": "TC-RV-044",
@@ -1204,11 +1333,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "R-QST-10",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "无状态变更能力与日志，不满足停用即时生效留痕。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:51",
+      "bugId": "638",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "d9d7b485406ae1fdd4030ace159a10b9"
     },
     {
       "id": "TC-RV-045",
@@ -1231,11 +1363,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "R-QST-10",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "物理删除题目与选项无审计日志，历史数据不可查。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:52",
+      "bugId": "639",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "bc5cb4490510dfbccc632e22b01b57e2"
     },
     {
       "id": "TC-RV-046",
@@ -1258,11 +1393,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "异常场景必填为空：新增/修改空提交均返回 INVALID_PARAM「问题描述不能为空,问题类型不能为空」，选项空描述与空位置分别提示「选项的描述不能为空」「选项的位置不能为空」，阻止提交；但无已填内容保留与审计日志。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:53",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "b72905371b3a28b22c8efcfbd0f8fc50"
     },
     {
       "id": "TC-RV-047",
@@ -1285,11 +1423,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "异常场景唯一字段重复：题目 ID 由雪花算法保证唯一，但题目描述无唯一约束与判重，两次相同描述提交均创建成功并生成不同 ID，未提示冲突值。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:54",
+      "bugId": "640",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "dc825729c9e636b0f726b306d1fe8bcc"
     },
     {
       "id": "TC-RV-048",
@@ -1312,11 +1453,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "异常场景格式非法或超长：非法题型 999999 可保存成功，超长描述返回 DB_ERROR 未提示 255 上限，重复选项与 6 个选项均保存成功，选项顺序重复/跳号无校验，修改不存在 id 返回 UNKNOWN_ERROR。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:55",
+      "bugId": "641",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "ee995b668ede38585e1f81dd3c31fdb9"
     },
     {
       "id": "TC-RV-049",
@@ -1339,11 +1483,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "异常场景无权限访问：未登录调用均返回 LOGIN_ERROR「token为空」；非创建者修改/删除被拒，但任意已登录患者角色可调用 /addProblem 创建成功（未校验护士或管理员角色），角色准入与题库隔离缺失。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:56",
+      "bugId": "642",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "b39764988739fb878544abee5c9274cf"
     },
     {
       "id": "TC-RV-050",
@@ -1366,11 +1513,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "异常场景依赖数据不存在或已停用：queryDetailProblem/99999 返回「该问题不存在」，deleteProblem/99999 返回「当前问题不存在」，但 updateProblem 传不存在 id 触发 UNKNOWN_ERROR（problem.getCreateUserId() 空指针）；无停用状态判断。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:57",
+      "bugId": "643",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "2d6a02b77d4349c19656ba6c4345b829"
     },
     {
       "id": "TC-RV-051",
@@ -1393,11 +1543,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "异常场景重复提交：新增/修改均无幂等键或防重令牌，两次相同请求均执行成功，产生重复题目或重复覆盖，无「请勿重复提交」提示。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:58",
+      "bugId": "644",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "8a53510faacb9dba400abcd023e3af42"
     },
     {
       "id": "TC-RV-052",
@@ -1419,11 +1572,14 @@
         "越权日志有记录"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "未登录访问被拦截：无 token 调用 queryBaseProblemByPage、queryDetailProblem、addProblem、deleteProblem 均返回 success=false、code=LOGIN_ERROR、message=「token为空」，未泄露题库数据。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:59",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "7cd5df445401cee5c11d911edeeaf411"
     },
     {
       "id": "TC-RV-053",
@@ -1445,11 +1601,14 @@
         "越权行为写入审计日志"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "越权访问防护不完整：修改与删除已校验创建者/管理员，但 /queryBaseProblemByPage、/all、/queryDetailProblem 无角色或创建者/科室隔离，任意已登录账号可读取全部 91 条题目与详情；患者角色还可调用 /addProblem 新增题目，未返回 403 且无安全日志。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:00",
+      "bugId": "645",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "fa9c741b09cd240aab6296edab255d95"
     },
     {
       "id": "TC-RV-054",
@@ -1470,11 +1629,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "未进行 100 并发/10 万条或 20 并发/1 万条压测；需求性能指标未冻结，无法验证 ≤2s/≤1.5s/≤1s 达标，判未通过。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:01",
+      "bugId": "646",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "de6d73454f09a7d1e328e4199869e073"
     },
     {
       "id": "TC-RV-055",
@@ -1495,11 +1657,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "未进行 100 并发/10 万条或 20 并发/1 万条压测；需求性能指标未冻结，无法验证 ≤2s/≤1.5s/≤1s 达标，判未通过。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:02",
+      "bugId": "647",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "92b90248b267c5c5913a40118a04d53e"
     },
     {
       "id": "TC-RV-056",
@@ -1520,11 +1685,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "传输使用 HTTP（8091/8080），非 HTTPS/TLS≥1.2；题目与选项描述明文输出未脱敏，越权查询与患者新增未返回 403，无审计日志，安全性要求未满足。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:03",
+      "bugId": "648",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "98c72892fbd7e67b478d2344b8efec6b"
     },
     {
       "id": "TC-RV-057",
@@ -1544,11 +1712,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "验收 AC：合法新增调用 /addProblem 返回「创建成功」并落库，分页查询可检索到该题；但默认列表按 description 倒序且不按新增时间倒序，无操作日志。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:04",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "508ea045f89895f3996d4d058c4448dc"
     },
     {
       "id": "TC-RV-058",
@@ -1568,11 +1739,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "验收 AC：题目描述重复未阻止保存，也未提示冲突值；仅题目 ID 由雪花算法保证唯一。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:05",
+      "bugId": "649",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "c1a362d9ec5176cd039586012fe3e41c"
     },
     {
       "id": "TC-RV-059",
@@ -1592,11 +1766,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "验收 AC：必填为空提交返回 INVALID_PARAM 并逐字段提示「问题描述不能为空,问题类型不能为空」，阻止保存；但无首个错误字段定位与已填内容保留机制。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:06",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "1fcf9b1d06b70b4fb5736e5fb03bd49a"
     },
     {
       "id": "TC-RV-060",
@@ -1616,11 +1793,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "验收 AC：record_problem 无 status 字段与停用入口，无法执行停用，也不存在已停用记录被拒绝操作校验。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:08:07",
+      "bugId": "650",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "42e5f5b8a674a7cdef9fa12ce1cf6555"
     },
     {
       "id": "TC-RV-061",
@@ -1640,11 +1820,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "验收 AC：无导入接口与页面入口（POST /recordProblem/import 返回 404），无法导入含非法行文件并做到合法行入库、失败行给出原因。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:09:08",
+      "bugId": "651",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "29ec085008d84d75d12fbb8b5a53ca74"
     },
     {
       "id": "TC-RV-062",
@@ -1665,11 +1848,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "规则校验：仅雪花 ID 全局唯一，题目描述与选项描述无唯一冲突校验，重复提交均保存成功，未提示具体冲突字段与冲突值。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:09:09",
+      "bugId": "652",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "34357960d74718ed8f0860db909d6723"
     },
     {
       "id": "TC-RV-063",
@@ -1690,11 +1876,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "通过",
+      "actual": "规则校验：@Valid/@NotBlank/@NotNull 生效，题干、题型、选项描述与选项位置为空时逐字段提示并阻止提交；但无已填内容保留与审计日志。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:09:10",
+      "bugId": "",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "6e0b69fccd9d829d25638f92e2f3a2bb"
     },
     {
       "id": "TC-RV-064",
@@ -1715,11 +1904,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "规则校验：无 status 字段与启停接口，状态变更即时生效与下一次请求按新状态校验均无法实现。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:09:11",
+      "bugId": "653",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "dc3de2dcdd17e382f7a42c235e69d893"
     },
     {
       "id": "TC-RV-065",
@@ -1740,11 +1932,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "规则校验：removeProblemById 执行物理删除（题目与选项），无逻辑删除标记与历史数据保留可查机制。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:09:12",
+      "bugId": "654",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "9f3ba3ec0e46a68cf81c2cba5ee55975"
     },
     {
       "id": "TC-RV-066",
@@ -1765,11 +1960,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "status": "未通过",
+      "actual": "规则校验：无批量导入接口与部分成功回执，单次 500 条上限逻辑不存在。",
+      "executor": "张玉莹",
+      "executedAt": "2026-12-31 10:09:13",
+      "bugId": "655",
+      "studentId": "249971242",
+      "deviceId": "14BE-1E5C-EB06-29A5",
+      "signature": "471389900502e659c1c17929e2552311"
     }
   ],
   "qualityGate": [

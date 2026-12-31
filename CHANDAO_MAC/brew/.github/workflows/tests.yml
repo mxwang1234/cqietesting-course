@@ -1,0 +1,656 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+env:
+  HOMEBREW_DEVELOPER: 1
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_ENV_HINTS: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+  HOMEBREW_SORBET_RECURSIVE: 1
+
+defaults:
+  run:
+    shell: bash -xeuo pipefail {0}
+
+concurrency:
+  group: "${{ github.ref }}"
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  syntax:
+    if: github.repository_owner == 'Homebrew'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          core: false
+          cask: false
+
+      - name: Cache Bundler RubyGems
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.set-up-homebrew.outputs.gems-path }}
+          key: ${{ runner.os }}-rubygems-syntax-${{ steps.set-up-homebrew.outputs.gems-hash }}
+          restore-keys: ${{ runner.os }}-rubygems-syntax-
+
+      - name: Install Bundler RubyGems
+        run: brew install-bundler-gems --groups=style,typecheck
+
+      - name: Install actionlint, shellcheck and shfmt
+        run: brew install actionlint shellcheck shfmt
+
+      - name: Cache style cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/Homebrew/style
+          key: syntax-style-cache-${{ github.sha }}
+          restore-keys: syntax-style-cache-
+
+      - run: brew style
+
+      - run: brew typecheck
+
+  tap-syntax:
+    name: tap syntax
+    needs: syntax
+    if: github.repository_owner == 'Homebrew'
+    runs-on: macos-26
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          core: shallow
+          cask: shallow
+
+      - name: Cache Bundler RubyGems
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.set-up-homebrew.outputs.gems-path }}
+          key: ${{ runner.os }}-rubygems-tap-syntax-${{ steps.set-up-homebrew.outputs.gems-hash }}
+          restore-keys: ${{ runner.os }}-rubygems-tap-syntax-
+
+      - name: Install Bundler RubyGems
+        run: brew install-bundler-gems --groups=style,typecheck
+
+      - name: Cache style cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/Library/Caches/Homebrew/style
+          key: tap-syntax-style-cache-${{ github.sha }}
+          restore-keys: tap-syntax-style-cache-
+
+      - name: Run brew style on official taps
+        run: brew style homebrew/core homebrew/cask
+
+      - name: Run brew typecheck on official taps
+        run: brew typecheck homebrew/core homebrew/cask
+
+  formula-audit:
+    name: formula audit
+    needs: syntax
+    if: github.repository_owner == 'Homebrew' && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/homebrew/brew:main
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          core: true
+          cask: false
+
+      - name: Run brew readall on homebrew/core
+        run: brew readall --os=all --arch=all --aliases homebrew/core 2>&1 | tee "${RUNNER_TEMP}/readall.log"
+
+      - name: Check for Ruby object shape variation warnings
+        run: |
+          if grep --fixed-strings "shape variations" "${RUNNER_TEMP}/readall.log"; then
+            exit 1
+          fi
+
+      - name: Run brew audit --skip-style on homebrew/core
+        run: brew audit --skip-style --except=version --tap=homebrew/core
+
+      - name: Generate formula API
+        run: brew generate-formula-api --dry-run
+
+  cask-audit:
+    name: ${{ matrix.name }}
+    needs: syntax
+    if: github.repository_owner == 'Homebrew' && github.event_name != 'push'
+    runs-on: ${{ matrix.runs-on }}
+    container:
+      image: ${{ matrix.container }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: cask audit (Linux)
+            runs-on: ubuntu-latest
+            container: ghcr.io/homebrew/brew:main
+            tap-mode: 'true'
+          - name: cask audit (macOS)
+            runs-on: macos-26
+            tap-mode: shallow
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          core: ${{ matrix.tap-mode }}
+          cask: ${{ matrix.tap-mode }}
+
+      - name: Run brew readall on all casks
+        run: brew readall --os=all --arch=all homebrew/cask 2>&1 | tee "${RUNNER_TEMP}/readall.log"
+
+      - name: Check for Ruby object shape variation warnings
+        run: |
+          if grep --fixed-strings "shape variations" "${RUNNER_TEMP}/readall.log"; then
+            exit 1
+          fi
+
+      - name: Run brew audit --skip-style on homebrew/cask
+        run: |
+          brew audit --skip-style --except=version --tap=homebrew/cask
+
+      - name: Generate cask API
+        if: runner.os == 'macOS'
+        run: brew generate-cask-api --dry-run
+
+  vendored-gems:
+    name: vendored gems
+    needs: syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          core: false
+          cask: false
+
+      - name: Configure Git user
+        uses: Homebrew/actions/git-user-config@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          username: BrewTestBot
+
+      # Can't cache this because we need to check that it doesn't fail the
+      # "uncommitted RubyGems" step with a cold cache.
+      - name: Install Bundler RubyGems
+        run: brew install-bundler-gems --groups=all
+
+      - name: Check for uncommitted RubyGems
+        working-directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
+        run: |
+          git diff --stat --exit-code Library/Homebrew/vendor/bundle
+          if [ -n "$(git status --porcelain -- Library/Homebrew/vendor/bundle)" ]; then
+            echo "Untracked or unstaged files found:"
+            git status --porcelain -- Library/Homebrew/vendor/bundle
+            exit 1
+          fi
+
+  update-test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runs-on }}
+    needs: syntax
+    if: github.event_name != 'push'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: update-test (Linux)
+            runs-on: ubuntu-latest
+          - name: update-test (macOS)
+            runs-on: macos-latest
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          core: false
+          cask: false
+
+      - name: Run brew update-tests
+        run: |
+          brew update-test
+          brew update-test --to-tag
+          brew update-test --commit=HEAD
+
+  tests:
+    name: ${{ matrix.name }}
+    if: github.repository_owner == 'Homebrew'
+    runs-on: ${{ matrix.runs-on }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      code-quality: write
+      pull-requests: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: tests (online, 1/2)
+            test-flags: --online --coverage --profile 3
+            runs-on: ubuntu-latest
+            online: true
+            load-only: false
+            shard: 1
+            shard-count: 2
+          - name: tests (online, 2/2)
+            test-flags: --online --coverage --profile 3
+            runs-on: ubuntu-latest
+            online: true
+            load-only: false
+            shard: 2
+            shard-count: 2
+          - name: tests (generic OS, 1/2)
+            test-flags: --generic --coverage --profile 3
+            runs-on: ubuntu-latest
+            online: false
+            load-only: false
+            shard: 1
+            shard-count: 2
+          - name: tests (generic OS, 2/2)
+            test-flags: --generic --coverage --profile 3
+            runs-on: ubuntu-latest
+            online: false
+            load-only: false
+            shard: 2
+            shard-count: 2
+          - name: tests (Linux, 1/2)
+            test-flags: --coverage --profile 3
+            runs-on: ubuntu-24.04
+            online: false
+            load-only: false
+            shard: 1
+            shard-count: 2
+          - name: tests (Linux, 2/2)
+            test-flags: --coverage --profile 3
+            runs-on: ubuntu-24.04
+            online: false
+            load-only: false
+            shard: 2
+            shard-count: 2
+          - name: tests (macOS, 1/2)
+            test-flags: --coverage --profile 3
+            runs-on: macos-26
+            online: false
+            load-only: false
+            shard: 1
+            shard-count: 2
+            runtime-cache: tests-macos-1-of-2
+            runtime-log: parallel_runtime_rspec${{ github.event_name == 'pull_request' && '.online' || '' }}.log.shard-1-of-2
+          - name: tests (macOS, 2/2)
+            test-flags: --coverage --profile 3
+            runs-on: macos-26
+            online: false
+            load-only: false
+            shard: 2
+            shard-count: 2
+            runtime-cache: tests-macos-2-of-2
+            runtime-log: parallel_runtime_rspec${{ github.event_name == 'pull_request' && '.online' || '' }}.log.shard-2-of-2
+          - name: tests (no Sorbet)
+            test-flags: --coverage --profile 3
+            runs-on: ubuntu-24.04
+            online: false
+            load-only: false
+            shard: 0
+            shard-count: 0
+            runtime-cache: tests-no-sorbet-linux
+            runtime-log: parallel_runtime_rspec.log
+          - name: tests (load-only Linux)
+            test-flags: --load-only
+            runs-on: ubuntu-24.04
+            online: false
+            load-only: true
+            shard: 0
+            shard-count: 0
+          - name: tests (load-only macOS)
+            test-flags: --load-only
+            runs-on: macos-26
+            online: false
+            load-only: true
+            shard: 0
+            shard-count: 0
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          # Check formula names against the tap on macOS and the API on Linux.
+          core: ${{ runner.os == 'macOS' && !matrix.load-only && 'shallow' || 'false' }}
+          cask: false
+
+      - name: Untap untrusted preinstalled taps
+        if: runner.os == 'macOS' && matrix.load-only != true
+        run: |
+          while IFS= read -r tap; do
+            if [[ "$tap" != homebrew/* ]]; then
+              brew untap --force "$tap"
+            fi
+          done < <(brew tap)
+
+      - name: Cache Bundler RubyGems
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.set-up-homebrew.outputs.gems-path }}
+          key: ${{ matrix.runs-on }}-tests-rubygems-${{ steps.set-up-homebrew.outputs.gems-hash }}
+          restore-keys: ${{ matrix.runs-on }}-tests-rubygems-
+
+      - run: brew config
+
+      - name: Install Bundler RubyGems
+        run: brew install-bundler-gems --groups=all
+
+      - name: Install fish and Subversion
+        if: matrix.load-only != true
+        run: brew install fish subversion
+
+      - name: Install Linux test shells
+        if: runner.os == 'Linux' && matrix.load-only != true
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tcsh zsh
+
+      - name: Create parallel test log directory
+        run: mkdir tests
+
+      - name: Restore parallel tests log
+        if: matrix.runtime-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: tests/parallel_runtime_rspec.log
+          key: ${{ matrix.runtime-cache }}-parallel-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ${{ matrix.runtime-cache }}-parallel-runtime-
+            ${{ runner.os }}-${{ matrix.test-flags }}-parallel_runtime_rspec-
+
+      - name: Stage parallel tests log
+        if: matrix.runtime-cache
+        run: |
+          mkdir -p "$TEST_RUNTIME_PATH"
+          if [[ -f tests/parallel_runtime_rspec.log ]]; then
+            cp tests/parallel_runtime_rspec.log "$TEST_RUNTIME_PATH/$RUNTIME_LOG"
+          fi
+        env:
+          RUNTIME_LOG: ${{ matrix.runtime-log }}
+          TEST_RUNTIME_PATH: ${{ steps.set-up-homebrew.outputs.repository-path }}/Library/Homebrew/tests
+
+        # brew tests doesn't like world writable directories
+      - name: Cleanup permissions
+        if: runner.os == 'Linux'
+        run: sudo chmod -R g-w,o-w /home/linuxbrew/.linuxbrew/Homebrew
+
+      - name: Disable Sorbet runtime
+        if: matrix.name == 'tests (no Sorbet)'
+        run: echo "HOMEBREW_TESTS_NO_SORBET_RUNTIME=1" >> "$GITHUB_ENV"
+
+      - name: Run brew tests
+        if: github.event_name == 'pull_request' || matrix.online != true
+        run: |
+          read -ra test_flags <<< "$TEST_FLAGS"
+          if (( SHARD_COUNT > 0 )); then
+            test_flags+=("--shard=$SHARD_INDEX/$SHARD_COUNT")
+          fi
+          # Some network tests exercise the native macOS sandbox.
+          if [[ "$RUNNER_OS" == macOS && "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            test_flags+=(--online)
+          fi
+          brew tests "${test_flags[@]}"
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # These cannot be queried at the macOS level on GitHub Actions.
+          HOMEBREW_LANGUAGES: en-GB
+          TEST_FLAGS: ${{ matrix.test-flags }}
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_COUNT: ${{ matrix.shard-count }}
+
+      - name: Collect parallel tests log
+        if: success() && matrix.runtime-cache
+        run: cp "$TEST_RUNTIME_PATH/$RUNTIME_LOG" tests/parallel_runtime_rspec.log
+        env:
+          RUNTIME_LOG: ${{ matrix.runtime-log }}
+          TEST_RUNTIME_PATH: ${{ steps.set-up-homebrew.outputs.repository-path }}/Library/Homebrew/tests
+
+      - name: Save parallel tests log
+        if: success() && matrix.runtime-cache
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: tests/parallel_runtime_rspec.log
+          key: ${{ matrix.runtime-cache }}-parallel-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Get RSpec JUnit XML filenames
+        if: matrix.load-only != true
+        id: junit_xml
+        working-directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
+        run: |
+          mkdir -p Library/Homebrew/test/junit
+          filenames=$(find Library/Homebrew/test/junit -name 'rspec*.xml' -print | tr '\n' ',')
+          echo "filenames=${filenames%,}" >> "$GITHUB_OUTPUT"
+
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        if: matrix.load-only != true && (github.event_name == 'pull_request' || matrix.online != true)
+        with:
+          working-directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
+          files: ${{ steps.junit_xml.outputs.filenames }}
+          disable_search: true
+          report_type: test_results
+
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        if: matrix.load-only != true && (github.event_name == 'pull_request' || matrix.online != true)
+        with:
+          working-directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
+          files: Library/Homebrew/test/coverage/coverage.xml
+          disable_search: true
+
+  test-bot:
+    name: ${{ matrix.name }}
+    needs: syntax
+    if: github.repository_owner == 'Homebrew' && github.event_name != 'push'
+    runs-on: ${{ matrix.runs-on }}
+    container:
+      image: ${{ matrix.container }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: test-bot (Linux arm64)
+            runs-on: ubuntu-24.04-arm
+            container: ghcr.io/homebrew/ubuntu24.04:latest
+          - name: test-bot (Linux arm64, padded prefix)
+            runs-on: ubuntu-24.04-arm
+            container: ghcr.io/homebrew/ubuntu24.04:latest
+            padded-prefix: true
+            system-tar: true
+          - name: test-bot (Linux x86_64)
+            runs-on: ubuntu-latest
+            container: ghcr.io/homebrew/ubuntu24.04:main
+          - name: test-bot (Linux x86_64, padded prefix)
+            runs-on: ubuntu-latest
+            container: ghcr.io/homebrew/ubuntu24.04:main
+            padded-prefix: true
+            system-tar: true
+          - name: test-bot (no Sorbet)
+            runs-on: ubuntu-latest
+            container: ghcr.io/homebrew/ubuntu24.04:main
+          - name: test-bot (Linux containerless)
+            runs-on: ubuntu-latest
+          # Use older Ubuntu for testing Homebrew's glibc and gcc support.
+          - name: test-bot (Linux Homebrew glibc)
+            runs-on: ubuntu-latest
+            container: ghcr.io/homebrew/ubuntu22.04:6.0.22
+          - name: test-bot (macOS arm64)
+            runs-on: macos-26
+          - name: test-bot (macOS arm64, padded prefix)
+            runs-on: macos-26
+            padded-prefix: true
+    env:
+      HOMEBREW_TEST_BOT_ANALYTICS: 1
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          # macOS runs `brew audit --git` on the tip and intentionally skips
+          # comparisons with older revisions. Linux covers those checks for
+          # the same default formulae using the full core history.
+          core: ${{ case(runner.os == 'macOS', 'shallow', 'true') }}
+          cask: false
+
+      - name: Set up padded bottle prefix
+        if: matrix.padded-prefix
+        run: |
+          padded_prefix="$(brew test-bot --print-padded-prefix)"
+          test "${#padded_prefix}" -eq 64
+          mkdir -p "${padded_prefix}/bin"
+          ln -s "$(brew --repository)/bin/brew" "${padded_prefix}/bin/brew"
+          test "$("${padded_prefix}/bin/brew" --prefix)" = "${padded_prefix}"
+          echo "${padded_prefix}/bin" >> "${GITHUB_PATH}"
+
+      - run: brew test-bot --only-cleanup-before
+
+      - run: brew install gnu-tar
+        if: matrix.system-tar != true
+
+      - name: Disable Sorbet runtime
+        if: matrix.name == 'test-bot (no Sorbet)'
+        run: echo "HOMEBREW_TESTS_NO_SORBET_RUNTIME=1" >> "$GITHUB_ENV"
+
+      - name: Setup environment variables
+        if: matrix.name == 'test-bot (Linux Homebrew glibc)'
+        run: |
+          # Set environment variables to bypass `brew doctor` failures and disable
+          # recursive Sorbet runtime checks for speed on Tier >=2 configurations
+          echo "HOMEBREW_GLIBC_TESTING=1" >> "$GITHUB_ENV"
+          echo "HOMEBREW_SORBET_RECURSIVE=0" >> "$GITHUB_ENV"
+
+      - run: brew test-bot --only-setup
+        env:
+          HOMEBREW_TEST_BOT_IGNORE_DOCTOR_FAILURE: ${{ case(!!matrix.padded-prefix, '1', null) }}
+
+      - name: Run brew test-bot formulae
+        run: |
+          test_bot_args=(--only-formulae)
+          if [[ -n "${JSON_TAB}" ]]; then
+            test_bot_args+=(--only-json-tab)
+          fi
+          brew test-bot "${test_bot_args[@]}" --test-default-formula
+        env:
+          JSON_TAB: ${{ case(!!matrix.system-tar, '', '1') }}
+
+  bundle-and-services:
+    name: ${{ matrix.name }}
+    needs: syntax
+    if: github.repository_owner == 'Homebrew' && github.event_name != 'push'
+    runs-on: ${{ matrix.runs-on }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: bundle and services (Linux)
+            runs-on: ubuntu-latest
+          - name: bundle and services (macOS)
+            runs-on: macos-latest
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+        with:
+          core: false
+          cask: false
+
+      - run: brew test-bot --only-cleanup-before
+
+      - name: Run brew bundle and brew services integration tests
+        run: |
+          cat <<EOS >> Brewfile
+            brew "git"
+            brew "memcached", restart_service: true
+            brew "postgresql@15", restart_service: true
+            cask "rectangle"
+            cask "1password-cli"
+            cask "firefox"
+            # VSCode cask is not available on Linux.
+            vscode "shopify.ruby-lsp" if OS.mac?
+          EOS
+
+          brew bundle check && exit 1
+          brew bundle check --verbose && exit 1
+          brew bundle list
+          brew bundle --verbose
+          brew bundle --upgrade-formulae=memcached,postgresql@15
+          brew bundle upgrade
+          brew bundle env | grep PATH | grep git
+          brew bundle env --install
+          brew bundle exec --services true
+          brew bundle dump --force
+          brew services list
+          brew services info memcached postgresql@15
+          brew services info --json memcached postgresql@15
+          brew services cleanup
+          brew bundle cleanup --force
+
+  analytics:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runs-on }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: analytics (Linux)
+            runs-on: ubuntu-latest
+          - name: analytics (macOS)
+            runs-on: macos-latest
+    needs: syntax
+    if: github.repository_owner == 'Homebrew' && github.event_name != 'push'
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
+
+      - name: Cache Homebrew Bundler RubyGems
+        id: cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.set-up-homebrew.outputs.gems-path }}
+          key: ${{ runner.os }}-rubygems-${{ steps.set-up-homebrew.outputs.gems-hash }}
+          restore-keys: ${{ runner.os }}-rubygems-
+
+      - name: Install Homebrew Bundler RubyGems
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: brew install-bundler-gems
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          working-directory: ${{ steps.set-up-homebrew.outputs.repository-path }}/Library/Homebrew/formula-analytics
+          cache-dependency-glob: |
+            pyproject.toml
+            uv.lock
+            .python-version
+
+      - run: brew formula-analytics --setup
+
+      - run: brew formula-analytics --install --json --days-ago=2
+        if: github.event.pull_request.head.repo.fork == false && (github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]')
+        env:
+          HOMEBREW_INFLUXDB_TOKEN: ${{ secrets.HOMEBREW_INFLUXDB_READ_TOKEN }}
+
+      - run: brew generate-analytics-api --influx
+        if: github.event.pull_request.head.repo.fork == false && (github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]')
+        env:
+          HOMEBREW_INFLUXDB_TOKEN: ${{ secrets.HOMEBREW_INFLUXDB_READ_TOKEN }}

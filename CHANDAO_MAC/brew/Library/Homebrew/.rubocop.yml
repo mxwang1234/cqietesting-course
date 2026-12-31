@@ -1,0 +1,340 @@
+inherit_from:
+  - ../.rubocop.yml
+
+plugins:
+  - rubocop-internal_affairs
+
+Homebrew/MoveToExtendOS:
+  Enabled: true
+
+# Portable Ruby does not ship the `base64` gem.
+Homebrew/NoBase64:
+  Include:
+    - "**/*.rb"
+
+# This fixture intentionally exercises the deprecated flight-block DSL.
+Cask/InstallSteps:
+  Exclude:
+    - "test/support/fixtures/cask/Casks/many-artifacts.rb"
+
+InternalAffairs:
+  Enabled: true
+  Include:
+    - "rubocops/**/*.rb"
+    - "test/rubocops/**/*_spec.rb"
+
+InternalAffairs/CopDescription:
+  Include:
+    - "rubocops/**/*.rb"
+
+InternalAffairs/ExampleDescription:
+  Include:
+    - "test/rubocops/**/*_spec.rb"
+
+InternalAffairs/ExampleHeredocDelimiter:
+  Include:
+    - "test/rubocops/**/*_spec.rb"
+
+# Redundant: `sorbet/tapioca/compilers/rubocop.rb` generates these methods.
+InternalAffairs/NodeMatcherDirective:
+  Enabled: false
+
+InternalAffairs/NodeTypeGroup:
+  Include:
+    - "rubocops/**/*.rb"
+
+InternalAffairs/OnSendWithoutOnCSend:
+  Include:
+    - "rubocops/**/*.rb"
+
+# Its default `Include` matches every spec, so replace rather than extend it.
+InternalAffairs/UselessMessageAssertion:
+  inherit_mode:
+    override:
+      - Include
+  Include:
+    - "test/rubocops/**/*_spec.rb"
+
+Layout/HeredocArgumentClosingParenthesis:
+  Enabled: true
+
+# The project index does not model explicit removal or isolated entry points.
+Lint/ConstantReassignment:
+  Exclude:
+    # Replaced or bypassed by isolated test environments.
+    - "cask/config.rb"
+    - "startup/config.rb"
+    - "test/support/helper/spec/shared_context/homebrew_cask.rb"
+    - "test/support/lib/startup/config.rb"
+    # Defined by mutually exclusive application entry points.
+    - "global.rb"
+    - "utils/ruby_check_version_script.rb"
+
+Lint/DuplicateMethods:
+  Exclude:
+    # OS-specific implementations intentionally override shared fallbacks. The
+    # project index reports both definitions, so both files must be excluded.
+    - "formula_installer.rb"
+    - "extend/os/linux/formula_installer.rb"
+    - "requirements/xcode_requirement.rb"
+    - "extend/os/linux/requirements/xcode_requirement.rb"
+    - "hardware.rb"
+    - "extend/os/mac/hardware/cpu/hardware.rb"
+    - "keg_only_reason.rb"
+    - "extend/os/mac/keg_only_reason.rb"
+
+Lint/HeredocMethodCallPosition:
+  Enabled: true
+
+# Detect unreferenced private methods across Homebrew's project index.
+Lint/UnusedPrivateMethod:
+  Enabled: true
+
+# RuboCop surveyed projects that set each Max explicitly. Their median
+# overrides were 22 lines per method, 28 for ABC size, 10 for cyclomatic
+# complexity and 12 for perceived complexity.
+# https://github.com/rubocop/rubocop/issues/15363
+#
+# TODO: Work towards 20 lines per method, ABC size 30, cyclomatic
+# complexity 10 and perceived complexity 12.
+# Start with the most complex methods. Simplify control flow and remove
+# duplication before lowering each Max. Avoid extracting single-use helpers
+# just to meet a limit.
+# For each metric, track the highest score and the sum of the amounts by
+# which methods exceed the target. Splitting a method can increase the
+# offence count even when both measures improve.
+# At these targets, every method flagged for perceived complexity also
+# exceeds another limit. While the limits are higher, perceived complexity
+# still catches methods that cyclomatic complexity misses.
+Metrics:
+  Enabled: true
+  Exclude:
+    - "**/*.rbi"
+    - "test/support/fixtures/**/*"
+
+Metrics/AbcSize:
+  Max: 170
+
+# Keep blocks at 25 lines, close to the method target despite a median
+# override of 50. The DSL exceptions cover declarations and shared setup.
+Metrics/BlockLength:
+  CountAsOne: [array, hash, heredoc]
+  AllowedMethods:
+    - refine
+    - sig
+    - cmd_args
+    - describe
+    - context
+    - shared_examples
+    - shared_examples_for
+    - shared_context
+
+# Stay close to the median overrides of 300 lines for classes and 240 for
+# modules. RuboCop counts each reopening separately, so moving methods to
+# another file can hide the size of a class or module. Keep related methods
+# together and split by responsibility.
+Metrics/ClassLength:
+  Max: 300
+  CountAsOne: [array, hash, heredoc]
+
+Metrics/CollectionLiteralLength:
+  Max: 100
+
+Metrics/CyclomaticComplexity:
+  Max: 40
+
+Metrics/MethodLength:
+  Max: 100
+  CountAsOne: [array, hash, heredoc]
+
+Metrics/ModuleLength:
+  Max: 250
+  CountAsOne: [array, hash, heredoc]
+
+# Keep the five-parameter limit as keyword arguments are already excluded.
+Metrics/ParameterLists:
+  CountKeywordArgs: false
+
+Metrics/PerceivedComplexity:
+  Max: 40
+
+Naming/InclusiveLanguage:
+  Enabled: true
+
+# Want to preserve our own API for these methods for now.
+Naming/PredicatePrefix:
+  inherit_mode:
+    merge:
+      - AllowedMethods
+  AllowedMethods:
+    - is_32_bit?
+    - is_64_bit?
+
+Naming/PredicateMethod:
+  inherit_mode:
+    merge:
+      - WaywardPredicates
+  WaywardPredicates:
+    - size?
+
+Naming/MethodParameterName:
+  AllowedNames:
+    - go
+    - uv
+
+Performance/IoReadlines:
+  Enabled: true
+
+Performance/OpenStruct:
+  Enabled: true
+
+# Allow ten lines so example-specific setup can stay next to its expectation.
+# Keep the defaults of one expectation, five memoised helpers and three
+# levels of nesting to limit how much context a reader has to follow.
+RSpec/ExampleLength:
+  Enabled: true
+  Max: 10
+  CountAsOne: [array, hash, heredoc]
+
+RSpec/MultipleExpectations:
+  Enabled: true
+
+RSpec/MultipleMemoizedHelpers:
+  Enabled: true
+
+RSpec/NestedGroups:
+  Enabled: true
+
+Sorbet/ForbidIncludeConstLiteral:
+  Enabled: true
+  # Its autocorrection introduces T.unsafe, which this repository forbids.
+  AutoCorrect: false
+
+Sorbet/ForbidSuperclassConstLiteral:
+  Enabled: true
+
+Sorbet/ForbidTCollectionInstantiation:
+  Enabled: true
+
+Sorbet/HasSigil:
+  Enabled: true
+  SuggestedStrictness: strict
+  Exclude:
+    # Fixtures model external formula and cask DSLs, which do not require sigils.
+    - "test/support/fixtures/**/*"
+
+Sorbet/SingleLineRbiClassModuleDefinitions:
+  Enabled: true
+
+Style/ClassMethodsDefinitions:
+  Enabled: true
+  Exclude:
+    # Fixtures model Tapioca-generated RBI files, which use `class << self`.
+    - "test/support/fixtures/**/*"
+
+# Only enforce documentation for public APIs.
+# Include list checked by Homebrew/PublicApiDocumentation.
+Style/Documentation:
+  AllowedConstants:
+    - Homebrew
+  Include:
+    - abstract_command.rb
+    - abstract_subcommand.rb
+    - autobump_constants.rb
+    - cask/cask.rb
+    - cask/dsl/artifacts.rb
+    - cask/dsl/languages.rb
+    - cask/dsl/metadata.rb
+    - cask/dsl/requirements.rb
+    - cask/dsl/source.rb
+    - cask/dsl/version.rb
+    - cask/url.rb
+    - dependency.rb
+    - development_tools.rb
+    - download_strategy/abstract_download_strategy.rb
+    - download_strategy/abstract_file_download_strategy.rb
+    - download_strategy/bazaar_download_strategy.rb
+    - download_strategy/curl_apache_mirror_download_strategy.rb
+    - download_strategy/curl_download_strategy.rb
+    - download_strategy/curl_download_strategy/fetch.rb
+    - download_strategy/curl_github_packages_download_strategy.rb
+    - download_strategy/curl_post_download_strategy.rb
+    - download_strategy/cvs_download_strategy.rb
+    - download_strategy/fossil_download_strategy.rb
+    - download_strategy/git_download_strategy.rb
+    - download_strategy/github_git_download_strategy.rb
+    - download_strategy/homebrew_curl_download_strategy.rb
+    - download_strategy/mercurial_download_strategy.rb
+    - download_strategy/no_unzip_curl_download_strategy.rb
+    - download_strategy/pypi_download_strategy.rb
+    - download_strategy/subversion_download_strategy.rb
+    - download_strategy/vcs_download_strategy.rb
+    - extend/ENV/super.rb
+    - extend/kernel.rb
+    - extend/pathname.rb
+    - formula.rb
+    - formula_assertions.rb
+    - formula_free_port.rb
+    - homepage/dsl.rb
+    - language/java.rb
+    - language/node.rb
+    - language/perl.rb
+    - language/php.rb
+    - language/python.rb
+    - livecheck/strategy/apache.rb
+    - livecheck/strategy/bitbucket.rb
+    - livecheck/strategy/cpan.rb
+    - livecheck/strategy/crate.rb
+    - livecheck/strategy/extract_plist.rb
+    - livecheck/strategy/git.rb
+    - livecheck/strategy/github_latest.rb
+    - livecheck/strategy/github_releases.rb
+    - livecheck/strategy/gnome.rb
+    - livecheck/strategy/gnu.rb
+    - livecheck/strategy/hackage.rb
+    - livecheck/strategy/json.rb
+    - livecheck/strategy/launchpad.rb
+    - livecheck/strategy/npm.rb
+    - livecheck/strategy/page_match.rb
+    - livecheck/strategy/pypi.rb
+    - livecheck/strategy/ruby_gems.rb
+    - livecheck/strategy/sourceforge.rb
+    - livecheck/strategy/sparkle.rb
+    - livecheck/strategy/xml.rb
+    - livecheck/strategy/xorg.rb
+    - livecheck/strategy/yaml.rb
+    - os.rb
+    - os/mac.rb
+    - resource.rb
+    - service/command.rb
+    - service/environment.rb
+    - service/lifecycle.rb
+    - service/names.rb
+    - service/schedule.rb
+    - startup/config.rb
+    - utils/gzip.rb
+    - utils/inreplace.rb
+    - utils/output.rb
+    - utils/output/errors.rb
+    - utils/path.rb
+    - utils/shebang.rb
+    - utils/string_inreplace_extension.rb
+    - version.rb
+    - tap.rb
+
+Style/OneClassPerFile:
+  Enabled: true
+
+# Ensure @api public methods have proper YARD documentation.
+# No Include needed: the cop self-selects by finding @api public comments.
+Homebrew/PublicApiDocumentation:
+  Enabled: true
+
+# Ensure cookbook-referenced methods are annotated @api public.
+# No Include needed: the cop self-selects from cookbook rubydoc links.
+Homebrew/PublicApiCookbook:
+  Enabled: true
+
+# Ensure official tap formulae don't use @api internal/@api private methods.
+FormulaAudit/NonPublicApiUsage:
+  Enabled: true

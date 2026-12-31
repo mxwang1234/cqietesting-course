@@ -1,0 +1,144 @@
+# typed: strict
+# frozen_string_literal: true
+
+require "English"
+
+module Homebrew
+  module Bundle
+    sig { params(args_upgrade_formula: T.nilable(String)).void }
+    def self.upgrade_formulae=(args_upgrade_formula)
+      @upgrade_formulae = args_upgrade_formula.to_s.split(",")
+    end
+
+    sig { returns(T::Array[String]) }
+    def self.upgrade_formulae
+      @upgrade_formulae || []
+    end
+
+    sig { params(cmd: T.any(String, Pathname), args: T.anything, verbose: T::Boolean).returns(T::Boolean) }
+    def self.system(cmd, *args, verbose: false)
+      env = {}
+
+      # Make sure node's bin opt path is part of the PATH
+      # This is essential for the npm bundle extension that calls node directly
+      if Npm.package_manager_executable && cmd.to_s == Npm.package_manager_executable.to_s
+        env["PATH"] = "#{ENV.fetch("PATH")}:#{HOMEBREW_PREFIX}/opt/node/bin"
+      end
+
+      return super env, cmd, *args if verbose
+
+      logs = IO.popen(env, [cmd, *args], err: [:child, :out], &:read)
+      success = $CHILD_STATUS.success?
+      puts logs unless success
+      success
+    end
+
+    sig { params(args: T.anything, verbose: T::Boolean).returns(T::Boolean) }
+    def self.brew(*args, verbose: false)
+      system(HOMEBREW_BREW_FILE, *args, verbose:)
+    end
+
+    sig { returns(T::Boolean) }
+    def self.cask_installed?
+      @cask_installed ||= File.directory?("#{HOMEBREW_PREFIX}/Caskroom") &&
+                          (File.directory?("#{HOMEBREW_LIBRARY}/Taps/homebrew/homebrew-cask") ||
+                           !Homebrew::EnvConfig.no_install_from_api?)
+    end
+
+    sig { params(formula_name: String).returns(T.nilable(String)) }
+    def self.formula_versions_from_env(formula_name)
+      @formula_versions_from_env ||= begin
+        formula_versions = {}
+
+        ENV.each do |key, value|
+          match = key.match(/^HOMEBREW_BUNDLE_FORMULA_VERSION_(.+)$/)
+          next if match.blank?
+
+          env_formula_name = match[1]
+          next if env_formula_name.blank?
+
+          ENV.delete(key)
+          formula_versions[env_formula_name] = value
+        end
+
+        formula_versions
+      end
+
+      # Fix up formula name for a valid environment variable name.
+      formula_env_name = formula_name.upcase
+                                     .gsub("@", "AT")
+                                     .tr("+", "X")
+                                     .tr("-", "_")
+
+      @formula_versions_from_env[formula_env_name]
+    end
+
+    sig { returns(T.nilable(T::Hash[String, String])) }
+    def self.formula_versions_from_env_cache
+      @formula_versions_from_env
+    end
+
+    sig { params(formula_versions: T.nilable(T::Hash[String, String])).void }
+    def self.formula_versions_from_env_cache=(formula_versions)
+      @formula_versions_from_env = formula_versions
+    end
+
+    sig { void }
+    def self.prepend_pkgconf_path_if_needed!; end
+
+    sig { void }
+    def self.reset!
+      @cask_installed = T.let(nil, T.nilable(T::Boolean))
+      @formula_versions_from_env = T.let(nil, T.nilable(T::Hash[String, String]))
+      @upgrade_formulae = T.let(nil, T.nilable(T::Array[String]))
+    end
+
+    # Marks Brewfile formulae and the package managers of Brewfile extension entries
+    # as installed_on_request to prevent autoremove from removing them when their
+    # dependents are uninstalled.
+    sig { params(entries: T::Array[Dsl::Entry]).void }
+    def self.mark_as_installed_on_request!(entries)
+      return if entries.empty?
+
+      require "tab"
+
+      installed_formulae = Formula.installed_formula_names
+      return if installed_formulae.empty?
+
+      use_brew_tab = T.let(false, T::Boolean)
+
+      names = entries.filter_map do |entry|
+        next entry.name if entry.type == :brew
+
+        extension(entry.type)&.package_manager_name
+      end
+      formulae_to_update = names.uniq.filter_map do |name|
+        name = Formulary.canonical_name(name)
+        next if installed_formulae.exclude?(name)
+
+        tab = Tab.for_name(name)
+        tabfile = tab.tabfile
+        next unless tabfile&.exist?
+        next if tab.installed_on_request
+
+        next name if use_brew_tab
+
+        tab.installed_on_request = true
+
+        begin
+          tab.write
+          nil
+        rescue Errno::EACCES
+          # Some wrappers might treat `brew bundle` with lower permissions due to its execution of user code.
+          # Running through `brew tab` ensures proper privilege escalation by going through the wrapper again.
+          use_brew_tab = true
+          name
+        end
+      end
+
+      brew "tab", "--installed-on-request", *formulae_to_update if use_brew_tab
+    end
+  end
+end
+
+require "extend/os/bundle/bundle"

@@ -1,0 +1,143 @@
+# typed: strict
+# frozen_string_literal: true
+
+require "api/env"
+require "abstract_command"
+require "formula"
+require "livecheck/livecheck"
+require "livecheck/strategy"
+
+module Homebrew
+  module DevCmd
+    class LivecheckCmd < AbstractCommand
+      cmd_args do
+        description <<~EOS
+          Check for newer versions of formulae and/or casks from upstream.
+          If no formula or cask argument is passed, the list of formulae and
+          casks to check is taken from `$HOMEBREW_LIVECHECK_WATCHLIST` or
+          `${XDG_CONFIG_HOME}/homebrew/livecheck_watchlist.txt` if
+          `$XDG_CONFIG_HOME` is set or `~/.homebrew/livecheck_watchlist.txt`
+          otherwise.
+        EOS
+        switch "--full-name",
+               description: "Print formulae and casks with fully-qualified names."
+        flag   "--tap=",
+               description: "Check formulae and casks within the given tap, specified as <user>`/`<repo>."
+        switch "--eval-all",
+               description: "Evaluate all available formulae and casks, whether installed or not, to check them.",
+               env:         :eval_all,
+               replacement: "the default trusted-tap behaviour",
+               odisabled:   true
+        switch "--installed",
+               description: "Check formulae and casks that are currently installed."
+        switch "--newer-only",
+               description: "Show the latest version only if it's newer than the current formula or cask version."
+        switch "--json",
+               description: "Output information in JSON format."
+        switch "-r", "--resources",
+               description: "Also check resources for formulae."
+        switch "-q", "--quiet",
+               description: "Suppress warnings, don't print a progress bar for JSON output."
+        switch "--formula", "--formulae",
+               description: "Only check formulae."
+        switch "--cask", "--casks",
+               description: "Only check casks."
+        switch "--extract-plist",
+               description: "Enable checking multiple casks with ExtractPlist strategy."
+        switch "--autobump",
+               description: "Include packages that are autobumped by BrewTestBot. By default these are skipped."
+
+        conflicts "--tap", "--installed", "--eval-all"
+        conflicts "--json", "--debug"
+        conflicts "--formula", "--cask"
+        conflicts "--formula", "--extract-plist"
+
+        named_args [:formula, :cask], without_api: true
+      end
+
+      sig { override.void }
+      def run
+        Utils::GemSetup.install_bundler_gems!(groups: ["livecheck"])
+
+        if args.debug? && args.verbose?
+          puts args
+          puts Homebrew::EnvConfig.livecheck_watchlist if Homebrew::EnvConfig.livecheck_watchlist.present?
+        end
+
+        formulae_and_casks_to_check = Homebrew::API.with_no_api_env do
+          if (tap_name = args.tap)
+            tap = Tap.fetch(tap_name)
+            formula_files = args.cask? ? [] : tap.formula_files
+            cask_files = args.formula? ? [] : tap.cask_files
+            formula_files.map { |path| Formulary.from_path(path) } +
+              cask_files.map { |path| Cask::CaskLoader.from_path(path) }
+          elsif args.installed?
+            formulae = args.cask? ? [] : Formula.installed
+            casks = args.formula? ? [] : Cask::Caskroom.casks
+            formulae + casks
+          elsif args.named.present?
+            args.named.to_formulae_and_casks_with_taps
+          elsif File.exist?(watchlist_path)
+            begin
+              # This removes blank lines, comment lines, and trailing comments
+              names = File.foreach(watchlist_path).filter_map { |line| line.partition("#").first.strip.presence }
+              CLI::NamedArgs.new(*names, parent: args).to_formulae_and_casks(ignore_unavailable: true)
+            rescue Errno::ENOENT => e
+              odie e
+            end
+          else
+            formulae = args.cask? ? [] : Formula.all
+            casks = args.formula? ? [] : Cask::Cask.all
+            formulae + casks
+          end
+        end
+
+        skipped_autobump = T.let(false, T::Boolean)
+        if !args.autobump? && !Homebrew::EnvConfig.livecheck_autobump?
+          autobump_lists = {}
+
+          formulae_and_casks_to_check = formulae_and_casks_to_check.reject do |formula_or_cask|
+            tap = formula_or_cask.tap
+            next false if tap.nil?
+
+            autobump_lists[tap] ||= tap.autobump
+
+            name = Utils.name_or_token(formula_or_cask)
+            next unless autobump_lists[tap].include?(name)
+
+            odebug "Skipping #{name} as it is autobumped in #{tap}."
+            skipped_autobump = true
+            true
+          end
+        end
+
+        formulae_and_casks_to_check = formulae_and_casks_to_check.sort_by do |formula_or_cask|
+          Utils.name_or_token(formula_or_cask)
+        end
+
+        raise UsageError, "No formulae or casks to check." if formulae_and_casks_to_check.blank? && !skipped_autobump
+        return if formulae_and_casks_to_check.blank?
+
+        Livecheck.run_checks(
+          formulae_and_casks_to_check,
+          full_name:            args.full_name?,
+          handle_name_conflict: !args.formula? && !args.cask?,
+          check_resources:      args.resources?,
+          json:                 args.json?,
+          newer_only:           args.newer_only?,
+          extract_plist:        args.extract_plist?,
+          debug:                args.debug?,
+          quiet:                args.quiet?,
+          verbose:              args.verbose?,
+        )
+      end
+
+      private
+
+      sig { returns(String) }
+      def watchlist_path
+        @watchlist_path ||= T.let(File.expand_path(Homebrew::EnvConfig.livecheck_watchlist), T.nilable(String))
+      end
+    end
+  end
+end
