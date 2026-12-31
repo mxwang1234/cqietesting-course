@@ -1,0 +1,1219 @@
+{
+  "meta": {
+    "project": "接口测试用例-249970906-龚秋豪.md",
+    "module": "用户管理",
+    "source": "接口测试用例-249970906-龚秋豪.md",
+    "generatedAt": "2026-12-31",
+    "generator": "performance-test (generate-and-evaluate)",
+    "apiDocs": "",
+    "modules": [
+      "用户管理"
+    ],
+    "count": 35
+  },
+  "cases": [
+    {
+      "id": "TC-PT-001",
+      "title": "正常查询用户分页列表",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已调用 POST /baseUserInfo/login 取得有效 token",
+        "数据库存在用户数据"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "total ≥ 1",
+        "data 为数组，元素含 id、userName、role、status、phoneNumber",
+        "含 userName=admin、role=005888"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；total ≥ 1；data 为数组，元素含 id、userName、role、status、phoneNumber；含 userName=admin、role=005888",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-002",
+      "title": "未携带 token 访问被拒绝",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已调用 POST /baseUserInfo/login 取得有效 token",
+        "数据库存在用户数据"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/page",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-003",
+      "title": "分页参数缺失",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已调用 POST /baseUserInfo/login 取得有效 token",
+        "数据库存在用户数据"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=false、code=UNKNOWN_ERROR、message=参数错误：未知异常，请联系客服",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=UNKNOWN_ERROR、message=参数错误：未知异常，请联系客服；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-004",
+      "title": "正常查询医院分页列表",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "数据库存在医院数据"
+      ],
+      "steps": [
+        "请求：POST /medicalAuthorizedHospital/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "total ≥ 1",
+        "data 为数组，元素含 id、name、code、authorized",
+        "含 id=1、name=重庆医科大学附属第一医院"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；total ≥ 1；data 为数组，元素含 id、name、code、authorized；含 id=1、name=重庆医科大学附属第一医院",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-005",
+      "title": "未携带 token 访问被拒绝",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "数据库存在医院数据"
+      ],
+      "steps": [
+        "请求：POST /medicalAuthorizedHospital/page",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-006",
+      "title": "分页参数缺失",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "数据库存在医院数据"
+      ],
+      "steps": [
+        "请求：POST /medicalAuthorizedHospital/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=false、code=UNKNOWN_ERROR、message=参数错误：未知异常，请联系客服",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/medicalAuthorizedHospital/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=UNKNOWN_ERROR、message=参数错误：未知异常，请联系客服；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-007",
+      "title": "正常查询科室分页列表",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "数据库存在科室数据"
+      ],
+      "steps": [
+        "请求：POST /medicalDepartment/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "total ≥ 1",
+        "data 为数组，元素含 id、name、hospitalId、hospitalName、nurseId、nurseName",
+        "如 id=12、name=胃肠外科"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/medicalDepartment/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；total ≥ 1；data 为数组，元素含 id、name、hospitalId、hospitalName、nurseId、nurseName；如 id=12、name=胃肠外科",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-008",
+      "title": "未携带 token 访问被拒绝",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "数据库存在科室数据"
+      ],
+      "steps": [
+        "请求：POST /medicalDepartment/page",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/medicalDepartment/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-009",
+      "title": "分页参数缺失",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "数据库存在科室数据"
+      ],
+      "steps": [
+        "请求：POST /medicalDepartment/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=false、code=UNKNOWN_ERROR、message=参数错误：未知异常，请联系客服",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/medicalDepartment/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=UNKNOWN_ERROR、message=参数错误：未知异常，请联系客服；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-010",
+      "title": "正常查询护士分页列表",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "允许护士数据为空（当前测试库无护士数据）"
+      ],
+      "steps": [
+        "请求：POST /baseNurseInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "total ≥ 0",
+        "data 为数组，元素含 id、name、userName、phoneNumber、departmentName 等护士字段"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/baseNurseInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；total ≥ 0；data 为数组，元素含 id、name、userName、phoneNumber、departmentName 等护士字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-011",
+      "title": "未携带 token 访问被拒绝",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "允许护士数据为空（当前测试库无护士数据）"
+      ],
+      "steps": [
+        "请求：POST /baseNurseInfo/page",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/baseNurseInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-012",
+      "title": "分页参数缺失",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "允许护士数据为空（当前测试库无护士数据）"
+      ],
+      "steps": [
+        "请求：POST /baseNurseInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=false、code=UNKNOWN_ERROR、message=参数错误：未知异常，请联系客服",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/baseNurseInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=UNKNOWN_ERROR、message=参数错误：未知异常，请联系客服；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-013",
+      "title": "正常查询患者分页列表",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "允许患者数据为空（当前测试库无患者数据）"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "total ≥ 0",
+        "data 为数组，元素含 id、userName、patientName、sex、phoneNumber 等患者字段"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；total ≥ 0；data 为数组，元素含 id、userName、patientName、sex、phoneNumber 等患者字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-014",
+      "title": "未携带 token 访问被拒绝",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "允许患者数据为空（当前测试库无患者数据）"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/page",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-015",
+      "title": "分页参数缺失",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "允许患者数据为空（当前测试库无患者数据）"
+      ],
+      "steps": [
+        "请求：POST /basePatientInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=false、code=UNKNOWN_ERROR、message=参数错误：未知异常，请联系客服",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=UNKNOWN_ERROR、message=参数错误：未知异常，请联系客服；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-016",
+      "title": "携带有效 token 获取患者基本信息",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已通过 POST /baseUserInfo/login 取得有效 token（管理员 admin 账号）"
+      ],
+      "steps": [
+        "请求：GET /basePatientInfo/getPatientInfoById",
+        "请求头部：Authorization: <token><br>Content-Type: application/json",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS",
+        "data 为非空患者基本信息对象（含 userId、patientName、phoneNumber 等字段）"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/getPatientInfoById",
+      "httpMethod": "GET",
+      "requestHeaders": "Authorization: <token><br>Content-Type: application/json",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS；data 为非空患者基本信息对象（含 userId、patientName、phoneNumber 等字段）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-017",
+      "title": "未携带 token 访问被拒绝",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已通过 POST /baseUserInfo/login 取得有效 token（管理员 admin 账号）"
+      ],
+      "steps": [
+        "请求：GET /basePatientInfo/getPatientInfoById",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/basePatientInfo/getPatientInfoById",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-018",
+      "title": "正常查询家属分页列表",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "数据库存在家属数据"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "total ≥ 1",
+        "data 为数组，元素含 id、name、relation、patientId、phoneNumber",
+        "如 name=付1、relation=配偶"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；total ≥ 1；data 为数组，元素含 id、name、relation、patientId、phoneNumber；如 name=付1、relation=配偶",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-019",
+      "title": "未携带 token 访问被拒绝",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "数据库存在家属数据"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/page",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-020",
+      "title": "分页参数缺失",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "数据库存在家属数据"
+      ],
+      "steps": [
+        "请求：POST /baseDependentsInfo/page",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=false、code=UNKNOWN_ERROR、message=参数错误：未知异常，请联系客服",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/baseDependentsInfo/page",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=UNKNOWN_ERROR、message=参数错误：未知异常，请联系客服；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-021",
+      "title": "正常查询问卷分页",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "系统中存在问卷数据"
+      ],
+      "steps": [
+        "请求：POST /recordTemplate/queryTemplate",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 含 page=1、pageSize=2、totalCount ≥ 1、list 为数组",
+        "list 元素含 id、title、desc、type、nurseName（如 title=OAI-20量表、type=003001）"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/recordTemplate/queryTemplate",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 含 page=1、pageSize=2、totalCount ≥ 1、list 为数组；list 元素含 id、title、desc、type、nurseName（如 title=OAI-20量表、type=003001）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-022",
+      "title": "未携带 token 访问被拒绝",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "系统中存在问卷数据"
+      ],
+      "steps": [
+        "请求：POST /recordTemplate/queryTemplate",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/recordTemplate/queryTemplate",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-023",
+      "title": "分页参数缺失",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "系统中存在问卷数据"
+      ],
+      "steps": [
+        "请求：POST /recordTemplate/queryTemplate",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=false、code=INVALID_PARAM、message=当前页不能为空,分页大小不能为空",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/recordTemplate/queryTemplate",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=INVALID_PARAM、message=当前页不能为空,分页大小不能为空；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-024",
+      "title": "正常查询题目分页",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "系统中存在问题数据"
+      ],
+      "steps": [
+        "请求：POST /recordProblem/queryBaseProblemByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 含 page=1、pageSize=2、totalCount ≥ 1、list 为数组",
+        "list 元素含 id、description、questionType（如 description=体重（kg）、questionType=008002）"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/recordProblem/queryBaseProblemByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 含 page=1、pageSize=2、totalCount ≥ 1、list 为数组；list 元素含 id、description、questionType（如 description=体重（kg）、questionType=008002）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-025",
+      "title": "未携带 token 访问被拒绝",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "系统中存在问题数据"
+      ],
+      "steps": [
+        "请求：POST /recordProblem/queryBaseProblemByPage",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/recordProblem/queryBaseProblemByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-026",
+      "title": "分页参数缺失",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "系统中存在问题数据"
+      ],
+      "steps": [
+        "请求：POST /recordProblem/queryBaseProblemByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=false、code=INVALID_PARAM、message=当前页不能为空,分页大小不能为空",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/recordProblem/queryBaseProblemByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=INVALID_PARAM、message=当前页不能为空,分页大小不能为空；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-027",
+      "title": "正常查询随访记录分页",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "允许随访记录为空（当前测试库无随访记录）"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryBasicRecordByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 含 page=1、pageSize=2、totalCount ≥ 0、list 为数组",
+        "list 元素含 id、patientName、nurseName、templateName、recordStatus、beginTime 等字段"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryBasicRecordByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 含 page=1、pageSize=2、totalCount ≥ 0、list 为数组；list 元素含 id、patientName、nurseName、templateName、recordStatus、beginTime 等字段",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-028",
+      "title": "未携带 token 访问被拒绝",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "允许随访记录为空（当前测试库无随访记录）"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryBasicRecordByPage",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryBasicRecordByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-029",
+      "title": "分页参数缺失",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "允许随访记录为空（当前测试库无随访记录）"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryBasicRecordByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=false、code=INVALID_PARAM、message=当前页不能为空,分页大小不能为空",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryBasicRecordByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=INVALID_PARAM、message=当前页不能为空,分页大小不能为空；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-030",
+      "title": "正常查询宣教知识分页",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "系统中存在宣教知识数据"
+      ],
+      "steps": [
+        "请求：POST /knowledgePush/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 含 page=1、pageSize=2、totalCount ≥ 1、list 为数组",
+        "list 元素含 id、title、publisherName、reading、attention、status、createTime、fileurl"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/knowledgePush/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 含 page=1、pageSize=2、totalCount ≥ 1、list 为数组；list 元素含 id、title、publisherName、reading、attention、status、createTime、fileurl",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-031",
+      "title": "未携带 token 访问被拒绝",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "系统中存在宣教知识数据"
+      ],
+      "steps": [
+        "请求：POST /knowledgePush/queryByPage",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/knowledgePush/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-032",
+      "title": "分页参数缺失",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "系统中存在宣教知识数据"
+      ],
+      "steps": [
+        "请求：POST /knowledgePush/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=false、code=INVALID_PARAM、message=当前页不能为空,分页大小不能为空",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/knowledgePush/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=INVALID_PARAM、message=当前页不能为空,分页大小不能为空；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-033",
+      "title": "正常查询活动分页",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "系统中存在活动数据"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 含 page=1、pageSize=2、totalCount ≥ 0、list 为数组",
+        "list 元素含 id、title、publisherName、status、beginTime、endTime、personNumber"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/activeInfo/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 含 page=1、pageSize=2、totalCount ≥ 0、list 为数组；list 元素含 id、title、publisherName、status、beginTime、endTime、personNumber",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-034",
+      "title": "未携带 token 访问被拒绝",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "系统中存在活动数据"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/queryByPage",
+        "请求头部：Content-Type: application/json（不传 Authorization）",
+        "请求参数：{\"currentPage\":1,\"pageSize\":2}"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/activeInfo/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（不传 Authorization）",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":2}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-035",
+      "title": "分页参数缺失",
+      "module": "用户管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端 8080 已启动",
+        "已取得有效 token",
+        "系统中存在活动数据"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "success=false、code=INVALID_PARAM、message=当前页不能为空,分页大小不能为空",
+        "data=null"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/activeInfo/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=INVALID_PARAM、message=当前页不能为空,分页大小不能为空；data=null",
+      "caseTemplate": "接口测试用例设计模板"
+    }
+  ]
+}
