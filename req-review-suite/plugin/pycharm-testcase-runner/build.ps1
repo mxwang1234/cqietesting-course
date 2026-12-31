@@ -76,7 +76,7 @@ $manifest = Join-Path $here "build\MANIFEST.MF"
 @(
   "Manifest-Version: 1.0",
   "Implementation-Title: pycharm-testcase-runner",
-  "Implementation-Version: 1.1.1"
+  "Implementation-Version: 1.2.0"
 ) | Set-Content -Path $manifest -Encoding ASCII
 
 $jarPath = Join-Path $dist "pycharm-testcase-runner.jar"

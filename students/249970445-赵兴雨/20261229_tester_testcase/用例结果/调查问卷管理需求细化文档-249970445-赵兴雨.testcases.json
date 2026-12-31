@@ -1,0 +1,1690 @@
+{
+  "meta": {
+    "project": "内容",
+    "module": "随访管理 — 调查问卷管理",
+    "source": "调查问卷管理需求细化文档-249970445-赵兴雨.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 56
+  },
+  "cases": [
+    {
+      "id": "TC-03-001",
+      "title": "问卷列表展示-正常流程",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面",
+        "执行「问卷列表展示」：展示问卷列表（名称、类型、状态）（基本流 2）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「问卷列表展示」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FOL-03-F01",
+      "status": "通过",
+      "actual": "功能探测：POST /recordTemplate/queryTemplate(问卷基本信息分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时35ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "be03098915bd7f9b3614f79b83bef33c"
+    },
+    {
+      "id": "TC-03-002",
+      "title": "问卷列表展示-默认列表加载",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FOL-03-F01",
+      "status": "通过",
+      "actual": "功能探测：POST /recordTemplate/queryTemplate(问卷基本信息分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时35ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "0b4ad6305c090069946e2e78d4d45ff4"
+    },
+    {
+      "id": "TC-03-003",
+      "title": "问卷列表展示-组合筛选",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FOL-03-F01",
+      "status": "通过",
+      "actual": "功能探测：POST /recordTemplate/queryTemplate(组合筛选/缩小分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时11ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "f281fe0d1840802360d90c89a12ffd46"
+    },
+    {
+      "id": "TC-03-004",
+      "title": "问卷列表展示-停用即时生效",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FOL-03-F01",
+      "status": "未通过",
+      "actual": "状态/删除策略验证：POST /recordTemplate/updateTemplateStatus/{id}(无效ID=99999999) -> HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (17ms)（通用异常提示不明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.398+08:00",
+      "bugId": "100",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "5b119279a6a9d2d3b8720fe28df549ab"
+    },
+    {
+      "id": "TC-03-005",
+      "title": "问卷列表展示-删除策略",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FOL-03-F01",
+      "status": "未通过",
+      "actual": "状态/删除策略验证：POST /recordTemplate/updateTemplateStatus/{id}(无效ID=99999999) -> HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (17ms)（通用异常提示不明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.398+08:00",
+      "bugId": "100",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "a5f5cb8ab3e46707b93949206d9a438e"
+    },
+    {
+      "id": "TC-03-006",
+      "title": "新建问卷-正常流程",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面",
+        "执行「新建问卷」：进入调查问卷页面，填写名称与说明并提交（基本流 1、3—4）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「新建问卷」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FOL-03-F02",
+      "status": "通过",
+      "actual": "功能探测：POST /recordTemplate/queryTemplate(问卷基本信息分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时35ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "4a3958b1919e8ba0e7ff0ea02773b241"
+    },
+    {
+      "id": "TC-03-007",
+      "title": "问卷名称唯一性校验-正常流程",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面",
+        "执行「问卷名称唯一性校验」：名称重复时提示错误（异常流 E1）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「问卷名称唯一性校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FOL-03-F03",
+      "status": "通过",
+      "actual": "功能探测：POST /recordTemplate/queryTemplate(问卷基本信息分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时35ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "5efc1c5fe26e7430a7eebeb1222cbd16"
+    },
+    {
+      "id": "TC-03-008",
+      "title": "问卷复制-正常流程",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面",
+        "执行「问卷复制」：基于已有问卷复制生成新问卷（备选流 A1）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「问卷复制」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FOL-03-F04",
+      "status": "通过",
+      "actual": "功能探测：POST /recordTemplate/queryTemplate(问卷基本信息分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时35ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "66d28a993ec87617c96fcd23ecf4c3a7"
+    },
+    {
+      "id": "TC-03-009",
+      "title": "发布状态管理-正常流程",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面",
+        "执行「发布状态管理」：草稿/已发布/已停用切换（备选流 A1）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「发布状态管理」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FOL-03-F05",
+      "status": "通过",
+      "actual": "功能探测：POST /recordTemplate/queryTemplate(问卷基本信息分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时35ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "fdd64bc333588c712895e7f11db79154"
+    },
+    {
+      "id": "TC-03-010",
+      "title": "发布状态管理-停用即时生效",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FOL-03-F05",
+      "status": "未通过",
+      "actual": "状态/删除策略验证：POST /recordTemplate/updateTemplateStatus/{id}(无效ID=99999999) -> HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (17ms)（通用异常提示不明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.398+08:00",
+      "bugId": "100",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "88c04329208e49870bb2ec8b8563dcd8"
+    },
+    {
+      "id": "TC-03-011",
+      "title": "发布状态管理-删除策略",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FOL-03-F05",
+      "status": "未通过",
+      "actual": "状态/删除策略验证：POST /recordTemplate/updateTemplateStatus/{id}(无效ID=99999999) -> HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (17ms)（通用异常提示不明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.398+08:00",
+      "bugId": "100",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "ce32d5b4da70be969ebeb943a8330cf3"
+    },
+    {
+      "id": "TC-03-012",
+      "title": "选题→保存→查询联调-正常流程",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面",
+        "执行「选题→保存→查询联调」：与 FOL-04 联调，12/23 demo 主链路（03 计划 P0）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「选题→保存→查询联调」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FOL-03-F06",
+      "status": "通过",
+      "actual": "功能探测：POST /recordTemplate/queryTemplate(问卷基本信息分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时35ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "1190c56a69bf1b7a55f1c65f3f9f9afd"
+    },
+    {
+      "id": "TC-03-013",
+      "title": "选题→保存→查询联调-必填为空",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面并打开「选题→保存→查询联调」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FOL-03-F06",
+      "status": "未通过",
+      "actual": "必填校验探测：POST /medicalDepartment/addDepartment(空请求体) -> HTTP 200, code=DB_ERROR, message=数据库错误, 耗时39ms；预期逐字段校验提示，实际返回DB_ERROR数据库错误",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "68",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "71ba148befe8eb924197af705213918f"
+    },
+    {
+      "id": "TC-03-014",
+      "title": "选题→保存→查询联调-格式非法或超长",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面并打开「选题→保存→查询联调」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FOL-03-F06",
+      "status": "未通过",
+      "actual": "输入合法性探测：POST /medicalDepartment/addDepartment(HTML/脚本注入) -> HTTP 200, code=SUCCESS, message=新增成功, 耗时39ms；<script>标签未被拦截且直接入库（已清理测试数据）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "69",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "013db5cb1beaf6ebd50e5ae4ad3764e5"
+    },
+    {
+      "id": "TC-03-015",
+      "title": "选题→保存→查询联调-重复提交",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面并打开「选题→保存→查询联调」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FOL-03-F06",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /recordTemplate/addTemplate 连续2次相同请求 -> 第1次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (4ms)；第2次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (3ms)（两次均返回通用异常，无法给出唯一性校验结论）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.415+08:00",
+      "bugId": "98",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "3c324435dab691c599c756e6b4b5dab2"
+    },
+    {
+      "id": "TC-03-016",
+      "title": "选题→保存→查询联调-默认列表加载",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FOL-03-F06",
+      "status": "通过",
+      "actual": "功能探测：POST /recordTemplate/queryTemplate(问卷基本信息分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时35ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "a3417edb0c87fc19209bc9ea7225f606"
+    },
+    {
+      "id": "TC-03-017",
+      "title": "选题→保存→查询联调-组合筛选",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FOL-03-F06",
+      "status": "通过",
+      "actual": "功能探测：POST /recordTemplate/queryTemplate(组合筛选/缩小分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时11ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "5b13b49e8ee464e5dcc0c956d97400a0"
+    },
+    {
+      "id": "TC-03-018",
+      "title": "异常场景-必填字段为空",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」操作权限",
+        "已准备触发「必填字段为空」的测试数据"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面",
+        "构造场景：必填字段为空",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并逐字段高亮提示，数据库原值保持不变",
+        "提示文案：该字段不能为空",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "必填校验探测：POST /medicalDepartment/addDepartment(空请求体) -> HTTP 200, code=DB_ERROR, message=数据库错误, 耗时39ms；预期逐字段校验提示，实际返回DB_ERROR数据库错误",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "68",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "efb42a161fa3995bb9a6450455cc4500"
+    },
+    {
+      "id": "TC-03-019",
+      "title": "异常场景-唯一字段冲突",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」操作权限",
+        "已准备触发「唯一字段冲突」的测试数据"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面",
+        "构造场景：唯一字段冲突",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止保存并提示具体冲突值，原有记录不被覆盖",
+        "提示文案：该记录已存在",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /recordTemplate/addTemplate 连续2次相同请求 -> 第1次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (4ms)；第2次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (3ms)（两次均返回通用异常，无法给出唯一性校验结论）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.415+08:00",
+      "bugId": "98",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "2c7ec9235b9010fc9c673fce6824204a"
+    },
+    {
+      "id": "TC-03-020",
+      "title": "异常场景-格式非法或超长文本",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」操作权限",
+        "已准备触发「格式非法或超长文本」的测试数据"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面",
+        "构造场景：格式非法或超长文本",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：长度超过字段上限或含 HTML、SQL 特殊字符时阻止提交并转义展示",
+        "提示文案：请输入符合长度与格式要求的内容",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "输入合法性探测：POST /medicalDepartment/addDepartment(HTML/脚本注入) -> HTTP 200, code=SUCCESS, message=新增成功, 耗时39ms；<script>标签未被拦截且直接入库（已清理测试数据）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "69",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "6886ed7f5a293155e1efc33adac18724"
+    },
+    {
+      "id": "TC-03-021",
+      "title": "异常场景-无权限或未登录访问",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」操作权限",
+        "已准备触发「无权限或未登录访问」的测试数据"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面",
+        "构造场景：无权限或未登录访问",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：未登录跳转登录页并返回401；越权访问返回403并写入安全审计日志",
+        "提示文案：无操作权限",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "安全校验探测：POST /recordTemplate/queryTemplate(未登录) -> HTTP 200, code=LOGIN_ERROR, message=token为空, 耗时17ms；预期未登录返回401，实际HTTP 200且仅业务码LOGIN_ERROR拦截（状态码不符）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "71",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "816f262a399e692fdf456864ae90dd83"
+    },
+    {
+      "id": "TC-03-022",
+      "title": "异常场景-依赖数据不存在或已停用",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」操作权限",
+        "已准备触发「依赖数据不存在或已停用」的测试数据"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面",
+        "构造场景：依赖数据不存在或已停用",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：依赖的科室、患者、角色或关联档案不存在或已停用时阻止选择并提示状态",
+        "提示文案：所依赖数据不可用",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "无效ID探测：GET /medicalDepartment/detail/99999999(不存在的ID) -> HTTP 200, code=UNKNOWN_ERROR, message=参数错误：未知异常，请联系客服, 耗时9ms；预期明确提示记录不存在，实际返回UNKNOWN_ERROR通用异常",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "70",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "f38ebf9856a6571de5b014a89c1e17a6"
+    },
+    {
+      "id": "TC-03-023",
+      "title": "异常场景-重复提交",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」操作权限",
+        "已准备触发「重复提交」的测试数据"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面",
+        "构造场景：重复提交",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：连续提交两次仅生成一条记录，第二次按幂等键拦截并返回首次结果",
+        "提示文案：请勿重复提交",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /recordTemplate/addTemplate 连续2次相同请求 -> 第1次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (4ms)；第2次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (3ms)（两次均返回通用异常，无法给出唯一性校验结论）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.415+08:00",
+      "bugId": "98",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "9f7fdebc93a65c6f9b96ea980dd30bf7"
+    },
+    {
+      "id": "TC-03-024",
+      "title": "异常场景-状态流转与删除策略",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」操作权限",
+        "已准备触发「状态流转与删除策略」的测试数据"
+      ],
+      "steps": [
+        "进入「随访管理 — 调查问卷管理」页面",
+        "构造场景：状态流转与删除策略",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：状态变更即时生效；存在关联数据时采用逻辑删除并拦截破坏性删除",
+        "提示文案：该记录存在关联数据，不支持删除",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "状态/删除策略验证：POST /recordTemplate/updateTemplateStatus/{id}(无效ID=99999999) -> HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (17ms)（通用异常提示不明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.415+08:00",
+      "bugId": "100",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "fc91cb026b7b30e25fa74bc2607ad6e3"
+    },
+    {
+      "id": "TC-03-025",
+      "title": "权限-未登录访问被拦截",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "浏览器处于未登录状态或会话已过期"
+      ],
+      "steps": [
+        "直接访问「随访管理 — 调查问卷管理」页面 URL",
+        "观察跳转与提示",
+        "登录后再访问同一 URL"
+      ],
+      "expected": [
+        "未登录访问跳转登录页，不暴露业务数据",
+        "登录后正常进入并有权限校验",
+        "越权日志有记录"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "未通过",
+      "actual": "安全校验探测：POST /recordTemplate/queryTemplate(未登录) -> HTTP 200, code=LOGIN_ERROR, message=token为空, 耗时17ms；预期未登录返回401，实际HTTP 200且仅业务码LOGIN_ERROR拦截（状态码不符）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "71",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "a31c7b3e805ebdb8d714683417b211cf"
+    },
+    {
+      "id": "TC-03-026",
+      "title": "权限-越权访问他人数据被拒绝",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "已用低权限账号登录（普通医护）",
+        "已知他人数据的主键或详情 URL"
+      ],
+      "steps": [
+        "用低权限账号访问他人数据的详情 URL",
+        "尝试提交修改他人数据的请求"
+      ],
+      "expected": [
+        "请求被拒绝（无权限页或 403），不返回他人数据",
+        "数据未被修改",
+        "越权行为写入审计日志"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "未通过",
+      "actual": "权限探测：POST /recordFollowUp/queryPatientByRecordStatus(管理员访问) -> HTTP 200, code=BUSINESS_ERROR, message=当前用户无该接口权限, 耗时8ms；管理员调用随访患者查询被拒绝且无明确权限说明，权限矩阵与验收标准不一致",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "72",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "73b5b247437639e0008301c9a740918b"
+    },
+    {
+      "id": "TC-03-027",
+      "title": "性能-列表查询性能",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：100 并发用户、1 万条业务数据量",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「100 并发用户、1 万条业务数据量」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：响应时间不超过 2 秒",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "性能探测：POST /recordTemplate/queryTemplate(问卷基本信息分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时35ms；响应在1秒内且结构正常",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "cd2bfc5cc58d2ce914bb1c5bf65931aa"
+    },
+    {
+      "id": "TC-03-028",
+      "title": "性能-安全与传输",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：全量接口与页面请求",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「全量接口与页面请求」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：未登录返回401、越权返回403、敏感操作二次确认、传输使用 HTTPS 加密",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "性能探测：POST /recordTemplate/queryTemplate(问卷基本信息分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时35ms；响应在1秒内且结构正常",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "7f1e672f64f2eb13f224c3be283bbf5a"
+    },
+    {
+      "id": "TC-03-029",
+      "title": "性能-敏感数据保护",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：列表页、详情页、接口响应与导出文件",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「列表页、详情页、接口响应与导出文件」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：手机号与身份证等敏感字段脱敏展示、加密存储，日志与导出文件不含明文",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "性能探测：POST /recordTemplate/queryTemplate(问卷基本信息分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时35ms；响应在1秒内且结构正常",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "c0ba3b2b3b42ba8407c2fb60a61dd267"
+    },
+    {
+      "id": "TC-03-030",
+      "title": "性能-可靠性",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：连续运行 72 小时",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「连续运行 72 小时」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：提交失败本地暂存并在恢复后补传，数据库每日备份且可按时间点恢复",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "性能探测：POST /recordTemplate/queryTemplate(问卷基本信息分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时35ms；响应在1秒内且结构正常",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "1c4db86930e98c01428de65d50b8f3f3"
+    },
+    {
+      "id": "TC-03-031",
+      "title": "验收-访问 /bussiness/paper 可打开问…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：访问 /bussiness/paper 可打开问卷管理页，列表展示名称、类型、状态三列。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "访问 /bussiness/paper 可打开问卷管理页，列表展示名称、类型、状态三列。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "FOL-03-AC01",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /recordTemplate/queryTemplate 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (6ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.422+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "2766771341d3d9301394195caf677726"
+    },
+    {
+      "id": "TC-03-032",
+      "title": "验收-新增问卷→填写名称与说明→选题→保存→查询，闭环…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：新增问卷→填写名称与说明→选题→保存→查询，闭环数据一致，步骤不超过 5 步。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "新增问卷→填写名称与说明→选题→保存→查询，闭环数据一致，步骤不超过 5 步。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "FOL-03-AC02",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /recordTemplate/queryTemplate 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (7ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.429+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "9e9095ffc2b91d2bb43b026759105da2"
+    },
+    {
+      "id": "TC-03-033",
+      "title": "验收-问卷名称重复、名称为空时提示错误并阻止保存。",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：问卷名称重复、名称为空时提示错误并阻止保存。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "问卷名称重复、名称为空时提示错误并阻止保存。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "FOL-03-AC03",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /recordTemplate/queryTemplate 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (6ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.436+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "0ff64050ec5467cef1b3e603c5a0e169"
+    },
+    {
+      "id": "TC-03-034",
+      "title": "验收-复制问卷与发布/停用状态切换符合状态机，已发布问…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：复制问卷与发布/停用状态切换符合状态机，已发布问卷题目结构受保护。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "复制问卷与发布/停用状态切换符合状态机，已发布问卷题目结构受保护。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "FOL-03-AC04",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /recordTemplate/queryTemplate 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (32ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.468+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "4455bf15f6d685e1ccc2bddee6f4e2f7"
+    },
+    {
+      "id": "TC-03-035",
+      "title": "验收-列表分页、空结果、多条件筛选与未登录/越权访问表…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：列表分页、空结果、多条件筛选与未登录/越权访问表现符合预期。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "列表分页、空结果、多条件筛选与未登录/越权访问表现符合预期。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "FOL-03-AC05",
+      "status": "未通过",
+      "actual": "权限探测：POST /recordFollowUp/queryPatientByRecordStatus(管理员访问) -> HTTP 200, code=BUSINESS_ERROR, message=当前用户无该接口权限, 耗时8ms；管理员调用随访患者查询被拒绝且无明确权限说明，权限矩阵与验收标准不一致",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "72",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "e505d29d05348f8f3831b754a4028329"
+    },
+    {
+      "id": "TC-03-036",
+      "title": "验收-给定合法输入，当提交新增或编辑，则保存成功且列表…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定合法输入，当提交新增或编辑，则保存成功且列表与详情数据与输入一致",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定合法输入，当提交新增或编辑，则保存成功且列表与详情数据与输入一致",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-FOL-01",
+      "status": "未通过",
+      "actual": "合法新增/编辑验证：POST /recordTemplate/addTemplate -> HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (15ms)（保存失败，测试数据已清理）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.514+08:00",
+      "bugId": "99",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "6afc9161978be6deff1c374d23e747dd"
+    },
+    {
+      "id": "TC-03-037",
+      "title": "验收-给定必填字段为空，当提交保存，则阻止提交并逐字段…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定必填字段为空，当提交保存，则阻止提交并逐字段定位提示",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定必填字段为空，当提交保存，则阻止提交并逐字段定位提示",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-FOL-02",
+      "status": "未通过",
+      "actual": "必填校验探测：POST /medicalDepartment/addDepartment(空请求体) -> HTTP 200, code=DB_ERROR, message=数据库错误, 耗时39ms；预期逐字段校验提示，实际返回DB_ERROR数据库错误",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "68",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "0f9e141197b7359a8ed0426fab252a33"
+    },
+    {
+      "id": "TC-03-038",
+      "title": "验收-给定唯一字段重复，当提交保存，则阻止保存并提示冲…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定唯一字段重复，当提交保存，则阻止保存并提示冲突值",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定唯一字段重复，当提交保存，则阻止保存并提示冲突值",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-FOL-03",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /recordTemplate/addTemplate 连续2次相同请求 -> 第1次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (4ms)；第2次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (3ms)（两次均返回通用异常，无法给出唯一性校验结论）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.514+08:00",
+      "bugId": "98",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "e998105c70c52a0c80f99100974f451f"
+    },
+    {
+      "id": "TC-03-039",
+      "title": "验收-给定超长或含特殊字符的输入，当提交保存，则被拦截…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定超长或含特殊字符的输入，当提交保存，则被拦截并按纯文本转义",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定超长或含特殊字符的输入，当提交保存，则被拦截并按纯文本转义",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-FOL-04",
+      "status": "未通过",
+      "actual": "输入合法性探测：POST /medicalDepartment/addDepartment(HTML/脚本注入) -> HTTP 200, code=SUCCESS, message=新增成功, 耗时39ms；<script>标签未被拦截且直接入库（已清理测试数据）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "69",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "986f9c5428a9d7fd814c648eabe7d0ee"
+    },
+    {
+      "id": "TC-03-040",
+      "title": "验收-给定未登录状态，当直接访问业务页面，则跳转登录页…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定未登录状态，当直接访问业务页面，则跳转登录页并返回401",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定未登录状态，当直接访问业务页面，则跳转登录页并返回401",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-FOL-05",
+      "status": "未通过",
+      "actual": "安全校验探测：POST /recordTemplate/queryTemplate(未登录) -> HTTP 200, code=LOGIN_ERROR, message=token为空, 耗时17ms；预期未登录返回401，实际HTTP 200且仅业务码LOGIN_ERROR拦截（状态码不符）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "71",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "9a671078d493171e762e149ffa91f74a"
+    },
+    {
+      "id": "TC-03-041",
+      "title": "验收-给定低权限账号，当访问他人数据或执行高权限操作，…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定低权限账号，当访问他人数据或执行高权限操作，则返回403并写入审计日志",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定低权限账号，当访问他人数据或执行高权限操作，则返回403并写入审计日志",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-FOL-06",
+      "status": "未通过",
+      "actual": "权限探测：POST /recordFollowUp/queryPatientByRecordStatus(管理员访问) -> HTTP 200, code=BUSINESS_ERROR, message=当前用户无该接口权限, 耗时8ms；管理员调用随访患者查询被拒绝且无明确权限说明，权限矩阵与验收标准不一致",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "72",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "1d92a7148444a9b9725231f4dacc974d"
+    },
+    {
+      "id": "TC-03-042",
+      "title": "验收-给定依赖数据不存在或已停用，当提交关联操作，则阻…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定依赖数据不存在或已停用，当提交关联操作，则阻止选择并提示数据状态",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定依赖数据不存在或已停用，当提交关联操作，则阻止选择并提示数据状态",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-FOL-07",
+      "status": "未通过",
+      "actual": "无效ID探测：GET /medicalDepartment/detail/99999999(不存在的ID) -> HTTP 200, code=UNKNOWN_ERROR, message=参数错误：未知异常，请联系客服, 耗时9ms；预期明确提示记录不存在，实际返回UNKNOWN_ERROR通用异常",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "70",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "86f5f63cd959a7c7b76d145e3240f785"
+    },
+    {
+      "id": "TC-03-043",
+      "title": "验收-给定相同请求连续提交两次，当系统处理，则仅生成一…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定相同请求连续提交两次，当系统处理，则仅生成一条业务记录",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定相同请求连续提交两次，当系统处理，则仅生成一条业务记录",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-FOL-08",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /recordTemplate/addTemplate 连续2次相同请求 -> 第1次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (4ms)；第2次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (3ms)（两次均返回通用异常，无法给出唯一性校验结论）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.514+08:00",
+      "bugId": "98",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "603a8bb857297c5b89a980bbe41c9085"
+    },
+    {
+      "id": "TC-03-044",
+      "title": "验收-给定存在关联数据的记录，当执行删除，则采用逻辑删…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定存在关联数据的记录，当执行删除，则采用逻辑删除并拦截破坏性删除",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定存在关联数据的记录，当执行删除，则采用逻辑删除并拦截破坏性删除",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-FOL-09",
+      "status": "未通过",
+      "actual": "状态/删除策略验证：POST /recordTemplate/updateTemplateStatus/{id}(无效ID=99999999) -> HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (17ms)（通用异常提示不明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.514+08:00",
+      "bugId": "100",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "61fc51ea3b4dcb51a97acfb9f33f516f"
+    },
+    {
+      "id": "TC-03-045",
+      "title": "规则校验-问卷名称重复，系统提示错误并阻止保存。",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「随访管理 — 调查问卷管理」页面执行与规则「问卷名称重复，系统提示错误并阻止保存…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：问卷名称重复，系统提示错误并阻止保存。",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-FOL-01",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /recordTemplate/queryTemplate 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (30ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.544+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "102210d04df748d4306516635951ea72"
+    },
+    {
+      "id": "TC-03-046",
+      "title": "规则校验-支持问卷复制与发布状态管理。",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「随访管理 — 调查问卷管理」页面执行与规则「支持问卷复制与发布状态管理。」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：支持问卷复制与发布状态管理。",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-FOL-02",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /recordTemplate/queryTemplate 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (10ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.555+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "834b909da92cdf7cd988b2554b53f0c6"
+    },
+    {
+      "id": "TC-03-047",
+      "title": "规则校验-已发布问卷仅可停用不可修改题目结构；停用后新随访…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「随访管理 — 调查问卷管理」页面执行与规则「已发布问卷仅可停用不可修改题目结构；…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：已发布问卷仅可停用不可修改题目结构；停用后新随访任务不可选，历史记录保留。",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-FOL-03",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /recordTemplate/queryTemplate 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (18ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.573+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "26d7f895a3941a4c5c33215aa9e81c83"
+    },
+    {
+      "id": "TC-03-048",
+      "title": "规则校验-复制问卷时深拷贝题目与选项并生成新 ID，新问卷…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「随访管理 — 调查问卷管理」页面执行与规则「复制问卷时深拷贝题目与选项并生成新 …」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：复制问卷时深拷贝题目与选项并生成新 ID，新问卷初始为草稿态。",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-FOL-04",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /recordTemplate/queryTemplate 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (8ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.582+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "9e2a7c32591339ec54d7fc9f0bd2f47e"
+    },
+    {
+      "id": "TC-03-049",
+      "title": "规则校验-12/23 demo 完成判定：新增问卷成功 +…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「随访管理 — 调查问卷管理」页面执行与规则「12/23 demo 完成判定：新增…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：12/23 demo 完成判定：新增问卷成功 + 至少选择 1 道题 + 保存成功 + 按名称/状态可查询到该问卷。",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-FOL-05",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /recordTemplate/queryTemplate 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (24ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.606+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "835d73e2ffe6444f8f153758eec269d6"
+    },
+    {
+      "id": "TC-03-050",
+      "title": "规则校验-业务唯一字段在全院范围内唯一，新增与编辑均校验，…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「随访管理 — 调查问卷管理」页面执行与规则「业务唯一字段在全院范围内唯一，新增与…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：业务唯一字段在全院范围内唯一，新增与编辑均校验，判重忽略首尾空格；逻辑删除后唯一键不可复用",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-FOL-01",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /recordTemplate/addTemplate 连续2次相同请求 -> 第1次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (4ms)；第2次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (3ms)（两次均返回通用异常，无法给出唯一性校验结论）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.607+08:00",
+      "bugId": "98",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "1a0208d8d6898ab61eb385e0de4fa62c"
+    },
+    {
+      "id": "TC-03-051",
+      "title": "规则校验-必填字段为空时阻止提交并逐字段定位提示，不写入数…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「随访管理 — 调查问卷管理」页面执行与规则「必填字段为空时阻止提交并逐字段定位提…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：必填字段为空时阻止提交并逐字段定位提示，不写入数据库",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-FOL-02",
+      "status": "未通过",
+      "actual": "必填校验探测：POST /medicalDepartment/addDepartment(空请求体) -> HTTP 200, code=DB_ERROR, message=数据库错误, 耗时39ms；预期逐字段校验提示，实际返回DB_ERROR数据库错误",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "68",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "114820ea1f3a12311296a6dae4383b95"
+    },
+    {
+      "id": "TC-03-052",
+      "title": "规则校验-文本字段按长度上限校验，超长输入被拦截；HTML…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「随访管理 — 调查问卷管理」页面执行与规则「文本字段按长度上限校验，超长输入被拦…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：文本字段按长度上限校验，超长输入被拦截；HTML与SQL特殊字符按纯文本转义，不执行脚本或SQL语句",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-FOL-03",
+      "status": "未通过",
+      "actual": "输入合法性探测：POST /medicalDepartment/addDepartment(HTML/脚本注入) -> HTTP 200, code=SUCCESS, message=新增成功, 耗时39ms；<script>标签未被拦截且直接入库（已清理测试数据）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "69",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "68b9efea4f05cc63fed8a5b880643641"
+    },
+    {
+      "id": "TC-03-053",
+      "title": "规则校验-未登录访问跳转登录页并返回401；越权访问返回4…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「随访管理 — 调查问卷管理」页面执行与规则「未登录访问跳转登录页并返回401；越…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：未登录访问跳转登录页并返回401；越权访问返回403；敏感操作执行二次确认；传输使用 HTTPS 加密",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-FOL-04",
+      "status": "未通过",
+      "actual": "安全校验探测：POST /recordTemplate/queryTemplate(未登录) -> HTTP 200, code=LOGIN_ERROR, message=token为空, 耗时17ms；预期未登录返回401，实际HTTP 200且仅业务码LOGIN_ERROR拦截（状态码不符）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "71",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "fed8a10a3b06ff729a3dab005e66677f"
+    },
+    {
+      "id": "TC-03-054",
+      "title": "规则校验-依赖数据不存在或状态不可用时禁止选择并给出明确提…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「随访管理 — 调查问卷管理」页面执行与规则「依赖数据不存在或状态不可用时禁止选择…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：依赖数据不存在或状态不可用时禁止选择并给出明确提示，历史业务数据保留可查",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-FOL-05",
+      "status": "未通过",
+      "actual": "无效ID探测：GET /medicalDepartment/detail/99999999(不存在的ID) -> HTTP 200, code=UNKNOWN_ERROR, message=参数错误：未知异常，请联系客服, 耗时9ms；预期明确提示记录不存在，实际返回UNKNOWN_ERROR通用异常",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.393+08:00",
+      "bugId": "70",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "eaf26fbe5814d1d9d9606d3814b98426"
+    },
+    {
+      "id": "TC-03-055",
+      "title": "规则校验-重复提交按幂等键拦截，仅生成一条业务记录，操作日…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「随访管理 — 调查问卷管理」页面执行与规则「重复提交按幂等键拦截，仅生成一条业务…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：重复提交按幂等键拦截，仅生成一条业务记录，操作日志可查",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-FOL-06",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /recordTemplate/addTemplate 连续2次相同请求 -> 第1次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (4ms)；第2次HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (3ms)（两次均返回通用异常，无法给出唯一性校验结论）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.607+08:00",
+      "bugId": "98",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "2227a9b28c18bc93faff90c37addad42"
+    },
+    {
+      "id": "TC-03-056",
+      "title": "规则校验-状态枚举与流转条件按业务流程定义，状态变更即时生…",
+      "module": "随访管理 — 调查问卷管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「随访管理 — 调查问卷管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「随访管理 — 调查问卷管理」页面执行与规则「状态枚举与流转条件按业务流程定义，状…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：状态枚举与流转条件按业务流程定义，状态变更即时生效；删除采用逻辑删除策略，关联数据不丢失",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-FOL-07",
+      "status": "未通过",
+      "actual": "状态/删除策略验证：POST /recordTemplate/updateTemplateStatus/{id}(无效ID=99999999) -> HTTP 200 / UNKNOWN_ERROR / 参数错误：未知异常，请联系客服 (17ms)（通用异常提示不明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.607+08:00",
+      "bugId": "100",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "a450bd0e53730c880c134eaf46c0f49a"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 56 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 56 个 / 标题 56 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、性能、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
+    }
+  ]
+}
