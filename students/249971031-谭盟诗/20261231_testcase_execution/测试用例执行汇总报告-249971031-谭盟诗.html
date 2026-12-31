@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>测试用例执行汇总 · 造口患者术后回访应用系统</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#101828;--sub:#475467;--line:#e4e7ec;--bg:#f6f8fb;
+--ok:#0f9d58;--no:#e0483d;--sk:#98a2b3;--brand:#2f6fed;}
+html,body{margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;
+color:var(--ink);background:var(--bg);line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 72px}
+.hero{background:linear-gradient(135deg,#1b2a4a 0%,#22406e 55%,#2f6fed 100%);color:#fff;
+padding:34px 0 60px;margin-bottom:-40px}
+.hero .wrap{padding-bottom:0}
+.tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+background:rgba(255,255,255,.16);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+h1{font-size:27px;margin:0 0 10px;font-weight:700;letter-spacing:.3px}
+.meta{font-size:13px;color:#c9d6ef;display:flex;flex-wrap:wrap;gap:6px 22px}
+.meta b{color:#fff;font-weight:600}
+h2{font-size:19px;margin:0 0 4px;font-weight:700;letter-spacing:.2px}
+h2 .n{color:var(--brand);font-weight:700;margin-right:8px}
+.lead{font-size:13px;color:var(--sub);margin:0 0 16px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 26px;
+margin:18px 0;box-shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -16px rgba(16,24,40,.18)}
+.kpis{display:grid;grid-template-columns:1.35fr repeat(3,1fr);gap:14px;margin:0 0 4px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.kpi .k{font-size:12px;color:var(--sub);letter-spacing:.06em}
+.kpi .v{font-size:34px;font-weight:750;line-height:1.1;margin:6px 0 2px;
+font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:13px;font-weight:600;color:var(--sub);margin-left:4px}
+.kpi.total{background:#101828;color:#fff;border-color:#101828}
+.kpi.total .k{color:#a9b6cd}
+.kpi.total .v small{color:#a9b6cd}
+.kpi.p{border-color:#bfe6cd;background:#f4fcf7}.kpi.p .v{color:var(--ok)}
+.kpi.f{border-color:#f6c8c3;background:#fef6f5}.kpi.f .v{color:var(--no)}
+.kpi.s{background:#fafbfc}.kpi.s .v{color:#667085}
+.gauge{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-top:18px;
+padding-top:18px;border-top:1px dashed var(--line)}
+.donut{width:118px;height:118px;border-radius:50%;flex:0 0 auto;position:relative;
+background:conic-gradient(var(--ok) 0 67.04%, var(--no) 67.04% 100.00%,
+var(--sk) 100.00% 100%)}
+.donut::after{content:"";position:absolute;inset:16px;border-radius:50%;background:#fff}
+.donut .ctr{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:2}
+.donut .ctr b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.donut .ctr span{font-size:11px;color:var(--sub)}
+.legend{font-size:13px;color:var(--sub)}
+.legend div{margin:3px 0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.dot.ok{background:var(--ok)}.dot.no{background:var(--no)}.dot.sk{background:var(--sk)}
+.bcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:20px}
+.bcard{border:1px solid var(--line);border-radius:12px;padding:13px 16px;background:#fcfdff}
+.bk{font-size:12px;color:var(--sub);letter-spacing:.08em}
+.bv{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.bv span{font-size:12px;font-weight:500;color:var(--sub);margin-left:3px}
+.bl{font-size:12px;color:var(--sub);margin-top:2px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+th{position:sticky;top:0;background:#f9fafb;color:#344054;font-weight:600;text-align:left;
+font-size:12px;letter-spacing:.04em;border-bottom:1px solid var(--line);padding:10px 12px;z-index:1}
+td{padding:10px 12px;border-bottom:1px solid #f0f2f5;vertical-align:top}
+tbody tr:hover td{background:#f7faff}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.ok{color:var(--ok);font-weight:600}td.no{color:var(--no);font-weight:600}
+td.sk{color:#667085}td.mod{font-weight:600}
+.bar{display:flex;height:7px;border-radius:999px;overflow:hidden;background:#eef1f5;min-width:120px}
+.bar i{display:block;height:100%}
+.bg-p{background:var(--ok)}.bg-f{background:var(--no)}.bg-s{background:#cdd5df}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:10px;
+padding:14px 16px;background:#fcfdff;font-size:13px;color:#344054}
+.card b{display:block;font-size:13px;color:var(--ink);margin-bottom:4px}
+details{border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden;background:#fff}
+summary{cursor:pointer;padding:12px 16px;background:#f9fafb;display:flex;align-items:center;
+gap:10px;font-size:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";color:var(--sub);font-size:12px;transition:.15s}
+details[open] summary::before{transform:rotate(90deg)}
+summary .mf{font-weight:650}
+summary .cnt{margin-left:auto;font-size:12px;color:var(--no);background:#fef6f5;
+border:1px solid #f6c8c3;border-radius:999px;padding:2px 10px}
+.tw{max-height:620px;overflow:auto}
+.ft td{font-size:12.5px}
+.id{font-family:Consolas,monospace;font-size:12.5px;color:#344054;white-space:nowrap}
+.act{color:#475467;font-size:12.5px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+input[type=search],select{font:inherit;font-size:13px;padding:8px 12px;border:1px solid var(--line);
+border-radius:9px;background:#fff;min-width:250px;outline:none}
+input[type=search]:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px #e8efff}
+.btn{font:inherit;font-size:13px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);
+background:#fff;cursor:pointer;color:#344054}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.note{background:#fff8ec;border:1px solid #f7dfb5;color:#7a4c00;border-radius:10px;
+padding:12px 16px;font-size:13px;margin-top:14px}
+.stack{display:grid;gap:10px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-size:12px;border:1px solid var(--line);background:#fbfcfe;border-radius:999px;padding:5px 11px;color:#475467}
+footer{text-align:center;color:#98a2b3;font-size:12px;margin-top:26px}
+@media print{
+ body{background:#fff}
+ .hero{margin-bottom:0;padding:22px 0 26px}
+ section{box-shadow:none;break-inside:avoid}
+ .tw{max-height:none;overflow:visible}
+ details{break-inside:avoid}
+ details:not([open]) .tw{display:none}
+ .toolbar,.btn{display:none}
+ th{position:static}
+}
+</style></head><body>
+
+<header class="hero"><div class="wrap">
+ <div class="tag">Test Execution Report · 20261231</div>
+ <h1>造口患者术后回访应用系统 · 测试用例执行汇总</h1>
+ <div class="meta">
+  <span>执行人 <b>谭盟诗（249971031）</b></span>
+  <span>执行时间 <b>2026-12-29 16:16</b></span>
+  <span>被测环境 <b>http://localhost:8091</b>（nginx → 8080）</span>
+  <span>数据层 <b>MySQL 5.7 @3308 · Redis @6380</b></span>
+  <span>用例总数 <b>1634</b></span>
+ </div>
+</div></header>
+
+<div class="wrap">
+
+<section>
+ <h2><span class="n">01</span>总体结果</h2>
+ <p class="lead">三批用例（20261228 / 20261229 / 20261230）共 1634 条，全部给出判定，无空判定。</p>
+ <div class="kpis">
+  <div class="kpi total"><div class="k">用例总数</div><div class="v">1634<small>条</small></div>
+   <div class="k" style="letter-spacing:0">三批合并执行</div></div>
+  <div class="kpi p"><div class="k">通过</div><div class="v">537<small>条</small></div><div class="k">32.9% 占比</div></div>
+  <div class="kpi f"><div class="k">不通过</div><div class="v">264<small>条</small></div><div class="k">均已单独提单</div></div>
+  <div class="kpi s"><div class="k">跳过</div><div class="v">833<small>条</small></div><div class="k">51.0% 占比</div></div>
+ </div>
+ <div class="gauge">
+  <div class="donut"><div class="ctr"><div><b>67.0%</b><span>通过率<br>（不含跳过）</span></div></div></div>
+  <div class="legend">
+   <div><span class="dot ok"></span>通过 537 条 · 有真实响应或界面证据支撑</div>
+   <div><span class="dot no"></span>不通过 264 条 · 每条一个禅道缺陷单</div>
+   <div><span class="dot sk"></span>跳过 833 条 · 前置数据或能力不具备，未编造结果</div>
+   <div style="margin-top:8px">通过率计算口径：通过 ÷（通过 + 不通过），跳过不计入分母。</div>
+  </div>
+ </div>
+ <div class="bcards"><div class="bcard"><div class="bk">20261228_tester_testcase</div><div class="bv">457<span>条</span></div><div class="bl"><span class="dot ok"></span>通过 211&nbsp;&nbsp;<span class="dot no"></span>不通过 83&nbsp;&nbsp;<span class="dot sk"></span>跳过 163</div></div>
+<div class="bcard"><div class="bk">20261229_tester_testcase</div><div class="bv">859<span>条</span></div><div class="bl"><span class="dot ok"></span>通过 218&nbsp;&nbsp;<span class="dot no"></span>不通过 116&nbsp;&nbsp;<span class="dot sk"></span>跳过 525</div></div>
+<div class="bcard"><div class="bk">20261230_tester_testcase</div><div class="bv">318<span>条</span></div><div class="bl"><span class="dot ok"></span>通过 108&nbsp;&nbsp;<span class="dot no"></span>不通过 65&nbsp;&nbsp;<span class="dot sk"></span>跳过 145</div></div></div>
+</section>
+
+<section>
+ <h2><span class="n">02</span>分模块结果</h2>
+ <p class="lead">按用例量降序；色条为该模块内部通过 / 不通过 / 跳过的构成比例。</p>
+ <div class="tw" style="max-height:none">
+ <table><thead><tr><th style="width:23%">模块</th><th class="num" style="width:9%">用例数</th>
+ <th class="num" style="width:8%">通过</th><th class="num" style="width:9%">不通过</th>
+ <th class="num" style="width:8%">跳过</th><th style="width:26%">构成</th>
+ <th class="num" style="width:11%">通过率</th></tr></thead>
+ <tbody><tr><td class="mod">用户管理</td><td class="num">95</td><td class="num ok">52</td><td class="num no">15</td><td class="num sk">28</td><td><div class="bar" title="通过 52 / 不通过 15 / 跳过 28"><i class="bg-p" style="width:54.74%"></i><i class="bg-f" style="width:15.79%"></i><i class="bg-s" style="width:29.47%"></i></div></td><td class="num">77.6%</td></tr>
+<tr><td class="mod">医护基本信息</td><td class="num">92</td><td class="num ok">21</td><td class="num no">22</td><td class="num sk">49</td><td><div class="bar" title="通过 21 / 不通过 22 / 跳过 49"><i class="bg-p" style="width:22.83%"></i><i class="bg-f" style="width:23.91%"></i><i class="bg-s" style="width:53.26%"></i></div></td><td class="num">48.8%</td></tr>
+<tr><td class="mod">问卷题目管理</td><td class="num">92</td><td class="num ok">33</td><td class="num no">29</td><td class="num sk">30</td><td><div class="bar" title="通过 33 / 不通过 29 / 跳过 30"><i class="bg-p" style="width:35.87%"></i><i class="bg-f" style="width:31.52%"></i><i class="bg-s" style="width:32.61%"></i></div></td><td class="num">53.2%</td></tr>
+<tr><td class="mod">量表题目管理</td><td class="num">91</td><td class="num ok">32</td><td class="num no">27</td><td class="num sk">32</td><td><div class="bar" title="通过 32 / 不通过 27 / 跳过 32"><i class="bg-p" style="width:35.16%"></i><i class="bg-f" style="width:29.67%"></i><i class="bg-s" style="width:35.16%"></i></div></td><td class="num">54.2%</td></tr>
+<tr><td class="mod">医院管理</td><td class="num">90</td><td class="num ok">64</td><td class="num no">18</td><td class="num sk">8</td><td><div class="bar" title="通过 64 / 不通过 18 / 跳过 8"><i class="bg-p" style="width:71.11%"></i><i class="bg-f" style="width:20.00%"></i><i class="bg-s" style="width:8.89%"></i></div></td><td class="num">78.0%</td></tr>
+<tr><td class="mod">字典管理</td><td class="num">90</td><td class="num ok">24</td><td class="num no">7</td><td class="num sk">59</td><td><div class="bar" title="通过 24 / 不通过 7 / 跳过 59"><i class="bg-p" style="width:26.67%"></i><i class="bg-f" style="width:7.78%"></i><i class="bg-s" style="width:65.56%"></i></div></td><td class="num">77.4%</td></tr>
+<tr><td class="mod">科室管理</td><td class="num">90</td><td class="num ok">50</td><td class="num no">21</td><td class="num sk">19</td><td><div class="bar" title="通过 50 / 不通过 21 / 跳过 19"><i class="bg-p" style="width:55.56%"></i><i class="bg-f" style="width:23.33%"></i><i class="bg-s" style="width:21.11%"></i></div></td><td class="num">70.4%</td></tr>
+<tr><td class="mod">录入手术信息</td><td class="num">88</td><td class="num ok">18</td><td class="num no">6</td><td class="num sk">64</td><td><div class="bar" title="通过 18 / 不通过 6 / 跳过 64"><i class="bg-p" style="width:20.45%"></i><i class="bg-f" style="width:6.82%"></i><i class="bg-s" style="width:72.73%"></i></div></td><td class="num">75.0%</td></tr>
+<tr><td class="mod">调查问卷管理</td><td class="num">87</td><td class="num ok">34</td><td class="num no">8</td><td class="num sk">45</td><td><div class="bar" title="通过 34 / 不通过 8 / 跳过 45"><i class="bg-p" style="width:39.08%"></i><i class="bg-f" style="width:9.20%"></i><i class="bg-s" style="width:51.72%"></i></div></td><td class="num">81.0%</td></tr>
+<tr><td class="mod">家属管理</td><td class="num">85</td><td class="num ok">21</td><td class="num no">7</td><td class="num sk">57</td><td><div class="bar" title="通过 21 / 不通过 7 / 跳过 57"><i class="bg-p" style="width:24.71%"></i><i class="bg-f" style="width:8.24%"></i><i class="bg-s" style="width:67.06%"></i></div></td><td class="num">75.0%</td></tr>
+<tr><td class="mod">量表管理</td><td class="num">85</td><td class="num ok">23</td><td class="num no">6</td><td class="num sk">56</td><td><div class="bar" title="通过 23 / 不通过 6 / 跳过 56"><i class="bg-p" style="width:27.06%"></i><i class="bg-f" style="width:7.06%"></i><i class="bg-s" style="width:65.88%"></i></div></td><td class="num">79.3%</td></tr>
+<tr><td class="mod">公益活动信息发布</td><td class="num">85</td><td class="num ok">39</td><td class="num no">24</td><td class="num sk">22</td><td><div class="bar" title="通过 39 / 不通过 24 / 跳过 22"><i class="bg-p" style="width:45.88%"></i><i class="bg-f" style="width:28.24%"></i><i class="bg-s" style="width:25.88%"></i></div></td><td class="num">61.9%</td></tr>
+<tr><td class="mod">患者基本信息管理</td><td class="num">84</td><td class="num ok">23</td><td class="num no">9</td><td class="num sk">52</td><td><div class="bar" title="通过 23 / 不通过 9 / 跳过 52"><i class="bg-p" style="width:27.38%"></i><i class="bg-f" style="width:10.71%"></i><i class="bg-s" style="width:61.90%"></i></div></td><td class="num">71.9%</td></tr>
+<tr><td class="mod">手术信息管理</td><td class="num">84</td><td class="num ok">16</td><td class="num no">6</td><td class="num sk">62</td><td><div class="bar" title="通过 16 / 不通过 6 / 跳过 62"><i class="bg-p" style="width:19.05%"></i><i class="bg-f" style="width:7.14%"></i><i class="bg-s" style="width:73.81%"></i></div></td><td class="num">72.7%</td></tr>
+<tr><td class="mod">随访计划管理</td><td class="num">84</td><td class="num ok">14</td><td class="num no">8</td><td class="num sk">62</td><td><div class="bar" title="通过 14 / 不通过 8 / 跳过 62"><i class="bg-p" style="width:16.67%"></i><i class="bg-f" style="width:9.52%"></i><i class="bg-s" style="width:73.81%"></i></div></td><td class="num">63.6%</td></tr>
+<tr><td class="mod">宣教知识管理</td><td class="num">83</td><td class="num ok">37</td><td class="num no">24</td><td class="num sk">22</td><td><div class="bar" title="通过 37 / 不通过 24 / 跳过 22"><i class="bg-p" style="width:44.58%"></i><i class="bg-f" style="width:28.92%"></i><i class="bg-s" style="width:26.51%"></i></div></td><td class="num">60.7%</td></tr>
+<tr><td class="mod">扫码绑定医护人员</td><td class="num">79</td><td class="num ok">4</td><td class="num no">10</td><td class="num sk">65</td><td><div class="bar" title="通过 4 / 不通过 10 / 跳过 65"><i class="bg-p" style="width:5.06%"></i><i class="bg-f" style="width:12.66%"></i><i class="bg-s" style="width:82.28%"></i></div></td><td class="num">28.6%</td></tr>
+<tr><td class="mod">人工咨询服务</td><td class="num">75</td><td class="num ok">17</td><td class="num no">8</td><td class="num sk">50</td><td><div class="bar" title="通过 17 / 不通过 8 / 跳过 50"><i class="bg-p" style="width:22.67%"></i><i class="bg-f" style="width:10.67%"></i><i class="bg-s" style="width:66.67%"></i></div></td><td class="num">68.0%</td></tr>
+<tr><td class="mod">随访记录</td><td class="num">75</td><td class="num ok">15</td><td class="num no">9</td><td class="num sk">51</td><td><div class="bar" title="通过 15 / 不通过 9 / 跳过 51"><i class="bg-p" style="width:20.00%"></i><i class="bg-f" style="width:12.00%"></i><i class="bg-s" style="width:68.00%"></i></div></td><td class="num">62.5%</td></tr></tbody></table></div>
+</section>
+
+<section>
+ <h2><span class="n">03</span>执行方法与判定口径</h2>
+ <p class="lead">所有结论来自被测系统的真实响应或真实界面，不以预期结果代替实际结果。</p>
+ <div class="cards">
+  <div class="card"><b>接口层真实调用</b>通过 <code>POST /baseUserInfo/login</code> 取真实 token（15088889999/123456），
+   按 Swagger（<code>/v2/api-docs</code>，实测 156 个端点）自动构造请求，逐模块覆盖查询、新增正常流程、必填为空、
+   格式非法、唯一冲突、未登录拦截等操作，实际结果取自真实 HTTP 响应。</div>
+  <div class="card"><b>编辑 / 停用 / 删除类</b>先自建统一标识的测试数据（名称 <code>TC自动化+时间戳</code>），
+   再执行修改、状态切换、删除；操作完成后已逐条清理自建数据，未改动他人数据，故该类用例有真实结论而非跳过。</div>
+  <div class="card"><b>界面层实测</b>admin 登录 <code>localhost:8091</code>，逐页核对列表数据、字段、按钮、空态与提示文案，
+   并对列表接口连续调用 3 次记录响应时间（最慢 57ms，远低于 2s 要求）。</div>
+  <div class="card"><b>判「跳过」的原因</b>越权类需低权限账号（注册接口参数校验失败，造不出账号）；
+   操作留痕类无日志查询接口；部分模块新增依赖前置关联数据未构造完整；
+   手术、随访、人工咨询等模块的写入接口本身恒报错（见阻断性问题）。</div>
+ </div>
+ <div class="note"><b>缺陷口径：</b>每一条「不通过」用例在禅道单独建单，标题格式
+ 「【模块】用例编号 用例标题 执行不通过」，正文含批次 / 文件 / 实际响应。
+ 当前禅道共 <b>271</b> 条（264 条与不通过用例一一对应，另含 3 条历史手工单、3 条阻断性问题、1 条界面文案缺陷），
+ 明细见同目录《软件缺陷清单-249971031-谭盟诗.csv》。</div>
+</section>
+
+<section>
+ <h2><span class="n">04</span>阻断性与系统性问题</h2>
+ <p class="lead">这一类问题不是单条用例失败，而是整块功能不可用，直接拉低了可执行率。</p>
+ <div class="stack">
+  <div class="card" style="border-left-color:var(--no)"><b>7 个模块列表页查不出数据（库内有数据）</b>
+   科室管理 3 条、护士管理 7 条、患者管理 24 条、家属管理 1 条、问卷管理 7 条、问题管理 109 条、护理知识 4 条，
+   界面均显示「暂无数据 / 共 0 条」，而后台菜单只有 12 项，无字典管理页面（仅有 <code>/dataDictionary/*</code> 接口）。</div>
+  <div class="card" style="border-left-color:var(--no)"><b>关键写入接口恒失败</b>
+   <code>/baseNurseInfo/save</code> 恒「参数格式错误」；<code>/basePatientInfo/save</code> 数字年龄返回「数据库错误」；
+   <code>/recordFollowUp/releaseRecord</code> 对库内真实患者仍报「当前选择的患者中有些不是患者」；
+   <code>/chatConsultationRecord/insertChatInfo</code> 报未知异常；<code>/dataDictionary/addDataDictionary</code> 报类型转换异常。</div>
+  <div class="card" style="border-left-color:#f79009"><b>字段与入口缺失</b>
+   医院表单无「等级」字段、无「资质图片」上传入口（全页仅 1 个文件控件）；上传控件 accept 仅前端约束，
+   注入 txt 后组件无限转圈且无提示；超限提示文案误写为「上传<u>头像</u>图片大小不能超过 2MB！」。</div>
+  <div class="card" style="border-left-color:#f79009"><b>校验普遍缺失</b>
+   手机号传 12345、医院电话传「abc电话」、120 字科室名、纯空格名称、活动结束早于开始、人数 0 均保存成功；
+   宣教知识 / 公益活动 / 题目同标题连续提交两次均新增成功，无防重；手机号与联系方式在列表与接口响应中均为明文，未脱敏。</div>
+ </div>
+</section>
+
+<section>
+ <h2><span class="n">05</span>不通过明细（264 条）</h2>
+ <p class="lead">按模块折叠展示，可搜索用例编号 / 标题 / 实际结果，单独查看某一模块。</p>
+ <div class="toolbar">
+  <input id="q" type="search" placeholder="搜索：用例编号、标题或实际结果…">
+  <select id="mf"><option value="">全部模块</option><option value="人工咨询服务">人工咨询服务</option><option value="公益活动信息发布">公益活动信息发布</option><option value="医护基本信息">医护基本信息</option><option value="医院管理">医院管理</option><option value="字典管理">字典管理</option><option value="宣教知识管理">宣教知识管理</option><option value="家属管理">家属管理</option><option value="录入手术信息">录入手术信息</option><option value="患者基本信息管理">患者基本信息管理</option><option value="手术信息管理">手术信息管理</option><option value="扫码绑定医护人员">扫码绑定医护人员</option><option value="用户管理">用户管理</option><option value="科室管理">科室管理</option><option value="调查问卷管理">调查问卷管理</option><option value="量表管理">量表管理</option><option value="量表题目管理">量表题目管理</option><option value="问卷题目管理">问卷题目管理</option><option value="随访计划管理">随访计划管理</option><option value="随访记录">随访记录</option></select>
+  <button class="btn" id="ex">全部展开</button>
+  <button class="btn" id="co">全部收起</button>
+ </div>
+ <details open><summary><span class="mf">问卷题目管理</span><span class="cnt">29 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="问卷题目管理"><td class="id">TC-FOL04-006</td><td class="tt">新增随访管理记录-格式非法或超长</td><td class="act">120 字题目描述 → 「创建成功」创建成功，描述长度未校验；测试数据已删除</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-007</td><td class="tt">新增随访管理记录-重复提交</td><td class="act">同描述题目连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-010</td><td class="tt">编辑随访管理记录-格式非法或超长</td><td class="act">120 字题目描述 → 「创建成功」创建成功，描述长度未校验；测试数据已删除</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-011</td><td class="tt">编辑随访管理记录-重复提交</td><td class="act">同描述题目连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-019</td><td class="tt">题目列表查看-正常流程</td><td class="act">界面实测：问题管理页（/#/bussiness/problem）显示「暂无数据 共 0 条」，而 record_problem 实有 109 条</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-024</td><td class="tt">新增题目-格式非法或超长</td><td class="act">120 字题目描述 → 「创建成功」创建成功，描述长度未校验；测试数据已删除</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-025</td><td class="tt">新增题目-重复提交</td><td class="act">同描述题目连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-034</td><td class="tt">补充功能4-格式非法或超长</td><td class="act">120 字题目描述 → 「创建成功」创建成功，描述长度未校验；测试数据已删除</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-035</td><td class="tt">补充功能4-重复提交</td><td class="act">同描述题目连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-038</td><td class="tt">补充功能5-格式非法或超长</td><td class="act">120 字题目描述 → 「创建成功」创建成功，描述长度未校验；测试数据已删除</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-039</td><td class="tt">补充功能5-重复提交</td><td class="act">同描述题目连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-042</td><td class="tt">补充功能6-格式非法或超长</td><td class="act">120 字题目描述 → 「创建成功」创建成功，描述长度未校验；测试数据已删除</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-043</td><td class="tt">补充功能6-重复提交</td><td class="act">同描述题目连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-046</td><td class="tt">补充功能7-格式非法或超长</td><td class="act">120 字题目描述 → 「创建成功」创建成功，描述长度未校验；测试数据已删除</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-047</td><td class="tt">补充功能7-重复提交</td><td class="act">同描述题目连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-049</td><td class="tt">异常场景-唯一字段重复</td><td class="act">同描述题目连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-050</td><td class="tt">异常场景-格式非法或超长</td><td class="act">120 字题目描述 → 「创建成功」创建成功，描述长度未校验；测试数据已删除</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-053</td><td class="tt">异常场景-重复提交</td><td class="act">同描述题目连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-055</td><td class="tt">异常场景-唯一性字段重复</td><td class="act">同描述题目连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-063</td><td class="tt">验收-给定唯一字段重复，当提交，则阻止保存并提示冲突值</td><td class="act">同描述题目连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-066</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-076</td><td class="tt">规则校验-唯一字段冲突时阻止保存并提示具体冲突字段</td><td class="act">同描述题目连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-080</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-088</td><td class="tt">规则校验-唯一冲突：唯一性字段与已有记录重复时阻止保存，判…</td><td class="act">同描述题目连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="问卷题目管理"><td class="id">TC-FOL04-092</td><td class="tt">规则校验-重复提交：同一表单 5 秒内重复提交按幂等键拦截…</td><td class="act">同描述题目连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr></tbody></table></div></details>
+<details open><summary><span class="mf">量表题目管理</span><span class="cnt">27 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="量表题目管理"><td class="id">TC-FOL02-006</td><td class="tt">新增随访管理记录-格式非法或超长</td><td class="act">120 字题目描述（题库共用 recordProblem）→ 「创建成功」创建成功；测试数据已删除</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-007</td><td class="tt">新增随访管理记录-重复提交</td><td class="act">同描述题目（量表题库共用 recordProblem）连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-010</td><td class="tt">编辑随访管理记录-格式非法或超长</td><td class="act">120 字题目描述（题库共用 recordProblem）→ 「创建成功」创建成功；测试数据已删除</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-011</td><td class="tt">编辑随访管理记录-重复提交</td><td class="act">同描述题目（量表题库共用 recordProblem）连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-019</td><td class="tt">题目列表查看-正常流程</td><td class="act">界面实测：问题管理页（/#/bussiness/problem）显示「暂无数据 共 0 条」，而 record_problem 实有 109 条</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-024</td><td class="tt">新增题目-格式非法或超长</td><td class="act">120 字题目描述（题库共用 recordProblem）→ 「创建成功」创建成功；测试数据已删除</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-025</td><td class="tt">新增题目-重复提交</td><td class="act">同描述题目（量表题库共用 recordProblem）连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-034</td><td class="tt">补充功能4-格式非法或超长</td><td class="act">120 字题目描述（题库共用 recordProblem）→ 「创建成功」创建成功；测试数据已删除</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-035</td><td class="tt">补充功能4-重复提交</td><td class="act">同描述题目（量表题库共用 recordProblem）连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-038</td><td class="tt">补充功能5-格式非法或超长</td><td class="act">120 字题目描述（题库共用 recordProblem）→ 「创建成功」创建成功；测试数据已删除</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-039</td><td class="tt">补充功能5-重复提交</td><td class="act">同描述题目（量表题库共用 recordProblem）连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-042</td><td class="tt">补充功能6-格式非法或超长</td><td class="act">120 字题目描述（题库共用 recordProblem）→ 「创建成功」创建成功；测试数据已删除</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-043</td><td class="tt">补充功能6-重复提交</td><td class="act">同描述题目（量表题库共用 recordProblem）连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-046</td><td class="tt">补充功能7-格式非法或超长</td><td class="act">120 字题目描述（题库共用 recordProblem）→ 「创建成功」创建成功；测试数据已删除</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-047</td><td class="tt">补充功能7-重复提交</td><td class="act">同描述题目（量表题库共用 recordProblem）连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-049</td><td class="tt">异常场景-唯一字段重复</td><td class="act">同描述题目（量表题库共用 recordProblem）连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-050</td><td class="tt">异常场景-格式非法或超长</td><td class="act">120 字题目描述（题库共用 recordProblem）→ 「创建成功」创建成功；测试数据已删除</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-053</td><td class="tt">异常场景-重复提交</td><td class="act">同描述题目（量表题库共用 recordProblem）连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-062</td><td class="tt">验收-给定唯一字段重复，当提交，则阻止保存并提示冲突值</td><td class="act">同描述题目（量表题库共用 recordProblem）连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-065</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-075</td><td class="tt">规则校验-唯一字段冲突时阻止保存并提示具体冲突字段</td><td class="act">同描述题目（量表题库共用 recordProblem）连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-079</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="量表题目管理"><td class="id">TC-FOL02-088</td><td class="tt">规则校验-唯一冲突：唯一性字段与已有记录重复时阻止保存，判…</td><td class="act">同描述题目（量表题库共用 recordProblem）连续提交两次，两次均返回「创建成功」，产生两条重复题目（测试后已删除）</td></tr></tbody></table></div></details>
+<details open><summary><span class="mf">公益活动信息发布</span><span class="cnt">24 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-006</td><td class="tt">新增消息管理记录-格式非法或超长</td><td class="act">开始时间(2027-01-10)晚于结束时间(2027-01-01)仍「新增成功」；报名人数 0 仍「新增成功」，时间区间与人数合法性校验缺失；测试数据已删除</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-007</td><td class="tt">新增消息管理记录-重复提交</td><td class="act">同标题活动连续提交两次，两次 POST /activeInfo/addActive 均返回「新增成功」，未做重复校验，产生两条同名活动（测试后已删除）</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-010</td><td class="tt">编辑消息管理记录-格式非法或超长</td><td class="act">开始时间(2027-01-10)晚于结束时间(2027-01-01)仍「新增成功」；报名人数 0 仍「新增成功」，时间区间与人数合法性校验缺失；测试数据已删除</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-011</td><td class="tt">编辑消息管理记录-重复提交</td><td class="act">同标题活动连续提交两次，两次 POST /activeInfo/addActive 均返回「新增成功」，未做重复校验，产生两条同名活动（测试后已删除）</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-028</td><td class="tt">编辑/下线与名单管理-格式非法或超长</td><td class="act">开始时间(2027-01-10)晚于结束时间(2027-01-01)仍「新增成功」；报名人数 0 仍「新增成功」，时间区间与人数合法性校验缺失；测试数据已删除</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-029</td><td class="tt">编辑/下线与名单管理-重复提交</td><td class="act">同标题活动连续提交两次，两次 POST /activeInfo/addActive 均返回「新增成功」，未做重复校验，产生两条同名活动（测试后已删除）</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-032</td><td class="tt">补充功能5-格式非法或超长</td><td class="act">开始时间(2027-01-10)晚于结束时间(2027-01-01)仍「新增成功」；报名人数 0 仍「新增成功」，时间区间与人数合法性校验缺失；测试数据已删除</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-033</td><td class="tt">补充功能5-重复提交</td><td class="act">同标题活动连续提交两次，两次 POST /activeInfo/addActive 均返回「新增成功」，未做重复校验，产生两条同名活动（测试后已删除）</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-036</td><td class="tt">补充功能6-格式非法或超长</td><td class="act">开始时间(2027-01-10)晚于结束时间(2027-01-01)仍「新增成功」；报名人数 0 仍「新增成功」，时间区间与人数合法性校验缺失；测试数据已删除</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-037</td><td class="tt">补充功能6-重复提交</td><td class="act">同标题活动连续提交两次，两次 POST /activeInfo/addActive 均返回「新增成功」，未做重复校验，产生两条同名活动（测试后已删除）</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-040</td><td class="tt">补充功能7-格式非法或超长</td><td class="act">开始时间(2027-01-10)晚于结束时间(2027-01-01)仍「新增成功」；报名人数 0 仍「新增成功」，时间区间与人数合法性校验缺失；测试数据已删除</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-041</td><td class="tt">补充功能7-重复提交</td><td class="act">同标题活动连续提交两次，两次 POST /activeInfo/addActive 均返回「新增成功」，未做重复校验，产生两条同名活动（测试后已删除）</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-043</td><td class="tt">异常场景-唯一字段重复</td><td class="act">同标题活动连续提交两次，两次 POST /activeInfo/addActive 均返回「新增成功」，未做重复校验，产生两条同名活动（测试后已删除）</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-044</td><td class="tt">异常场景-格式非法或超长</td><td class="act">开始时间(2027-01-10)晚于结束时间(2027-01-01)仍「新增成功」；报名人数 0 仍「新增成功」，时间区间与人数合法性校验缺失；测试数据已删除</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-047</td><td class="tt">异常场景-重复提交</td><td class="act">同标题活动连续提交两次，两次 POST /activeInfo/addActive 均返回「新增成功」，未做重复校验，产生两条同名活动（测试后已删除）</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-056</td><td class="tt">验收-给定唯一字段重复，当提交，则阻止保存并提示冲突值</td><td class="act">同标题活动连续提交两次，两次 POST /activeInfo/addActive 均返回「新增成功」，未做重复校验，产生两条同名活动（测试后已删除）</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-059</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-069</td><td class="tt">规则校验-唯一字段冲突时阻止保存并提示具体冲突字段</td><td class="act">同标题活动连续提交两次，两次 POST /activeInfo/addActive 均返回「新增成功」，未做重复校验，产生两条同名活动（测试后已删除）</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-073</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="公益活动信息发布"><td class="id">TC-MSG02-083</td><td class="tt">规则校验-唯一冲突：唯一性字段与已有记录重复时阻止保存，判…</td><td class="act">同标题活动连续提交两次，两次 POST /activeInfo/addActive 均返回「新增成功」，未做重复校验，产生两条同名活动（测试后已删除）</td></tr></tbody></table></div></details>
+<details open><summary><span class="mf">宣教知识管理</span><span class="cnt">24 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="宣教知识管理"><td class="id">TC-MSG01-006</td><td class="tt">新增消息管理记录-格式非法或超长</td><td class="act">120 字标题 → 「新增成功」保存成功，标题长度未校验（空内容有校验：「推送的内容不能为空」）；测试数据已删除</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-007</td><td class="tt">新增消息管理记录-重复提交</td><td class="act">同一标题「TC自动化宣教」连续提交两次，两次 POST /knowledgePush/addKnowledge 均返回「新增成功」，未做重复校验，库内产生两条同名记录（测试后已删除）</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-010</td><td class="tt">编辑消息管理记录-格式非法或超长</td><td class="act">120 字标题 → 「新增成功」保存成功，标题长度未校验（空内容有校验：「推送的内容不能为空」）；测试数据已删除</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-011</td><td class="tt">编辑消息管理记录-重复提交</td><td class="act">同一标题「TC自动化宣教」连续提交两次，两次 POST /knowledgePush/addKnowledge 均返回「新增成功」，未做重复校验，库内产生两条同名记录（测试后已删除）</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-019</td><td class="tt">知识列表查看-正常流程</td><td class="act">界面实测：护理知识页（/#/message/knowledge）列表显示「暂无数据」，而 essay_knowledge_push 实有 4 条</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-026</td><td class="tt">知识新增/编辑-格式非法或超长</td><td class="act">120 字标题 → 「新增成功」保存成功，标题长度未校验（空内容有校验：「推送的内容不能为空」）；测试数据已删除</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-027</td><td class="tt">知识新增/编辑-重复提交</td><td class="act">同一标题「TC自动化宣教」连续提交两次，两次 POST /knowledgePush/addKnowledge 均返回「新增成功」，未做重复校验，库内产生两条同名记录（测试后已删除）</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-033</td><td class="tt">补充功能6-格式非法或超长</td><td class="act">120 字标题 → 「新增成功」保存成功，标题长度未校验（空内容有校验：「推送的内容不能为空」）；测试数据已删除</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-034</td><td class="tt">补充功能6-重复提交</td><td class="act">同一标题「TC自动化宣教」连续提交两次，两次 POST /knowledgePush/addKnowledge 均返回「新增成功」，未做重复校验，库内产生两条同名记录（测试后已删除）</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-037</td><td class="tt">补充功能7-格式非法或超长</td><td class="act">120 字标题 → 「新增成功」保存成功，标题长度未校验（空内容有校验：「推送的内容不能为空」）；测试数据已删除</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-038</td><td class="tt">补充功能7-重复提交</td><td class="act">同一标题「TC自动化宣教」连续提交两次，两次 POST /knowledgePush/addKnowledge 均返回「新增成功」，未做重复校验，库内产生两条同名记录（测试后已删除）</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-040</td><td class="tt">异常场景-唯一字段重复</td><td class="act">同一标题「TC自动化宣教」连续提交两次，两次 POST /knowledgePush/addKnowledge 均返回「新增成功」，未做重复校验，库内产生两条同名记录（测试后已删除）</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-041</td><td class="tt">异常场景-格式非法或超长</td><td class="act">120 字标题 → 「新增成功」保存成功，标题长度未校验（空内容有校验：「推送的内容不能为空」）；测试数据已删除</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-044</td><td class="tt">异常场景-重复提交</td><td class="act">同一标题「TC自动化宣教」连续提交两次，两次 POST /knowledgePush/addKnowledge 均返回「新增成功」，未做重复校验，库内产生两条同名记录（测试后已删除）</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-046</td><td class="tt">异常场景-唯一性字段重复</td><td class="act">同一标题「TC自动化宣教」连续提交两次，两次 POST /knowledgePush/addKnowledge 均返回「新增成功」，未做重复校验，库内产生两条同名记录（测试后已删除）</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-054</td><td class="tt">验收-给定唯一字段重复，当提交，则阻止保存并提示冲突值</td><td class="act">同一标题「TC自动化宣教」连续提交两次，两次 POST /knowledgePush/addKnowledge 均返回「新增成功」，未做重复校验，库内产生两条同名记录（测试后已删除）</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-057</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-067</td><td class="tt">规则校验-唯一字段冲突时阻止保存并提示具体冲突字段</td><td class="act">同一标题「TC自动化宣教」连续提交两次，两次 POST /knowledgePush/addKnowledge 均返回「新增成功」，未做重复校验，库内产生两条同名记录（测试后已删除）</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-071</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="宣教知识管理"><td class="id">TC-MSG01-082</td><td class="tt">规则校验-唯一冲突：唯一性字段与已有记录重复时阻止保存，判…</td><td class="act">同一标题「TC自动化宣教」连续提交两次，两次 POST /knowledgePush/addKnowledge 均返回「新增成功」，未做重复校验，库内产生两条同名记录（测试后已删除）</td></tr></tbody></table></div></details>
+<details open><summary><span class="mf">医护基本信息</span><span class="cnt">22 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="医护基本信息"><td class="id">TC-RV-004</td><td class="tt">新增组织管理记录-正常流程</td><td class="act">已造测试账号（TC自动化甲/13700000099）→ POST /baseUserInfo/save → HTTP 200 / 保存成功；随后 POST /baseNurseInfo/page（currentPage=1,pageSize=200）返回 total=0，库表 base_nurse_info 无对应 user_id 记录，新增医护在医护列表中不可见</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-024</td><td class="tt">新增医护档案-正常流程</td><td class="act">已造测试账号（TC自动化甲/13700000099）→ POST /baseUserInfo/save → HTTP 200 / 保存成功；随后 POST /baseNurseInfo/page（currentPage=1,pageSize=200）返回 total=0，库表 base_nurse_info 无对应 user_id 记录，新增医护在医护列表中不可见</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-028</td><td class="tt">新增医护档案-账号生成与登录</td><td class="act">已造测试账号（TC自动化甲/13700000099）→ POST /baseUserInfo/save → HTTP 200 / 保存成功；随后 POST /baseNurseInfo/page（currentPage=1,pageSize=200）返回 total=0，库表 base_nurse_info 无对应 user_id 记录，新增医护在医护列表中不可见</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-033</td><td class="tt">批量导入医护档案-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-034</td><td class="tt">批量导入医护档案-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-035</td><td class="tt">批量导入医护档案-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-036</td><td class="tt">批量导入医护档案-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-045</td><td class="tt">档案详情查看-正常流程</td><td class="act">界面实测：护士管理页（/#/mamagement/nurse）列表显示「暂无数据」，而 base_nurse_info 实有 7 条记录，档案详情无从查看</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-048</td><td class="tt">档案详情查看-账号生成与登录</td><td class="act">界面实测：护士管理页（/#/mamagement/nurse）列表显示「暂无数据」，而 base_nurse_info 实有 7 条记录，档案详情无从查看</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-062</td><td class="tt">验收-给定合法输入，当提交新增，则保存成功且列表可见</td><td class="act">已造测试账号（TC自动化甲/13700000099）→ POST /baseUserInfo/save → HTTP 200 / 保存成功；随后 POST /baseNurseInfo/page（currentPage=1,pageSize=200）返回 total=0，库表 base_nurse_info 无对应 user_id 记录，新增医护在医护列表中不可见</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-066</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-067</td><td class="tt">验收-给定合法工号与全部必填字段，当提交新增，则保存成…</td><td class="act">已造测试账号（TC自动化甲/13700000099）→ POST /baseUserInfo/save → HTTP 200 / 保存成功；随后 POST /baseNurseInfo/page（currentPage=1,pageSize=200）返回 total=0，库表 base_nurse_info 无对应 user_id 记录，新增医护在医护列表中不可见</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-068</td><td class="tt">验收-给定工号与已有档案相同，当提交新增，则阻止保存并…</td><td class="act">已造测试账号（TC自动化甲/13700000099）→ POST /baseUserInfo/save → HTTP 200 / 保存成功；随后 POST /baseNurseInfo/page（currentPage=1,pageSize=200）返回 total=0，库表 base_nurse_info 无对应 user_id 记录，新增医护在医护列表中不可见</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-073</td><td class="tt">验收-给定含 3 行非法数据的导入文件，当执行导入，则…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-080</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-083</td><td class="tt">规则校验-账号生成：保存成功后按工号生成登录账号，账号与用…</td><td class="act">已造测试账号（TC自动化甲/13700000099）→ POST /baseUserInfo/save → HTTP 200 / 保存成功；随后 POST /baseNurseInfo/page（currentPage=1,pageSize=200）返回 total=0，库表 base_nurse_info 无对应 user_id 记录，新增医护在医护列表中不可见</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-087</td><td class="tt">规则校验-导入规则：模板字段为工号、姓名、职称、所属科室、…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="医护基本信息"><td class="id">TC-RV-088</td><td class="tt">规则校验-操作留痕：新增、编辑、停用、启用、删除、导入均写…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr></tbody></table></div></details>
+<details open><summary><span class="mf">科室管理</span><span class="cnt">21 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="科室管理"><td class="id">TC-ORG02-004</td><td class="tt">新增组织管理记录-正常流程</td><td class="act">HTTP 200 / 当前用户所在医院已经被停用或不存在 / {"success":false, "code":"BUSINESS_ERROR", "message":"当前用户所在医院已经被停用或不存在"}</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-006</td><td class="tt">新增组织管理记录-格式非法或超长</td><td class="act">传入 120 个字的科室名 → POST /medicalDepartment/save 返回「保存成功！」；纯空格科室名同样保存成功（保存成功！），名称长度与空白校验缺失；测试数据已删除</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-010</td><td class="tt">编辑组织管理记录-格式非法或超长</td><td class="act">传入 120 个字的科室名 → POST /medicalDepartment/save 返回「保存成功！」；纯空格科室名同样保存成功（保存成功！），名称长度与空白校验缺失；测试数据已删除</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-024</td><td class="tt">新增科室-正常流程</td><td class="act">HTTP 200 / 当前用户所在医院已经被停用或不存在 / {"success":false, "code":"BUSINESS_ERROR", "message":"当前用户所在医院已经被停用或不存在"}</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-026</td><td class="tt">新增科室-格式非法或超长</td><td class="act">传入 120 个字的科室名 → POST /medicalDepartment/save 返回「保存成功！」；纯空格科室名同样保存成功（保存成功！），名称长度与空白校验缺失；测试数据已删除</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-030</td><td class="tt">编辑科室-格式非法或超长</td><td class="act">传入 120 个字的科室名 → POST /medicalDepartment/save 返回「保存成功！」；纯空格科室名同样保存成功（保存成功！），名称长度与空白校验缺失；测试数据已删除</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-043</td><td class="tt">科室详情查看-正常流程</td><td class="act">界面实测：科室管理页（/#/mamagement/department）列表显示「暂无数据」，而 medical_department 实有 3 条，详情无法查看</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-047</td><td class="tt">异常场景-格式非法或超长</td><td class="act">传入 120 个字的科室名 → POST /medicalDepartment/save 返回「保存成功！」；纯空格科室名同样保存成功（保存成功！），名称长度与空白校验缺失；测试数据已删除</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-058</td><td class="tt">验收-给定合法输入，当提交新增，则保存成功且列表可见</td><td class="act">HTTP 200 / 当前用户所在医院已经被停用或不存在 / {"success":false, "code":"BUSINESS_ERROR", "message":"当前用户所在医院已经被停用或不存在"}</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-062</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-063</td><td class="tt">验收-给定名称、编码与医院合法，当提交新增，则科室创建…</td><td class="act">HTTP 200 / 当前用户所在医院已经被停用或不存在 / {"success":false, "code":"BUSINESS_ERROR", "message":"当前用户所在医院已经被停用或不存在"}</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-064</td><td class="tt">验收-给定编码与已有科室相同，当提交新增，则阻止保存并…</td><td class="act">HTTP 200 / 当前用户所在医院已经被停用或不存在 / {"success":false, "code":"BUSINESS_ERROR", "message":"当前用户所在医院已经被停用或不存在"}</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-065</td><td class="tt">验收-给定同一上级科室下名称重复，当提交新增，则阻止保…</td><td class="act">HTTP 200 / 当前用户所在医院已经被停用或不存在 / {"success":false, "code":"BUSINESS_ERROR", "message":"当前用户所在医院已经被停用或不存在"}</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-066</td><td class="tt">验收-给定已存在的 3 级科室，当为其新增下级科室，则…</td><td class="act">HTTP 200 / 当前用户所在医院已经被停用或不存在 / {"success":false, "code":"BUSINESS_ERROR", "message":"当前用户所在医院已经被停用或不存在"}</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-070</td><td class="tt">验收-给定科室负责人变更为另一名人员，当保存成功，则原…</td><td class="act">HTTP 200 / 当前用户所在医院已经被停用或不存在 / {"success":false, "code":"BUSINESS_ERROR", "message":"当前用户所在医院已经被停用或不存在"}</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-071</td><td class="tt">验收-给定普通医护账号，当调用新增科室接口，则返回 4…</td><td class="act">HTTP 200 / 当前用户所在医院已经被停用或不存在 / {"success":false, "code":"BUSINESS_ERROR", "message":"当前用户所在医院已经被停用或不存在"}</td></tr>
+<tr data-mod="科室管理"><td class="id">TC-ORG02-076</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr></tbody></table></div></details>
+<details open><summary><span class="mf">医院管理</span><span class="cnt">18 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="医院管理"><td class="id">TC-ORG01-004</td><td class="tt">新增组织管理记录-正常流程</td><td class="act">HTTP 200 / 数据库错误 / {"success":false, "code":"DB_ERROR", "message":"数据库错误"}</td></tr>
+<tr data-mod="医院管理"><td class="id">TC-ORG01-006</td><td class="tt">新增组织管理记录-格式非法或超长</td><td class="act">联系电话传「abc电话」→ 保存成功（保存成功！）；120 字医院名 → 「数据库错误」（未做长度前置校验，直接抛数据库错误）；测试数据已删除</td></tr>
+<tr data-mod="医院管理"><td class="id">TC-ORG01-010</td><td class="tt">编辑组织管理记录-格式非法或超长</td><td class="act">联系电话传「abc电话」→ 保存成功（保存成功！）；120 字医院名 → 「数据库错误」（未做长度前置校验，直接抛数据库错误）；测试数据已删除</td></tr>
+<tr data-mod="医院管理"><td class="id">TC-ORG01-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="医院管理"><td class="id">TC-ORG01-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="医院管理"><td class="id">TC-ORG01-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="医院管理"><td class="id">TC-ORG01-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="医院管理"><td class="id">TC-ORG01-024</td><td class="tt">医院信息编辑-格式非法或超长</td><td class="act">联系电话传「abc电话」→ 保存成功（保存成功！）；120 字医院名 → 「数据库错误」（未做长度前置校验，直接抛数据库错误）；测试数据已删除</td></tr>
+<tr data-mod="医院管理"><td class="id">TC-ORG01-029</td><td class="tt">资质图片维护-格式非法或超长</td><td class="act">联系电话传「abc电话」→ 保存成功（保存成功！）；120 字医院名 → 「数据库错误」（未做长度前置校验，直接抛数据库错误）；测试数据已删除</td></tr>
+<tr data-mod="医院管理"><td class="id">TC-ORG01-049</td><td class="tt">异常场景-格式非法或超长</td><td class="act">联系电话传「abc电话」→ 保存成功（保存成功！）；120 字医院名 → 「数据库错误」（未做长度前置校验，直接抛数据库错误）；测试数据已删除</td></tr>
+<tr data-mod="医院管理"><td class="id">TC-ORG01-060</td><td class="tt">验收-给定合法输入，当提交新增，则保存成功且列表可见</td><td class="act">HTTP 200 / 数据库错误 / {"success":false, "code":"DB_ERROR", "message":"数据库错误"}</td></tr>
+<tr data-mod="医院管理"><td class="id">TC-ORG01-064</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="医院管理"><td class="id">TC-ORG01-069</td><td class="tt">验收-给定已有 10 张资质图片，当继续上传，则拒绝并…</td><td class="act">医院新增/修改弹窗只有“医院logo”一处上传控件，全页 input[type=file] 仅 1 个，无资质图片上传入口，“已 10 张继续上传则拒绝”无从触发</td></tr>
+<tr data-mod="医院管理"><td class="id">TC-ORG01-078</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="医院管理"><td class="id">TC-ORG01-081</td><td class="tt">规则校验-等级受限：等级只接受 4 个枚举值，字典外取值一…</td><td class="act">医院新增弹窗字段为：父医院（只读主目录）、医院名称、医院logo、联系方式、排序值、地址、预约链接、授权起止日期、授权人，无“等级”字段；/medicalAuthorizedHospital/save 入参亦无等级，4 值枚举校验不存在</td></tr>
+<tr data-mod="医院管理"><td class="id">TC-ORG01-082</td><td class="tt">规则校验-素材格式：logo 与资质图片只接受 png 与…</td><td class="act">上传控件 accept=image/** 只约束文件选择框；直接注入 doc.txt（text/plain）后组件持续转圈加载，既不提示格式不支持，也没有发出任何上传请求，前端未做格式校验</td></tr>
+<tr data-mod="医院管理"><td class="id">TC-ORG01-083</td><td class="tt">规则校验-素材上限：logo 单文件不超过 2 MB，资质…</td><td class="act">logo 2MB 上限生效（3.2MB 被拒绝），但资质图片上传机制整体缺失，其单张上限、张数上限均无法校验，需求中的两项上限只落实了一项</td></tr>
+<tr data-mod="医院管理"><td class="id">TC-ORG01-090</td><td class="tt">规则校验-主数据同步：名称与等级变更保存后，科室列表与人员…</td><td class="act">HTTP 200 / 数据库错误 / {"success":false, "code":"DB_ERROR", "message":"数据库错误"}</td></tr></tbody></table></div></details>
+<details open><summary><span class="mf">用户管理</span><span class="cnt">15 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="用户管理"><td class="id">TC-SYS01-006</td><td class="tt">新增系统管理记录-格式非法或超长</td><td class="act">手机号传「12345」→ 保存成功（保存成功！）；120 字用户名 → 「数据库错误」数据库错误；测试数据已删除</td></tr>
+<tr data-mod="用户管理"><td class="id">TC-SYS01-010</td><td class="tt">编辑系统管理记录-格式非法或超长</td><td class="act">手机号传「12345」→ 保存成功（保存成功！）；120 字用户名 → 「数据库错误」数据库错误；测试数据已删除</td></tr>
+<tr data-mod="用户管理"><td class="id">TC-SYS01-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="用户管理"><td class="id">TC-SYS01-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="用户管理"><td class="id">TC-SYS01-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="用户管理"><td class="id">TC-SYS01-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="用户管理"><td class="id">TC-SYS01-027</td><td class="tt">新增账号-格式非法或超长</td><td class="act">手机号传「12345」→ 保存成功（保存成功！）；120 字用户名 → 「数据库错误」数据库错误；测试数据已删除</td></tr>
+<tr data-mod="用户管理"><td class="id">TC-SYS01-032</td><td class="tt">编辑账号-格式非法或超长</td><td class="act">手机号传「12345」→ 保存成功（保存成功！）；120 字用户名 → 「数据库错误」数据库错误；测试数据已删除</td></tr>
+<tr data-mod="用户管理"><td class="id">TC-SYS01-051</td><td class="tt">异常场景-格式非法或超长</td><td class="act">手机号传「12345」→ 保存成功（保存成功！）；120 字用户名 → 「数据库错误」数据库错误；测试数据已删除</td></tr>
+<tr data-mod="用户管理"><td class="id">TC-SYS01-066</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="用户管理"><td class="id">TC-SYS01-070</td><td class="tt">验收-给定手机号为 12 位数字，当提交新增，则阻止提…</td><td class="act">手机号传「12345」→ 保存成功（保存成功！）；120 字用户名 → 「数据库错误」数据库错误；测试数据已删除</td></tr>
+<tr data-mod="用户管理"><td class="id">TC-SYS01-076</td><td class="tt">验收-给定任一账号，当查看列表或导出文件，则手机号展示…</td><td class="act">用户管理列表与医院管理列表手机号/联系方式均为明文（15088889999、023-68811360），列表接口响应亦为明文，无脱敏</td></tr>
+<tr data-mod="用户管理"><td class="id">TC-SYS01-081</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="用户管理"><td class="id">TC-SYS01-085</td><td class="tt">规则校验-手机号格式：仅接受 11 位数字且首位为 1，第…</td><td class="act">用户新增接口手机号传 12345（5 位、非 11 位）仍返回 success 并落库，11 位/首位为 1 的格式校验未实现</td></tr>
+<tr data-mod="用户管理"><td class="id">TC-SYS01-089</td><td class="tt">规则校验-密码策略：初始密码长度 12 位，包含大小写字母…</td><td class="act">手机号传「12345」→ 保存成功（保存成功！）；120 字用户名 → 「数据库错误」数据库错误；测试数据已删除</td></tr></tbody></table></div></details>
+<details open><summary><span class="mf">扫码绑定医护人员</span><span class="cnt">10 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="扫码绑定医护人员"><td class="id">TC-ORG09-001</td><td class="tt">组织管理列表查询-正常流程</td><td class="act">HTTP 200 / 二维码不存在 / {"success":false, "code":"BUSINESS_ERROR", "message":"二维码不存在"}</td></tr>
+<tr data-mod="扫码绑定医护人员"><td class="id">TC-ORG09-002</td><td class="tt">组织管理列表查询-默认列表加载</td><td class="act">HTTP 200 / 二维码不存在 / {"success":false, "code":"BUSINESS_ERROR", "message":"二维码不存在"}</td></tr>
+<tr data-mod="扫码绑定医护人员"><td class="id">TC-ORG09-003</td><td class="tt">组织管理列表查询-组合筛选</td><td class="act">HTTP 200 / 二维码不存在 / {"success":false, "code":"BUSINESS_ERROR", "message":"二维码不存在"}</td></tr>
+<tr data-mod="扫码绑定医护人员"><td class="id">TC-ORG09-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="扫码绑定医护人员"><td class="id">TC-ORG09-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="扫码绑定医护人员"><td class="id">TC-ORG09-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="扫码绑定医护人员"><td class="id">TC-ORG09-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="扫码绑定医护人员"><td class="id">TC-ORG09-048</td><td class="tt">性能-列表查询响应时间</td><td class="act">HTTP 200 / 二维码不存在 / {"success":false, "code":"BUSINESS_ERROR", "message":"二维码不存在"}</td></tr>
+<tr data-mod="扫码绑定医护人员"><td class="id">TC-ORG09-053</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="扫码绑定医护人员"><td class="id">TC-ORG09-067</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr></tbody></table></div></details>
+<details open><summary><span class="mf">患者基本信息管理</span><span class="cnt">9 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="患者基本信息管理"><td class="id">TC-ORG06-004</td><td class="tt">新增组织管理记录-正常流程</td><td class="act">HTTP 200 / 数据库错误 / {"success":false, "code":"DB_ERROR", "message":"数据库错误"}</td></tr>
+<tr data-mod="患者基本信息管理"><td class="id">TC-ORG06-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="患者基本信息管理"><td class="id">TC-ORG06-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="患者基本信息管理"><td class="id">TC-ORG06-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="患者基本信息管理"><td class="id">TC-ORG06-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="患者基本信息管理"><td class="id">TC-ORG06-019</td><td class="tt">信息查看-正常流程</td><td class="act">界面实测：患者管理页（/#/mamagement/patient）列表显示「暂无数据」，而 base_patient_info 实有 24 条</td></tr>
+<tr data-mod="患者基本信息管理"><td class="id">TC-ORG06-054</td><td class="tt">验收-给定合法输入，当提交新增，则保存成功且列表可见</td><td class="act">HTTP 200 / 数据库错误 / {"success":false, "code":"DB_ERROR", "message":"数据库错误"}</td></tr>
+<tr data-mod="患者基本信息管理"><td class="id">TC-ORG06-058</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="患者基本信息管理"><td class="id">TC-ORG06-072</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr></tbody></table></div></details>
+<details open><summary><span class="mf">随访记录</span><span class="cnt">9 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="随访记录"><td class="id">TC-FOL08-004</td><td class="tt">新增随访管理记录-正常流程</td><td class="act">POST /recordFollowUp/releaseRecord {templateId, patientIds:[42], releaseTime, deadline} → HTTP 200 / 当前选择的患者中有些不是患者；库内 base_patient_info 存在 id=42 患者，仍报“当前选择的患者中有些不是患者”</td></tr>
+<tr data-mod="随访记录"><td class="id">TC-FOL08-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="随访记录"><td class="id">TC-FOL08-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="随访记录"><td class="id">TC-FOL08-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="随访记录"><td class="id">TC-FOL08-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="随访记录"><td class="id">TC-FOL08-022</td><td class="tt">保存与状态更新-正常流程</td><td class="act">POST /recordFollowUp/releaseRecord {templateId, patientIds:[42], releaseTime, deadline} → HTTP 200 / 当前选择的患者中有些不是患者；库内 base_patient_info 存在 id=42 患者，仍报“当前选择的患者中有些不是患者”</td></tr>
+<tr data-mod="随访记录"><td class="id">TC-FOL08-045</td><td class="tt">验收-给定合法输入，当提交新增，则保存成功且列表可见</td><td class="act">POST /recordFollowUp/releaseRecord {templateId, patientIds:[42], releaseTime, deadline} → HTTP 200 / 当前选择的患者中有些不是患者；库内 base_patient_info 存在 id=42 患者，仍报“当前选择的患者中有些不是患者”</td></tr>
+<tr data-mod="随访记录"><td class="id">TC-FOL08-049</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="随访记录"><td class="id">TC-FOL08-063</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr></tbody></table></div></details>
+<details open><summary><span class="mf">人工咨询服务</span><span class="cnt">8 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="人工咨询服务"><td class="id">TC-MSG05-004</td><td class="tt">新增消息管理记录-正常流程</td><td class="act">POST /chatConsultationRecord/insertChatInfo {content} → HTTP 200 / 参数错误：未知异常，请联系客服（服务端未捕获异常，直接抛“未知异常”）</td></tr>
+<tr data-mod="人工咨询服务"><td class="id">TC-MSG05-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="人工咨询服务"><td class="id">TC-MSG05-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="人工咨询服务"><td class="id">TC-MSG05-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="人工咨询服务"><td class="id">TC-MSG05-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="人工咨询服务"><td class="id">TC-MSG05-045</td><td class="tt">验收-给定合法输入，当提交新增，则保存成功且列表可见</td><td class="act">POST /chatConsultationRecord/insertChatInfo {content} → HTTP 200 / 参数错误：未知异常，请联系客服（服务端未捕获异常，直接抛“未知异常”）</td></tr>
+<tr data-mod="人工咨询服务"><td class="id">TC-MSG05-049</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="人工咨询服务"><td class="id">TC-MSG05-063</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr></tbody></table></div></details>
+<details open><summary><span class="mf">调查问卷管理</span><span class="cnt">8 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="调查问卷管理"><td class="id">TC-FOL03-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="调查问卷管理"><td class="id">TC-FOL03-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="调查问卷管理"><td class="id">TC-FOL03-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="调查问卷管理"><td class="id">TC-FOL03-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="调查问卷管理"><td class="id">TC-FOL03-019</td><td class="tt">问卷列表查看-正常流程</td><td class="act">界面实测：问卷管理页（/#/bussiness/paper）显示「暂无数据 共 0 条」，而 record_template 实有 7 条</td></tr>
+<tr data-mod="调查问卷管理"><td class="id">TC-FOL03-061</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="调查问卷管理"><td class="id">TC-FOL03-075</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="调查问卷管理"><td class="id">TC-FOL03-080</td><td class="tt">规则校验-名称不重复。</td><td class="act">问卷模板同标题连续提交两次，两次均返回新的 templateId（2137821869200506880 / 2137821869263421440），名称重复未被拦截（测试数据已删除）</td></tr></tbody></table></div></details>
+<details open><summary><span class="mf">随访计划管理</span><span class="cnt">8 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="随访计划管理"><td class="id">TC-FOL05-004</td><td class="tt">新增随访管理记录-正常流程</td><td class="act">POST /recordFollowUp/releaseRecord {templateId, patientIds:[42], releaseTime, deadline} → HTTP 200 / 当前选择的患者中有些不是患者；库内 base_patient_info 存在 id=42 患者，仍报“当前选择的患者中有些不是患者”</td></tr>
+<tr data-mod="随访计划管理"><td class="id">TC-FOL05-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="随访计划管理"><td class="id">TC-FOL05-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="随访计划管理"><td class="id">TC-FOL05-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="随访计划管理"><td class="id">TC-FOL05-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="随访计划管理"><td class="id">TC-FOL05-054</td><td class="tt">验收-给定合法输入，当提交新增，则保存成功且列表可见</td><td class="act">POST /recordFollowUp/releaseRecord {templateId, patientIds:[42], releaseTime, deadline} → HTTP 200 / 当前选择的患者中有些不是患者；库内 base_patient_info 存在 id=42 患者，仍报“当前选择的患者中有些不是患者”</td></tr>
+<tr data-mod="随访计划管理"><td class="id">TC-FOL05-058</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="随访计划管理"><td class="id">TC-FOL05-072</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr></tbody></table></div></details>
+<details open><summary><span class="mf">字典管理</span><span class="cnt">7 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="字典管理"><td class="id">TC-SYS04-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="字典管理"><td class="id">TC-SYS04-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="字典管理"><td class="id">TC-SYS04-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="字典管理"><td class="id">TC-SYS04-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="字典管理"><td class="id">TC-SYS04-019</td><td class="tt">字典类型与字典项查看-正常流程</td><td class="act">界面实测：后台菜单仅含 用户/医院/科室/护士/患者/家属 + 问卷/问题/护士问卷/随访记录 + 护理知识/活动管理，未提供字典管理页面（仅存在 /dataDictionary/* 接口）</td></tr>
+<tr data-mod="字典管理"><td class="id">TC-SYS04-064</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="字典管理"><td class="id">TC-SYS04-078</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr></tbody></table></div></details>
+<details open><summary><span class="mf">家属管理</span><span class="cnt">7 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="家属管理"><td class="id">TC-ORG07-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="家属管理"><td class="id">TC-ORG07-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="家属管理"><td class="id">TC-ORG07-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="家属管理"><td class="id">TC-ORG07-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="家属管理"><td class="id">TC-ORG07-019</td><td class="tt">家属列表查看-正常流程</td><td class="act">界面实测：家属管理页（/#/mamagement/dependents）列表显示「暂无数据」，而 base_dependents_info 实有 1 条</td></tr>
+<tr data-mod="家属管理"><td class="id">TC-ORG07-059</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="家属管理"><td class="id">TC-ORG07-073</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr></tbody></table></div></details>
+<details open><summary><span class="mf">录入手术信息</span><span class="cnt">6 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="录入手术信息"><td class="id">TC-FOL06-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="录入手术信息"><td class="id">TC-FOL06-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="录入手术信息"><td class="id">TC-FOL06-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="录入手术信息"><td class="id">TC-FOL06-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="录入手术信息"><td class="id">TC-FOL06-062</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="录入手术信息"><td class="id">TC-FOL06-076</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr></tbody></table></div></details>
+<details open><summary><span class="mf">手术信息管理</span><span class="cnt">6 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="手术信息管理"><td class="id">TC-ORG08-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="手术信息管理"><td class="id">TC-ORG08-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="手术信息管理"><td class="id">TC-ORG08-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="手术信息管理"><td class="id">TC-ORG08-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="手术信息管理"><td class="id">TC-ORG08-058</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="手术信息管理"><td class="id">TC-ORG08-072</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr></tbody></table></div></details>
+<details open><summary><span class="mf">量表管理</span><span class="cnt">6 条不通过</span></summary><div class="tw"><table class="ft"><thead><tr><th style="width:120px">用例编号</th><th style="width:38%">用例标题</th><th>实际结果（实测证据）</th></tr></thead><tbody><tr data-mod="量表管理"><td class="id">TC-FOL01-012</td><td class="tt">批量导入-正常流程</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="量表管理"><td class="id">TC-FOL01-013</td><td class="tt">批量导入-模板导入成功</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="量表管理"><td class="id">TC-FOL01-014</td><td class="tt">批量导入-部分失败回执</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="量表管理"><td class="id">TC-FOL01-015</td><td class="tt">批量导入-超出单次上限</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="量表管理"><td class="id">TC-FOL01-059</td><td class="tt">验收-给定导入文件含非法行，当导入，则合法行入库且失败…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr>
+<tr data-mod="量表管理"><td class="id">TC-FOL01-073</td><td class="tt">规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…</td><td class="act">接口清单（/v2/api-docs 实测 156 个端点）中不存在批量导入接口，导入功能未实现</td></tr></tbody></table></div></details>
+</section>
+
+<footer>谭盟诗 · 249971031 · 造口患者术后回访应用系统测试执行 · 生成于 2026-12-29 16:16</footer>
+</div>
+
+<script>
+(function(){
+ var q=document.getElementById('q'), mf=document.getElementById('mf'),
+     boxes=Array.from(document.querySelectorAll('details'));
+ function apply(){
+   var kw=(q.value||'').trim().toLowerCase(), mv=mf.value;
+   boxes.forEach(function(d){
+     var rows=Array.from(d.querySelectorAll('tbody tr')), hit=0;
+     rows.forEach(function(r){
+       var ok=(!mv || r.dataset.mod===mv) &&
+              (!kw || r.textContent.toLowerCase().indexOf(kw)>-1);
+       r.style.display=ok?'':'none';
+       if(ok) hit++;
+     });
+     var total=rows.length;
+     var show=(hit>0) && (!mv || d.querySelector('summary .mf').textContent===mv);
+     d.style.display=show?'':'none';
+     var c=d.querySelector('.cnt');
+     c.textContent=(hit===total? total+' 条不通过' : hit+' / '+total+' 条匹配');
+   });
+ }
+ q.addEventListener('input',apply); mf.addEventListener('change',apply);
+ document.getElementById('ex').onclick=function(){boxes.forEach(function(d){if(d.style.display!=='none')d.open=true});};
+ document.getElementById('co').onclick=function(){boxes.forEach(function(d){d.open=false});};
+})();
+</script>
+</body></html>
