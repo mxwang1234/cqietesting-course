@@ -27,6 +27,7 @@
   code{background:#eef1f4;padding:2px 7px;border-radius:4px;font-size:15px;
        font-family:Consolas,"Courier New",monospace;word-break:break-all;}
   pre{background:#0d1117;color:#e6edf3;padding:16px 18px;border-radius:10px;overflow:auto;
+      white-space:pre-wrap;word-break:break-all;
       font-size:15px;line-height:1.75;}
   pre code{background:none;color:inherit;padding:0;word-break:normal;}
   .tag{display:inline-block;padding:1px 10px;border-radius:12px;color:#fff;font-size:14px;}
@@ -80,17 +81,21 @@
 ├─ docs/
 │   ├─ 需求评审到用例执行.html          投屏用（原理与规则）
 │   ├─ 使用指南.html                   本文件（手把手操作 + 插件使用漫画）
+│   ├─ 造口访问系统-接口文档与接口用例设计指导.html  学生指导（找接口文档 + 课堂用例模板）
 │   └─ images/                         指南截图（安装插件 3 张：齿轮菜单、选择 jar、设置页入口）
 ├─ skills/
 │   ├─ requirement-review/            需求评审 Skill
 │   │   ├─ SKILL.md                   工作流、门禁、禁止项
 │   │   ├─ references/                规则库、HTML报告规范、自校验清单、修订版规范
 │   │   └─ scripts/requirement_review.py      评审脚本
-│   └─ testcase-generation/           用例生成 Skill
-│       ├─ SKILL.md
-│       ├─ references/                用例设计方法、用例文档格式、质量门禁
-│       └─ scripts/generate_testcases.py      用例生成脚本
-├─ plugin/pycharm-testcase-runner/    PyCharm 插件
+│   ├─ testcase-generation/           功能测试用例生成 Skill
+│   │   ├─ SKILL.md
+│   │   ├─ references/                用例设计方法、用例文档格式、质量门禁
+│   │   └─ scripts/generate_testcases.py      用例生成脚本
+│   └─ performance-test/              性能测试用例生成 Skill（补充）
+│       ├─ SKILL.md                   生成规则 + 内置六维评价规则（S1～S6、一票否决）
+│       └─ scripts/generate_perf_testcases.py  生成性能用例 md 并内置评估，合格才出 case
+├─ plugin/pycharm-testcase-runner/    PyCharm 插件（v1.2.0）
 │   ├─ dist/pycharm-testcase-runner.jar       可直接安装的插件包
 │   ├─ build.ps1 / build.sh           重新构建脚本
 │   ├─ src/main/java/com/cqie/testcase/       Java 源码（含执行凭证 ExecutionProof）
@@ -98,16 +103,21 @@
 └─ samples/
     ├─ 医护基本信息需求细化文档-示例.md          好样例（能通过评审）
     ├─ 随访任务管理-测试用例式-反面示例.md        坏样例（套用用例模板，会被退回）
-    └─ 评审结果/                       已经跑出来的报告、修订版、用例
-        └─ 用例结果/                    *.testcases.json / *.testcases.md</div>
+    ├─ 造口访问系统-性能测试用例示例.md          课堂模板 10 条实测样例（补充）
+    └─ 评审结果/                       各步骤命令运行后自动生成
+        ├─ 用例结果/                    *.testcases.json / *.testcases.md
+        ├─ 性能用例结果/                *-性能测试用例.md、*-用例评价报告.html；合格时另有 .testcases.json/.testcases.md
+        └─ *-用例评价报告.html</div>
 
 <table>
   <tr><th style="width:32%">你想干什么</th><th>用哪个文件</th></tr>
   <tr><td>看原理、给学生讲规则</td><td><code>docs\需求评审到用例执行.html</code>（双击打开）</td></tr>
+  <tr><td>找接口文档、按课堂模板写接口/性能用例</td><td><code>docs\造口访问系统-接口文档与接口用例设计指导.html</code>（双击打开）</td></tr>
   <tr><td>评一份需求文档</td><td><code>skills\requirement-review\scripts\requirement_review.py</code></td></tr>
-  <tr><td>把修订版需求变成用例</td><td><code>skills\testcase-generation\scripts\generate_testcases.py</code></td></tr>
+  <tr><td>把修订版需求变成功能用例</td><td><code>skills\testcase-generation\scripts\generate_testcases.py</code></td></tr>
+  <tr><td>把修订版需求变成性能测试用例（补充）</td><td><code>skills\performance-test\scripts\generate_perf_testcases.py</code>（命令形式与功能用例一致，只换 skill）</td></tr>
   <tr><td>在 PyCharm 里执行用例、提禅道、出报告</td><td><code>plugin\pycharm-testcase-runner\dist\pycharm-testcase-runner.jar</code></td></tr>
-  <tr><td>看跑好的结果长什么样</td><td><code>samples\评审结果\</code></td></tr>
+  <tr><td>看跑好的结果长什么样</td><td>按本指南跑命令后，到 <code>samples\评审结果\</code> 查看</td></tr>
 </table>
 
 <h2>二、准备环境（约 2 分钟）</h2>
@@ -250,8 +260,37 @@ python skills\testcase-generation\scripts\generate_testcases.py "samples\评审�
 门禁失败（退出码 3）时不得交付。常见原因：修订版缺功能点表、缺规则、缺异常章节——回到第 1 步补齐后重跑。
 </div>
 
+<h3>补充 A：性能测试用例（performance-test）</h3>
+<p><strong>命令方式与本节完全一致，只是把 skill 换成 <code>performance-test</code></strong>：学生按课堂《接口测试用例设计模板》写好性能测试用例 md（如 <code>samples\造口访问系统-性能测试用例示例.md</code>），本命令<strong>直接对这份 md 做六维评估</strong>：合格才导出 <code>.testcases.json</code>（case），不合格只出评价报告。<strong>不需要评审修订版</strong>；只有输入第 1 步的评审修订版时，脚本才先生成性能测试用例 md 再同样评估。</p>
+<pre><code># 学生写好的性能测试用例 md -&gt; 评估并合格出 case（不需要评审修订版）
+python skills\performance-test\scripts\generate_perf_testcases.py "samples\造口访问系统-性能测试用例示例.md"
+
+# 可选：输入需求评审修订版，由脚本生成性能测试用例 md 后自动评估
+python skills\performance-test\scripts\generate_perf_testcases.py "samples\评审结果\医护基本信息需求细化文档-示例-评审修订版.md"</code></pre>
+<p>输入用例 md 时产物在<strong>该 md 同目录</strong>：<code>*-用例评价报告.html</code> 始终生成；评估合格才额外产出 <code>&lt;文档名&gt;.testcases.json</code>（case，可双击进插件执行）与 <code>&lt;文档名&gt;.testcases.md</code>（清单）；评估失败只有报告与原来的用例 md，<strong>不生成 case</strong>，脚本也不改写用例 md。仅当输入是评审修订版时，才在修订版同目录 <code>性能用例结果\</code> 先生成 <code>*-评审修订版-性能测试用例.md</code>：从「功能点清单」逐项生成<strong>基准性能、负载性能、稳定性、异常并发、鉴权并发</strong>（有权限矩阵时）五类场景；并发数、P95 阈值、持续时间优先取「非功能需求补充表」（如 100 并发、≤2 秒 → P95 ≤ 2000ms），缺省 20 并发 / 5 分钟 / P95 ≤ 1000ms / 错误率 0。每条用例两张表：表头「用例名称（模块/场景）、用例名称（编号）、接口地址、请求方式、前置条件」+ 明细「描述、请求头部、请求参数、状态码、预期返回结果、实际结果」，「实际结果」留空给学生执行后填写。</p>
+<div class="note">
+<strong>需求里没有接口路径时：</strong>脚本标注「待按接口文档定位（功能编号）」，<strong>不编造接口地址</strong>。生成后先按 <code>docs\造口访问系统-接口文档与接口用例设计指导.html</code> 的「通用找法」找到接口文档，逐条补全「接口地址、请求方式、请求头部、请求参数」并实测校正业务 <code>code</code>/<code>message</code>，再重跑补充 A 的同一条命令重新评估。<br>
+<strong>造口系统两个易错点：</strong><code>Authorization</code> 直接放 token，不加 <code>Bearer</code>；HTTP 200 不等于业务成功，必须按 <code>code</code>/<code>message</code>/<code>data</code> 判定。
+</div>
+<p>常用参数：<code>--out-dir &lt;目录&gt;</code>、<code>--prefix &lt;前缀&gt;</code>（默认 PT）、<code>--force</code>、<code>--quiet</code>。退出码：<code>0</code> 成功、<code>2</code> 输入不是评审修订版或文件不存在、<code>3</code> 未找到功能点清单。</p>
+
+<h3>补充 A 附：内置六维评价规则（无单独命令）</h3>
+<p>补充 A 的生成命令<strong>已内置六维评价</strong>（满分 100 + 4 条一票否决），用于过程性考核评分留痕；<strong>没有第二条评分命令</strong>，修订用例 md 后重跑补充 A 的同一条命令即重新评估。<strong>注意：需求文档评审用第 3 节的 <code>requirement-review</code>，两者不要混用。</strong></p>
+<p>评价报告 <code>*-用例评价报告.html</code> 在使用例 md 同目录（总览卡片、六维平均分、七类覆盖情况、逐条得分与修订建议）；评估合格才在同目录额外生成 <code>.testcases.json</code>/<code>.testcases.md</code>，<strong>不合格只出用例 md 与报告、不生成 case</strong>，也不自动改写用例 md，学生按报告自行修订。</p>
+<table>
+  <tr><th style="width:28%">维度</th><th style="width:10%">权重</th><th>评分要点</th></tr>
+  <tr><td>S1 模板格式规范</td><td>15</td><td>表头五项与明细六列齐全；「实际结果」未提前照抄预期</td></tr>
+  <tr><td>S2 前置条件与请求可执行</td><td>20</td><td>并发数、账号/token、URL、方法、请求头、请求体写全，他人照着能执行</td></tr>
+  <tr><td>S3 预期结果可判定</td><td>20</td><td>写清 HTTP 状态码、业务 <code>code</code>/<code>message</code>、关键 <code>data</code> 与性能阈值</td></tr>
+  <tr><td>S4 覆盖完整度</td><td>20</td><td>覆盖正常、鉴权、参数校验、业务规则、边界、响应结构、性能场景</td></tr>
+  <tr><td>S5 性能要素完整度</td><td>15</td><td>并发数、时长/迭代、P95/错误率/TPS 与通过标准（仅性能场景检查）</td></tr>
+  <tr><td>S6 接口文档一致性</td><td>10</td><td>路径、方法、参数名、鉴权头与 Swagger 一致（须人工复核）</td></tr>
+</table>
+<p><strong>一票否决（命中即退回重写）：</strong>① 编造接口文档中不存在的路径或参数；② 预期结果无法判定（只写「成功」「快」）；③ 把 HTTP 200 等同于业务成功，未区分业务 <code>code</code>；④ 鉴权头写错（造口系统为 <code>Authorization</code> 直接放 token，不加 <code>Bearer</code>）。<strong>结论等级：</strong>90～100 优秀、75～89 合格（小修后进入终稿）、&lt;75 或命中否决退回重写。生成命令可用 <code>--out-dir</code>、<code>--quiet</code>。插件可加载的 <code>.testcases.json</code> 仅在评估合格时由补充 A 的生成命令产出；S6 的「与 Swagger 逐字一致」需人工复核。</p>
+
 <h2>五、<span class="step">3</span>安装 PyCharm 插件</h2>
 <p>现成的 jar 已经构建好，直接用即可；只有改了 Java 源码才需要重新构建。</p>
+<div class="note"><strong>当前版本为 1.2.0：</strong>新增「业务模块」下拉筛选与详情区「接口与性能信息」表，并兼容旧版 V1 用例文件。如果之前装过 1.1.1，先在插件列表<strong>卸载旧版</strong>，再按下面方式安装新版 jar 并重启；旧版用例没有扩展字段时该表自动隐藏，执行与回写不受影响。</div>
 <div class="warn">
 <strong>jar 不需要解压！</strong><code>pycharm-testcase-runner.jar</code> 本身就是插件安装包（本质是 zip 容器，安装窗口里也写明 <em>JAR and ZIP archives are accepted</em>）。直接选中这个 jar 文件安装即可；解压后反而装不上（安装时只认 jar / zip 文件）。
 </div>
@@ -525,14 +564,23 @@ bash build.sh</code></pre>
   <strong>记住这 5 步：</strong>① 打开 <code>.testcases.json</code> → ② 填学号 / 执行人 / 报告目录 → ③ 逐条点「通过 / 未通过 / 跳过」→ ④ 点「汇总报告 / 全部汇总」→ ⑤ 查看详情区「执行凭证：有效」，提交时把用例文件和报告一起交。
 </div>
 
+<h3>补充：按业务模块筛选 + 核对接口与性能信息（v1.2.0）</h3>
+<ol>
+  <li>打开第 4 节功能用例命令生成的 <code>.testcases.json</code>。</li>
+  <li>在顶部「业务模块」下拉里选自己负责的模块，例如「用户接口文档」「不需要登录接口文档」；第三行统计随之变为「当前显示 X 条 / 共 Y 条」。</li>
+  <li>选中一条用例，在下方详情区「接口与性能信息」表逐项核对接口地址、请求方式、请求头部、请求参数、状态码、预期返回，以及并发数、持续时间、P95、错误率、TPS 阈值。</li>
+  <li>照着接口文档实测后，双击「实际结果」填写真实返回，再点该行「通过 / 未通过 / 跳过」。</li>
+  <li>核对详情区最上方「执行凭证：有效」，点「汇总报告 / 全部汇总」生成 HTML，把用例文件和报告一起提交。</li>
+</ol>
+
 <h3>窗口长什么样</h3>
 <table>
   <tr><th style="width:26%">区域</th><th>内容</th></tr>
   <tr><td>顶部第一行</td><td>蓝色「打开用例文件」按钮 + <strong>学号</strong>输入框 + <strong>执行人</strong>输入框 + <strong>报告目录</strong>输入框（填写框都会记住上次填写的值）</td></tr>
-  <tr><td>顶部第二行</td><td>蓝色按钮：刷新、<strong>汇总报告</strong>（当前文件，输出到报告目录）、<strong>全部汇总</strong>（先弹窗勾选要汇总的用例文件，再生成 <code>全部用例执行汇总.html</code>）、<strong>禅道配置</strong>、提交禅道缺陷、测试连接</td></tr>
-  <tr><td>顶部第三行</td><td>浅蓝底<strong>文件/统计信息块</strong>：文件：xxx.json　共 N 条 ｜ 通过 x ｜ 未通过 y ｜ 跳过 z ｜ 未执行 w</td></tr>
+  <tr><td>顶部第二行</td><td><strong>业务模块</strong>下拉筛选（v1.2.0 新增，切换后表格只显示所选模块）、蓝色按钮：刷新、<strong>汇总报告</strong>（当前文件，输出到报告目录）、<strong>全部汇总</strong>（先弹窗勾选要汇总的用例文件，再生成 <code>全部用例执行汇总.html</code>）、<strong>禅道配置</strong>、提交禅道缺陷、测试连接</td></tr>
+  <tr><td>顶部第三行</td><td>浅蓝底<strong>文件/统计信息块</strong>：文件：xxx.json　当前显示 X 条 / 共 Y 条 ｜ 通过 x ｜ 未通过 y ｜ 跳过 z ｜ 未执行 w</td></tr>
   <tr><td>用例表格</td><td><strong>选择（首列复选框，表头可全选）</strong> / 编号 / 标题 / 优先级 / 类型 / <strong>执行情况</strong> / <strong>执行人（可双击修改）</strong> / <strong>实际结果（可双击填写）</strong> / 缺陷编号 / <strong>操作（通过、未通过、跳过、重置 实心色块按钮）</strong></td></tr>
-  <tr><td>下方详情区</td><td>默认占约 45% 高度；选中一条后<strong>最上面显示执行情况、执行人、学号、执行时间、缺陷编号、执行凭证</strong>，下面依次是执行结果（实际）、前置条件、测试步骤、预期结果</td></tr>
+  <tr><td>下方详情区</td><td>默认占约 45% 高度；选中一条后<strong>最上面显示执行情况、执行人、学号、执行时间、缺陷编号、执行凭证</strong>，下面依次是<strong>「接口与性能信息」表（v1.2.0 新增：接口地址、请求方式、请求头部、请求参数、状态码、预期返回、并发数、P95 等，旧版 V1 用例无扩展字段时自动隐藏）</strong>、执行结果（实际）、前置条件、测试步骤、预期结果</td></tr>
   <tr><td>配色</td><td>面板固定白底深色字（不跟随 IDE 暗色主题）</td></tr>
 </table>
 
@@ -648,6 +696,9 @@ python skills\testcase-generation\scripts\generate_testcases.py "samples\评审�
 # 2.1) 指定用例输出目录
 python skills\testcase-generation\scripts\generate_testcases.py "samples\评审结果\医护基本信息需求细化文档-示例-评审修订版.md" --out-dir "reports\用例结果"
 
+# 2.2) 学生性能用例 md -> 内置评估 + 合格出 case（与 2) 命令形式相同，只换 skill）
+python skills\performance-test\scripts\generate_perf_testcases.py "samples\造口访问系统-性能测试用例示例.md"
+
 # 3) 终端不在 req-review-suite 目录时：脚本和文档都写完整路径
 python "完整路径\req-review-suite\skills\requirement-review\scripts\requirement_review.py" "完整路径\需求文档.md"
 python "完整路径\req-review-suite\skills\testcase-generation\scripts\generate_testcases.py" "完整路径\评审修订版.md"
@@ -677,9 +728,14 @@ start "" "docs\需求评审到用例执行.html"</code></pre>
   <tr><td>构建插件报「找不到 javac」</td><td>设置环境变量 <code>JDK_HOME</code> 指向 JDK 安装目录</td></tr>
   <tr><td>构建插件报「找不到 PyCharm lib」</td><td>设置 <code>PYCHARM_LIB</code> 指向 PyCharm 安装目录的 <code>lib</code></td></tr>
   <tr><td>插件 jar 要不要解压</td><td>不要解压。直接 <code>Install Plugin from Disk…</code> 选 <code>pycharm-testcase-runner.jar</code>；解压后反而装不上</td></tr>
-  <tr><td>插件装不上 / 提示不兼容</td><td>请使用 1.1.1 版 jar（<code>plugin.xml</code> 中 <code>since-build="212" until-build="999.*"</code>，兼容 2021.2 到 263.* 及以后所有版本）；先在插件列表卸载旧版，再 <code>Install Plugin from Disk…</code> 选新版 jar 重启</td></tr>
+  <tr><td>插件装不上 / 提示不兼容</td><td>请使用 1.2.0 版 jar（<code>plugin.xml</code> 中 <code>since-build="212" until-build="999.*"</code>，兼容 2021.2 到 263.* 及以后所有版本）；先在插件列表卸载旧版（如 1.1.1），再 <code>Install Plugin from Disk…</code> 选新版 jar 重启</td></tr>
   <tr><td>工具窗口里不能标记</td><td>打开的是 <code>.testcases.md</code> 且同目录没有同名 <code>.testcases.json</code>（只读兜底）；重新生成用例或改开 <code>.testcases.json</code></td></tr>
   <tr><td>提交禅道失败</td><td>先点「测试连接」：401 查账号密码，404 查地址与产品ID，超时查网络/防火墙</td></tr>
+  <tr><td>把性能/接口用例 md 送去需求评审，出现「章节完整 0/9」</td><td>用错了命令：<code>requirement-review</code> 评的是需求文档；用例 md 的六维评价已内置在第 4 节补充 A 的生成命令里，重跑该命令即可，没有单独的评分命令</td></tr>
+  <tr><td>把 <code>.testcases.md</code> 当 Python 脚本运行，报 <code>SyntaxError</code> 或 <code>can't open file</code></td><td><code>.testcases.md</code> 是给人看的用例清单，不是脚本：PyCharm 里不要右键 Run，插件加载的是同名 <code>.testcases.json</code>；终端中文路径乱码时先 <code>chcp 65001</code>，并用双引号包住完整路径</td></tr>
+  <tr><td>性能用例提示「待按接口文档定位」或评分指出接口地址缺失</td><td>需求文档本来就不含接口路径，按 <code>docs\造口访问系统-接口文档与接口用例设计指导.html</code> 的「通用找法」找到接口文档，逐条补全接口地址、请求方式、请求头部、请求参数并实测校正后再评分</td></tr>
+  <tr><td>请求接口提示 token 为空 / 失效</td><td>先调用登录接口取得 token，放进 <code>Authorization</code> 请求头（<strong>直接放 token，不加 Bearer</strong>）；造口系统业务失败时 HTTP 仍可能为 200，须看 <code>code</code>/<code>message</code></td></tr>
+  <tr><td>插件看不到「业务模块」或「接口与性能信息」</td><td>装的是旧版 1.1.1；卸载后安装 1.2.0 jar。旧版 V1 用例文件没有扩展字段时该表自动隐藏，属正常，不影响执行回写</td></tr>
 </table>
 
 <h2>十一、交给学生的最小清单</h2>
@@ -699,6 +755,9 @@ start "" "docs\需求评审到用例执行.html"</code></pre>
   <tr><td>□</td><td>用例详情区执行凭证均为「有效」，<code>.testcases.json</code> 内有 <code>studentId / deviceId / signature</code></td></tr>
   <tr><td>□</td><td>汇总报告生成在指定报告目录，标题下方身份标识（执行人 / 学号 / 电脑设备）与本人一致</td></tr>
   <tr><td>□</td><td>禅道缺陷标题能看出「哪个用例、什么现象」，描述含前置/步骤/预期/实际</td></tr>
+  <tr><td>□</td><td>性能测试用例 md 已按接口文档补全接口地址、请求头部、请求参数，并实测校正了业务 <code>code</code>/<code>message</code> 与性能阈值；「实际结果」为实测填写</td></tr>
+  <tr><td>□</td><td>性能用例命令已产出 HTML 评分报告（结论非「退回重写」）且评估合格生成 case，修订痕迹完整</td></tr>
+  <tr><td>□</td><td>插件按业务模块筛选逐条执行，详情区核对了「接口与性能信息」表，执行凭证均为「有效」</td></tr>
 </table>
 
 <footer>

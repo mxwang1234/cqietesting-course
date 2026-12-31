@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>造口访问系统 · 接口文档与接口用例设计指导</title>
+<style>
+  :root{
+    --ink:#16233a; --muted:#55657e; --blue:#1664b8; --blue-soft:#e8f2fc;
+    --green-head:#dcefd4; --green-line:#9dc693; --border:#c8d4e2;
+    --paper:#ffffff; --bg:#f4f7fb; --note:#fff9e6; --note-line:#e8c96a;
+    --code-bg:#f2f5f9; --red:#c0392b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.75 "Microsoft YaHei","Segoe UI",Arial,sans-serif;}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+  header{background:linear-gradient(120deg,#0f4d94,#2578cf);color:#fff;
+    border-radius:14px;padding:28px 34px;box-shadow:0 8px 24px rgba(15,77,148,.16)}
+  header h1{margin:0 0 8px;font-size:28px;letter-spacing:.5px}
+  header p{margin:0;opacity:.92;font-size:14px}
+  .badges{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);
+    border-radius:20px;padding:3px 12px;font-size:12px}
+  nav{background:var(--paper);border:1px solid var(--border);border-radius:12px;
+    padding:14px 20px;margin:20px 0;display:flex;flex-wrap:wrap;gap:10px 18px}
+  nav a{color:var(--blue);text-decoration:none;font-size:14px;font-weight:600}
+  nav a:hover{text-decoration:underline}
+  section{background:var(--paper);border:1px solid var(--border);border-radius:12px;
+    padding:22px 26px;margin:18px 0;box-shadow:0 2px 8px rgba(22,35,58,.04)}
+  h2{margin:0 0 14px;font-size:20px;color:var(--blue);border-left:5px solid var(--blue);
+    padding-left:12px;line-height:1.4}
+  h3{margin:22px 0 10px;font-size:16px;color:var(--ink)}
+  h4{margin:14px 0 8px;font-size:14px;color:var(--muted)}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0;padding-left:22px}
+  li{margin:5px 0}
+  code{font-family:Consolas,"Courier New",monospace;background:var(--code-bg);
+    border:1px solid #dde5ee;border-radius:4px;padding:1px 5px;font-size:13px;color:#0b4f8a}
+  pre{background:var(--code-bg);border:1px solid #dde5ee;border-radius:8px;
+    padding:12px 14px;overflow-x:auto;font:13px/1.6 Consolas,"Courier New",monospace;
+    white-space:pre-wrap;word-break:break-all;margin:8px 0}
+  .note{background:var(--note);border:1px solid var(--note-line);border-left:4px solid var(--note-line);
+    border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px}
+  .note b{color:#8a5a00}
+  .warn{background:#fff0ee;border:1px solid #e5a49c;border-left:4px solid var(--red);
+    border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px}
+  .warn b{color:var(--red)}
+  table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:13.5px;table-layout:fixed}
+  th,td{border:1px solid #a9b8c9;padding:8px 10px;vertical-align:top;word-break:break-word}
+  th{background:var(--green-head);color:#1c3b20;font-weight:700;text-align:left}
+  td.lbl{background:var(--green-head);font-weight:700;width:130px;color:#1c3b20}
+  .case-title{background:#edf4fc;border:1px solid var(--border);border-left:5px solid var(--blue);
+    border-radius:8px;padding:10px 14px;margin:22px 0 0;font-weight:700;color:var(--blue)}
+  .case-title small{font-weight:400;color:var(--muted);margin-left:8px}
+  .blank{background:#fcfdff}
+  .kb{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+  .card{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:#fbfdff}
+  .card h4{margin:0 0 6px;color:var(--blue);font-size:14px}
+  .steps{counter-reset:s;list-style:none;padding-left:0}
+  .steps li{counter-increment:s;position:relative;padding-left:32px;margin:10px 0}
+  .steps li:before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;
+    border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center}
+  .chk{list-style:none;padding-left:0}
+  .chk li{padding-left:26px;position:relative}
+  .chk li:before{content:"☐";position:absolute;left:2px;top:0;color:var(--blue);font-size:17px}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    nav{display:none}
+    section{box-shadow:none;break-inside:avoid}
+    header{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    th,td.lbl{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>造口访问系统 · 接口文档与接口用例设计指导</h1>
+  <p>软件性能测试课程 · 学生实验指导（按「接口测试用例设计模板」填写）</p>
+  <div class="badges">
+    <span class="badge">接口文档定位方法（通用）</span>
+    <span class="badge">接口案例阅读清单</span>
+    <span class="badge">接口测试用例模板与示范</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#s1">一、找接口文档（通用方法）</a>
+  <a href="#s2">二、读懂一个接口案例</a>
+  <a href="#s3">三、接口测试用例模板</a>
+  <a href="#s4">四、完整用例示范</a>
+  <a href="#s5">五、常见问题</a>
+</nav>
+
+<section id="s1">
+  <h2>一、先找到接口文档（通用方法，不依赖某个固定地址）</h2>
+  <p><b>重要概念：</b>接口文档的地址由后端技术栈决定，<code>/swagger-ui.html</code> 只适用于本项目使用的 Springfox Swagger 2，<b>不是通用规律</b>。换一个系统要按下面四步重新定位。</p>
+  <ol class="steps">
+    <li><b>看启动脚本、README、配置文件与启动日志</b>：搜索 <code>swagger</code>、<code>knife4j</code>、<code>springdoc</code>、<code>doc.html</code>、<code>api-docs</code> 等关键字；很多项目启动时会打印或自动打开文档地址。</li>
+    <li><b>从系统页面找入口</b>：登录页、页脚、顶部「帮助 / 关于 / 接口文档」菜单。</li>
+    <li><b>按技术栈试探标准路径</b>：返回含 <code>"swagger"</code> 或 <code>"openapi"</code> 字段的 JSON，说明找到了规范文件。</li>
+    <li><b>用浏览器 F12 → Network 反推（最通用）</b>：看前端实际请求的地址与前缀，既可确定接口前缀，也能反推文档所在端口与路径。</li>
+  </ol>
+  <table>
+    <thead><tr><th style="width:30%">技术栈</th><th style="width:35%">规范文件（JSON）</th><th style="width:35%">可视化文档页</th></tr></thead>
+    <tbody>
+      <tr><td>Springfox Swagger 2（本案例）</td><td><code>/v2/api-docs</code></td><td><code>/swagger-ui.html</code></td></tr>
+      <tr><td>SpringDoc OpenAPI 3（Spring Boot 3 常用）</td><td><code>/v3/api-docs</code></td><td><code>/swagger-ui/index.html</code></td></tr>
+      <tr><td>Knife4j</td><td><code>/v2/api-docs</code> 或 <code>/v3/api-docs</code></td><td><code>/doc.html</code></td></tr>
+      <tr><td>通用 OpenAPI / 自定义</td><td><code>/openapi.json</code></td><td><code>/redoc</code>、<code>/api-docs</code>、<code>/docs</code></td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>注意：</b>文档可能与后端不同端口，或带上下文 / 代理前缀（如 <code>/api/v2/api-docs</code>），不能只靠拼接路径猜测。</div>
+
+  <h3>本案例（造口访问系统，仅适用于本项目）</h3>
+  <table>
+    <thead><tr><th style="width:32%">用途</th><th style="width:38%">地址</th><th style="width:30%">说明</th></tr></thead>
+    <tbody>
+      <tr><td><b>接口文档（Swagger UI）</b></td><td><code>http://localhost:8080/swagger-ui.html</code></td><td>本实验主入口，可查看并 Try it out 试调</td></tr>
+      <tr><td>规范文件（JSON）</td><td><code>http://localhost:8080/v2/api-docs</code></td><td>21 个分组、156 个接口；文档数据源</td></tr>
+      <tr><td>系统登录页</td><td><code>http://localhost:8091/</code></td><td>账号 <code>15088889999</code>，密码 <code>123456</code></td></tr>
+      <tr><td>后端服务端口</td><td><code>http://localhost:8080/</code></td><td>仅作接口端口，<b>不是网页登录入口</b></td></tr>
+    </tbody>
+  </table>
+  <p>双击 <code>D:\ostomy\start.bat</code> 启动服务后会自动打开一次接口文档（关闭自动打开可设环境变量 <code>OSTOMY_NO_BROWSER=1</code>）。</p>
+</section>
+
+<section id="s2">
+  <h2>二、读懂文档里的一个「接口案例」</h2>
+  <p>面对任意一个接口，按下面 <b>6 项清单</b>逐项读，缺一项就不要急着写用例：</p>
+  <div class="kb">
+    <div class="card"><h4>① 接口地址</h4>路径是否带前缀、参数是否在路径中</div>
+    <div class="card"><h4>② 请求方式</h4>GET / POST / PUT / DELETE</div>
+    <div class="card"><h4>③ 参数</h4>Header / Query / Body 字段名、类型、是否必填</div>
+    <div class="card"><h4>④ 鉴权</h4>是否需要 token，token 放在哪个请求头</div>
+    <div class="card"><h4>⑤ 成功响应</h4><code>code</code>、<code>message</code>、<code>data</code> 关键字段</div>
+    <div class="card"><h4>⑥ 业务含义</h4>这个接口在业务流程里做什么、失败会影响什么</div>
+  </div>
+  <h3>本案例三个真实接口拆解</h3>
+  <table>
+    <thead><tr><th style="width:22%">接口</th><th style="width:24%">方法与参数</th><th style="width:18%">鉴权</th><th style="width:36%">已实测响应要点</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>手机号登录</b><br><code>/baseUserInfo/login</code></td>
+        <td>POST；JSON：<code>loginType</code>、<code>phoneNumber</code>、<code>password</code></td>
+        <td>免登录</td>
+        <td>成功：<code>code=SUCCESS</code>，<code>data.token</code> 非空、<code>userId=1</code>、<code>role=005888</code>；密码错误：<code>code=BUSINESS_ERROR</code>，<code>message=密码错误</code></td>
+      </tr>
+      <tr>
+        <td><b>查询当前用户信息</b><br><code>/baseUserInfo/getMyInfo</code></td>
+        <td>GET；无业务参数</td>
+        <td>需 token：<code>Authorization: &lt;token&gt;</code>（直接放 token，<b>不加 Bearer</b>）</td>
+        <td>成功：<code>data.name=admin</code>、<code>data.userId=1</code>；无 token：<code>code=LOGIN_ERROR</code>，<code>message=token为空</code></td>
+      </tr>
+      <tr>
+        <td><b>医院下拉列表</b><br><code>/noauth/ddlist</code></td>
+        <td>GET；无参数</td>
+        <td>免登录</td>
+        <td><code>code=SUCCESS</code>，<code>data</code> 为数组，含「重庆医科大学附属第一医院」等，每项含 <code>id</code>、<code>name</code></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="warn"><b>特别注意：</b>本系统即使业务失败，HTTP 状态码通常仍返回 <b>200</b>，通过 <code>success</code>、<code>code</code>、<code>message</code> 区分成败。因此「状态码」列和「预期返回结果」列<b>都要写</b>，不能把 HTTP 200 当成业务成功。</div>
+</section>
+
+<section id="s3">
+  <h2>三、接口测试用例设计模板（按本门课统一格式）</h2>
+  <p>每个接口（或一组相关用例）先填 <b>表头信息</b>，再在 <b>明细表</b>逐条写场景。模板与课堂《接口测试用例设计模板》一致：</p>
+
+  <h3>1. 表头信息</h3>
+  <table>
+    <tbody>
+      <tr><td class="lbl">用例名称</td><td>登录 <span style="color:#55657e;font-size:12px">（填模块 / 场景名称，如「登录」「用户信息」）</span></td></tr>
+      <tr><td class="lbl">用例名称</td><td>API001 <span style="color:#55657e;font-size:12px">（填用例集编号，如 API001、API002）</span></td></tr>
+      <tr><td class="lbl">接口地址</td><td><code>/baseUserInfo/login</code> <span style="color:#55657e;font-size:12px">（与文档路径完全一致，不含域名）</span></td></tr>
+      <tr><td class="lbl">请求方式</td><td>POST <span style="color:#55657e;font-size:12px">（GET / POST / PUT / DELETE）</span></td></tr>
+      <tr><td class="lbl">前置条件</td><td>造口系统已启动；数据库存在可登录用户 <code>15088889999 / 123456</code>；若为鉴权接口，须先调用登录接口取得 token</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2. 明细表字段说明</h3>
+  <table>
+    <thead><tr><th style="width:16%">列名</th><th style="width:84%">填写要求</th></tr></thead>
+    <tbody>
+      <tr><td><b>描述</b></td><td>一句话说清测试场景，如「用户正常登录」「密码错误拒绝登录」「未带 token 访问」；性能场景在此注明并发数与时长</td></tr>
+      <tr><td><b>请求头部</b></td><td>写清 <code>Content-Type</code> 及鉴权头，如 <code>Content-Type: application/json</code>、<code>Authorization: ${token}</code>；免鉴权也要写明</td></tr>
+      <tr><td><b>请求参数</b></td><td>给出完整请求体 JSON 或 Query / Path 参数；无参数写「无」；不要把字段写错、写漏</td></tr>
+      <tr><td><b>状态码</b></td><td>HTTP 状态码，如 <code>200</code>、<code>400</code>、<code>401</code>，以实际接口返回为准</td></tr>
+      <tr><td><b>预期返回结果</b></td><td>写清 <code>success</code>、<code>code</code>、<code>message</code> 与 <code>data</code> 关键字段；<b>必须可判定</b>，不能只写「成功 / 失败」</td></tr>
+      <tr><td><b>实际结果</b></td><td><b>执行时由学生填写</b>：实际状态码、实际响应或截图编号，与预期逐项比对</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>填写原则：</b>描述 = 场景；请求头部与请求参数必须能照着直接发出请求；预期返回结果必须能一眼判定通过 / 不通过；实际结果留空，实测后再填，不得照抄预期。</div>
+</section>
+
+<section id="s4">
+  <h2>四、完整用例示范（造口系统真实接口，实测核对）</h2>
+  <p>下面三张表可直接作为填写范例，<b>「实际结果」列故意留空</b>，供学生执行后填写；其中接口地址与预期均依据上面 6 项清单与实测响应。</p>
+
+  <div class="case-title">API001 · 登录 <small>POST /baseUserInfo/login</small></div>
+  <table>
+    <tbody>
+      <tr><td class="lbl">用例名称</td><td>登录</td></tr>
+      <tr><td class="lbl">用例名称</td><td>API001</td></tr>
+      <tr><td class="lbl">接口地址</td><td><code>/baseUserInfo/login</code></td></tr>
+      <tr><td class="lbl">请求方式</td><td>POST</td></tr>
+      <tr><td class="lbl">前置条件</td><td>造口系统后端 8080 已启动；数据库存在可登录用户 <code>15088889999 / 123456</code></td></tr>
+    </tbody>
+  </table>
+  <table>
+    <colgroup><col style="width:14%"><col style="width:16%"><col style="width:28%"><col style="width:7%"><col style="width:24%"><col style="width:11%"></colgroup>
+    <thead><tr><th>描述</th><th>请求头部</th><th>请求参数</th><th>状态码</th><th>预期返回结果</th><th>实际结果</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>用户正常登录</td>
+        <td>Content-Type:<br>application/json</td>
+        <td><code>{"loginType":"010002","phoneNumber":"15088889999","password":"123456"}</code></td>
+        <td>200</td>
+        <td><code>success=true</code>，<code>code=SUCCESS</code>，<code>message=成功</code>；<code>data.token</code> 非空，<code>userId=1</code>，<code>role=005888</code></td>
+        <td class="blank"></td>
+      </tr>
+      <tr>
+        <td>密码错误拒绝登录</td>
+        <td>Content-Type:<br>application/json</td>
+        <td><code>{"loginType":"010002","phoneNumber":"15088889999","password":"wrong_pwd"}</code></td>
+        <td>200</td>
+        <td><code>success=false</code>，<code>code=BUSINESS_ERROR</code>，<code>message=密码错误</code>；无 token</td>
+        <td class="blank"></td>
+      </tr>
+      <tr>
+        <td>手机号为必填项为空时登录失败</td>
+        <td>Content-Type:<br>application/json</td>
+        <td><code>{"loginType":"010002","phoneNumber":"","password":"123456"}</code></td>
+        <td>200</td>
+        <td><code>success=false</code>，<code>code=BUSINESS_ERROR</code>，<code>message=用户未注册</code>；无 token</td>
+        <td class="blank"></td>
+      </tr>
+      <tr>
+        <td>登录类型非法时拒绝登录</td>
+        <td>Content-Type:<br>application/json</td>
+        <td><code>{"loginType":"999999","phoneNumber":"15088889999","password":"123456"}</code></td>
+        <td>200</td>
+        <td><code>success=false</code>，<code>code=UNKNOWN_ERROR</code>，<code>message=参数错误：未知异常，请联系客服</code></td>
+        <td class="blank"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="case-title">API002 · 用户信息查询 <small>GET /baseUserInfo/getMyInfo</small></div>
+  <table>
+    <tbody>
+      <tr><td class="lbl">用例名称</td><td>用户信息查询</td></tr>
+      <tr><td class="lbl">用例名称</td><td>API002</td></tr>
+      <tr><td class="lbl">接口地址</td><td><code>/baseUserInfo/getMyInfo</code></td></tr>
+      <tr><td class="lbl">请求方式</td><td>GET</td></tr>
+      <tr><td class="lbl">前置条件</td><td>后端 8080 已启动；正常场景须先调用 <code>POST /baseUserInfo/login</code> 获取有效 token</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <colgroup><col style="width:14%"><col style="width:16%"><col style="width:28%"><col style="width:7%"><col style="width:24%"><col style="width:11%"></colgroup>
+    <thead><tr><th>描述</th><th>请求头部</th><th>请求参数</th><th>状态码</th><th>预期返回结果</th><th>实际结果</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>携带有效 token 查询当前用户信息</td>
+        <td>Authorization:<br><code>${token}</code><br>Content-Type:<br>application/json</td>
+        <td>无</td>
+        <td>200</td>
+        <td><code>success=true</code>，<code>code=SUCCESS</code>；<code>data.name=admin</code>，<code>data.userId=1</code>，<code>data.headUrl=upload/header1.jpg</code></td>
+        <td class="blank"></td>
+      </tr>
+      <tr>
+        <td>未携带 token 访问被拒绝</td>
+        <td>Content-Type:<br>application/json<br>（不传 Authorization）</td>
+        <td>无</td>
+        <td>200</td>
+        <td><code>success=false</code>，<code>code=LOGIN_ERROR</code>，<code>message=token为空</code>；无 <code>data</code></td>
+        <td class="blank"></td>
+      </tr>
+      <tr>
+        <td>携带无效 token 访问被拒绝</td>
+        <td>Authorization:<br><code>invalid_token_xxx</code><br>Content-Type:<br>application/json</td>
+        <td>无</td>
+        <td>200</td>
+        <td><code>success=false</code>，<code>code=LOGIN_ERROR</code>，<code>message=token失效，请重新登录</code>；无 <code>data</code></td>
+        <td class="blank"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="case-title">API003 · 医院字典 <small>GET /noauth/ddlist</small></div>
+  <table>
+    <tbody>
+      <tr><td class="lbl">用例名称</td><td>医院字典</td></tr>
+      <tr><td class="lbl">用例名称</td><td>API003</td></tr>
+      <tr><td class="lbl">接口地址</td><td><code>/noauth/ddlist</code></td></tr>
+      <tr><td class="lbl">请求方式</td><td>GET</td></tr>
+      <tr><td class="lbl">前置条件</td><td>造口系统后端 8080 已启动；无需登录</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <colgroup><col style="width:14%"><col style="width:16%"><col style="width:28%"><col style="width:7%"><col style="width:24%"><col style="width:11%"></colgroup>
+    <thead><tr><th>描述</th><th>请求头部</th><th>请求参数</th><th>状态码</th><th>预期返回结果</th><th>实际结果</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>免登录获取医院下拉列表成功</td>
+        <td>Content-Type:<br>application/json<br>（无需 Authorization）</td>
+        <td>无</td>
+        <td>200</td>
+        <td><code>success=true</code>，<code>code=SUCCESS</code>；<code>data</code> 为数组，含「重庆医科大学附属第一医院」，每项含 <code>id</code>、<code>name</code></td>
+        <td class="blank"></td>
+      </tr>
+      <tr class="blank"><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px;color:#55657e">提示：性能测试用例也使用同一张明细表，只需在「描述」中写清并发用户数与持续时间（如「20 并发连续登录 5 分钟」），在「预期返回结果」中补充 P95 响应时间、错误率、TPS 阈值。</p>
+</section>
+
+<section id="s5">
+  <h2>五、常见问题</h2>
+  <table>
+    <thead><tr><th style="width:34%">现象</th><th style="width:66%">处理办法</th></tr></thead>
+    <tbody>
+      <tr><td>接口文档打不开</td><td>先确认 <code>D:\ostomy\start.bat</code> 后端已启动完成（10～20 秒），再按「一、通用找法」重新定位；本案例为 <code>http://localhost:8080/swagger-ui.html</code></td></tr>
+      <tr><td>登录页提示「数据正在处理，请勿重复提交」</td><td>登录页必须走 <code>http://localhost:8091/</code>（nginx 把 <code>/api/</code> 转发到 8080）；直接打开 <code>http://localhost:8080/</code> 会导致接口 404</td></tr>
+      <tr><td>业务失败但状态码是 200</td><td>本系统正常，以 <code>success</code>、<code>code</code>、<code>message</code> 判定业务成败，不要只写 HTTP 状态码</td></tr>
+      <tr><td>请求接口提示 token 为空 / 失效</td><td>先调用 <code>POST /baseUserInfo/login</code> 获取 token，再放入请求头 <code>Authorization: &lt;token&gt;</code>（不加 Bearer）</td></tr>
+      <tr><td>8091 或 8080 端口被占用</td><td>用 <code>netstat -ano | findstr 8080</code> 和 <code>netstat -ano | findstr 8091</code> 查出占用进程 PID，在任务管理器结束该进程后重新运行 <code>D:\ostomy\start.bat</code>；本系统固定 <b>后端 8080 + 前端 8091</b></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>造口访问系统 · 接口测试用例设计指导（HTML 版） · 按课堂《接口测试用例设计模板》编制</footer>
+
+</div>
+</body>
+</html>

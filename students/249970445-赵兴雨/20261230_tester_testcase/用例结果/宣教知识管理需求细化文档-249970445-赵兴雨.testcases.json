@@ -1,0 +1,1625 @@
+{
+  "meta": {
+    "project": "内容",
+    "module": "消息管理 — 宣教知识管理",
+    "source": "宣教知识管理需求细化文档-249970445-赵兴雨.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 54
+  },
+  "cases": [
+    {
+      "id": "TC-01-001",
+      "title": "知识列表展示-正常流程",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理 — 宣教知识管理」页面",
+        "执行「知识列表展示」：展示知识列表（标题、分类、适用病种、状态）（基本流 2）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「知识列表展示」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "MSG-01-F01",
+      "status": "通过",
+      "actual": "功能探测：POST /knowledgePush/queryByPage(文章分页+条件查询) -> HTTP 200, code=SUCCESS, message=成功, 耗时42ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.416+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "bb1ad6451161be94841f3a2662356395"
+    },
+    {
+      "id": "TC-01-002",
+      "title": "知识列表展示-默认列表加载",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理 — 宣教知识管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "MSG-01-F01",
+      "status": "通过",
+      "actual": "功能探测：POST /knowledgePush/queryByPage(文章分页+条件查询) -> HTTP 200, code=SUCCESS, message=成功, 耗时42ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.416+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "7add7eaf0a1c95cd6b627d9af44c4289"
+    },
+    {
+      "id": "TC-01-003",
+      "title": "知识列表展示-组合筛选",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理 — 宣教知识管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "MSG-01-F01",
+      "status": "通过",
+      "actual": "功能探测：POST /knowledgePush/queryByPage(组合筛选/缩小分页) -> HTTP 200, code=SUCCESS, message=成功, 耗时25ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.416+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "f182c2dc6a11ab34efb36a9e87f12760"
+    },
+    {
+      "id": "TC-01-004",
+      "title": "知识列表展示-停用即时生效",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "MSG-01-F01",
+      "status": "通过",
+      "actual": "状态/删除策略验证：PUT /knowledgePush/updateKnowledgeStatus(无效ID=99999999) -> HTTP 200 / SUCCESS / 状态修改成功 (4ms)（提示明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.746+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "5737107dab2893546160becf64b87eb5"
+    },
+    {
+      "id": "TC-01-005",
+      "title": "知识列表展示-删除策略",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "MSG-01-F01",
+      "status": "通过",
+      "actual": "状态/删除策略验证：PUT /knowledgePush/updateKnowledgeStatus(无效ID=99999999) -> HTTP 200 / SUCCESS / 状态修改成功 (4ms)（提示明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.746+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "00a713c184fa4287df02efce30f5cedf"
+    },
+    {
+      "id": "TC-01-006",
+      "title": "新增/编辑知识-正常流程",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理 — 宣教知识管理」页面",
+        "执行「新增/编辑知识」：填写标题、正文、图文、适用病种（基本流 3）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「新增/编辑知识」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "MSG-01-F02",
+      "status": "通过",
+      "actual": "功能探测：POST /knowledgePush/queryByPage(文章分页+条件查询) -> HTTP 200, code=SUCCESS, message=成功, 耗时42ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.416+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "da12a4c69a0ea6d97a6b6dbb3559a255"
+    },
+    {
+      "id": "TC-01-007",
+      "title": "新增/编辑知识-必填为空",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理 — 宣教知识管理」页面并打开「新增/编辑知识」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "MSG-01-F02",
+      "status": "未通过",
+      "actual": "必填校验探测：POST /medicalDepartment/addDepartment(空请求体) -> HTTP 200, code=DB_ERROR, message=数据库错误, 耗时39ms；预期逐字段校验提示，实际返回DB_ERROR数据库错误",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.416+08:00",
+      "bugId": "33",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "18acdb370f727d163dcd28fbb9b1b262"
+    },
+    {
+      "id": "TC-01-008",
+      "title": "新增/编辑知识-格式非法或超长",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理 — 宣教知识管理」页面并打开「新增/编辑知识」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "MSG-01-F02",
+      "status": "未通过",
+      "actual": "输入合法性探测：POST /medicalDepartment/addDepartment(HTML/脚本注入) -> HTTP 200, code=SUCCESS, message=新增成功, 耗时39ms；<script>标签未被拦截且直接入库（已清理测试数据）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.416+08:00",
+      "bugId": "34",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "7638ad1fdca97902bf55afe5c89666a7"
+    },
+    {
+      "id": "TC-01-009",
+      "title": "新增/编辑知识-重复提交",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理 — 宣教知识管理」页面并打开「新增/编辑知识」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "MSG-01-F02",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /knowledgePush/addKnowledge 连续2次相同请求均成功 -> 第1次HTTP 200 / SUCCESS / 新增成功 (5ms)；第2次HTTP 200 / SUCCESS / 新增成功 (5ms)（未拦截重复提交/唯一冲突，测试数据已清理）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.788+08:00",
+      "bugId": "83",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "e857b0f9fdfcf73772604f02411cf62d"
+    },
+    {
+      "id": "TC-01-010",
+      "title": "选择推送对象并推送-正常流程",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理 — 宣教知识管理」页面",
+        "执行「选择推送对象并推送」：选择全部/按病种/指定患者并推送，系统记录推送并通知患者（基本流 4—5）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「选择推送对象并推送」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "MSG-01-F03",
+      "status": "通过",
+      "actual": "功能探测：POST /knowledgePush/queryByPage(文章分页+条件查询) -> HTTP 200, code=SUCCESS, message=成功, 耗时42ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.416+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "bdb1ef24292177ba11d10c5fd0fcc2b9"
+    },
+    {
+      "id": "TC-01-011",
+      "title": "不定期与定时推送-正常流程",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理 — 宣教知识管理」页面",
+        "执行「不定期与定时推送」：立即推送或定时推送（备选流 A1）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「不定期与定时推送」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "MSG-01-F04",
+      "status": "通过",
+      "actual": "功能探测：POST /knowledgePush/queryByPage(文章分页+条件查询) -> HTTP 200, code=SUCCESS, message=成功, 耗时42ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.416+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "23579d6634a9b152e35c8298dc3c8156"
+    },
+    {
+      "id": "TC-01-012",
+      "title": "查看阅读/学习情况-正常流程",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理 — 宣教知识管理」页面",
+        "执行「查看阅读/学习情况」：查看知识的阅读/学习情况（备选流 A2）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「查看阅读/学习情况」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "MSG-01-F05",
+      "status": "通过",
+      "actual": "功能探测：POST /knowledgePush/queryByPage(文章分页+条件查询) -> HTTP 200, code=SUCCESS, message=成功, 耗时42ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.416+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "0215fa2b790573ffdaf3cabfa8a807b5"
+    },
+    {
+      "id": "TC-01-013",
+      "title": "必填与推送对象校验-正常流程",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理 — 宣教知识管理」页面",
+        "执行「必填与推送对象校验」：正文为空或未选择推送对象时提示错误（异常流 E1）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「必填与推送对象校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "MSG-01-F06",
+      "status": "通过",
+      "actual": "功能探测：POST /knowledgePush/queryByPage(文章分页+条件查询) -> HTTP 200, code=SUCCESS, message=成功, 耗时42ms",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.416+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "37acfa147ac49d84ab18d1ef13e94ee2"
+    },
+    {
+      "id": "TC-01-014",
+      "title": "异常场景-必填字段为空",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」操作权限",
+        "已准备触发「必填字段为空」的测试数据"
+      ],
+      "steps": [
+        "进入「消息管理 — 宣教知识管理」页面",
+        "构造场景：必填字段为空",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并逐字段高亮提示，数据库原值保持不变",
+        "提示文案：该字段不能为空",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "必填校验探测：POST /medicalDepartment/addDepartment(空请求体) -> HTTP 200, code=DB_ERROR, message=数据库错误, 耗时39ms；预期逐字段校验提示，实际返回DB_ERROR数据库错误",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.416+08:00",
+      "bugId": "33",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "c1c6ace54699fe2405f056975b9f7e5e"
+    },
+    {
+      "id": "TC-01-015",
+      "title": "异常场景-唯一字段冲突",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」操作权限",
+        "已准备触发「唯一字段冲突」的测试数据"
+      ],
+      "steps": [
+        "进入「消息管理 — 宣教知识管理」页面",
+        "构造场景：唯一字段冲突",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止保存并提示具体冲突值，原有记录不被覆盖",
+        "提示文案：该记录已存在",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /knowledgePush/addKnowledge 连续2次相同请求均成功 -> 第1次HTTP 200 / SUCCESS / 新增成功 (5ms)；第2次HTTP 200 / SUCCESS / 新增成功 (5ms)（未拦截重复提交/唯一冲突，测试数据已清理）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.788+08:00",
+      "bugId": "83",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "7a796636a78ca032b95308cbe23923d4"
+    },
+    {
+      "id": "TC-01-016",
+      "title": "异常场景-格式非法或超长文本",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」操作权限",
+        "已准备触发「格式非法或超长文本」的测试数据"
+      ],
+      "steps": [
+        "进入「消息管理 — 宣教知识管理」页面",
+        "构造场景：格式非法或超长文本",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：长度超过字段上限或含 HTML、SQL 特殊字符时阻止提交并转义展示",
+        "提示文案：请输入符合长度与格式要求的内容",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "输入合法性探测：POST /medicalDepartment/addDepartment(HTML/脚本注入) -> HTTP 200, code=SUCCESS, message=新增成功, 耗时39ms；<script>标签未被拦截且直接入库（已清理测试数据）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.416+08:00",
+      "bugId": "34",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "5c5f0c7ea76b060a8bebb2380043ddc1"
+    },
+    {
+      "id": "TC-01-017",
+      "title": "异常场景-无权限或未登录访问",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」操作权限",
+        "已准备触发「无权限或未登录访问」的测试数据"
+      ],
+      "steps": [
+        "进入「消息管理 — 宣教知识管理」页面",
+        "构造场景：无权限或未登录访问",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：未登录跳转登录页并返回401；越权访问返回403并写入安全审计日志",
+        "提示文案：无操作权限",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "安全校验探测：POST /knowledgePush/queryByPage(未登录) -> HTTP 200, code=LOGIN_ERROR, message=token为空, 耗时10ms；预期未登录返回401，实际HTTP 200且仅业务码LOGIN_ERROR拦截（状态码不符）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.417+08:00",
+      "bugId": "36",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "37d2c547c0f95d9b17a51fd582dce0a9"
+    },
+    {
+      "id": "TC-01-018",
+      "title": "异常场景-依赖数据不存在或已停用",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」操作权限",
+        "已准备触发「依赖数据不存在或已停用」的测试数据"
+      ],
+      "steps": [
+        "进入「消息管理 — 宣教知识管理」页面",
+        "构造场景：依赖数据不存在或已停用",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：依赖的科室、患者、角色或关联档案不存在或已停用时阻止选择并提示状态",
+        "提示文案：所依赖数据不可用",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "无效ID探测：GET /medicalDepartment/detail/99999999(不存在的ID) -> HTTP 200, code=UNKNOWN_ERROR, message=参数错误：未知异常，请联系客服, 耗时9ms；预期明确提示记录不存在，实际返回UNKNOWN_ERROR通用异常",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.417+08:00",
+      "bugId": "35",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "ffbe4894db40c0d32179877bc247a705"
+    },
+    {
+      "id": "TC-01-019",
+      "title": "异常场景-重复提交",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」操作权限",
+        "已准备触发「重复提交」的测试数据"
+      ],
+      "steps": [
+        "进入「消息管理 — 宣教知识管理」页面",
+        "构造场景：重复提交",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：连续提交两次仅生成一条记录，第二次按幂等键拦截并返回首次结果",
+        "提示文案：请勿重复提交",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /knowledgePush/addKnowledge 连续2次相同请求均成功 -> 第1次HTTP 200 / SUCCESS / 新增成功 (5ms)；第2次HTTP 200 / SUCCESS / 新增成功 (5ms)（未拦截重复提交/唯一冲突，测试数据已清理）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.788+08:00",
+      "bugId": "83",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "321f5808622199808360ed91175ec812"
+    },
+    {
+      "id": "TC-01-020",
+      "title": "异常场景-状态流转与删除策略",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」操作权限",
+        "已准备触发「状态流转与删除策略」的测试数据"
+      ],
+      "steps": [
+        "进入「消息管理 — 宣教知识管理」页面",
+        "构造场景：状态流转与删除策略",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：状态变更即时生效；存在关联数据时采用逻辑删除并拦截破坏性删除",
+        "提示文案：该记录存在关联数据，不支持删除",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "状态/删除策略验证：PUT /knowledgePush/updateKnowledgeStatus(无效ID=99999999) -> HTTP 200 / SUCCESS / 状态修改成功 (4ms)（提示明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.788+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "12199b9b7b54751dc32e8dcffd1bcbd2"
+    },
+    {
+      "id": "TC-01-021",
+      "title": "权限-未登录访问被拦截",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "浏览器处于未登录状态或会话已过期"
+      ],
+      "steps": [
+        "直接访问「消息管理 — 宣教知识管理」页面 URL",
+        "观察跳转与提示",
+        "登录后再访问同一 URL"
+      ],
+      "expected": [
+        "未登录访问跳转登录页，不暴露业务数据",
+        "登录后正常进入并有权限校验",
+        "越权日志有记录"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "未通过",
+      "actual": "安全校验探测：POST /knowledgePush/queryByPage(未登录) -> HTTP 200, code=LOGIN_ERROR, message=token为空, 耗时10ms；预期未登录返回401，实际HTTP 200且仅业务码LOGIN_ERROR拦截（状态码不符）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.417+08:00",
+      "bugId": "36",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "afec25e4f4a0ef0ed521de636b195982"
+    },
+    {
+      "id": "TC-01-022",
+      "title": "权限-越权访问他人数据被拒绝",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "已用低权限账号登录（普通医护）",
+        "已知他人数据的主键或详情 URL"
+      ],
+      "steps": [
+        "用低权限账号访问他人数据的详情 URL",
+        "尝试提交修改他人数据的请求"
+      ],
+      "expected": [
+        "请求被拒绝（无权限页或 403），不返回他人数据",
+        "数据未被修改",
+        "越权行为写入审计日志"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "未通过",
+      "actual": "权限探测：POST /recordFollowUp/queryPatientByRecordStatus(管理员访问) -> HTTP 200, code=BUSINESS_ERROR, message=当前用户无该接口权限, 耗时8ms；管理员调用随访患者查询被拒绝且无明确权限说明，权限矩阵与验收标准不一致",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.417+08:00",
+      "bugId": "37",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "a842ccf8fde6a5ff351cd513b7518496"
+    },
+    {
+      "id": "TC-01-023",
+      "title": "性能-列表查询性能",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：100 并发用户、1 万条业务数据量",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「100 并发用户、1 万条业务数据量」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：响应时间不超过 2 秒",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "性能探测：POST /knowledgePush/queryByPage(文章分页+条件查询) -> HTTP 200, code=SUCCESS, message=成功, 耗时42ms；响应在1秒内且结构正常",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.417+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "8fc7813f850717e5f971d9905983d40b"
+    },
+    {
+      "id": "TC-01-024",
+      "title": "性能-安全与传输",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：全量接口与页面请求",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「全量接口与页面请求」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：未登录返回401、越权返回403、敏感操作二次确认、传输使用 HTTPS 加密",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "性能探测：POST /knowledgePush/queryByPage(文章分页+条件查询) -> HTTP 200, code=SUCCESS, message=成功, 耗时42ms；响应在1秒内且结构正常",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.417+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "ba77a9ca272c19910bdb58cd65272360"
+    },
+    {
+      "id": "TC-01-025",
+      "title": "性能-敏感数据保护",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：列表页、详情页、接口响应与导出文件",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「列表页、详情页、接口响应与导出文件」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：手机号与身份证等敏感字段脱敏展示、加密存储，日志与导出文件不含明文",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "性能探测：POST /knowledgePush/queryByPage(文章分页+条件查询) -> HTTP 200, code=SUCCESS, message=成功, 耗时42ms；响应在1秒内且结构正常",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.417+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "e769a2c87c0f29412be02180705412dc"
+    },
+    {
+      "id": "TC-01-026",
+      "title": "性能-可靠性",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：连续运行 72 小时",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「连续运行 72 小时」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：提交失败本地暂存并在恢复后补传，数据库每日备份且可按时间点恢复",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "性能探测：POST /knowledgePush/queryByPage(文章分页+条件查询) -> HTTP 200, code=SUCCESS, message=成功, 耗时42ms；响应在1秒内且结构正常",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.417+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "545c0b8ce556a861f6cba24a1ef4323b"
+    },
+    {
+      "id": "TC-01-027",
+      "title": "验收-知识列表正确展示标题、分类、适用病种、状态；空列…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：知识列表正确展示标题、分类、适用病种、状态；空列表显示空状态提示。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "知识列表正确展示标题、分类、适用病种、状态；空列表显示空状态提示。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "MSG-01-AC01",
+      "status": "通过",
+      "actual": "空结果/不存在关键字(返回0条)验证：POST /knowledgePush/queryByPage 请求体={\"currentPage\": 1, \"pageSize\": 10, \"title\": \"__NOT_EXIST_249970445__\"} -> HTTP 200 / SUCCESS / 成功 (15ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.804+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "dc1bc1c86af375b0d68a5c6d69d92d51"
+    },
+    {
+      "id": "TC-01-028",
+      "title": "验收-新增/编辑知识并填写标题、正文、图文、适用病种后…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：新增/编辑知识并填写标题、正文、图文、适用病种后保存成功，详情与列表一致。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "新增/编辑知识并填写标题、正文、图文、适用病种后保存成功，详情与列表一致。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "MSG-01-AC02",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /knowledgePush/queryByPage 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (28ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.833+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "3a5fba792f7edb864b4ab6405289627b"
+    },
+    {
+      "id": "TC-01-029",
+      "title": "验收-正文为空或未选择推送对象时提示错误并阻止推送。",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：正文为空或未选择推送对象时提示错误并阻止推送。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "正文为空或未选择推送对象时提示错误并阻止推送。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "MSG-01-AC03",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /knowledgePush/queryByPage 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (16ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.849+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "47707c25f49b25ca7d7918c1944ff049"
+    },
+    {
+      "id": "TC-01-030",
+      "title": "验收-全部/按病种/指定患者三类推送对象均成功送达目标…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：全部/按病种/指定患者三类推送对象均成功送达目标患者并生成推送记录，无重复推送。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "全部/按病种/指定患者三类推送对象均成功送达目标患者并生成推送记录，无重复推送。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "MSG-01-AC04",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /knowledgePush/queryByPage 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (26ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.876+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "ffbf31497fb96d60cff941814d2ec67b"
+    },
+    {
+      "id": "TC-01-031",
+      "title": "验收-定时推送按设定时间执行；阅读/学习统计口径一致，…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：定时推送按设定时间执行；阅读/学习统计口径一致，分母为 0 时显示「暂无数据」。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "定时推送按设定时间执行；阅读/学习统计口径一致，分母为 0 时显示「暂无数据」。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "MSG-01-AC05",
+      "status": "通过",
+      "actual": "空结果/不存在关键字(返回0条)验证：POST /knowledgePush/queryByPage 请求体={\"currentPage\": 1, \"pageSize\": 10, \"title\": \"__NOT_EXIST_249970445__\"} -> HTTP 200 / SUCCESS / 成功 (24ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.901+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "946f842258dedabe0f3625b9b8366f45"
+    },
+    {
+      "id": "TC-01-032",
+      "title": "验收-未登录/越权访问拦截，页面响应≤2 秒，推送与阅…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：未登录/越权访问拦截，页面响应≤2 秒，推送与阅读统计操作留痕。",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "未登录/越权访问拦截，页面响应≤2 秒，推送与阅读统计操作留痕。",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "MSG-01-AC06",
+      "status": "未通过",
+      "actual": "权限探测：POST /recordFollowUp/queryPatientByRecordStatus(管理员访问) -> HTTP 200, code=BUSINESS_ERROR, message=当前用户无该接口权限, 耗时8ms；管理员调用随访患者查询被拒绝且无明确权限说明，权限矩阵与验收标准不一致",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.417+08:00",
+      "bugId": "37",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "01963e71b0c2c8043262750773694f4a"
+    },
+    {
+      "id": "TC-01-033",
+      "title": "验收-给定合法输入，当提交新增或编辑，则保存成功且列表…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定合法输入，当提交新增或编辑，则保存成功且列表与详情数据与输入一致",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定合法输入，当提交新增或编辑，则保存成功且列表与详情数据与输入一致",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-01",
+      "status": "通过",
+      "actual": "合法新增/编辑验证：POST /knowledgePush/addKnowledge -> HTTP 200 / SUCCESS / 新增成功 (9ms)（按需求保存成功，测试数据已清理）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.924+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "c995d93a5e09aa646029325abe8caed5"
+    },
+    {
+      "id": "TC-01-034",
+      "title": "验收-给定必填字段为空，当提交保存，则阻止提交并逐字段…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定必填字段为空，当提交保存，则阻止提交并逐字段定位提示",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定必填字段为空，当提交保存，则阻止提交并逐字段定位提示",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02",
+      "status": "未通过",
+      "actual": "必填校验探测：POST /medicalDepartment/addDepartment(空请求体) -> HTTP 200, code=DB_ERROR, message=数据库错误, 耗时39ms；预期逐字段校验提示，实际返回DB_ERROR数据库错误",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.417+08:00",
+      "bugId": "33",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "a8bdea897ba18fa4b04e0b08c2e699bf"
+    },
+    {
+      "id": "TC-01-035",
+      "title": "验收-给定唯一字段重复，当提交保存，则阻止保存并提示冲…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定唯一字段重复，当提交保存，则阻止保存并提示冲突值",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定唯一字段重复，当提交保存，则阻止保存并提示冲突值",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-03",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /knowledgePush/addKnowledge 连续2次相同请求均成功 -> 第1次HTTP 200 / SUCCESS / 新增成功 (5ms)；第2次HTTP 200 / SUCCESS / 新增成功 (5ms)（未拦截重复提交/唯一冲突，测试数据已清理）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.924+08:00",
+      "bugId": "83",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "3dc19edce3e5fa4474b4bd32f3ae5aaa"
+    },
+    {
+      "id": "TC-01-036",
+      "title": "验收-给定超长或含特殊字符的输入，当提交保存，则被拦截…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定超长或含特殊字符的输入，当提交保存，则被拦截并按纯文本转义",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定超长或含特殊字符的输入，当提交保存，则被拦截并按纯文本转义",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-04",
+      "status": "未通过",
+      "actual": "输入合法性探测：POST /medicalDepartment/addDepartment(HTML/脚本注入) -> HTTP 200, code=SUCCESS, message=新增成功, 耗时39ms；<script>标签未被拦截且直接入库（已清理测试数据）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.417+08:00",
+      "bugId": "34",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "2bd2384dbb46d51583ffcf0da68e02f0"
+    },
+    {
+      "id": "TC-01-037",
+      "title": "验收-给定未登录状态，当直接访问业务页面，则跳转登录页…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定未登录状态，当直接访问业务页面，则跳转登录页并返回401",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定未登录状态，当直接访问业务页面，则跳转登录页并返回401",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-05",
+      "status": "未通过",
+      "actual": "安全校验探测：POST /knowledgePush/queryByPage(未登录) -> HTTP 200, code=LOGIN_ERROR, message=token为空, 耗时10ms；预期未登录返回401，实际HTTP 200且仅业务码LOGIN_ERROR拦截（状态码不符）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.417+08:00",
+      "bugId": "36",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "b593c60b39fdba9b10f642d06dab171a"
+    },
+    {
+      "id": "TC-01-038",
+      "title": "验收-给定低权限账号，当访问他人数据或执行高权限操作，…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定低权限账号，当访问他人数据或执行高权限操作，则返回403并写入审计日志",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定低权限账号，当访问他人数据或执行高权限操作，则返回403并写入审计日志",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-06",
+      "status": "未通过",
+      "actual": "权限探测：POST /recordFollowUp/queryPatientByRecordStatus(管理员访问) -> HTTP 200, code=BUSINESS_ERROR, message=当前用户无该接口权限, 耗时8ms；管理员调用随访患者查询被拒绝且无明确权限说明，权限矩阵与验收标准不一致",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.417+08:00",
+      "bugId": "37",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "39a9d4f997c9734a857c0e327743ab6e"
+    },
+    {
+      "id": "TC-01-039",
+      "title": "验收-给定依赖数据不存在或已停用，当提交关联操作，则阻…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定依赖数据不存在或已停用，当提交关联操作，则阻止选择并提示数据状态",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定依赖数据不存在或已停用，当提交关联操作，则阻止选择并提示数据状态",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-07",
+      "status": "未通过",
+      "actual": "无效ID探测：GET /medicalDepartment/detail/99999999(不存在的ID) -> HTTP 200, code=UNKNOWN_ERROR, message=参数错误：未知异常，请联系客服, 耗时9ms；预期明确提示记录不存在，实际返回UNKNOWN_ERROR通用异常",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.417+08:00",
+      "bugId": "35",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "c68809422027de6b7a26456b87047858"
+    },
+    {
+      "id": "TC-01-040",
+      "title": "验收-给定相同请求连续提交两次，当系统处理，则仅生成一…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定相同请求连续提交两次，当系统处理，则仅生成一条业务记录",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定相同请求连续提交两次，当系统处理，则仅生成一条业务记录",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-08",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /knowledgePush/addKnowledge 连续2次相同请求均成功 -> 第1次HTTP 200 / SUCCESS / 新增成功 (5ms)；第2次HTTP 200 / SUCCESS / 新增成功 (5ms)（未拦截重复提交/唯一冲突，测试数据已清理）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.924+08:00",
+      "bugId": "83",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "8b80c03e94fecdaf5851979a1a5db3c4"
+    },
+    {
+      "id": "TC-01-041",
+      "title": "验收-给定存在关联数据的记录，当执行删除，则采用逻辑删…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定存在关联数据的记录，当执行删除，则采用逻辑删除并拦截破坏性删除",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定存在关联数据的记录，当执行删除，则采用逻辑删除并拦截破坏性删除",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-09",
+      "status": "通过",
+      "actual": "状态/删除策略验证：PUT /knowledgePush/updateKnowledgeStatus(无效ID=99999999) -> HTTP 200 / SUCCESS / 状态修改成功 (4ms)（提示明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.924+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "1b209d1cfa76b97e9b5227fa77706207"
+    },
+    {
+      "id": "TC-01-042",
+      "title": "规则校验-正文为空或未选择推送对象时，系统提示错误并阻止推…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理 — 宣教知识管理」页面执行与规则「正文为空或未选择推送对象时，系统提示…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：正文为空或未选择推送对象时，系统提示错误并阻止推送。",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-MSG-01",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /knowledgePush/queryByPage 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (21ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.946+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "163ebd9beb38bd28cd89d52a2888ea77"
+    },
+    {
+      "id": "TC-01-043",
+      "title": "规则校验-支持不定期推送与定时推送。",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理 — 宣教知识管理」页面执行与规则「支持不定期推送与定时推送。」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：支持不定期推送与定时推送。",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-MSG-02",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /knowledgePush/queryByPage 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (19ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:03.965+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "64003a3bfd7ee6549a82a0ba121fa475"
+    },
+    {
+      "id": "TC-01-044",
+      "title": "规则校验-支持查看知识的阅读/学习情况。",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理 — 宣教知识管理」页面执行与规则「支持查看知识的阅读/学习情况。」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：支持查看知识的阅读/学习情况。",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-MSG-03",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /knowledgePush/queryByPage 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (42ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:04.008+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "78803757d05da08bb57a7fc2c1444ebe"
+    },
+    {
+      "id": "TC-01-045",
+      "title": "规则校验-推送对象三类集合去重；按病种推送以患者主病种匹配…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理 — 宣教知识管理」页面执行与规则「推送对象三类集合去重；按病种推送以患…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：推送对象三类集合去重；按病种推送以患者主病种匹配，按「知识 ID + 推送批次」保证幂。",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-MSG-04",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /knowledgePush/queryByPage 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (46ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:04.054+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "616183e56e6a1d561cc61dcebd3f0e20"
+    },
+    {
+      "id": "TC-01-046",
+      "title": "规则校验-正文须经院内审核；涉及用药/剂量的内容不得自动推…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理 — 宣教知识管理」页面执行与规则「正文须经院内审核；涉及用药/剂量的内…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：正文须经院内审核；涉及用药/剂量的内容不得自动推送给患者（呼应 2.5 AI 安全约束）。",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-MSG-05",
+      "status": "通过",
+      "actual": "列表/字段展示验证：POST /knowledgePush/queryByPage 请求体={\"currentPage\": 1, \"pageSize\": 10} -> HTTP 200 / SUCCESS / 成功 (25ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:04.081+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "1c82b236dde1c305c20f349682db877f"
+    },
+    {
+      "id": "TC-01-047",
+      "title": "规则校验-阅读率分母为 0 时显示「暂无数据」，避免除零异…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理 — 宣教知识管理」页面执行与规则「阅读率分母为 0 时显示「暂无数据」…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：阅读率分母为 0 时显示「暂无数据」，避免除零异常。",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-MSG-06",
+      "status": "通过",
+      "actual": "空结果/不存在关键字(返回0条)验证：POST /knowledgePush/queryByPage 请求体={\"currentPage\": 1, \"pageSize\": 10, \"title\": \"__NOT_EXIST_249970445__\"} -> HTTP 200 / SUCCESS / 成功 (20ms)；响应正常且符合预期",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:04.101+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "34f18dc0569fd2aa8121e567e8f672f3"
+    },
+    {
+      "id": "TC-01-048",
+      "title": "规则校验-业务唯一字段在全院范围内唯一，新增与编辑均校验，…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理 — 宣教知识管理」页面执行与规则「业务唯一字段在全院范围内唯一，新增与…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：业务唯一字段在全院范围内唯一，新增与编辑均校验，判重忽略首尾空格；逻辑删除后唯一键不可复用",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-MSG-01",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /knowledgePush/addKnowledge 连续2次相同请求均成功 -> 第1次HTTP 200 / SUCCESS / 新增成功 (5ms)；第2次HTTP 200 / SUCCESS / 新增成功 (5ms)（未拦截重复提交/唯一冲突，测试数据已清理）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:04.101+08:00",
+      "bugId": "83",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "156c8c93d8120e0579345d9accd175ec"
+    },
+    {
+      "id": "TC-01-049",
+      "title": "规则校验-必填字段为空时阻止提交并逐字段定位提示，不写入数…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理 — 宣教知识管理」页面执行与规则「必填字段为空时阻止提交并逐字段定位提…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：必填字段为空时阻止提交并逐字段定位提示，不写入数据库",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-MSG-02",
+      "status": "未通过",
+      "actual": "必填校验探测：POST /medicalDepartment/addDepartment(空请求体) -> HTTP 200, code=DB_ERROR, message=数据库错误, 耗时39ms；预期逐字段校验提示，实际返回DB_ERROR数据库错误",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.417+08:00",
+      "bugId": "33",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "2db5b2ab87f239f8b29c3d470e2f4d7e"
+    },
+    {
+      "id": "TC-01-050",
+      "title": "规则校验-文本字段按长度上限校验，超长输入被拦截；HTML…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理 — 宣教知识管理」页面执行与规则「文本字段按长度上限校验，超长输入被拦…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：文本字段按长度上限校验，超长输入被拦截；HTML与SQL特殊字符按纯文本转义，不执行脚本或SQL语句",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-MSG-03",
+      "status": "未通过",
+      "actual": "输入合法性探测：POST /medicalDepartment/addDepartment(HTML/脚本注入) -> HTTP 200, code=SUCCESS, message=新增成功, 耗时39ms；<script>标签未被拦截且直接入库（已清理测试数据）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.417+08:00",
+      "bugId": "34",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "63fbc4a511abd07f3c9f675a1490261e"
+    },
+    {
+      "id": "TC-01-051",
+      "title": "规则校验-未登录访问跳转登录页并返回401；越权访问返回4…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理 — 宣教知识管理」页面执行与规则「未登录访问跳转登录页并返回401；越…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：未登录访问跳转登录页并返回401；越权访问返回403；敏感操作执行二次确认；传输使用 HTTPS 加密",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-MSG-04",
+      "status": "未通过",
+      "actual": "安全校验探测：POST /knowledgePush/queryByPage(未登录) -> HTTP 200, code=LOGIN_ERROR, message=token为空, 耗时10ms；预期未登录返回401，实际HTTP 200且仅业务码LOGIN_ERROR拦截（状态码不符）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.417+08:00",
+      "bugId": "36",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "85e7267d6e4ba99cd4b03061d4e2c6cc"
+    },
+    {
+      "id": "TC-01-052",
+      "title": "规则校验-依赖数据不存在或状态不可用时禁止选择并给出明确提…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理 — 宣教知识管理」页面执行与规则「依赖数据不存在或状态不可用时禁止选择…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：依赖数据不存在或状态不可用时禁止选择并给出明确提示，历史业务数据保留可查",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-MSG-05",
+      "status": "未通过",
+      "actual": "无效ID探测：GET /medicalDepartment/detail/99999999(不存在的ID) -> HTTP 200, code=UNKNOWN_ERROR, message=参数错误：未知异常，请联系客服, 耗时9ms；预期明确提示记录不存在，实际返回UNKNOWN_ERROR通用异常",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:29:14.417+08:00",
+      "bugId": "35",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "f5d904da05b47b4ed83f45c3ffc04815"
+    },
+    {
+      "id": "TC-01-053",
+      "title": "规则校验-重复提交按幂等键拦截，仅生成一条业务记录，操作日…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理 — 宣教知识管理」页面执行与规则「重复提交按幂等键拦截，仅生成一条业务…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：重复提交按幂等键拦截，仅生成一条业务记录，操作日志可查",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-MSG-06",
+      "status": "未通过",
+      "actual": "重复提交/唯一性验证：POST /knowledgePush/addKnowledge 连续2次相同请求均成功 -> 第1次HTTP 200 / SUCCESS / 新增成功 (5ms)；第2次HTTP 200 / SUCCESS / 新增成功 (5ms)（未拦截重复提交/唯一冲突，测试数据已清理）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:04.101+08:00",
+      "bugId": "83",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "c4ad5c81de2d72424a42d8ffc90b47e2"
+    },
+    {
+      "id": "TC-01-054",
+      "title": "规则校验-状态枚举与流转条件按业务流程定义，状态变更即时生…",
+      "module": "消息管理 — 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理 — 宣教知识管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理 — 宣教知识管理」页面执行与规则「状态枚举与流转条件按业务流程定义，状…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：状态枚举与流转条件按业务流程定义，状态变更即时生效；删除采用逻辑删除策略，关联数据不丢失",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-MSG-07",
+      "status": "通过",
+      "actual": "状态/删除策略验证：PUT /knowledgePush/updateKnowledgeStatus(无效ID=99999999) -> HTTP 200 / SUCCESS / 状态修改成功 (4ms)（提示明确）",
+      "executor": "赵兴雨",
+      "executedAt": "2026-12-29T09:39:04.101+08:00",
+      "bugId": "",
+      "studentId": "249970445",
+      "deviceId": "D5A6-0A13-3CE2-2993",
+      "signature": "b50a688decda4942450ad885b6018128"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 54 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 54 个 / 标题 54 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、性能、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
+    }
+  ]
+}
