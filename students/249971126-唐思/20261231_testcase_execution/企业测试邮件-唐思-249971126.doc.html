@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企业测试邮件 · 学生填写模板</title>
+<style>
+  :root{
+    --navy:#102A43;--navy2:#244B73;--gold:#C8A45C;--gold-soft:#FBF5E9;
+    --ink:#1F2937;--ink2:#4B5563;--muted:#7B8794;--line:#E2E8F0;
+    --bg:#EDF1F6;--ok:#16794C;--warn:#B45309;--danger:#BE3B32;
+    --card:#FFFFFF;--soft:#F7FAFC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding:0 0 60px}
+
+  /* 顶部栏 */
+  .topbar{background:var(--navy);color:#fff;padding:14px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .topbar .brand{display:flex;align-items:center;gap:10px;font-size:15px}
+  .topbar .brand b{color:#E8D3A8;font-weight:700}
+  .topbar .brand small{color:#A8C0D6;font-size:12px}
+  .topbar .status{font-size:12px;color:#BEE9D3;display:flex;align-items:center;gap:7px}
+  .topbar .status i{width:7px;height:7px;background:#4CD08A;border-radius:50%;display:inline-block}
+
+  /* 工具栏 */
+  .toolbar{background:#fff;border-bottom:1px solid #D5DEE8;box-shadow:0 2px 10px rgba(16,42,67,.05);padding:11px 26px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+  .btn{font-family:inherit;font-size:12.5px;padding:7px 13px;border-radius:4px;border:1px solid #CFD9E4;background:#fff;color:var(--navy2);cursor:pointer;transition:.15s;white-space:nowrap}
+  .btn:hover{border-color:var(--navy2);background:#F4F8FC}
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+  .btn.primary:hover{background:var(--navy2)}
+  .btn.gold{background:var(--gold-soft);border-color:#E4D3AE;color:#7A5B21;font-weight:700}
+  .btn.gold:hover{background:#F6EAD2}
+  .btn.mini{padding:3px 9px;font-size:11.5px}
+  .btn.danger{color:var(--danger);border-color:#E9C6C2}
+  .btn.danger:hover{background:#FDF4F3;border-color:var(--danger)}
+  .toolbar .sep{width:1px;height:20px;background:var(--line);margin:0 3px}
+  .toolbar .hint{margin-left:auto;font-size:12px;color:var(--muted)}
+
+  /* 主体双栏 */
+  .wrap{max-width:1560px;margin:22px auto 0;padding:0 22px;display:grid;grid-template-columns:minmax(430px,520px) 1fr;gap:20px;align-items:start}
+  .panel{background:var(--card);border:1px solid #D5DEE8;border-radius:8px;box-shadow:0 8px 28px rgba(16,42,67,.07);overflow:hidden}
+  .panel-head{background:#F7FAFC;border-bottom:1px solid var(--line);padding:11px 18px;display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:700;color:var(--navy)}
+  .panel-head span{font-weight:400;font-size:12px;color:var(--muted)}
+
+  /* 表单 */
+  .form{padding:16px 18px 22px}
+  .sec{border:1px solid var(--line);border-radius:6px;margin-bottom:14px;overflow:hidden}
+  .sec > summary{list-style:none;cursor:pointer;background:#F4F8FC;padding:9px 13px;font-size:13px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;user-select:none}
+  .sec > summary::-webkit-details-marker{display:none}
+  .sec > summary::before{content:"▸";color:var(--gold);font-size:14px;transition:.15s}
+  .sec[open] > summary::before{transform:rotate(90deg)}
+  .sec > summary em{font-style:normal;font-weight:400;color:var(--muted);font-size:11.5px;margin-left:auto}
+  .sec-in{padding:13px 14px 15px}
+  .row{margin-bottom:11px}
+  .row:last-child{margin-bottom:0}
+  label.lb{display:block;font-size:12.5px;font-weight:700;color:var(--navy2);margin-bottom:5px}
+  label.lb small{font-weight:400;color:var(--muted);font-size:11.5px;margin-left:5px}
+  input[type=text],input[type=date],textarea,select{
+    width:100%;font-family:inherit;font-size:13px;color:var(--ink);background:#fff;
+    border:1px solid #CFD9E4;border-radius:4px;padding:7px 10px;outline:none;transition:.15s;line-height:1.65
+  }
+  input:focus,textarea:focus,select:focus{border-color:var(--navy2);box-shadow:0 0 0 3px rgba(36,75,115,.10)}
+  textarea{resize:vertical;min-height:62px}
+  input::placeholder,textarea::placeholder{color:#A8B4C0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .three{display:grid;grid-template-columns:1.1fr 1fr .8fr;gap:8px}
+  .inline{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+  .tip{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.6}
+  .tip b{color:var(--navy2)}
+
+  /* 动态条目 */
+  .item{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px;background:#FCFDFE;padding:9px 10px;margin-bottom:9px;position:relative}
+  .item .item-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font-size:11.5px;color:var(--muted)}
+  .item .item-top b{color:var(--navy2);font-size:12px}
+  .del{background:none;border:none;color:var(--danger);cursor:pointer;font-size:12px;font-family:inherit;padding:0 3px}
+  .del:hover{text-decoration:underline}
+  .addline{margin-top:7px}
+
+  /* 贴图区 */
+  .dropzone{border:1.5px dashed #B9C9D9;border-radius:6px;background:#F8FBFE;padding:18px 12px;text-align:center;cursor:pointer;transition:.15s}
+  .dropzone:hover,.dropzone.over{border-color:var(--navy2);background:#EEF5FC}
+  .dropzone .dz-icon{font-size:22px;color:var(--navy2);line-height:1.2}
+  .dropzone .dz-main{font-size:13px;color:var(--navy);font-weight:700;margin:5px 0 2px}
+  .dropzone .dz-sub{font-size:11.5px;color:var(--muted)}
+  .img-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:5px;padding:8px;margin-top:9px;background:#fff}
+  .img-item img{width:96px;max-height:68px;object-fit:contain;border:1px solid var(--line);border-radius:3px;background:#F7F9FB;flex:none}
+  .img-meta{flex:1;min-width:0}
+  .img-meta input,.img-meta select{font-size:12px;padding:4px 7px;margin-bottom:5px}
+  .img-meta .m-row{display:flex;gap:6px;align-items:center}
+
+  /* 填写说明 */
+  .guide{background:#FFFBEF;border:1px solid #EBDFC0;border-left:3px solid var(--gold);border-radius:6px;padding:11px 14px;margin-top:14px;font-size:12.5px;color:#6B552C}
+  .guide b{color:var(--navy)}
+  .guide ul{padding-left:18px;margin:6px 0}
+  .guide li{margin:3px 0}
+  .guide a{color:var(--navy2)}
+  .submit-box{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#F4F8FC;border:1px solid #D2E1F0;border-radius:6px;padding:13px 15px;font-size:12.5px;color:var(--ink2);line-height:1.7}
+  .submit-box b{color:var(--navy);font-size:13.5px}
+  .submit-box span{color:var(--muted)}
+
+  /* 预览区 */
+  .preview-outer{position:sticky;top:66px}
+  .preview-scroll{padding:18px;background:#E9EEF4;max-height:calc(100vh - 130px);overflow:auto}
+  .mail{max-width:880px;margin:0 auto;background:#fff;border:1px solid #D5DEE8;border-radius:8px;box-shadow:0 12px 40px rgba(16,42,67,.10);overflow:hidden}
+  .bar{background:var(--navy);color:#fff;padding:11px 26px;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.4px}
+  .bar .brand b{color:#E8D3A8;font-weight:700}
+  .bar .sent{color:#E8D3A8;display:flex;align-items:center;gap:6px}
+  .bar .sent i{width:7px;height:7px;background:var(--gold);border-radius:50%;display:inline-block}
+  .head{padding:24px 30px 18px;border-bottom:1px solid var(--line)}
+  .subject{font-size:19px;font-weight:700;color:var(--navy);line-height:1.5;margin-bottom:18px}
+  .field{display:grid;grid-template-columns:74px 1fr;gap:8px 14px;padding:7px 0;font-size:13.5px;align-items:start}
+  .field dt{color:var(--muted);font-size:12.5px;text-align:right;padding-top:2px}
+  .field dd{color:var(--ink)}
+  .person{display:inline-block;border-radius:3px;padding:1px 9px;margin:2px 6px 2px 0;font-size:12.5px;white-space:nowrap}
+  .person.to{background:#EAF1F8;border:1px solid #D2E1F0;color:var(--navy)}
+  .person.cc{background:var(--gold-soft);border:1px solid #E8D9B8;color:#7A5B21}
+  .attach{display:inline-flex;align-items:center;gap:7px;background:#F7F9FB;border:1px solid var(--line);border-radius:4px;padding:4px 11px;font-size:12.5px;color:var(--navy2);margin:2px 6px 2px 0}
+  .attach .ext{background:var(--navy2);color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:2px;letter-spacing:.5px}
+  .body{padding:26px 30px 24px;font-size:14px;color:var(--ink2);line-height:1.9}
+  .body > p{margin-bottom:12px}
+  .conclusion{background:#F4F8FC;border-left:3px solid var(--navy2);padding:10px 15px;margin:14px 0 22px;color:var(--ink);font-size:13.5px}
+  h3{font-size:14.5px;color:var(--navy);margin:22px 0 9px;padding-bottom:6px;border-bottom:1px solid #E8EEF4;letter-spacing:.3px}
+  h3 span{color:var(--gold);margin-right:7px}
+  ul{list-style:none}
+  ul li{position:relative;padding-left:17px;margin:5px 0;font-size:13.5px}
+  ul li::before{content:"";position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--navy2);border-radius:1px}
+  table.tbl{width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:13px}
+  table.tbl th,table.tbl td{padding:8px 12px;border:1px solid var(--line);text-align:left}
+  table.tbl th{background:#F2F6FA;color:var(--navy);font-weight:700}
+  .risk{background:#FCF8F1;border:1px solid #EDE2CE;border-radius:5px;padding:11px 15px;margin:9px 0;font-size:13.5px;color:var(--ink2)}
+  .risk b{color:var(--navy)}
+  .risk .tag{display:inline-block;background:#C8A45C;color:#fff;font-size:11px;font-weight:700;padding:0 7px;border-radius:2px;margin-right:8px}
+  .fig{margin:14px 0}
+  .fig img{max-width:100%;border:1px solid var(--line);border-radius:4px;display:block}
+  .fig figcaption{font-size:12px;color:var(--muted);margin-top:5px;text-align:center}
+  .sig{margin-top:28px;padding-top:16px;border-top:1px dashed #DCE4ED;font-size:13px;line-height:1.85;color:var(--ink2)}
+  .sig b{font-size:14px;color:var(--navy)}
+  .foot{background:#F7FAFC;border-top:1px solid var(--line);padding:10px 30px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .foot .ok{color:var(--ok);font-weight:700}
+  .placeholder{color:#9AA8B6;font-style:italic}
+
+  /* 提示气泡 */
+  #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 20px;border-radius:5px;font-size:13px;box-shadow:0 8px 26px rgba(16,42,67,.25);opacity:0;pointer-events:none;transition:.22s;z-index:99;max-width:90vw}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  #toast.err{background:var(--danger)}
+
+  @media(max-width:1100px){
+    .wrap{grid-template-columns:1fr}
+    .preview-outer{position:static}
+    .preview-scroll{max-height:none}
+  }
+  @media(max-width:680px){
+    .bar,.head,.body,.foot{padding-left:18px;padding-right:18px}
+    .field{grid-template-columns:1fr;gap:2px}
+    .field dt{text-align:left}
+    .two,.three{grid-template-columns:1fr}
+    .toolbar,.topbar{padding-left:14px;padding-right:14px}
+    .toolbar .hint{margin-left:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><b>企业邮箱</b>｜质量保障部 · 测试组 <small>学生填写模板 · 参考《企业测试邮件示范》</small></div>
+  <div class="status"><i></i><span id="saveStatus">内容自动保存在本浏览器</span></div>
+</div>
+
+<div class="toolbar">
+  <button class="btn primary" id="btnSubmit" type="button">保存并提交作业（生成不可修改版）</button>
+  <span class="sep"></span>
+  <button class="btn" id="btnCopyRich" type="button">复制邮件正文（含图片，粘进邮箱）</button>
+  <button class="btn gold" id="btnCopyPlain" type="button">复制纯文本版（含贴图提示）</button>
+  <button class="btn" id="btnCopyHead" type="button">复制主题/主送/抄送/附件</button>
+  <button class="btn" id="btnDownload" type="button">下载可粘贴 HTML</button>
+  <span class="sep"></span>
+  <button class="btn" id="btnExport" type="button">导出草稿</button>
+  <button class="btn" id="btnImport" type="button">导入草稿</button>
+  <button class="btn" id="btnPrint" type="button">打印</button>
+  <button class="btn danger" id="btnReset" type="button">清空重填</button>
+  <span class="hint">填完 → 提交作业（锁定版）或复制正文粘进邮箱</span>
+</div>
+
+<div class="wrap">
+  <!-- 左侧：填写区 -->
+  <div class="panel">
+    <div class="panel-head">填写区 <span>按示范邮件逐项填写，右侧实时预览</span></div>
+    <div class="form">
+
+      <details class="sec" open>
+        <summary>1. 邮件头信息 <em>主题 / 主送 / 抄送 / 附件文件信息</em></summary>
+        <div class="sec-in">
+          <div class="row">
+            <label class="lb" for="fSubject">邮件主题</label>
+            <input type="text" id="fSubject" placeholder="请输入邮件主题">
+          </div>
+          <div class="two">
+            <div class="row">
+              <label class="lb" for="fTo">主送（To）<small>决策人 1–3 人</small></label>
+              <input type="text" id="fTo" placeholder="请输入主送人，多个用顿号或逗号分隔">
+            </div>
+            <div class="row">
+              <label class="lb" for="fCc">抄送（CC）<small>知情留痕</small></label>
+              <input type="text" id="fCc" placeholder="请输入抄送人 / 组，多个用顿号或逗号分隔">
+            </div>
+          </div>
+          <div class="row">
+            <label class="lb" for="fTime">发送时间</label>
+            <div class="inline">
+              <input type="text" id="fTime" placeholder="请输入发送时间" style="flex:1">
+              <button class="btn mini" id="btnNow" type="button">填入当前时间</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <label class="lb">附件 / 文件信息 <small>抄送与交付文件信息一并写清</small></label>
+            <div id="fileList"></div>
+            <div class="inline addline">
+              <button class="btn mini" id="btnAddFile" type="button">+ 添加文件信息</button>
+              <button class="btn mini" id="btnPickFiles" type="button">从本地选文件（自动填名称与大小）</button>
+              <input type="file" id="filePicker" multiple hidden>
+            </div>
+            <div class="tip">文件名建议写清<b>系统版本 + 文档类型 + 版本号 + 日期</b>，并在正文中说明各文件用途。</div>
+          </div>
+        </div>
+      </details>
+
+      <details class="sec" open>
+        <summary>2. 正文内容 <em>结论前置 · 测试内容 / 结果 / 风险 / 落款</em></summary>
+        <div class="sec-in">
+          <div class="row">
+            <label class="lb" for="fSalutation">称呼</label>
+            <input type="text" id="fSalutation" placeholder="请输入称呼">
+          </div>
+          <div class="row">
+            <label class="lb" for="fIntro">开场说明</label>
+            <textarea id="fIntro" placeholder="请输入开场说明"></textarea>
+          </div>
+          <div class="two">
+            <div class="row">
+              <label class="lb" for="fVerdict">总体结论</label>
+              <select id="fVerdict">
+                <option value="" selected>请选择</option>
+                <option value="通过">通过</option>
+                <option value="有条件通过">有条件通过</option>
+                <option value="不通过">不通过</option>
+                <option value="待复测">待复测</option>
+                <option value="阶段性同步">阶段性同步</option>
+              </select>
+            </div>
+            <div class="row">
+              <label class="lb" for="fConclusion">结论说明</label>
+              <input type="text" id="fConclusion" placeholder="请输入结论说明">
+            </div>
+          </div>
+
+          <div class="row">
+            <label class="lb" for="fScope">一、测试内容 <small>每行一条</small></label>
+            <textarea id="fScope" rows="6" placeholder="每行填写一条测试内容"></textarea>
+          </div>
+
+          <div class="row">
+            <label class="lb">二、测试结果 <small>按测试方式分别写规模、数据与判定</small></label>
+            <div id="resultList"></div>
+            <button class="btn mini addline" id="btnAddResult" type="button">+ 添加一行测试结果</button>
+          </div>
+
+          <div class="row">
+            <label class="lb" for="fClosure">结论与后续要求 <small>谁在何时前回复 / 下一步安排</small></label>
+            <textarea id="fClosure" placeholder="请输入结论与后续要求"></textarea>
+          </div>
+
+          <div class="two">
+            <div class="row"><label class="lb" for="fName">落款 · 姓名</label><input type="text" id="fName" placeholder="请输入姓名"></div>
+            <div class="row"><label class="lb" for="fRole">岗位</label><input type="text" id="fRole" placeholder="请输入岗位"></div>
+            <div class="row"><label class="lb" for="fDept">部门</label><input type="text" id="fDept" placeholder="请输入部门"></div>
+            <div class="row"><label class="lb" for="fContact">联系方式</label><input type="text" id="fContact" placeholder="请输入联系方式"></div>
+            <div class="row"><label class="lb" for="fSignDate">落款日期</label><input type="text" id="fSignDate" placeholder="请输入日期"></div>
+            <div class="row">
+              <label class="lb" for="fShowFileList">正文附加文件清单</label>
+              <select id="fShowFileList"><option value="yes">显示（推荐）</option><option value="no">不显示</option></select>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="sec" open>
+        <summary>3. 测试风险 <em>级别 / 影响 / 处理建议与截止时间</em></summary>
+        <div class="sec-in">
+          <div id="riskList"></div>
+          <button class="btn mini addline" id="btnAddRisk" type="button">+ 添加一条风险</button>
+        </div>
+      </details>
+
+      <details class="sec" open>
+        <summary>4. 贴图区 <em>Ctrl+V 直接粘贴截图 / 选图 / 拖入</em></summary>
+        <div class="sec-in">
+          <div class="dropzone" id="dropzone">
+            <div class="dz-icon">⊞</div>
+            <div class="dz-main">点击选择图片，或在此按 Ctrl+V 粘贴截图</div>
+            <div class="dz-sub">支持 JMeter 聚合报告、测试用例执行结果、缺陷截图等；也可直接把图片拖进来</div>
+            <input type="file" id="imgPicker" accept="image/*" multiple hidden>
+          </div>
+          <div id="imgList"></div>
+          <div class="tip"><b>贴图说明：</b>每张图可填写图注并选择插入位置（测试结果后 / 测试风险后 / 正文末尾）。点「复制邮件正文（含图片）」后粘到邮箱，图片会随正文一起带过去；若邮箱不支持内嵌图片，可用「纯文本版」按【此处贴图】标记在邮箱里手动插图。</div>
+        </div>
+      </details>
+
+      <details class="sec">
+        <summary>5. 填写说明与示范对照 <em>教师讲解要点</em></summary>
+        <div class="sec-in">
+          <div class="guide">
+            <b>填写要点（对照示范邮件）：</b>
+            <ul>
+              <li><b>主送（To）：</b>需要看结论并做决策、回复的人，一般 1–3 人。</li>
+              <li><b>抄送（CC）：</b>需要知情留痕的人，测试人员、QA 经理、开发与运维按影响范围抄送。</li>
+              <li><b>附件 / 文件信息：</b>列出测试报告、用例明细、缺陷导出等文件名与版本，并记得在邮箱里真正添加附件。</li>
+              <li><b>测试内容：</b>写清版本、环境、测试方式及各自范围、执行人与时间。</li>
+              <li><b>测试结果：</b>按测试方式分别给出执行规模、结果数据与判定，结论前置。</li>
+              <li><b>测试风险：</b>写明级别、影响、建议处理人与截止时间。</li>
+              <li><b>贴图：</b>截图要能看清关键数据（如 TPS、错误率、P99、缺陷编号），图注说明截图来源与结论。</li>
+              <li><b>落款：</b>真实姓名、岗位、部门、联系方式与日期，代表正式交付与责任留痕。</li>
+            </ul>
+            <a href="企业测试邮件示范.html" target="_blank">打开《企业测试邮件示范》对照 ↗</a>
+          </div>
+        </div>
+      </details>
+
+      <div class="submit-box">
+        <div><b>填写完成后，生成提交版作业</b><br><span>提交版只含您填写的邮件内容与截图，无输入框、不可修改，可发给老师查阅；您自己的这份仍可继续编辑。</span></div>
+        <button class="btn primary" id="btnSubmitBottom" type="button">保存并提交作业</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 右侧：实时预览 -->
+  <div class="panel preview-outer">
+    <div class="panel-head">邮件预览 <span>与示范邮件同版式 · 可直接复制到邮箱</span></div>
+    <div class="preview-scroll">
+      <div class="mail">
+        <div class="bar">
+          <div class="brand"><b>企业邮箱</b>｜质量保障部 · 测试组</div>
+          <div class="sent"><i></i>草稿预览 · 未发送</div>
+        </div>
+        <div class="head" id="previewHead"></div>
+        <div class="body" id="previewBody"></div>
+        <div class="foot">
+          <span class="ok">复制正文后粘贴到邮箱，补填收件人 / 抄送并添加附件后发送</span>
+          <span>归档建议：项目邮件 / 测试交付</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  const STORE_KEY = "enterprise_test_mail_form_v2_filled_tangs";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  const nl2br = s => esc(s).replace(/\r?\n/g,"<br>");
+
+  const defaultState = () => ({
+    subject:"",
+    to:"",
+    cc:"",
+    time:"",
+    files:[],
+    salutation:"",
+    intro:"",
+    verdict:"",
+    conclusion:"",
+    scope:"",
+    results:[],
+    closure:"",
+    name:"",
+    role:"",
+    dept:"",
+    contact:"",
+    signDate:"",
+    showFileList:"yes",
+    risks:[],
+    images:[]
+  });
+
+const FILLED_STATE = {"subject": "【测试结果同步】患者术后随访管理系统 V1.0 全模块功能 / 接口测试执行结果及上线建议", "to": "【项目经理】、【技术负责人】", "cc": "测试负责人、测试组全体成员、QA 经理、开发负责人、运维发布组", "time": "2026-12-31 17:36", "files": [{"name": "患者术后随访管理系统V1.0_测试汇总报告_v1.0_20261231.pdf", "info": "测试结论、用例执行汇总、分模块结果与缺陷清单"}, {"name": "全部用例执行明细-唐思-249971126.xlsx", "info": "933 条用例逐条运行结果、优先级、执行人与对应缺陷编号"}, {"name": "患者术后随访管理系统缺陷记录-唐思-249971126.xlsx", "info": "564 条缺陷，编号 1–564，含所属模块、测试步骤、期望结果、实际结果与严重等级"}], "salutation": "张经理、王工，大家好：", "intro": "患者术后随访管理系统 V1.0 本轮全模块功能测试、接口测试与数据规则校验已全部执行完毕。本次依据 14 个模块的需求说明书 / 测试需求（评审修订版）及系统实际页面、接口、数据表结构设计用例，共 14 个用例文件、933 条用例，覆盖医护基本信息、医院管理、参数配置、患者管理（患者列表）、用户模块、科室管理、家属管理、患者基本信息管理、调查问卷管理、问卷题目管理、人工咨询、公益活动发布、宣教知识管理、随访记录 14 个业务模块；测试环境按《项目部署说明文档》在管理端 8080 搭建，患者端小程序同步走查，测试数据在临时库按“患者—问卷—随访—活动”业务基线构造。现将测试范围、分域执行结果、缺陷分类与风险、后续安排同步如下，请评审。", "verdict": "不通过", "conclusion": "本轮共执行用例 933 条，通过 369 条、未通过 564 条，通过率 39.5%，未执行 0 条，完成率 100%；每条未通过用例独立登记 1 条缺陷，共 564 条（编号 1–564，严重等级记录均登记为 3 一般），与未通过用例一一对应。缺陷集中在参数与长度校验缺失（177 条）、业务规则与批量接口未落地（193 条）、接口/字段/状态缺失（73 条）、唯一性判重缺失（63 条）、逻辑删除缺失（58 条），并发现低权限角色可越权调用后台接口的问题。当前版本不具备上线条件，需开发按模块修复、测试组逐条复测通过后再评估灰度上线。", "scope": ["测试对象：患者术后随访管理系统 V1.0，管理端 8080、患者端小程序；测试环境按项目部署手册搭建，测试数据在临时库按“患者—问卷—随访—活动”业务基线构造，覆盖新增、查询、编辑、删除、状态变更与规则校验操作路径。", "测试依据：14 个模块的需求说明书 / 测试需求（评审修订版）及系统实际页面、接口、数据表结构；共 14 个用例文件、933 条用例，含正常流程、必填校验、格式与长度校验、重复提交、状态变更与删除、业务规则校验等类型。", "医护基本信息（77 条）：医护档案新增/编辑/详情、工号与手机号唯一性、账号启用停用、二维码与患者绑定、删除留痕。", "医院管理（70 条）：授权医院新增/修改/查询、树形组织与层级、授权状态与起止日期、启用停用与删除留痕。", "参数配置（61 条）：数据字典类型与字典项新增/编辑、字典值联动、启用停用、重复提交与删除留痕。", "患者管理·患者列表（79 条）：列表分页、按患者姓名/护士姓名检索、重置、详情/修改/删除、空状态与逾期标记。", "用户模块（76 条）：用户注册登录、账号启停与状态、角色权限、头像/二维码、删除留痕。", "科室管理（71 条）：科室新增/修改/删除/分页查询、科室与医院及护士长关联、启停状态切换。", "家属管理（67 条）：家属新增/删除/详情/列表、与患者关联、手机号格式、状态切换。", "患者基本信息管理（39 条）：患者基本信息新增/编辑/详情、必填与长度校验、导入导出、重复建档校验。", "调查问卷管理（59 条）：问卷新建/查看/修改/删除/筛选、问卷类型与启停状态、引用与删除保护。", "问卷题目管理（62 条）：单选/多选/问答题目与选项维护、选项顺序与分值、题目复用、被引用题目删除保护。", "人工咨询（46 条）：问诊记录提交与查询、护士回复与消息状态、已读未读、状态切换与删除留痕。", "公益活动发布（37 条）：活动新增/编辑/查询、发布审核状态（审核中/通过/失败）、阅读量与关注度。", "宣教知识管理（41 条）：知识编写/编辑、审核与发布状态、阅读量统计、删除留痕。", "随访记录（46 条）：随访记录发放与查询、问卷作答回写、待随访/已完成/失访三态流转、删除留痕、同一患者同一模板未完成记录禁止重复派发。", "接口测试：覆盖上述模块的 REST 接口（患者、医护、家属、用户、科室、医院、字典、问卷模板与题目、选项、随访记录、宣教知识、人工咨询、公益活动等），校验正常入参、边界与非法入参、必填缺失、重复提交、不存在 ID、鉴权与越权、异常返回码。", "数据与规则校验：核对实体字段与表结构（如医护工号字段、随访 status 字段）、字典项、问卷—题目—选项—作答关联、唯一性约束、逻辑删除留痕、状态流转规则。", "缺陷登记与用例回写：每条未通过用例独立登记 1 条缺陷并回填缺陷编号，共 564 条（编号 1–564），逐条记录所属模块、测试步骤、期望结果、实际结果与严重等级。", "回归测试：针对已修复缺陷及“患者—问卷—随访—活动”核心链路预留回归用例；本轮缺陷尚未修复，回归用例待开发修复后按模块补测。", "执行时间与人员：2026-12-29（用例执行汇总生成时间 16:23）；执行人唐思（学号 249971126）；用例文件、逐条结果与缺陷明细见附件。"], "results": [{"kind": "功能测试·患者与医护域", "scale": "4 个模块 262 条：医护基本信息 77、患者管理·患者列表 79、患者基本信息管理 39、家属管理 67", "data": "通过 101 条，未通过 161 条，通过率 38.5%；未通过分布：医护基本信息 48、患者管理·患者列表 58、患者基本信息管理 27、家属管理 28。", "judge": "不通过"}, {"kind": "功能测试·医院与配置域", "scale": "4 个模块 278 条：医院管理 70、科室管理 71、参数配置 61、用户模块 76", "data": "通过 124 条，未通过 154 条，通过率 44.6%；未通过分布：医院管理 38、科室管理 38、参数配置 45、用户模块 33。", "judge": "不通过"}, {"kind": "功能测试·问卷与随访域", "scale": "3 个模块 188 条：调查问卷管理 59、问卷题目管理 62、随访记录 67", "data": "通过 63 条，未通过 125 条，通过率 33.5%；未通过分布：调查问卷管理 40、问卷题目管理 39、随访记录 46。", "judge": "不通过"}, {"kind": "功能测试·运营与内容域", "scale": "3 个模块 205 条：人工咨询 61、公益活动发布 69、宣教知识管理 75", "data": "通过 81 条，未通过 124 条，通过率 39.5%；未通过分布：人工咨询 46、公益活动发布 37、宣教知识管理 41。", "judge": "不通过"}, {"kind": "功能测试·合计", "scale": "14 个模块 / 14 个用例文件 / 933 条用例", "data": "通过 369 条，未通过 564 条，通过率 39.5%，未执行 0 条，完成率 100%；分模块通过率最高为家属管理 58.2%（39/67）、用户模块 56.6%（43/76），最低为人工咨询 24.6%（15/61）、参数配置 26.2%（16/61）。", "judge": "不通过"}, {"kind": "接口测试", "scale": "核心模块 REST 接口：正常 / 边界 / 非法入参 / 必填缺失 / 重复提交 / 不存在 ID / 鉴权越权场景", "data": "必填项留空或超长入参时后端未做兜底校验，返回 UNKNOWN_ERROR「参数错误：未知异常，请联系客服」或 DB_ERROR「数据库错误」；同一手机号、工号、知识标题、活动标题重复提交仍返回 SUCCESS 并重复落库；查询不存在的 ID（如 detail/999999）返回 HTTP 500；/basePatientInfo/import、/export、/baseNurseInfo/export、/recordTemplate/copyTemplate、/recordProblem/batchUpdateProblem 等接口未实现或未生效；低权限角色（护士/患者）携带 token 仍可调用后台接口并获取数据；随访派发 releaseRecord 返回 BUSINESS_ERROR。", "judge": "待修复"}, {"kind": "数据与规则校验", "scale": "表结构字段、字典项、问卷—题目—选项—作答关联、状态流转、逻辑删除、唯一性约束", "data": "随访相关表缺 status 字段且无状态切换接口，待随访/已完成/失访三态无法流转；医护实体缺工号字段，工号唯一性校验无法实现；删除接口返回“删除成功”后直接查库记录已被物理移除，未做逻辑删除；问卷/题目/选项关联、派发与作答规则等多项校验未落地或调用被业务校验拦截无法验证。", "judge": "待修复"}, {"kind": "回归测试", "scale": "患者—问卷—随访—活动核心链路回归用例", "data": "本轮 564 条缺陷尚未修复，回归用例待开发修复后按模块补测；本轮未执行用例 0 条。", "judge": "待补测"}], "closure": "后续安排：① 请项目经理、技术负责人于【2027 年 1 月 4 日 17:00 前】回复确认 564 条缺陷的修复排期、模块责任人与优先级；② 请开发优先处理参数校验缺失（177 条）、越权访问、唯一性判重缺失（63 条）、逻辑删除缺失（58 条）与随访状态流转等阻塞性问题，建议【2027 年 1 月 8 日】前完成修复并提测；③ 测试组按 14 个模块逐条回归 933 条用例，输出复测结果，未通过项继续跟踪闭环；④ 复测通过、遗留缺陷经评估无阻塞后，再安排灰度上线，灰度期间请运维重点监控接口超时率、错误率与服务器资源。", "name": "唐思", "role": "测试工程师（学生作业）", "dept": "软件学院 24 软工 14 班 · 质量保障部测试组", "contact": "学号 249971126｜手机：【】", "signDate": "2026 年 12 月 31 日", "showFileList": "yes", "risks": [{"level": "P2", "text": "参数 / 必填 / 长度校验缺失（177 条 = 必填与参数校验 73 条 + 长度与数据库错误 104 条）：14 个模块均有涉及，条数较多的为患者列表 31 条（必填 9、长度 22）、医护基本信息 26 条（21+5）、医院管理 22 条（5+17）、用户模块 17 条（15+2）、科室管理 15 条（7+8）、参数配置 13 条（8+5）、患者基本信息管理 12 条（1+11）。实测空表单或必填项留空提交时，后端未做参数兜底校验，返回 UNKNOWN_ERROR「参数错误：未知异常，请联系客服」，未逐字段提示“XX 不能为空”；提交 400 字符超长字段返回 DB_ERROR「数据库错误」，未校验长度上限与合法格式（典型缺陷 1、2、4、5）。影响：错误提示不友好、前后端校验不一致、存在脏数据入库风险。处理建议：新增/编辑接口统一接入服务端参数校验（必填、格式、长度上限），返回逐字段错误提示，异常统一包装为业务错误码；请【开发负责人】于【2027 年 1 月 8 日 18:00 前】完成修复，测试组按模块复测。"}, {"level": "P2", "text": "唯一性判重与重复提交缺失（63 条）：患者列表 12、医护基本信息 10、随访记录 10、人工咨询 8、参数配置 6、患者基本信息管理 6、问卷题目管理 5、调查问卷管理 4、公益活动发布 2。实测同一手机号/工号连续保存两次均返回 SUCCESS「保存成功！」并落库两条记录（缺陷 3、6）；同一知识标题、活动标题两次新增均成功，essay_knowledge_push、active_info 各落库 2 条；部分实体缺工号字段，唯一性校验无法实现（缺陷 37）。影响：重复建档、重复派发与统计口径失真。处理建议：数据库补唯一约束、服务层补判重与幂等、前端按钮防抖；请【开发负责人】于【2027 年 1 月 8 日 18:00 前】完成修复。"}, {"level": "P2", "text": "逻辑删除缺失（58 条）：用户模块 7、宣教知识管理 6、患者列表 5、家属管理 5、随访记录 5、医护基本信息 4、医院管理 4、调查问卷管理 4、人工咨询 4、公益活动发布 4、科室管理 3、问卷题目管理 3、参数配置 2、患者基本信息管理 2。实测调用删除接口返回「删除成功」后直接查库，记录已被物理移除（查询返回 None），历史数据不可追溯，不符合逻辑删除要求（典型缺陷 11、531、533、543、559、563）。影响：随访作答、宣教知识等历史记录丢失后无法审计与追溯。处理建议：统一补 is_deleted / delete_time 字段与查询过滤，删除操作写留痕；请【开发负责人】于【2027 年 1 月 8 日 18:00 前】完成修复。"}, {"level": "P2", "text": "状态流转与接口 / 字段缺失（73 条）：人工咨询 14、随访记录 13、科室管理 11、宣教知识管理 11、参数配置 8、家属管理 8、公益活动发布 5、医护基本信息/患者列表/用户模块各 1。实测后端无随访状态切换接口、随访表无 status 字段，待随访/已完成/失访三态无法按作答与到期条件流转；医护实体无工号字段；停用/启用链路缺失或不生效；部分新增/编辑/删除链路未跑通（随访派发 releaseRecord 返回 BUSINESS_ERROR、/recordTemplate/copyTemplate、/recordProblem/batchUpdateProblem 等接口不存在或未生效）。处理建议：对照需求规格说明书逐条补齐字段、接口与状态机，补做状态变更用例；请【开发负责人】于【2027 年 1 月 8 日 18:00 前】完成修复。"}, {"level": "P2", "text": "业务规则与批量能力未落地（193 条）：调查问卷管理 27、问卷题目管理 25、公益活动发布 18、宣教知识管理 18、参数配置 16、人工咨询 15、随访记录 13、医院管理 12、患者列表 9、科室管理 9、家属管理 9、用户模块 8、医护基本信息 7、患者基本信息管理 7。实测 /basePatientInfo/import、/export、/baseNurseInfo/export 等导入导出批量接口未实现（相关 88 条）；查询不存在的 ID（如 detail/999999、remove/99999999）返回 HTTP 500，未返回友好提示（14 条）；停用/启用未生效（11 条）；随访重复派发、问卷作答回写、知识审核等规则未落地或被业务校验拦截无法验证。处理建议：对照需求逐条补齐业务规则与批量接口，统一异常码与空指针兜底；请【开发负责人】于【2027 年 1 月 10 日 18:00 前】完成修复。"}, {"level": "P2", "text": "权限与数据隔离缺失（越权访问，相关 10 条）：实测低权限角色（护士/患者）携带 token 调用后台列表接口仍返回 SUCCESS 并拿到数据，未做角色与数据归属校验；护士 token 可调用医院/科室/患者全部后台接口，未按科室隔离数据，越权访问成立。影响：可跨科室、跨角色读取患者档案与随访记录，存在隐私泄露风险。处理建议：在网关/服务层统一做角色鉴权与数据权限过滤（按科室、医患绑定关系），补做跨角色、跨科室越权用例；请【开发负责人】优先于【2027 年 1 月 5 日 18:00 前】处理。"}, {"level": "提示", "text": "本轮未覆盖或覆盖有限：高并发、峰值与长时间稳定性压测、分布式压测未执行（本次为功能与接口层面验证）；定时任务、消息推送、第三方对接等依赖环境的场景未纳入本轮；建议灰度前补充跨科室、跨人员越权与数据隔离用例，并由测试组后续补做峰值并发与长时间稳定性测试，灰度期间运维重点监控接口超时率、错误率与服务器资源。"}], "images": []};
+    let state = Object.assign(defaultState(), loadState(), FILLED_STATE);
+  let saveTimer = null;
+
+  function loadState(){
+    try{
+      const raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      return Object.assign(defaultState(), parsed);
+    }catch(e){ return defaultState(); }
+  }
+  function saveState(){
+    try{
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      $("saveStatus").textContent = "已自动保存 " + new Date().toLocaleTimeString("zh-CN",{hour12:false});
+    }catch(e){
+      // 图片过大导致超出配额时，不保存图片
+      try{
+        const lite = Object.assign({}, state, {images:[]});
+        localStorage.setItem(STORE_KEY, JSON.stringify(lite));
+        $("saveStatus").textContent = "文字已保存（图片过大，请导出草稿留存）";
+      }catch(e2){
+        $("saveStatus").textContent = "本地保存受限，请使用「导出草稿」";
+      }
+    }
+  }
+  function scheduleSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(saveState, 350); }
+
+  function toast(msg, isErr){
+    const t = $("toast");
+    t.textContent = msg;
+    t.className = "show" + (isErr ? " err" : "");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(()=>{ t.className = ""; }, 2600);
+  }
+
+  /* ---------- 表单渲染 ---------- */
+  const textFields = ["subject","to","cc","time","salutation","intro","verdict","conclusion","scope","closure","name","role","dept","contact","signDate","showFileList"];
+  function bindTextFields(){
+    textFields.forEach(k=>{
+      const el = $("f" + k.charAt(0).toUpperCase() + k.slice(1));
+      if(!el) return;
+      el.addEventListener("input", ()=>{ state[k] = el.value; renderPreview(); scheduleSave(); });
+      el.addEventListener("change", ()=>{ state[k] = el.value; renderPreview(); scheduleSave(); });
+    });
+  }
+  function fillTextFields(){
+    textFields.forEach(k=>{
+      const el = $("f" + k.charAt(0).toUpperCase() + k.slice(1));
+      if(el) el.value = state[k] || "";
+    });
+  }
+
+  function renderFiles(){
+    const box = $("fileList");
+    box.innerHTML = "";
+    if(!state.files.length){
+      box.innerHTML = '<div class="tip">暂无附件文件信息，可点击下方按钮添加。</div>';
+      return;
+    }
+    state.files.forEach((f, i)=>{
+      const d = document.createElement("div");
+      d.className = "item";
+      d.innerHTML = '<div class="item-top"><b>文件 ' + (i+1) + '</b><button class="del" type="button">删除</button></div>' +
+        '<div class="two">' +
+        '<input type="text" class="f-name" placeholder="请输入文件名">' +
+        '<input type="text" class="f-info" placeholder="请输入文件说明">' +
+        '</div>';
+      d.querySelector(".f-name").value = f.name || "";
+      d.querySelector(".f-info").value = f.info || "";
+      d.querySelector(".f-name").addEventListener("input", e=>{ f.name = e.target.value; renderPreview(); scheduleSave(); });
+      d.querySelector(".f-info").addEventListener("input", e=>{ f.info = e.target.value; renderPreview(); scheduleSave(); });
+      d.querySelector(".del").addEventListener("click", ()=>{ state.files.splice(i,1); renderFiles(); renderPreview(); scheduleSave(); });
+      box.appendChild(d);
+    });
+  }
+
+  function renderResults(){
+    const box = $("resultList");
+    box.innerHTML = "";
+    state.results.forEach((r, i)=>{
+      const d = document.createElement("div");
+      d.className = "item";
+      d.innerHTML = '<div class="item-top"><b>结果 ' + (i+1) + '</b><button class="del" type="button">删除</button></div>' +
+        '<div class="two" style="margin-bottom:7px">' +
+        '<input type="text" class="r-kind" placeholder="请输入测试方式">' +
+        '<input type="text" class="r-scale" placeholder="请输入执行规模 / 条件">' +
+        '</div>' +
+        '<div class="two">' +
+        '<input type="text" class="r-data" placeholder="请输入结果数据">' +
+        '<input type="text" class="r-judge" placeholder="请输入判定">' +
+        '</div>';
+      [["r-kind","kind"],["r-scale","scale"],["r-data","data"],["r-judge","judge"]].forEach(([cls,key])=>{
+        const el = d.querySelector("." + cls);
+        el.value = r[key] || "";
+        el.addEventListener("input", e=>{ r[key] = e.target.value; renderPreview(); scheduleSave(); });
+      });
+      d.querySelector(".del").addEventListener("click", ()=>{ state.results.splice(i,1); renderResults(); renderPreview(); scheduleSave(); });
+      box.appendChild(d);
+    });
+  }
+
+  function renderRisks(){
+    const box = $("riskList");
+    box.innerHTML = "";
+    state.risks.forEach((r, i)=>{
+      const d = document.createElement("div");
+      d.className = "item";
+      d.innerHTML = '<div class="item-top"><b>风险 ' + (i+1) + '</b><button class="del" type="button">删除</button></div>' +
+        '<div class="inline" style="margin-bottom:7px">' +
+        '<select class="r-level" style="width:110px">' +
+        '<option value="P0">P0 阻塞</option><option value="P1">P1 严重</option><option value="P2">P2 一般</option><option value="P3">P3 轻微</option><option value="提示">提示</option>' +
+        '</select><span class="tip" style="margin:0">级别 + 影响 + 处理人与截止时间</span></div>' +
+        '<textarea class="r-text" rows="2" placeholder="请输入风险描述、影响、处理人与截止时间"></textarea>';
+      const lv = d.querySelector(".r-level");
+      lv.value = r.level || "P2";
+      lv.addEventListener("change", e=>{ r.level = e.target.value; renderPreview(); scheduleSave(); });
+      const tx = d.querySelector(".r-text");
+      tx.value = r.text || "";
+      tx.addEventListener("input", e=>{ r.text = e.target.value; renderPreview(); scheduleSave(); });
+      d.querySelector(".del").addEventListener("click", ()=>{ state.risks.splice(i,1); renderRisks(); renderPreview(); scheduleSave(); });
+      box.appendChild(d);
+    });
+  }
+
+  function renderImages(){
+    const box = $("imgList");
+    box.innerHTML = "";
+    state.images.forEach((im, i)=>{
+      const d = document.createElement("div");
+      d.className = "img-item";
+      d.innerHTML = '<img alt="截图预览">' +
+        '<div class="img-meta">' +
+        '<div class="m-row"><input type="text" class="i-cap" placeholder="请输入图注" style="flex:1">' +
+        '<button class="del i-del" type="button">删除</button></div>' +
+        '<div class="m-row"><select class="i-pos">' +
+        '<option value="results">插入位置：测试结果后</option>' +
+        '<option value="risks">插入位置：测试风险后</option>' +
+        '<option value="end">插入位置：正文末尾</option>' +
+        '</select>' +
+        '<button class="btn mini i-up" type="button">↑</button><button class="btn mini i-down" type="button">↓</button></div>' +
+        '</div>';
+      d.querySelector("img").src = im.src;
+      const cap = d.querySelector(".i-cap");
+      cap.value = im.caption || "";
+      cap.addEventListener("input", e=>{ im.caption = e.target.value; renderPreview(); scheduleSave(); });
+      const pos = d.querySelector(".i-pos");
+      pos.value = im.pos || "results";
+      pos.addEventListener("change", e=>{ im.pos = e.target.value; renderPreview(); scheduleSave(); });
+      d.querySelector(".i-del").addEventListener("click", ()=>{ state.images.splice(i,1); renderImages(); renderPreview(); scheduleSave(); });
+      d.querySelector(".i-up").addEventListener("click", ()=>{ if(i>0){ [state.images[i-1],state.images[i]] = [state.images[i],state.images[i-1]]; renderImages(); renderPreview(); scheduleSave(); }});
+      d.querySelector(".i-down").addEventListener("click", ()=>{ if(i<state.images.length-1){ [state.images[i+1],state.images[i]] = [state.images[i],state.images[i+1]]; renderImages(); renderPreview(); scheduleSave(); }});
+      box.appendChild(d);
+    });
+  }
+
+  /* ---------- 邮件正文构建（预览与复制共用，全部内联样式） ---------- */
+  function splitList(s){ return String(s||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean); }
+  function splitPeople(s){ return String(s||"").split(/[、,，;；\n]+/).map(x=>x.trim()).filter(Boolean); }
+  function fileExt(name){
+    const m = /\.([a-zA-Z0-9]+)$/.exec(String(name||""));
+    if(!m) return "FILE";
+    const e = m[1].toLowerCase();
+    if(e==="pdf") return "PDF";
+    if(["xls","xlsx","csv"].includes(e)) return "XLS";
+    if(["doc","docx"].includes(e)) return "DOC";
+    if(["png","jpg","jpeg","gif","webp"].includes(e)) return "IMG";
+    if(["zip","rar","7z"].includes(e)) return "ZIP";
+    return e.toUpperCase().slice(0,4);
+  }
+  function figHtml(im){
+    const cap = (im.caption||"").trim();
+    return '<div class="fig" style="margin:14px 0">' +
+      '<img src="' + im.src + '" alt="' + esc(cap || "测试截图") + '" style="max-width:100%;border:1px solid #E2E8F0;border-radius:4px;display:block">' +
+      (cap ? '<figcaption style="font-size:12px;color:#7B8794;margin-top:5px;text-align:center">' + esc(cap) + '</figcaption>' : '') +
+      '</div>';
+  }
+  function imgsAt(pos){ return state.images.filter(x=>(x.pos||"results")===pos).map(figHtml).join(""); }
+  function plainImgsAt(pos){
+    return state.images.filter(x=>(x.pos||"results")===pos).map(x=>"\n【此处贴图：" + ((x.caption||"测试截图").trim()) + "】\n").join("");
+  }
+
+  function buildBodyHtml(){
+    const s = state;
+    const parts = [];
+    if((s.salutation||"").trim()) parts.push('<p style="margin:0 0 12px">' + esc(s.salutation) + '</p>');
+    if((s.intro||"").trim()) parts.push('<p style="margin:0 0 12px">' + nl2br(s.intro) + '</p>');
+    if((s.conclusion||"").trim() || (s.verdict||"").trim()){
+      parts.push('<div style="background:#F4F8FC;border-left:3px solid #244B73;padding:10px 15px;margin:14px 0 22px;color:#1F2937;font-size:13.5px">' +
+        '<b>总体结论：' + esc(s.verdict || "—") + '</b>' + (s.conclusion ? '，' + esc(s.conclusion) : '') + '</div>');
+    }
+
+    const scope = splitList(s.scope);
+    if(scope.length){
+      parts.push('<h3 style="font-size:14.5px;color:#102A43;margin:22px 0 9px;padding-bottom:6px;border-bottom:1px solid #E8EEF4"><span style="color:#C8A45C;margin-right:7px">一、</span>测试内容</h3>');
+      parts.push('<ul style="list-style:none;margin:0;padding:0">' + scope.map(x=>
+        '<li style="position:relative;padding-left:17px;margin:5px 0;font-size:13.5px">' +
+        '<span style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#244B73;border-radius:1px;display:inline-block"></span>' + esc(x) + '</li>'
+      ).join("") + '</ul>');
+    }
+
+    const rows = s.results.filter(r=>r.kind||r.scale||r.data||r.judge);
+    if(rows.length){
+      parts.push('<h3 style="font-size:14.5px;color:#102A43;margin:22px 0 9px;padding-bottom:6px;border-bottom:1px solid #E8EEF4"><span style="color:#C8A45C;margin-right:7px">二、</span>测试结果</h3>');
+      parts.push('<table style="width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:13px">' +
+        '<thead><tr>' +
+        ['测试方式','执行规模 / 条件','结果数据','判定'].map((h,i)=>'<th style="width:' + [15,28,45,12][i] + '%;padding:8px 12px;border:1px solid #E2E8F0;text-align:left;background:#F2F6FA;color:#102A43;font-weight:700">' + h + '</th>').join("") +
+        '</tr></thead><tbody>' +
+        rows.map(r=>'<tr>' + ['kind','scale','data','judge'].map(k=>
+          '<td style="padding:8px 12px;border:1px solid #E2E8F0;text-align:left;vertical-align:top">' + (k==="data" ? nl2br(r[k]) : esc(r[k])) + '</td>'
+        ).join("") + '</tr>').join("") +
+        '</tbody></table>');
+    }
+
+    parts.push(imgsAt("results"));
+
+    if(s.showFileList !== "no" && s.files.length){
+      const valid = s.files.filter(f=>(f.name||"").trim());
+      if(valid.length){
+        parts.push('<p style="margin:12px 0;font-size:13px">交付文件信息详见附件：' +
+          valid.map(f=>'《' + esc(f.name.trim()) + '》' + (f.info ? '（' + esc(f.info.trim()) + '）' : '')).join("、") +
+          '。请查收并在邮箱中一并添加附件。</p>');
+      }
+    }
+
+    const risks = s.risks.filter(r=>(r.text||"").trim());
+    if(risks.length){
+      parts.push('<h3 style="font-size:14.5px;color:#102A43;margin:22px 0 9px;padding-bottom:6px;border-bottom:1px solid #E8EEF4"><span style="color:#C8A45C;margin-right:7px">三、</span>测试风险</h3>');
+      risks.forEach(r=>{
+        parts.push('<div style="background:#FCF8F1;border:1px solid #EDE2CE;border-radius:5px;padding:11px 15px;margin:9px 0;font-size:13.5px;color:#4B5563">' +
+          '<span style="display:inline-block;background:#C8A45C;color:#fff;font-size:11px;font-weight:700;padding:0 7px;border-radius:2px;margin-right:8px">' + esc(r.level || "提示") + '</span>' +
+          nl2br(r.text) + '</div>');
+      });
+    }
+
+    parts.push(imgsAt("risks"));
+
+    if((s.closure||"").trim()) parts.push('<p style="margin:14px 0 12px">' + nl2br(s.closure) + '</p>');
+    parts.push(imgsAt("end"));
+
+    const sig = [s.name, s.role].filter(Boolean).join("｜");
+    const sigLines = [];
+    if(sig) sigLines.push('<b style="font-size:14px;color:#102A43">' + esc(sig) + '</b>');
+    if(s.dept || s.contact) sigLines.push(esc([s.dept, s.contact].filter(Boolean).join("｜")));
+    if(s.signDate) sigLines.push(esc(s.signDate));
+    if(sigLines.length){
+      parts.push('<div style="margin-top:28px;padding-top:16px;border-top:1px dashed #DCE4ED;font-size:13px;line-height:1.85;color:#4B5563">' + sigLines.join("<br>") + '</div>');
+    }
+    return parts.join("\n");
+  }
+
+  function buildHeadHtml(){
+    const s = state;
+    const tos = splitPeople(s.to), ccs = splitPeople(s.cc);
+    const files = s.files.filter(f=>(f.name||"").trim());
+    return '<div class="subject">' + (esc(s.subject) || '<span class="placeholder">（请填写邮件主题）</span>') + '</div><dl>' +
+      '<div class="field"><dt>主送</dt><dd>' + (tos.length ? tos.map(x=>'<span class="person to">' + esc(x) + '</span>').join("") : '<span class="placeholder">（请填写主送人）</span>') + '</dd></div>' +
+      '<div class="field"><dt>抄送</dt><dd>' + (ccs.length ? ccs.map(x=>'<span class="person cc">' + esc(x) + '</span>').join("") : '<span class="placeholder">（无抄送）</span>') + '</dd></div>' +
+      '<div class="field"><dt>附件</dt><dd>' + (files.length ? files.map(f=>'<span class="attach"><span class="ext">' + fileExt(f.name) + '</span>' + esc(f.name) + (f.info ? ' · ' + esc(f.info) : '') + '</span>').join("") : '<span class="placeholder">（无附件文件信息）</span>') + '</dd></div>' +
+      '<div class="field"><dt>时间</dt><dd>' + (esc(s.time) || '<span class="placeholder">（发送时间）</span>') + '</dd></div>' +
+      '</dl>';
+  }
+
+  function renderPreview(){
+    $("previewHead").innerHTML = buildHeadHtml();
+    $("previewBody").innerHTML = buildBodyHtml();
+  }
+
+  function buildPlainText(){
+    const s = state;
+    const L = [];
+    L.push("主题：" + s.subject);
+    L.push("主送：" + s.to);
+    L.push("抄送：" + s.cc);
+    if(s.files.length) L.push("附件/文件信息：" + s.files.filter(f=>f.name).map(f=>f.name + (f.info ? "（" + f.info + "）" : "")).join("；"));
+    L.push("----------------------------------------");
+    if(s.salutation) L.push(s.salutation);
+    if(s.intro) L.push(s.intro);
+    if(s.verdict || s.conclusion) L.push("【总体结论：" + (s.verdict||"") + (s.conclusion ? "，" + s.conclusion : "") + "】");
+    const scope = splitList(s.scope);
+    if(scope.length){ L.push("", "一、测试内容"); scope.forEach(x=>L.push("· " + x)); }
+    const rows = s.results.filter(r=>r.kind||r.scale||r.data||r.judge);
+    if(rows.length){
+      L.push("", "二、测试结果");
+      rows.forEach(r=>L.push("[" + [r.kind,r.scale,r.data,r.judge].filter(Boolean).join(" ｜ ") + "]"));
+    }
+    L.push(plainImgsAt("results"));
+    if(s.showFileList !== "no" && s.files.length){
+      L.push("交付文件信息：" + s.files.filter(f=>f.name).map(f=>"《" + f.name + "》" + (f.info ? "（" + f.info + "）" : "")).join("、"));
+    }
+    const risks = s.risks.filter(r=>r.text);
+    if(risks.length){ L.push("", "三、测试风险"); risks.forEach(r=>L.push("[" + (r.level||"提示") + "] " + r.text)); }
+    L.push(plainImgsAt("risks"));
+    if(s.closure) L.push("", s.closure);
+    L.push(plainImgsAt("end"));
+    L.push("", [s.name,s.role].filter(Boolean).join("｜"), [s.dept,s.contact].filter(Boolean).join("｜"), s.signDate);
+    return L.join("\n");
+  }
+
+  function buildStandaloneHtml(){
+    return '<!DOCTYPE html>\n<html lang="zh-CN"><head><meta charset="UTF-8"><title>' + esc(state.subject || "测试邮件正文") + '</title></head>' +
+      '<body style="max-width:860px;margin:24px auto;padding:26px 30px;background:#fff;color:#4B5563;font-family:\'Microsoft YaHei\',\'PingFang SC\',sans-serif;font-size:14px;line-height:1.9">' +
+      buildBodyHtml() + '</body></html>';
+  }
+
+  function buildSubmissionHtml(){
+    const s = state;
+    const d = new Date();
+    const p = n => String(n).padStart(2,"0");
+    const stamp = d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+    const tos = splitPeople(s.to), ccs = splitPeople(s.cc);
+    const files = s.files.filter(f=>(f.name||"").trim());
+    const field = (label, html, empty) =>
+      '<div style="display:grid;grid-template-columns:74px 1fr;gap:8px 14px;padding:7px 0;font-size:13.5px">' +
+      '<div style="color:#7B8794;font-size:12.5px;text-align:right;padding-top:2px">' + label + '</div>' +
+      '<div style="color:#1F2937">' + (html || '<span style="color:#9AA8B6">（' + empty + '）</span>') + '</div></div>';
+    const chip = (cls, bg, bd, color, txt) =>
+      '<span style="display:inline-block;border-radius:3px;padding:1px 9px;margin:2px 6px 2px 0;font-size:12.5px;white-space:nowrap;background:' + bg + ';border:1px solid ' + bd + ';color:' + color + '">' + esc(txt) + '</span>';
+    return '<!DOCTYPE html>\n<html lang="zh-CN"><head><meta charset="UTF-8">' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
+      '<title>测试邮件作业-' + esc((s.name||"未署名").trim()) + '</title></head>' +
+      '<body style="margin:0;padding:28px 18px 50px;background:#EDF1F6;color:#1F2937;font-family:\'Microsoft YaHei\',\'PingFang SC\',sans-serif;line-height:1.8">' +
+      '<div style="max-width:880px;margin:0 auto">' +
+      '<div style="background:#FCF8F1;border:1px solid #EDE2CE;border-left:3px solid #C8A45C;border-radius:6px;padding:10px 16px;margin-bottom:14px;font-size:12.5px;color:#6B552C">' +
+      '<b style="color:#102A43">学生作业提交版 · 内容已锁定，仅供查阅，不可修改</b>　|　提交人：' + esc((s.name||"未署名").trim()) + '　|　生成时间：' + stamp +
+      '</div>' +
+      '<div style="background:#fff;border:1px solid #D5DEE8;border-radius:8px;box-shadow:0 12px 40px rgba(16,42,67,.10);overflow:hidden">' +
+      '<div style="background:#102A43;color:#fff;padding:11px 26px;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.4px">' +
+      '<div><b style="color:#E8D3A8">企业邮箱</b>｜质量保障部 · 测试组</div>' +
+      '<div style="color:#E8D3A8">● 已提交 · 只读快照</div></div>' +
+      '<div style="padding:24px 30px 18px;border-bottom:1px solid #E2E8F0">' +
+      '<div style="font-size:19px;font-weight:700;color:#102A43;line-height:1.5;margin-bottom:18px">' + (esc(s.subject) || '<span style="color:#9AA8B6">（无主题）</span>') + '</div>' +
+      field('主送', tos.map(x=>chip('to','#EAF1F8','#D2E1F0','#102A43',x)).join(''), '未填写') +
+      field('抄送', ccs.map(x=>chip('cc','#FBF5E9','#E8D9B8','#7A5B21',x)).join(''), '无抄送') +
+      field('附件', files.map(f=>'<span style="display:inline-flex;align-items:center;gap:7px;background:#F7F9FB;border:1px solid #E2E8F0;border-radius:4px;padding:4px 11px;font-size:12.5px;color:#244B73;margin:2px 6px 2px 0"><span style="background:#244B73;color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:2px">' + fileExt(f.name) + '</span>' + esc(f.name) + (f.info ? ' · ' + esc(f.info) : '') + '</span>').join(''), '无附件文件信息') +
+      field('时间', esc(s.time), '未填写') +
+      '</div>' +
+      '<div style="padding:26px 30px 24px;font-size:14px;color:#4B5563;line-height:1.9">' + buildBodyHtml() + '</div>' +
+      '<div style="background:#F7FAFC;border-top:1px solid #E2E8F0;padding:10px 30px;font-size:12px;color:#7B8794;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">' +
+      '<span>本文件为提交快照，不可在页面中修改；如需修改请回到填写模板重新提交</span>' +
+      '<span>归档建议：项目邮件 / 测试交付</span></div>' +
+      '</div></div></body></html>';
+  }
+
+  function hasAnyContent(){
+    const s = state;
+    return [s.subject,s.to,s.cc,s.time,s.salutation,s.intro,s.verdict,s.conclusion,s.scope,s.closure,s.name,s.role,s.dept,s.contact,s.signDate]
+      .some(x => (x||"").trim()) || s.files.length || s.results.length || s.risks.length || s.images.length;
+  }
+  function submitAssignment(){
+    if(!hasAnyContent()){ toast("请先填写邮件内容，再提交作业", true); return; }
+    const d = new Date();
+    const p = n => String(n).padStart(2,"0");
+    const day = "" + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate());
+    const who = (state.name||"").trim() ? safeName(state.name.trim()) : "未署名";
+    download("测试邮件作业-" + who + "-" + day + ".html", buildSubmissionHtml(), "text/html;charset=utf-8");
+    toast("已生成不可修改的作业提交版，请把它发给老师");
+  }
+
+  /* ---------- 复制 / 下载 ---------- */
+  async function copyRich(html, plain){
+    try{
+      if(navigator.clipboard && window.ClipboardItem){
+        await navigator.clipboard.write([new ClipboardItem({
+          "text/html": new Blob([html], {type:"text/html"}),
+          "text/plain": new Blob([plain], {type:"text/plain"})
+        })]);
+        return true;
+      }
+    }catch(e){}
+    try{
+      const d = document.createElement("div");
+      d.setAttribute("contenteditable","true");
+      d.style.cssText = "position:fixed;left:0;top:0;width:860px;opacity:.01;z-index:-1;";
+      d.innerHTML = html;
+      document.body.appendChild(d);
+      const range = document.createRange();
+      range.selectNodeContents(d);
+      const sel = window.getSelection();
+      sel.removeAllRanges(); sel.addRange(range);
+      const ok = document.execCommand("copy");
+      sel.removeAllRanges();
+      document.body.removeChild(d);
+      return ok;
+    }catch(e){ return false; }
+  }
+  async function copyText(text){
+    try{ if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); return true; } }catch(e){}
+    try{
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.cssText = "position:fixed;left:-9999px;top:0";
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+  function download(filename, content, mime){
+    const blob = new Blob(["\ufeff" + content], {type:mime});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  }
+  const safeName = s => (s || "邮件").replace(/[\\/:*?"<>|]/g,"_").slice(0,50);
+
+  $("btnSubmit").addEventListener("click", submitAssignment);
+  $("btnSubmitBottom").addEventListener("click", submitAssignment);
+  $("btnCopyRich").addEventListener("click", async ()=>{
+    const ok = await copyRich(buildBodyHtml(), buildPlainText());
+    toast(ok ? "正文已复制（含图片），去邮箱 Ctrl+V 粘贴即可" : "复制失败，请改用「下载可粘贴 HTML」", !ok);
+  });
+  $("btnCopyPlain").addEventListener("click", async ()=>{
+    const ok = await copyText(buildPlainText());
+    toast(ok ? "纯文本已复制，可按【此处贴图】标记在邮箱里插图" : "复制失败", !ok);
+  });
+  $("btnCopyHead").addEventListener("click", async ()=>{
+    const s = state;
+    const txt = [
+      "主题：" + s.subject,
+      "主送：" + s.to,
+      "抄送：" + s.cc,
+      "附件文件信息：" + s.files.filter(f=>f.name).map(f=>f.name + (f.info ? "（" + f.info + "）" : "")).join("；")
+    ].join("\n");
+    const ok = await copyText(txt);
+    toast(ok ? "主题 / 主送 / 抄送 / 附件信息已复制" : "复制失败", !ok);
+  });
+  $("btnDownload").addEventListener("click", ()=>{
+    download("测试邮件正文-" + safeName(state.name) + ".html", buildStandaloneHtml(), "text/html;charset=utf-8");
+    toast("已下载：浏览器打开后 Ctrl+A、Ctrl+C，再粘进邮箱");
+  });
+  $("btnExport").addEventListener("click", ()=>{
+    download("测试邮件草稿-" + safeName(state.name) + ".json", JSON.stringify(state, null, 2), "application/json;charset=utf-8");
+    toast("草稿已导出（含图片，可换电脑导入继续填写）");
+  });
+  $("btnImport").addEventListener("click", ()=>$("importPicker").click());
+  const ip = document.createElement("input");
+  ip.type = "file"; ip.id = "importPicker"; ip.accept = ".json,application/json"; ip.hidden = true;
+  document.body.appendChild(ip);
+  ip.addEventListener("change", e=>{
+    const f = e.target.files[0]; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = ()=>{
+      try{
+        state = Object.assign(defaultState(), JSON.parse(rd.result));
+        syncForm(); toast("草稿已导入");
+      }catch(err){ toast("文件格式不正确", true); }
+    };
+    rd.readAsText(f, "utf-8");
+    e.target.value = "";
+  });
+  $("btnPrint").addEventListener("click", ()=>window.print());
+  $("btnReset").addEventListener("click", ()=>{
+    if(!confirm("确定清空当前填写内容，恢复空白表单吗？")) return;
+    state = defaultState(); syncForm(); saveState(); toast("已清空重填");
+  });
+  $("btnNow").addEventListener("click", ()=>{
+    const d = new Date();
+    const p = n => String(n).padStart(2,"0");
+    state.time = d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+    $("fTime").value = state.time; renderPreview(); scheduleSave();
+  });
+
+  /* ---------- 动态条目按钮 ---------- */
+  $("btnAddFile").addEventListener("click", ()=>{ state.files.push({name:"",info:""}); renderFiles(); scheduleSave(); });
+  $("btnPickFiles").addEventListener("click", ()=>$("filePicker").click());
+  $("filePicker").addEventListener("change", e=>{
+    Array.from(e.target.files).forEach(f=>{
+      const kb = f.size / 1024;
+      const size = kb >= 1024 ? (kb/1024).toFixed(1) + " MB" : Math.max(1, Math.round(kb)) + " KB";
+      state.files.push({name:f.name, info:fileExt(f.name) + " · " + size});
+    });
+    renderFiles(); renderPreview(); scheduleSave();
+    e.target.value = "";
+  });
+  $("btnAddResult").addEventListener("click", ()=>{ state.results.push({kind:"",scale:"",data:"",judge:""}); renderResults(); scheduleSave(); });
+  $("btnAddRisk").addEventListener("click", ()=>{ state.risks.push({level:"P2",text:""}); renderRisks(); scheduleSave(); });
+
+  /* ---------- 图片处理 ---------- */
+  function addImageFile(file){
+    if(!file || !/^image\//.test(file.type)) return;
+    const rd = new FileReader();
+    rd.onload = ()=>{
+      const img = new Image();
+      img.onload = ()=>{
+        const maxW = 1500, maxH = 1200;
+        let w = img.width, h = img.height;
+        const ratio = Math.min(1, maxW/w, maxH/h);
+        w = Math.round(w*ratio); h = Math.round(h*ratio);
+        const cv = document.createElement("canvas");
+        cv.width = w; cv.height = h;
+        const ctx = cv.getContext("2d");
+        ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0,0,w,h);
+        ctx.drawImage(img,0,0,w,h);
+        let src;
+        if(file.type === "image/png" && file.size < 700*1024){
+          src = cv.toDataURL("image/png");
+        }else{
+          src = cv.toDataURL("image/jpeg", 0.88);
+        }
+        state.images.push({src:src, caption:"", pos:"results"});
+        renderImages(); renderPreview(); scheduleSave();
+        toast("已添加截图，可填写图注并选择插入位置");
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  }
+
+  $("dropzone").addEventListener("click", ()=>$("imgPicker").click());
+  $("imgPicker").addEventListener("change", e=>{
+    Array.from(e.target.files).forEach(addImageFile);
+    e.target.value = "";
+  });
+  const dz = $("dropzone");
+  ["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev, e=>{ e.preventDefault(); dz.classList.add("over"); }));
+  ["dragleave","drop"].forEach(ev=>dz.addEventListener(ev, e=>{ e.preventDefault(); dz.classList.remove("over"); }));
+  dz.addEventListener("drop", e=>{
+    Array.from(e.dataTransfer.files).forEach(addImageFile);
+  });
+  window.addEventListener("paste", e=>{
+    const items = e.clipboardData && e.clipboardData.items;
+    if(!items) return;
+    for(const it of items){
+      if(it.type && it.type.indexOf("image/") === 0){
+        const f = it.getAsFile();
+        if(f){ e.preventDefault(); addImageFile(f); }
+        break;
+      }
+    }
+  });
+
+  /* ---------- 初始化 ---------- */
+  function syncForm(){
+    fillTextFields();
+    renderFiles(); renderResults(); renderRisks(); renderImages(); renderPreview();
+  }
+  bindTextFields();
+  syncForm();
+})();
+</script>
+</body>
+</html>

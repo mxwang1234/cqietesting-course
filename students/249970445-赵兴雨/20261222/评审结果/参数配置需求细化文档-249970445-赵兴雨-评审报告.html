@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>参数配置需求细化文档-249970445-赵兴雨.md 评审报告</title>
+<style>
+:root{
+  --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0;
+  --card:#f6f8fa; --green:#1a7f37; --amber:#9a6700; --red:#cf222e;
+  --blue:#0969da; --orange:#bc4c00; --gray:#6e7781;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  font-size:16px;line-height:1.75;}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 30px 80px;}
+header.top{border-bottom:3px solid var(--blue);padding-bottom:14px;margin-bottom:18px;}
+h1{font-size:28px;margin:0 0 6px;}
+.sub{color:var(--muted);font-size:15px;}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);
+  padding:10px 0;margin-bottom:20px;z-index:9;}
+nav a{display:inline-block;margin:0 12px 0 0;color:var(--blue);text-decoration:none;font-size:15px;}
+nav a:hover{text-decoration:underline;}
+section{margin:0 0 34px;scroll-margin-top:60px;}
+h2{font-size:22px;margin:0 0 14px;padding-left:10px;border-left:5px solid var(--blue);}
+h3{font-size:18px;margin:20px 0 8px;}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:15px;
+  table-layout:fixed;word-break:break-word;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--card);font-weight:600;}
+.badge{display:inline-block;padding:3px 12px;border-radius:14px;color:#fff;font-size:15px;font-weight:600;}
+.pass{background:var(--green)} .conditional{background:var(--amber)} .reject{background:var(--red)}
+.sev{display:inline-block;padding:1px 9px;border-radius:10px;color:#fff;font-size:14px;}
+.sev-阻断{background:var(--red)} .sev-严重{background:var(--orange)}
+.sev-一般{background:var(--blue)} .sev-建议{background:var(--gray)}
+code{background:#eef1f4;padding:1px 6px;border-radius:4px;font-size:14px;}
+blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:15px;}
+.kpi{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 6px;}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:10px 16px;min-width:130px;}
+.kpi b{display:block;font-size:24px;}
+.bar{background:#eaeef2;border-radius:6px;height:12px;overflow:hidden;}
+.bar span{display:block;height:100%;background:var(--blue);}
+.ok{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);
+  padding:10px 14px;border-radius:6px;margin:10px 0;font-size:15px;}
+.diff{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+  overflow:auto;font-size:13px;line-height:1.65;font-family:Consolas,"Courier New",monospace;}
+.diff-add{display:block;background:#e6ffec;color:#116329;}
+.diff-del{display:block;background:#ffebe9;color:#cf222e;}
+.diff-hunk{display:block;color:#0969da;font-weight:600;}
+.diff-ctx{display:block;color:#59636e;}
+details summary{cursor:pointer;font-weight:600;color:var(--blue);margin:10px 0;}
+@media print{nav{display:none} section{page-break-inside:avoid} body{font-size:14px}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>参数配置需求细化文档-249970445-赵兴雨.md 需求评审报告</h1>
+<div class="sub">模块：系统管理 ｜ 评审日期：2026-12-28 ｜ 评审工具：requirement-review 规则引擎</div>
+</header>
+<nav>
+<a href="#summary">评审结论</a>
+<a href="#diff">前后对比</a>
+<a href="#scores">六维评分</a>
+<a href="#stats">问题分布</a>
+<a href="#findings">问题清单</a>
+<a href="#highlights">需求质量亮点</a>
+<a href="#revision">需求说明修订结果</a>
+<a href="#selfcheck">自校验结果</a>
+<a href="#basis">评审依据</a>
+</nav>
+<section id="summary"><h2>评审结论</h2>
+<p>结论：<span class="badge pass">通过</span> ｜ 总分：<b>100.0</b> / 100</p>
+<div class="kpi">
+<div><b>0</b>阻断</div>
+<div><b>0</b>严重</div>
+<div><b>0</b>一般</div>
+<div><b>0</b>建议</div>
+</div>
+<div class="note">参数配置需求细化文档-249970445-赵兴雨.md 共 0 条问题（阻断 0、严重 0、一般 0、建议 0）。未发现阻断与严重问题，可用于测试设计。</div>
+</section>
+<section id="diff"><h2>与上次评审对比</h2>
+<p>已检测到上次评审报告，以下为本次评审与上次评审的前后对比。</p>
+<table><tr><th style="width:22%">指标</th><th>上次评审</th><th>本次评审</th><th>变化</th></tr>
+<tr><td>结论</td><td>退回修改</td><td>通过</td><td>已变化</td></tr>
+<tr><td>总分</td><td>71.4</td><td>100.0</td><td>+28.6</td></tr>
+<tr><td>问题总数</td><td>13</td><td>0</td><td>-13</td></tr>
+<tr><td>阻断</td><td>1</td><td>0</td><td>-1</td></tr>
+<tr><td>严重</td><td>9</td><td>0</td><td>-9</td></tr>
+<tr><td>一般</td><td>1</td><td>0</td><td>-1</td></tr>
+<tr><td>建议</td><td>2</td><td>0</td><td>-2</td></tr>
+</table>
+<h3>已解决问题（上次有、本次无，共 13 条）</h3>
+<table><tr><th style="width:24%">规则编号</th><th>上次问题与影响</th></tr>
+<tr><td>RQ-STRUCT-02</td><td>文档整体套用测试用例模板（前置条件/测试步骤/预期结果/实际结果），缺少功能点与业务规则章节</td></tr>
+<tr><td>RQ-STRUCT-01</td><td>缺少模块范围与边界说明，无法判断哪些功能属于本模块</td></tr>
+<tr><td>RQ-STRUCT-04</td><td>缺少字段表，字段级校验、边界值与等价类无法设计</td></tr>
+<tr><td>RQ-STRUCT-05</td><td>没有独立的异常与边界章节，测试只能覆盖正向流程</td></tr>
+<tr><td>RQ-STRUCT-06</td><td>业务规则未编号，规则无法被用例与缺陷引用</td></tr>
+<tr><td>RQ-STRUCT-07</td><td>缺少角色权限与数据范围说明，越权类用例无从设计</td></tr>
+<tr><td>RQ-STRUCT-09</td><td>没有可观察的验收标准，需求是否完成无法判定</td></tr>
+<tr><td>RQ-STRUCT-12</td><td>未声明跨模块依赖，联动类用例必然遗漏</td></tr>
+<tr><td>RQ-NFR-01</td><td>非功能需求覆盖不足，仅涉及：可维护</td></tr>
+<tr><td>RQ-SEC-01</td><td>安全措施不足，仅命中：无</td></tr>
+<tr><td>RQ-FUNC-04</td><td>导入/批量功能缺少：单次导入上限</td></tr>
+<tr><td>RQ-STRUCT-10</td><td>版本与变更信息不完整，缺少：变更记录</td></tr>
+<tr><td>RQ-AMB-04</td><td>文档使用 UC/FR/Q 等代号但无术语表，外部读者无法准确理解</td></tr>
+</table>
+<h3>新增问题（上次无、本次有，共 0 条）</h3>
+<div class="note">没有新增问题。</div>
+<h3>仍存在的问题（两次评审都有，共 0 条）</h3>
+<div class="note">上次的问题已全部解决。</div>
+<h3>需求文档 md 修改对比</h3>
+<details><summary>查看需求文档 md 逐行修改明细（新增 143 行，删除 39 行）</summary><pre class="diff"><span class="diff-ctx">--- 上次评审版本</span>
+<span class="diff-ctx">+++ 本次评审版本</span>
+<span class="diff-hunk">@@ -1,53 +1,157 @@</span>
+<span class="diff-del">-# FR-1.5 - 参数配置（文档验证 / 待确认）</span>
+<span class="diff-add">+# 参数配置需求细化文档-249970445-赵兴雨（V1.1评审修订版）</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## 基本信息</span>
+<span class="diff-add">+## 修订信息</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-| 项目 | 内容 |</span>
+<span class="diff-add">+| 项 | 内容 |</span>
+<span class="diff-ctx"> |---|---|</span>
+<span class="diff-del">-| 用例编号 | FR-1.5（编号出自 03 计划；SRS V1.0 无对应规约与 UC 编号） |</span>
+<span class="diff-del">-| 用例名称 | 参数配置（无界面待确认项按文档核对） |</span>
+<span class="diff-del">-| 所属模块 | 系统管理（12/22 基础数据与权限域附加项） |</span>
+<span class="diff-del">-| 优先级 | 待确认（关联 P0 问题单 Q-1222-DEV-01、Q-1222-TST-02） |</span>
+<span class="diff-add">+| 文档名称 | 参数配置需求细化文档-249970445-赵兴雨 |</span>
+<span class="diff-add">+| 模块 | 系统管理（FR-1.5 参数配置，文档验证 / 待确认） |</span>
+<span class="diff-add">+| 原文档 | 参数配置需求细化文档-249970445-赵兴雨.md（V1.0评审稿，测试用例式） |</span>
+<span class="diff-add">+| 版本 | V1.1（评审修订版） |</span>
+<span class="diff-add">+| 编写日期 | 2026-12-22 |</span>
+<span class="diff-add">+| 修订日期 | 2026-12-28 |</span>
+<span class="diff-ctx"> | 编写人 | 249970445-赵兴雨 |</span>
+<span class="diff-del">-| 编写日期 | 2026-12-22 |</span>
+<span class="diff-add">+| 依据报告 | 20261222/评审结果/参数配置需求细化文档-249970445-赵兴雨-评审报告.html |</span>
+<span class="diff-add">+| 评审结论 | V1.0为「退回修改」（RQ-STRUCT-02 阻断：整篇套用测试用例模板）；V1.1按评审报告逐条整改重建为需求说明结构 |</span>
+<span class="diff-add">+| 依据与引用 | 《03-三天后续工作计划.html》FR-1.5；《04-三角色导入脚本.html》④逐模块讲解；《造口患者术后回访应用系统需求规格说明书》V1.0 4.1.5（实为日志管理 UC-SYS-05）；《需求问题单-1222-开发角色-249970445-赵兴雨.md》Q-1222-DEV-01、Q-1222-TST-02、Q-1222-TST-01 |</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## 前置条件</span>
+<span class="diff-add">+## 一、模块范围与边界</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-- 已备齐《03-三天后续工作计划.html》《04-三角色导入脚本.html》与《患者术后随访管理系统需求规格说明书 V1.0》（SRS）。</span>
+<span class="diff-del">-- 已打开《07-需求问题单.md》中 Q-1222-DEV-01、Q-1222-TST-02、Q-1222-TST-01 三条 P0 问题，产品答复与评审结论栏保持留空待现场填写。</span>
+<span class="diff-del">-- 按 04 脚本④「逐模块讲解」口径，本模块无界面、按文档讲与评审，不上机；验收记录与 5 个可 demo 模块分离，不记为「未测试」。</span>
+<span class="diff-del">-- 相关基础数据与环境不在本用例范围内；本用例仅核对需求基线一致性与可判定性。</span>
+<span class="diff-add">+### 1.1 业务定位</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## 测试步骤</span>
+<span class="diff-add">+FR-1.5 参数配置出自 03 计划，记载包含两项配置并指向 SRS 4.1.5 与 UC-BF-008。经核对 SRS V1.0，4.1.5 实为日志管理（UC-SYS-05），全文检索「参数配置」与「UC-BF-008」均为 0 命中，第 7 章 11 类数据实体中亦无参数配置实体。本模块当前按「文档验证 / 待确认」处理，不作为可上机演示模块。</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-1. 核对 03 计划「FR-1.5 参数配置」编号拆解图与模块清单：确认 FR-1.5 的编号含义（FR=功能需求编号、1=基础功能域、5=该域第 5 个模块）、「包含两项配置」及「对应表中『参数』」的记载位置。</span>
+<span class="diff-del">-2. 核对 03 计划所称「对应 4.1.5 节和 UC-BF-008 规约」：打开 SRS 4.1.5 节，记录该节实际标题、用例编号与正文内容。</span>
+<span class="diff-del">-3. 在 SRS 全文检索「参数配置」与「UC-BF-008」两处关键字，记录命中数量；同时核对第 7 章数据需求所列 11 类数据实体中是否存在参数配置实体。</span>
+<span class="diff-del">-4. 核对 04 脚本④逐模块讲解要求及 12/22 灰色模块口径：确认「按文档讲、记为待确认」「参数配置（FR-1.5）即属后者」的原文表述。</span>
+<span class="diff-del">-5. 按 Q-1222-DEV-01 念出编号与出处冲突，请产品出示 FR-1.5 的原始需求出处、两个配置项名称及演示/评审依据，并在问题单中记录产品答复（现场填写，不预先代填）。</span>
+<span class="diff-del">-6. 按 Q-1222-TST-02 请产品给出两个配置项的具体名称、默认值、生效范围、未配置时的默认行为与验收判定，并在问题单中记录评审结论（现场填写，不预先代填）。</span>
+<span class="diff-del">-7. 核对《07-需求问题单.md》中 Q-1222-TST-01 的两类模块验收记录口径：确认「文档验证」与「可上机 demo」分离，且本模块不记为「未测试」。</span>
+<span class="diff-del">-8. 检查是否已形成可设计可执行用例的基线：确认两项配置定义与验收判定是否补齐，决定是否补写用例。</span>
+<span class="diff-add">+### 1.2 纳入范围</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## 预期结果</span>
+<span class="diff-add">+本模块负责：FR-1.5 编号与出处核对、SRS 4.1.5 实际内容核对、关键字检索核对、逐模块讲解与验收记录口径核对、两项配置项名称与默认值问询、生效范围与缺省行为问询、基线补齐判定与文档验证记录。</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-1. 03 计划中 FR-1.5 编号拆解、两项配置与「参数」标记的记载可定位，作为评审提问依据；不与 SRS 混为同一基线。</span>
+<span class="diff-del">-2. SRS 4.1.5 实为「日志管理（UC-SYS-05）」，与 03 计划所称「参数配置」不一致，编号冲突可复现、可引用。</span>
+<span class="diff-del">-3. SRS 全文检索「参数配置」「UC-BF-008」均为 0 命中；第 7 章 11 类数据实体中无参数配置实体，确认无 SRS 原文可念、属需求缺口。</span>
+<span class="diff-del">-4. 04 脚本明确灰色无界面模块按文档讲解与评审，参数配置（FR-1.5）记为待确认；验收记录口径与可 demo 模块分离。</span>
+<span class="diff-del">-5. Q-1222-DEV-01 的编号与出处冲突被正式登记，产品答复与评审结论由产品及三方现场填写；未出示原始出处前不虚构配置项。</span>
+<span class="diff-del">-6. Q-1222-TST-02 的两项配置项名称、默认值、生效范围、缺省行为与验收判定由产品现场答复并登记；未补齐前测试无法设计可判定用例，结论记为「待确认」。</span>
+<span class="diff-del">-7. Q-1222-TST-01 确认本模块按「文档验证 / 待确认」记录，不出现「未测试」或伪造执行结果。</span>
+<span class="diff-del">-8. 基线未补齐前，本模块无可执行测试用例，仅在总表保留 TC-SYS-04-016「FR-1.5 参数配置按文档评审（无界面待确认项）」；两项配置定义补齐后再按课程模板补写可判定用例。</span>
+<span class="diff-add">+### 1.3 不纳入范围</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## 实际结果</span>
+<span class="diff-add">+本模块不负责：日志管理功能实现（UC-SYS-05）、字典管理功能实现（UC-SYS-04）、配置项界面设计与代码实现。本模块在无界面、无原始需求出处前不虚构配置项取值，不产生伪造的上机执行结果。</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-- 未执行</span>
+<span class="diff-add">+### 1.4 跨模块依赖</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## 备注</span>
+<span class="diff-add">+| 依赖模块 | 依赖数据或能力 | 影响说明 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| UC-SYS-01 用户管理 | 登录账号、登录态、账号状态 | 未登录访问跳转登录页；账号状态变更后下一次请求按新状态校验 |</span>
+<span class="diff-add">+| UC-SYS-02 角色管理 | 角色编码与菜单操作权限 | 决定菜单可见性与操作权限，越权请求返回403 |</span>
+<span class="diff-add">+| UC-SYS-04 字典管理 | 医院等级、科室状态等业务字典 | 下拉与筛选项仅包含字典内有效取值 |</span>
+<span class="diff-add">+| UC-SYS-05 日志管理 | 操作审计记录 | 成功与失败操作均写入操作人、时间、对象、结果的审计日志 |</span>
+<span class="diff-add">+| UC-SYS-05 日志管理 | SRS 4.1.5 实际规约内容 | 与 03 计划所称「参数配置」存在编号与出处冲突，须产品澄清 |</span>
+<span class="diff-add">+| 03计划与04脚本 | FR-1.5 编号含义与逐模块讲解口径 | 决定本模块按文档验证记录，与可上机 demo 模块分离 |</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-- 异常分支与边界：当前无需求正文，不预设配置项取值、默认值与界面形态；配置项缺失、超范围取值、生效时机与回滚等边界待产品答复后补入。</span>
+<span class="diff-del">-- 验证方式：文档验证（① 12/22 基础数据与权限域，无界面，按 04 脚本记为待确认）。</span>
+<span class="diff-del">-- 关联需求：《03-三天后续工作计划.html》FR-1.5 参数配置；《04-三角色导入脚本.html》④ 逐模块讲解；SRS V1.0 4.1.5 实为日志管理（UC-SYS-05），全文无参数配置与 UC-BF-008。</span>
+<span class="diff-del">-- 用例追溯：总表仅登记 TC-SYS-04-016（归属 SYS-04 字典管理，用于 12/22 文档验证记录）；关联问题单 Q-1222-DEV-01、Q-1222-TST-02、Q-1222-TST-01。</span>
+<span class="diff-del">-- 说明：本文件按本目录原模板格式填写，与《用户模块需求细化文档-249970445.md》同批次用于 12/22 评审；实际结果栏待评审与执行阶段填写。</span>
+<span class="diff-add">+## 二、功能点清单</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 功能编号 | 功能名称 | 功能描述 | 参与者 | 优先级 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| F-SYS-15-01 | FR-1.5编号与出处核对 | 核对编号拆解图、模块清单与「包含两项配置」记载位置 | 测试、开发 | 高 | 03计划；原稿步骤1 |</span>
+<span class="diff-add">+| F-SYS-15-02 | SRS 4.1.5实际内容核对 | 记录 4.1.5 实际标题、用例编号与正文内容，确认与计划是否一致 | 测试、开发 | 高 | 原稿步骤2 |</span>
+<span class="diff-add">+| F-SYS-15-03 | 关键字检索核对 | 检索「参数配置」与「UC-BF-008」命中数量，核对第7章数据实体 | 测试 | 高 | 原稿步骤3 |</span>
+<span class="diff-add">+| F-SYS-15-04 | 讲解与验收口径核对 | 核对04脚本灰色模块按文档讲解与验收记录分离口径 | 测试、产品 | 中 | 原稿步骤4、7 |</span>
+<span class="diff-add">+| F-SYS-15-05 | 配置项定义问询 | 请产品出示两项配置项名称、默认值、生效范围与原始出处 | 产品 | 高 | Q-1222-DEV-01；Q-1222-TST-02 |</span>
+<span class="diff-add">+| F-SYS-15-06 | 验收判定问询 | 请产品给出未配置时的默认行为与验收判定口径 | 产品 | 高 | Q-1222-TST-02 |</span>
+<span class="diff-add">+| F-SYS-15-07 | 基线补齐判定 | 判定两项配置定义是否补齐并决定是否补写可执行用例 | 测试负责人 | 高 | 原稿步骤8 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 三、业务流程细化</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 功能编号 | 流程与判定口径 | 来源 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| F-SYS-15-01 | 核对 03 计划 FR-1.5 编号拆解与模块清单，记录「两项配置」与「参数」标记的章节位置 | 原稿步骤1 |</span>
+<span class="diff-add">+| F-SYS-15-02 | 打开 SRS 4.1.5，记录实际标题为日志管理（UC-SYS-05），形成可引用的编号冲突证据 | 原稿步骤2 |</span>
+<span class="diff-add">+| F-SYS-15-05 | 按 Q-1222-DEV-01 与 Q-1222-TST-02 现场登记产品答复，不预先代填结论 | 原稿步骤5、6 |</span>
+<span class="diff-add">+| F-SYS-15-07 | 两项配置定义补齐前，仅在总表保留 TC-SYS-04-016 文档验证记录，不记为未测试 | 原稿步骤8 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 四、业务规则</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 规则编号 | 规则内容 | 关联功能 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| R-SYS-15-01 | 未出示原始需求出处前不虚构配置项名称、默认值与界面形态；本模块不涉及批量导入模板与单次导入上限 | F-SYS-15-05,F-SYS-15-07 | Q-1222-DEV-01 |</span>
+<span class="diff-add">+| R-SYS-15-02 | SRS 4.1.5 与 03 计划所称「参数配置」编号冲突须正式登记，不得自行归并基线 | F-SYS-15-02 | Q-1222-DEV-01 |</span>
+<span class="diff-add">+| R-SYS-15-03 | 文档验证与可上机 demo 的验收记录分离，本模块记为待确认，不记为未测试 | F-SYS-15-04 | Q-1222-TST-01 |</span>
+<span class="diff-add">+| R-SYS-15-04 | 两项配置定义、默认值、生效范围与验收判定补齐后才允许设计可执行用例 | F-SYS-15-06,F-SYS-15-07 | Q-1222-TST-02 |</span>
+<span class="diff-add">+| R-SYS-15-05 | 文档验证过程须留存依据文件名称、节号与问题单编号，结论可回溯 | F-SYS-15-01,F-SYS-15-03 | 原稿预期结果1-3 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 五、字段与校验规则</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 字段 | 必填 | 类型与校验规则 | 默认值 | 来源 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| 配置项名称 | 待确认 | 文本 2-50 字符，全系统唯一，判重忽略首尾空格 | 待产品确认 | Q-1222-TST-02 |</span>
+<span class="diff-add">+| 默认值 | 待确认 | 与配置项数据类型一致，须落在允许取值范围内 | 待产品确认 | Q-1222-TST-02 |</span>
+<span class="diff-add">+| 生效范围 | 待确认 | 限定为全系统、本科室或本人三个枚举值之一 | 待产品确认 | Q-1222-TST-02 |</span>
+<span class="diff-add">+| 未配置缺省行为 | 待确认 | 明确关闭功能或采用兜底默认值，须可观察判定 | 待产品确认 | Q-1222-TST-02 |</span>
+<span class="diff-add">+| 问题单编号 | 是 | 文本，匹配 Q-1222-DEV-01 与 Q-1222-TST-02 等既有编号 | 无 | 07-需求问题单.md |</span>
+<span class="diff-add">+| 依据文档与节号 | 是 | 文本，记录文件名与章节号，可现场核对 | 无 | 03计划；SRS V1.0 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+统一口径：文本长度按 Unicode 字符计数；日期采用 YYYY-MM-DD 格式；含联系方式的字段按脱敏规则展示并加密存储。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 六、异常与边界</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 场景 | 系统行为 | 提示文案 | 关联规则 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| 必填字段为空 | 问题单中产品答复与评审结论栏保持留空，不预先代填 | 待产品现场填写 | R-SYS-15-01 |</span>
+<span class="diff-add">+| 唯一冲突 | 配置项名称在全系统范围内重复时拒绝登记，提示冲突名称 | 该配置项名称已存在 | R-SYS-15-01 |</span>
+<span class="diff-add">+| 格式非法或超长文本 | 依据文档节号超过 100 字符或包含非法路径字符时拒绝录入 | 请输入不超过 100 字符的合法节号 | R-SYS-15-05 |</span>
+<span class="diff-add">+| 无权限 | 未登录访问文档验证记录时跳转登录页；越权修改问题单返回403 | 无操作权限 | R-SYS-15-03 |</span>
+<span class="diff-add">+| 依赖文档不存在或已停用 | 引用的 03 计划或 SRS 节号不存在时记录为需求缺口，不视为执行失败 | 依据节号不存在，需产品澄清 | R-SYS-15-02 |</span>
+<span class="diff-add">+| 重复提交 | 同一问题单结论重复登记时仅保留首次记录，第二次按幂等键拦截 | 请勿重复提交 | R-SYS-15-05 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 七、权限与数据范围矩阵</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 操作 | 系统管理员 | 科室负责人 | 医护人员 | 患者 | 数据范围 |</span>
+<span class="diff-add">+|---|---|---|---|---|---|</span>
+<span class="diff-add">+| 文档核对 | 全部 | 本科室 | 本人 | — | 按角色收敛 |</span>
+<span class="diff-add">+| 问题单登记 | 全部 | 本科室 | 本人 | — | 本人或本科室 |</span>
+<span class="diff-add">+| 结论确认 | 全部 | — | — | — | 全系统 |</span>
+<span class="diff-add">+| 基线发布 | 全部 | — | — | — | 全系统 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+数据范围定义：全部＝全系统数据；本科室＝仅所属科室数据；本人＝仅本人创建或归属数据。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 八、非功能需求</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 指标 | 目标值 | 测量条件 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| 文档核对时效 | 单次核对记录形成时间不超过 2 小时 | 1 名测试人员、3 份依据文档 |</span>
+<span class="diff-add">+| 安全与传输 | 未登录跳转登录页、越权返回403、传输使用 HTTPS 加密 | 问题单与文档管理平台 |</span>
+<span class="diff-add">+| 可靠性 | 核对结论与证据留存不少于 180 天，可回溯到问题单编号 | 课程评审周期 5 天 |</span>
+<span class="diff-add">+| 兼容性 | 核对记录文件在 Chrome 120+ 与 Edge 120+ 中均可正常查看 | 2 种浏览器 |</span>
+<span class="diff-add">+| 可维护性与审计 | 每次结论变更记录修改人、时间与原因，日志不可篡改 | 全部问题单变更 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 九、验收标准</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 验收编号 | 验收标准（给定—当—则） | 关联需求编号 |</span>
+<span class="diff-add">+|---|---|---|</span>
+<span class="diff-add">+| AC-SYS-15-01 | 给定 03 计划与 SRS V1.0，当核对 FR-1.5 出处，则记录编号冲突可引用 | F-SYS-15-02 |</span>
+<span class="diff-add">+| AC-SYS-15-02 | 给定 SRS 全文，当检索「参数配置」与「UC-BF-008」，则两处命中数均为 0 | F-SYS-15-03 |</span>
+<span class="diff-add">+| AC-SYS-15-03 | 给定 Q-1222-DEV-01，当产品未出示原始出处，则登记待确认且不虚构配置项 | R-SYS-15-01 |</span>
+<span class="diff-add">+| AC-SYS-15-04 | 给定 Q-1222-TST-02，当产品未给出两项配置定义，则结论记为待确认 | R-SYS-15-04 |</span>
+<span class="diff-add">+| AC-SYS-15-05 | 给定 04 脚本口径，当形成验收记录，则本模块记为文档验证而不是未测试 | R-SYS-15-03 |</span>
+<span class="diff-add">+| AC-SYS-15-06 | 给定补齐后的两项配置定义，当复核基线，则决定是否补写可执行用例 | F-SYS-15-07 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十、待确认事项清单</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 编号 | 事项 | 建议口径 | 确认方 | 是否阻断用例设计 |</span>
+<span class="diff-add">+|---|---|---|---|---|</span>
+<span class="diff-add">+| Q-1222-DEV-01 | FR-1.5 编号与出处冲突 | SRS 4.1.5 实为 UC-SYS-05 日志管理，需产品出示 FR-1.5 原始需求出处 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-1222-TST-02 | 两项配置项名称、默认值、生效范围与验收判定 | 按产品现场答复补全，未补齐前不设计可执行用例 | 产品 | 是 |</span>
+<span class="diff-add">+| Q-1222-TST-01 | 无界面模块验收记录口径 | 按文档验证与待确认记录，与可上机 demo 模块分离 | 产品 | 否 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十一、术语与缩写表</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 术语或缩写 | 含义 |</span>
+<span class="diff-add">+|---|---|</span>
+<span class="diff-add">+| UC | Use Case，需求规格说明书中的用例编号 |</span>
+<span class="diff-add">+| SRS | 《造口患者术后回访应用系统需求规格说明书》V1.0 |</span>
+<span class="diff-add">+| RQ-STRUCT-02 | 需求评审规则：整篇套用测试用例模板属阻断项 |</span>
+<span class="diff-add">+| 系统管理员 | 具备全系统配置与审计权限的角色 |</span>
+<span class="diff-add">+| 科室负责人 | 负责本科室业务数据维护与审核的角色 |</span>
+<span class="diff-add">+| 医护人员 | 负责患者随访与业务执行的角色 |</span>
+<span class="diff-add">+| FR | Functional Requirement，功能需求编号 |</span>
+<span class="diff-add">+| FR-1.5 | 03 计划中标称包含两项配置的功能需求编号 |</span>
+<span class="diff-add">+| UC-BF-008 | 03 计划引用的基础功能域用例编号，SRS V1.0 检索为 0 命中 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## 十二、版本与变更记录</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 版本 | 日期 | 修订内容 | 修订人 |</span>
+<span class="diff-add">+|---|---|---|---|</span>
+<span class="diff-add">+| V1.0 | 2026-12-22 | 按课程模板形成评审稿（测试用例式） | 249970445-赵兴雨 |</span>
+<span class="diff-add">+| V1.1 | 2026-12-28 | 按评审报告重建为需求说明结构，补齐范围、功能点、规则、字段、异常、权限、非功能、验收与待确认清单 | 249970445-赵兴雨 |</span></pre></details>
+</section>
+<section id="scores"><h2>六维评分</h2><table>
+<tr><th>维度</th><th>权重</th><th>得分</th><th>进度</th><th>主要扣分依据</th></tr>
+<tr><td>结构与完整性</td><td>25%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>无歧义与一致性</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可验证与可测试</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>数据与约束</td><td>15%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>非功能与安全</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可追溯与变更受控</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+</table>
+<div class="note">评分只反映可机械判定的问题；人工复核补充的语义问题计入结论与问题清单，不修改脚本分数。</div>
+</section>
+<section id="stats"><h2>问题分布</h2>
+<h3>按级别</h3><table><tr><th>级别</th><th>数量</th><th>占比</th></tr>
+<tr><td><span class="sev sev-阻断">阻断</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-严重">严重</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-一般">一般</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-建议">建议</span></td><td>0</td><td>0%</td></tr>
+</table>
+<h3>按类别</h3><table><tr><th>维度</th><th>数量</th></tr>
+<tr><td>结构与完整性</td><td>0</td></tr>
+<tr><td>无歧义与一致性</td><td>0</td></tr>
+<tr><td>可验证与可测试</td><td>0</td></tr>
+<tr><td>数据与约束</td><td>0</td></tr>
+<tr><td>非功能与安全</td><td>0</td></tr>
+<tr><td>可追溯与变更受控</td><td>0</td></tr>
+</table></section>
+<section id="findings"><h2>问题清单（共 0 条）</h2>
+<table><tr><th style="width:52px">编号</th><th style="width:132px">规则编号</th><th style="width:64px">级别</th><th style="width:58px">行号</th><th>原文证据</th><th>问题与影响</th><th>整改建议</th></tr>
+</table></section>
+<section id="highlights"><h2>需求质量亮点</h2><table>
+<tr><th>检查项</th><th>状态</th><th>说明</th></tr>
+<tr><td>模块范围与边界</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-01</td></tr>
+<tr><td>需求可追溯</td><td class="ok">已具备</td><td>对应规则 RQ-TRACE-01</td></tr>
+<tr><td>异常与边界覆盖</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-05、RQ-FUNC-01</td></tr>
+<tr><td>字段与校验</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-04、RQ-DATA-01、RQ-DATA-02</td></tr>
+<tr><td>非功能需求</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-08、RQ-NFR-01、RQ-UNV-01</td></tr>
+<tr><td>验收标准</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-09</td></tr>
+</table></section>
+<section id="revision"><h2>需求说明修订结果</h2>
+<p>本次评审按 <code>--no-revise</code> 仅生成评审报告，未生成修订版需求说明；去掉该参数重新运行即可自动生成。</p>
+</section>
+<section id="selfcheck"><h2>自校验结果</h2><table>
+<tr><th style="width:80px">编号</th><th>检查项</th><th style="width:80px">结果</th><th>说明</th></tr>
+<tr><td>SC-01</td><td>问题要素完整</td><td class="ok">通过</td><td>全部问题含规则/级别/证据/影响/建议</td></tr>
+<tr><td>SC-02</td><td>级别合法</td><td class="ok">通过</td><td>级别取值均在 阻断/严重/一般/建议 内</td></tr>
+<tr><td>SC-03</td><td>统计一致</td><td class="ok">通过</td><td>统计 0 条、清单 0 行</td></tr>
+<tr><td>SC-04</td><td>章节完整</td><td class="ok">通过</td><td>9 个章节齐全</td></tr>
+<tr><td>SC-05</td><td>标签闭合</td><td class="ok">通过</td><td>section 9/9，table 8/8，details 1/1</td></tr>
+<tr><td>SC-06</td><td>无占位残留</td><td class="ok">通过</td><td>未发现未替换标记</td></tr>
+<tr><td>SC-07</td><td>报告文件有效</td><td class="ok">通过</td><td>报告 34169 字节</td></tr>
+<tr><td>SC-08</td><td>修订版已生成</td><td class="ok">通过</td><td>本次未生成修订版，跳过</td></tr>
+<tr><td>SC-09</td><td>修订记录存在</td><td class="ok">通过</td><td>本次未生成修订版，跳过</td></tr>
+<tr><td>SC-10</td><td>阻断项清零</td><td class="ok">通过</td><td>本次未生成修订版，跳过</td></tr>
+<tr><td>SC-11</td><td>问题收敛</td><td class="ok">通过</td><td>本次未生成修订版，跳过</td></tr>
+<tr><td>SC-12</td><td>待确认标注</td><td class="ok">通过</td><td>本次未生成修订版，跳过</td></tr>
+</table>
+<p>自校验结论：<b>通过</b></p>
+</section>
+<section id="basis"><h2>评审依据</h2><ul>
+<li>ISO/IEC/IEEE 29148:2018 系统工程—生命周期过程—需求工程（需求质量特征）</li>
+<li>INCOSE Requirements Quality 42 Rules（写作规则：无歧义、可验证、单一条目）</li>
+<li>GB/T 9385-2008 计算机软件需求规格说明规范</li>
+<li>ISO/IEC 25010 系统与软件质量模型（性能、安全、可靠、兼容、可维护）</li>
+<li>ISO/IEC/IEEE 29119 软件测试文档规范（验收标准与用例映射）</li>
+<li>本技能 references/评审规则库.md 中的中文模糊词词典与六级门禁</li>
+</ul></section>
+</div></body></html>
