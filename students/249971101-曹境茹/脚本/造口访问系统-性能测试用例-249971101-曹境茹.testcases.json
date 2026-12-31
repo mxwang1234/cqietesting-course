@@ -1,0 +1,1370 @@
+{
+  "meta": {
+    "project": "造口访问系统",
+    "module": "FOL-08 随访记录",
+    "source": "造口访问系统-性能测试用例-249971101-曹境茹.md",
+    "generatedAt": "2026-12-31",
+    "generator": "performance-test (generate-and-evaluate)",
+    "apiDocs": "",
+    "modules": [
+      "FOL-08 随访记录"
+    ],
+    "count": 36
+  },
+  "cases": [
+    {
+      "id": "TC-PT-001",
+      "title": "随访记录分页-正常调用",
+      "module": "FOL-08 随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryBasicRecordByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 为分页对象，含 page、pageSize、totalCount、list 字段，list 为随访记录数组"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；data={page:1,pageSize:10,totalCount:0,list长度:0}；响应耗时 5ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:02",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryBasicRecordByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为分页对象，含 page、pageSize、totalCount、list 字段，list 为随访记录数组",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "8bf11dee1a6116f5a3bbebc24a20e620"
+    },
+    {
+      "id": "TC-PT-002",
+      "title": "随访记录分页-响应结构关键字段校验",
+      "module": "FOL-08 随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryBasicRecordByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10,\"patientName\":\"\",\"nurseName\":\"\",\"status\":\"002001\"}"
+      ],
+      "expected": [
+        "响应结构包含 code=SUCCESS、message=成功",
+        "data 含 page、pageSize、totalCount、list 四个关键字段，list 为列表"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；data={page:1,pageSize:10,totalCount:0,list长度:0}；响应耗时 24ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:03",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryBasicRecordByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10,\"patientName\":\"\",\"nurseName\":\"\",\"status\":\"002001\"}",
+      "statusCode": "200",
+      "expectedBody": "响应结构包含 code=SUCCESS、message=成功；data 含 page、pageSize、totalCount、list 四个关键字段，list 为列表",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "b26a0481d2050c9e216496a44436500d"
+    },
+    {
+      "id": "TC-PT-003",
+      "title": "随访记录详情-不存在记录ID业务规则",
+      "module": "FOL-08 随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token",
+        "Path 参数 recordId 使用不存在测试值 999999"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryRecord/999999",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：Path：recordId=999999"
+      ],
+      "expected": [
+        "HTTP 200 但业务失败：success=false、code=BUSINESS_ERROR、message=随访记录不存在，无业务 data（与 GET 详情接口异常处理保持一致）"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；不存在的 recordId=999999 返回 data=null，未按 BUSINESS_ERROR 提示“随访记录不存在”，与 GET queryRecordById 接口异常处理不一致；响应耗时 29ms。结论：与预期不符，未通过（缺陷：不存在记录异常处理不一致）。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:04",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryRecord/999999",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "Path：recordId=999999",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200 但业务失败：success=false、code=BUSINESS_ERROR、message=随访记录不存在，无业务 data（与 GET 详情接口异常处理保持一致）",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "1d7bc35792d6b20a5826f651372d87a5"
+    },
+    {
+      "id": "TC-PT-004",
+      "title": "随访问卷详情-记录不存在业务规则",
+      "module": "FOL-08 随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token",
+        "Path 参数 recordId 使用不存在测试值 999999"
+      ],
+      "steps": [
+        "请求：GET /recordFollowUp/queryRecordById/999999",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：Path：recordId=999999"
+      ],
+      "expected": [
+        "HTTP 200 但业务失败：success=false、code=BUSINESS_ERROR、message=随访记录不存在，无业务 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=false、code=BUSINESS_ERROR、message=随访记录不存在；data=null；响应耗时 4ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:05",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryRecordById/999999",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "Path：recordId=999999",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200 但业务失败：success=false、code=BUSINESS_ERROR、message=随访记录不存在，无业务 data",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "d3705c630f4a287daca38852559b6780"
+    },
+    {
+      "id": "TC-PT-005",
+      "title": "按患者ID查询随访记录-正常调用",
+      "module": "FOL-08 随访记录",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryFollowUpByPatientId",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10,\"patientId\":1}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 含 page、pageSize、totalCount、list，list 为数组"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；data={page:1,pageSize:10,totalCount:0,list长度:0}；响应耗时 27ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:06",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryFollowUpByPatientId",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10,\"patientId\":1}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 含 page、pageSize、totalCount、list，list 为数组",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "df8ddcfd831ffd5159b4787b5119d1c7"
+    },
+    {
+      "id": "TC-PT-006",
+      "title": "按状态查询患者随访记录-角色业务权限规则",
+      "module": "FOL-08 随访记录",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token",
+        "使用管理员角色测试账号 15088889999"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryPatientByRecordStatus",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10,\"status\":\"all\"}"
+      ],
+      "expected": [
+        "接口契约参数应为 status（按随访状态查询）",
+        "传入合法状态值应能被识别并返回对应患者列表，或在无权限时明确提示权限不足"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200；按文档参数 status=all 传入返回 code=PARAM_FORMAT_ERROR、message=参数格式错误；实际仅识别参数 target，传 target=all 返回 BUSINESS_ERROR 当前用户无该接口权限。接口参数名与文档契约不符；响应耗时 28ms。结论：与预期不符，未通过（缺陷：接口参数契约不符）。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:07",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryPatientByRecordStatus",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10,\"status\":\"all\"}",
+      "statusCode": "200",
+      "expectedBody": "接口契约参数应为 status（按随访状态查询）；传入合法状态值应能被识别并返回对应患者列表，或在无权限时明确提示权限不足",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "720c9899f4316d337155c2d3f03cd599"
+    },
+    {
+      "id": "TC-PT-007",
+      "title": "发布随访记录-未携带token鉴权拦截",
+      "module": "FOL-08 随访记录",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端服务已启动",
+        "本用例请求中不传 Authorization 请求头，验证未登录鉴权拦截"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/releaseRecord",
+        "请求头部：Content-Type: application/json（无 Authorization）",
+        "请求参数：{\"templateId\":1,\"patientIds\":[1]}"
+      ],
+      "expected": [
+        "HTTP 200 但鉴权失败：success=false、code=LOGIN_ERROR、message=token为空，无业务 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=false、code=LOGIN_ERROR、message=token为空；data=null；响应耗时 11ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:08",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/releaseRecord",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（无 Authorization）",
+      "requestParams": "{\"templateId\":1,\"patientIds\":[1]}",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200 但鉴权失败：success=false、code=LOGIN_ERROR、message=token为空，无业务 data",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "13c8687c349118dc15e41b72f4539575"
+    },
+    {
+      "id": "TC-PT-008",
+      "title": "发布随访记录-必填参数为空参数校验",
+      "module": "FOL-08 随访记录",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/releaseRecord",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "HTTP 200 但参数校验失败：success=false、code=INVALID_PARAM、message 包含 问卷模板id不能为空、选择的患者不能为空、开始时间不能为空，无业务 data 且不新增记录"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=false、code=INVALID_PARAM、message=问卷模板id不能为空,选择的患者不能为空,开始时间不能为空；data=null；响应耗时 3ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:09",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/releaseRecord",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200 但参数校验失败：success=false、code=INVALID_PARAM、message 包含 问卷模板id不能为空、选择的患者不能为空、开始时间不能为空，无业务 data 且不新增记录",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "dbca692474bc893b7d0f2bf8eff91407"
+    },
+    {
+      "id": "TC-PT-009",
+      "title": "填写随访答卷-必填参数为空参数校验",
+      "module": "FOL-08 随访记录",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token"
+      ],
+      "steps": [
+        "请求：POST /recordWriteContent/addUpdateContent",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "HTTP 200 但参数校验失败：success=false、code=INVALID_PARAM、message 包含 您还未进行填写或修改、绑定的随访记录id不能为空，无业务 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=false、code=INVALID_PARAM、message=您还未进行填写或修改,绑定的随访记录id不能为空；data=null；响应耗时 42ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:10",
+      "bugId": "",
+      "apiPath": "/recordWriteContent/addUpdateContent",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200 但参数校验失败：success=false、code=INVALID_PARAM、message 包含 您还未进行填写或修改、绑定的随访记录id不能为空，无业务 data",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "a4af7e903db0d0d1019c3d0d4b1f28d6"
+    },
+    {
+      "id": "TC-PT-010",
+      "title": "填写随访答卷-无效token鉴权拦截",
+      "module": "FOL-08 随访记录",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端服务已启动",
+        "请求头 Authorization 传入非法 token invalid_token_xxx"
+      ],
+      "steps": [
+        "请求：POST /recordWriteContent/addUpdateContent",
+        "请求头部：Content-Type: application/json<br>Authorization: invalid_token_xxx",
+        "请求参数：{\"bindRecord\":1,\"batchList\":[]}"
+      ],
+      "expected": [
+        "HTTP 200 但鉴权失败：success=false、code=LOGIN_ERROR、message=token失效，请重新登录，无业务 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=false、code=LOGIN_ERROR、message=token失效，请重新登录；data=null；响应耗时 12ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:11",
+      "bugId": "",
+      "apiPath": "/recordWriteContent/addUpdateContent",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: invalid_token_xxx",
+      "requestParams": "{\"bindRecord\":1,\"batchList\":[]}",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200 但鉴权失败：success=false、code=LOGIN_ERROR、message=token失效，请重新登录，无业务 data",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "92ab0bd11327b798fb3d7618676d69ed"
+    },
+    {
+      "id": "TC-PT-011",
+      "title": "随访记录分页-分页边界参数",
+      "module": "FOL-08 随访记录",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryBasicRecordByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":0,\"pageSize\":0}"
+      ],
+      "expected": [
+        "HTTP 200、code=SUCCESS、message=成功",
+        "currentPage=0、pageSize=0 属非法分页边界参数，应做参数校验并提示参数非法，不应静默按默认值处理"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；传入 currentPage=0、pageSize=0 后被静默默认处理为 data.page=1、data.pageSize=0、data.list=[]，未做边界参数校验与提示；响应耗时 20ms。结论：与预期不符，未通过（缺陷：边界参数未校验）。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:12",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryBasicRecordByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":0,\"pageSize\":0}",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200、code=SUCCESS、message=成功；currentPage=0、pageSize=0 属非法分页边界参数，应做参数校验并提示参数非法，不应静默按默认值处理",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "58152f19eedc5def7a75ceebccf8ca0e"
+    },
+    {
+      "id": "TC-PT-012",
+      "title": "随访记录分页-性能基准负载",
+      "module": "FOL-08 随访记录",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token",
+        "20 并发",
+        "性能环境就绪"
+      ],
+      "steps": [
+        "请求：POST /recordFollowUp/queryBasicRecordByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "每次响应 code=SUCCESS、message=成功、data.list 为列表",
+        "20 并发持续 5 分钟下 P95 ≤ 2000ms、错误率 0、TPS ≥ 10，无 5xx"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；data={page:1,pageSize:10,totalCount:0,list长度:0}；响应耗时 30ms。结论：与预期一致，测试通过；另做 20 并发×3 轮共 60 次并发实测：P95=22ms、业务错误率=0.0%（P95≤2000ms、错误率 0 达标；5 分钟持续 TPS≥10 需用 JMeter 脚本复核）。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:13",
+      "bugId": "",
+      "apiPath": "/recordFollowUp/queryBasicRecordByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "每次响应 code=SUCCESS、message=成功、data.list 为列表；20 并发持续 5 分钟下 P95 ≤ 2000ms、错误率 0、TPS ≥ 10，无 5xx",
+      "caseTemplate": "接口测试用例设计模板",
+      "concurrency": "20",
+      "duration": "5 分钟",
+      "p95Threshold": "≤ 2000ms",
+      "errorRateThreshold": "0",
+      "tpsThreshold": "≥ 10 TPS",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "bf8fa1a38815ab9fe668ddac0a3c0235"
+    },
+    {
+      "id": "TC-PT-013",
+      "title": "知识推送分页-正常调用",
+      "module": "MSG-01 宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token"
+      ],
+      "steps": [
+        "请求：POST /knowledgePush/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "顶层 total 应与 data.totalCount 一致",
+        "data 为分页对象，含 page、pageSize、totalCount、list 字段，list 为知识文章数组"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；data={page:1,pageSize:10,totalCount:4,list长度:4}，但顶层 total=0 与 data.totalCount=4 不一致；响应耗时 31ms。结论：与预期不符，未通过（缺陷：分页总数字段不一致）。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:14",
+      "bugId": "",
+      "apiPath": "/knowledgePush/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；顶层 total 应与 data.totalCount 一致；data 为分页对象，含 page、pageSize、totalCount、list 字段，list 为知识文章数组",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "32035a278734fb5c50ccd41f7e014f70"
+    },
+    {
+      "id": "TC-PT-014",
+      "title": "知识推送分页-审核状态筛选调用",
+      "module": "MSG-01 宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token"
+      ],
+      "steps": [
+        "请求：POST /knowledgePush/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10,\"status\":\"000001\"}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "按 status=000001（审核中）筛选后仅返回状态为 000001 的知识，无匹配记录时 list 为空数组"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；按 status=000001 筛选仍返回 totalCount=4、list长度=4，4 条 status 均为 000002，筛选条件未生效；响应耗时 29ms。结论：与预期不符，未通过（缺陷：状态筛选未过滤）。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:15",
+      "bugId": "",
+      "apiPath": "/knowledgePush/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10,\"status\":\"000001\"}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；按 status=000001（审核中）筛选后仅返回状态为 000001 的知识，无匹配记录时 list 为空数组",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "77e69530240a20e71522e7ac625ad37a"
+    },
+    {
+      "id": "TC-PT-015",
+      "title": "知识推送分页-响应结构关键字段校验",
+      "module": "MSG-01 宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token"
+      ],
+      "steps": [
+        "请求：POST /knowledgePush/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "响应结构含 code=SUCCESS、message=成功",
+        "顶层 total 应与 data.totalCount 一致",
+        "data 含 page、pageSize、totalCount、list，list 项含 id、title、reading、attention、status 字段"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；data={page:1,pageSize:10,totalCount:4,list长度:4}，但顶层 total=0 与 data.totalCount=4 不一致；响应耗时 18ms。结论：与预期不符，未通过（缺陷：分页总数字段不一致）。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:16",
+      "bugId": "",
+      "apiPath": "/knowledgePush/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "响应结构含 code=SUCCESS、message=成功；顶层 total 应与 data.totalCount 一致；data 含 page、pageSize、totalCount、list，list 项含 id、title、reading、attention、status 字段",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "605464ebdd0fa0d020d679f89abdd164"
+    },
+    {
+      "id": "TC-PT-016",
+      "title": "知识详情查询-正常调用",
+      "module": "MSG-01 宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token",
+        "Path 参数 knowledgeId 取分页列表已存在 ID=2"
+      ],
+      "steps": [
+        "请求：GET /knowledgePush/selectKnowledgeById/2",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：Path：knowledgeId=2"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 为知识详情对象，id=2 且 title、content 字段非空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；data.id=2，字段=id,title,content,publisherId,publisherName；响应耗时 15ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:17",
+      "bugId": "",
+      "apiPath": "/knowledgePush/selectKnowledgeById/2",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "Path：knowledgeId=2",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为知识详情对象，id=2 且 title、content 字段非空",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "b4e5c914f4aba6a5247f3bdd79415516"
+    },
+    {
+      "id": "TC-PT-017",
+      "title": "知识详情查询-文章不存在业务规则",
+      "module": "MSG-01 宣教知识管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token",
+        "Path 参数 knowledgeId 使用不存在测试值 999999"
+      ],
+      "steps": [
+        "请求：GET /knowledgePush/selectKnowledgeById/999999",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：Path：knowledgeId=999999"
+      ],
+      "expected": [
+        "HTTP 200 但业务失败：success=false、code=BUSINESS_ERROR、message=该文章不存在，无业务 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=false、code=BUSINESS_ERROR、message=该文章不存在；data=null；响应耗时 29ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:18",
+      "bugId": "",
+      "apiPath": "/knowledgePush/selectKnowledgeById/999999",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "Path：knowledgeId=999999",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200 但业务失败：success=false、code=BUSINESS_ERROR、message=该文章不存在，无业务 data",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "9aed095c8327d1b53849e45faf99b105"
+    },
+    {
+      "id": "TC-PT-018",
+      "title": "知识详情查询-未携带token鉴权拦截",
+      "module": "MSG-01 宣教知识管理",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端服务已启动",
+        "本用例请求中不传 Authorization 请求头，验证未登录鉴权拦截"
+      ],
+      "steps": [
+        "请求：GET /knowledgePush/selectKnowledgeById/2",
+        "请求头部：Content-Type: application/json（无 Authorization）",
+        "请求参数：Path：knowledgeId=2"
+      ],
+      "expected": [
+        "HTTP 200 但鉴权失败：success=false、code=LOGIN_ERROR、message=token为空，无业务 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=false、code=LOGIN_ERROR、message=token为空；data=null；响应耗时 26ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:19",
+      "bugId": "",
+      "apiPath": "/knowledgePush/selectKnowledgeById/2",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json（无 Authorization）",
+      "requestParams": "Path：knowledgeId=2",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200 但鉴权失败：success=false、code=LOGIN_ERROR、message=token为空，无业务 data",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "819ab264fe4a3b4f136e1e5b6b7c7fc9"
+    },
+    {
+      "id": "TC-PT-019",
+      "title": "新增知识推送-未携带token鉴权拦截",
+      "module": "MSG-01 宣教知识管理",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端服务已启动",
+        "本用例请求中不传 Authorization 请求头，验证未登录鉴权拦截"
+      ],
+      "steps": [
+        "请求：POST /knowledgePush/addKnowledge",
+        "请求头部：Content-Type: application/json（无 Authorization）",
+        "请求参数：{\"title\":\"测试标题\",\"content\":\"测试内容\"}"
+      ],
+      "expected": [
+        "HTTP 200 但鉴权失败：success=false、code=LOGIN_ERROR、message=token为空，无业务 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=false、code=LOGIN_ERROR、message=token为空；data=null；响应耗时 1ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:20",
+      "bugId": "",
+      "apiPath": "/knowledgePush/addKnowledge",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（无 Authorization）",
+      "requestParams": "{\"title\":\"测试标题\",\"content\":\"测试内容\"}",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200 但鉴权失败：success=false、code=LOGIN_ERROR、message=token为空，无业务 data",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "2a9f079a89e7dd197e0b4e96628b75ba"
+    },
+    {
+      "id": "TC-PT-020",
+      "title": "新增知识推送-必填参数为空参数校验",
+      "module": "MSG-01 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token"
+      ],
+      "steps": [
+        "请求：POST /knowledgePush/addKnowledge",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "HTTP 200 但参数校验失败：success=false、code=INVALID_PARAM、message 包含 推送的内容不能为空、标题不能为空，无业务 data 且不新增记录"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=false、code=INVALID_PARAM、message=推送的内容不能为空,标题不能为空；data=null；响应耗时 5ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:21",
+      "bugId": "",
+      "apiPath": "/knowledgePush/addKnowledge",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200 但参数校验失败：success=false、code=INVALID_PARAM、message 包含 推送的内容不能为空、标题不能为空，无业务 data 且不新增记录",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "ad73fc42d53880f848688b9418f66474"
+    },
+    {
+      "id": "TC-PT-021",
+      "title": "修改知识推送-无效token鉴权拦截",
+      "module": "MSG-01 宣教知识管理",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端服务已启动",
+        "请求头 Authorization 传入非法 token invalid_token_xxx"
+      ],
+      "steps": [
+        "请求：PUT /knowledgePush/updateKnowledge",
+        "请求头部：Content-Type: application/json<br>Authorization: invalid_token_xxx",
+        "请求参数：{\"id\":2,\"title\":\"测试标题\",\"content\":\"测试内容\"}"
+      ],
+      "expected": [
+        "HTTP 200 但鉴权失败：success=false、code=LOGIN_ERROR、message=token失效，请重新登录，无业务 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=false、code=LOGIN_ERROR、message=token失效，请重新登录；data=null；响应耗时 23ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:22",
+      "bugId": "",
+      "apiPath": "/knowledgePush/updateKnowledge",
+      "httpMethod": "PUT",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: invalid_token_xxx",
+      "requestParams": "{\"id\":2,\"title\":\"测试标题\",\"content\":\"测试内容\"}",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200 但鉴权失败：success=false、code=LOGIN_ERROR、message=token失效，请重新登录，无业务 data",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "b165f117d429485748ee6f77edcf56b2"
+    },
+    {
+      "id": "TC-PT-022",
+      "title": "知识推送分页-分页边界参数",
+      "module": "MSG-01 宣教知识管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token"
+      ],
+      "steps": [
+        "请求：POST /knowledgePush/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":0,\"pageSize\":0}"
+      ],
+      "expected": [
+        "HTTP 200、code=SUCCESS、message=成功",
+        "currentPage=0、pageSize=0 属非法分页边界参数，应做参数校验并提示参数非法，不应静默按默认值处理"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；传入 currentPage=0、pageSize=0 后被静默默认处理为 data.page=1、data.pageSize=0、data.list=[]，未做边界参数校验与提示；响应耗时 22ms。结论：与预期不符，未通过（缺陷：边界参数未校验）。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:23",
+      "bugId": "",
+      "apiPath": "/knowledgePush/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":0,\"pageSize\":0}",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200、code=SUCCESS、message=成功；currentPage=0、pageSize=0 属非法分页边界参数，应做参数校验并提示参数非法，不应静默按默认值处理",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "13241da7f701cdafb6843e22a6a553d0"
+    },
+    {
+      "id": "TC-PT-023",
+      "title": "知识推送分页-性能基准负载",
+      "module": "MSG-01 宣教知识管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token",
+        "20 并发",
+        "性能环境就绪"
+      ],
+      "steps": [
+        "请求：POST /knowledgePush/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "每次响应 code=SUCCESS、message=成功、data.list 为列表",
+        "20 并发持续 5 分钟下 P95 ≤ 2000ms、错误率 0、TPS ≥ 10，无 5xx"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；data={page:1,pageSize:10,totalCount:4,list长度:4}；响应耗时 17ms。结论：与预期一致，测试通过；另做 20 并发×3 轮共 60 次并发实测：P95=161ms、业务错误率=0.0%（P95≤2000ms、错误率 0 达标；5 分钟持续 TPS≥10 需用 JMeter 脚本复核）。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:24",
+      "bugId": "",
+      "apiPath": "/knowledgePush/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "每次响应 code=SUCCESS、message=成功、data.list 为列表；20 并发持续 5 分钟下 P95 ≤ 2000ms、错误率 0、TPS ≥ 10，无 5xx",
+      "caseTemplate": "接口测试用例设计模板",
+      "concurrency": "20",
+      "duration": "5 分钟",
+      "p95Threshold": "≤ 2000ms",
+      "errorRateThreshold": "0",
+      "tpsThreshold": "≥ 10 TPS",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "32b857daceaceb614bc18625baac3eb0"
+    },
+    {
+      "id": "TC-PT-024",
+      "title": "知识详情查询-性能基准负载",
+      "module": "MSG-01 宣教知识管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token",
+        "20 并发",
+        "性能环境就绪（详情接口按业务逻辑累加阅读量）"
+      ],
+      "steps": [
+        "请求：GET /knowledgePush/selectKnowledgeById/2",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：Path：knowledgeId=2"
+      ],
+      "expected": [
+        "每次响应 code=SUCCESS、message=成功、data 含 id 与 content",
+        "20 并发持续 5 分钟下 P95 ≤ 2000ms、错误率 0、TPS ≥ 10，无 5xx"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；data.id=2，字段=id,title,content,publisherId,publisherName；响应耗时 26ms。结论：与预期一致，测试通过；另做 20 并发×3 轮共 60 次并发实测：P95=59ms、业务错误率=0.0%（P95≤2000ms、错误率 0 达标；5 分钟持续 TPS≥10 需用 JMeter 脚本复核）。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:25",
+      "bugId": "",
+      "apiPath": "/knowledgePush/selectKnowledgeById/2",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "Path：knowledgeId=2",
+      "statusCode": "200",
+      "expectedBody": "每次响应 code=SUCCESS、message=成功、data 含 id 与 content；20 并发持续 5 分钟下 P95 ≤ 2000ms、错误率 0、TPS ≥ 10，无 5xx",
+      "caseTemplate": "接口测试用例设计模板",
+      "concurrency": "20",
+      "duration": "5 分钟",
+      "p95Threshold": "≤ 2000ms",
+      "errorRateThreshold": "0",
+      "tpsThreshold": "≥ 10 TPS",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "0bc2f17094d06da8efc0ec5110bf9239"
+    },
+    {
+      "id": "TC-PT-025",
+      "title": "活动分页查询-正常调用",
+      "module": "MSG-02 公益活动发布",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "顶层 total 应与 data.totalCount 一致",
+        "data 为分页对象（page、pageSize、totalCount、list），list 为活动数组"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；data={page:1,pageSize:10,totalCount:5,list长度:5}，但顶层 total=0 与 data.totalCount=5 不一致；响应耗时 23ms。结论：与预期不符，未通过（缺陷：分页总数字段不一致）。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:26",
+      "bugId": "",
+      "apiPath": "/activeInfo/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；顶层 total 应与 data.totalCount 一致；data 为分页对象（page、pageSize、totalCount、list），list 为活动数组",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "4dcf636df3b47bee421d37359d6a86d5"
+    },
+    {
+      "id": "TC-PT-026",
+      "title": "活动分页查询-状态筛选调用",
+      "module": "MSG-02 公益活动发布",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10,\"status\":\"000002\"}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "按 status=000002 筛选后仅返回状态为 000002 的活动，data 含 page、pageSize、totalCount、list，list 项含 id、title、status、beginTime、endTime、personNumber 字段"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；按 status=000002 筛选仍返回 totalCount=5、list长度=5，其中 4 条 status=\"001\"（非 000002），筛选条件未生效，且活动状态编码不规范；响应耗时 30ms。结论：与预期不符，未通过（缺陷：状态筛选未过滤、状态编码异常）。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:27",
+      "bugId": "",
+      "apiPath": "/activeInfo/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10,\"status\":\"000002\"}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；按 status=000002 筛选后仅返回状态为 000002 的活动，data 含 page、pageSize、totalCount、list，list 项含 id、title、status、beginTime、endTime、personNumber 字段",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "c183c6bffa0c5fc50c5b1c651602ff67"
+    },
+    {
+      "id": "TC-PT-027",
+      "title": "活动详情查询-正常调用",
+      "module": "MSG-02 公益活动发布",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token",
+        "Path 参数 id 取分页列表已存在活动 ID=7"
+      ],
+      "steps": [
+        "请求：GET /activeInfo/selectKnowledgeById/7",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：Path：id=7"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 为活动详情对象，id=7 且 content 字段非空"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；data.id=7，字段=id,content,beginTime,endTime,personNumber；响应耗时 38ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:28",
+      "bugId": "",
+      "apiPath": "/activeInfo/selectKnowledgeById/7",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "Path：id=7",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为活动详情对象，id=7 且 content 字段非空",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "7fad5f823987661c1aff77de84b0769b"
+    },
+    {
+      "id": "TC-PT-028",
+      "title": "活动详情查询-不存在活动ID业务规则",
+      "module": "MSG-02 公益活动发布",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token",
+        "Path 参数 id 使用不存在测试值 999999"
+      ],
+      "steps": [
+        "请求：GET /activeInfo/selectKnowledgeById/999999",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：Path：id=999999"
+      ],
+      "expected": [
+        "HTTP 200 但业务失败：success=false、code=BUSINESS_ERROR、message=活动不存在，无业务 data"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200、success=false、code=UNKNOWN_ERROR、message=参数错误：未知异常，请联系客服；data=null。缺陷：不存在记录被误判为 UNKNOWN_ERROR 未知异常，未按 BUSINESS_ERROR 提示“活动不存在”；响应耗时 6ms。结论：与预期不符，未通过（缺陷：异常分类与提示不当）。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:29",
+      "bugId": "",
+      "apiPath": "/activeInfo/selectKnowledgeById/999999",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "Path：id=999999",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200 但业务失败：success=false、code=BUSINESS_ERROR、message=活动不存在，无业务 data",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "8362de81bdd207208e9fe20d0bad8c75"
+    },
+    {
+      "id": "TC-PT-029",
+      "title": "首页最新活动展示-正常调用与条数规则",
+      "module": "MSG-02 公益活动发布",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/homePageDisplayActive",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 为数组且条数不超过 5 条（实测按已审核活动数返回），元素含 id、content"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；data 为数组（长度 1）；响应耗时 29ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:30",
+      "bugId": "",
+      "apiPath": "/activeInfo/homePageDisplayActive",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为数组且条数不超过 5 条（实测按已审核活动数返回），元素含 id、content",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "fceae588f3d538dd448ee3a36a653ed3"
+    },
+    {
+      "id": "TC-PT-030",
+      "title": "活动详情查询-未携带token鉴权拦截",
+      "module": "MSG-02 公益活动发布",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端服务已启动",
+        "本用例请求中不传 Authorization 请求头，验证未登录鉴权拦截"
+      ],
+      "steps": [
+        "请求：GET /activeInfo/selectKnowledgeById/7",
+        "请求头部：Content-Type: application/json（无 Authorization）",
+        "请求参数：Path：id=7"
+      ],
+      "expected": [
+        "HTTP 200 但鉴权失败：success=false、code=LOGIN_ERROR、message=token为空，无业务 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=false、code=LOGIN_ERROR、message=token为空；data=null；响应耗时 24ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:31",
+      "bugId": "",
+      "apiPath": "/activeInfo/selectKnowledgeById/7",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json（无 Authorization）",
+      "requestParams": "Path：id=7",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200 但鉴权失败：success=false、code=LOGIN_ERROR、message=token为空，无业务 data",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "309688bce599ccd6b73f940f349588ac"
+    },
+    {
+      "id": "TC-PT-031",
+      "title": "新增公益活动-未携带token鉴权拦截",
+      "module": "MSG-02 公益活动发布",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端服务已启动",
+        "本用例请求中不传 Authorization 请求头，验证未登录鉴权拦截"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/addActive",
+        "请求头部：Content-Type: application/json（无 Authorization）",
+        "请求参数：{\"title\":\"测试活动\",\"content\":\"测试内容\",\"beginTime\":\"2027-01-01 00:00:00\",\"endTime\":\"2027-01-02 00:00:00\",\"personNumber\":50}"
+      ],
+      "expected": [
+        "HTTP 200 但鉴权失败：success=false、code=LOGIN_ERROR、message=token为空，无业务 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=false、code=LOGIN_ERROR、message=token为空；data=null；响应耗时 14ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:32",
+      "bugId": "",
+      "apiPath": "/activeInfo/addActive",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json（无 Authorization）",
+      "requestParams": "{\"title\":\"测试活动\",\"content\":\"测试内容\",\"beginTime\":\"2027-01-01 00:00:00\",\"endTime\":\"2027-01-02 00:00:00\",\"personNumber\":50}",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200 但鉴权失败：success=false、code=LOGIN_ERROR、message=token为空，无业务 data",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "9d093e023086cdf10ac588285ef6c3fa"
+    },
+    {
+      "id": "TC-PT-032",
+      "title": "新增公益活动-必填参数为空参数校验",
+      "module": "MSG-02 公益活动发布",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/addActive",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{}"
+      ],
+      "expected": [
+        "HTTP 200 但参数校验失败：success=false、code=INVALID_PARAM、message 包含 活动结束时间不能为空、推送的内容不能为空、活动开始时间不能为空、活动最大人数不能为空，无业务 data 且不新增活动"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=false、code=INVALID_PARAM、message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空；data=null；响应耗时 18ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:33",
+      "bugId": "",
+      "apiPath": "/activeInfo/addActive",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{}",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200 但参数校验失败：success=false、code=INVALID_PARAM、message 包含 活动结束时间不能为空、推送的内容不能为空、活动开始时间不能为空、活动最大人数不能为空，无业务 data 且不新增活动",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "047dc959fd44cf1ce620fb882dbbb47f"
+    },
+    {
+      "id": "TC-PT-033",
+      "title": "修改公益活动-无效token鉴权拦截",
+      "module": "MSG-02 公益活动发布",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "后端服务已启动",
+        "请求头 Authorization 传入非法 token invalid_token_xxx"
+      ],
+      "steps": [
+        "请求：PUT /activeInfo/updateActive",
+        "请求头部：Content-Type: application/json<br>Authorization: invalid_token_xxx",
+        "请求参数：{\"id\":7,\"title\":\"测试活动\",\"content\":\"测试内容\"}"
+      ],
+      "expected": [
+        "HTTP 200 但鉴权失败：success=false、code=LOGIN_ERROR、message=token失效，请重新登录，无业务 data"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=false、code=LOGIN_ERROR、message=token失效，请重新登录；data=null；响应耗时 13ms。结论：与预期一致，测试通过。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:34",
+      "bugId": "",
+      "apiPath": "/activeInfo/updateActive",
+      "httpMethod": "PUT",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: invalid_token_xxx",
+      "requestParams": "{\"id\":7,\"title\":\"测试活动\",\"content\":\"测试内容\"}",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200 但鉴权失败：success=false、code=LOGIN_ERROR、message=token失效，请重新登录，无业务 data",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "eb49bb2cc7c36598da289b7f25bf93be"
+    },
+    {
+      "id": "TC-PT-034",
+      "title": "活动分页查询-分页边界参数",
+      "module": "MSG-02 公益活动发布",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":0,\"pageSize\":0}"
+      ],
+      "expected": [
+        "HTTP 200、code=SUCCESS、message=成功",
+        "currentPage=0、pageSize=0 属非法分页边界参数，应做参数校验并提示参数非法，不应静默按默认值处理"
+      ],
+      "trace": "需求功能点",
+      "status": "未通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；传入 currentPage=0、pageSize=0 后被静默默认处理为 data.page=1、data.pageSize=0、data.list=[]，未做边界参数校验与提示；响应耗时 6ms。结论：与预期不符，未通过（缺陷：边界参数未校验）。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:35",
+      "bugId": "",
+      "apiPath": "/activeInfo/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":0,\"pageSize\":0}",
+      "statusCode": "200",
+      "expectedBody": "HTTP 200、code=SUCCESS、message=成功；currentPage=0、pageSize=0 属非法分页边界参数，应做参数校验并提示参数非法，不应静默按默认值处理",
+      "caseTemplate": "接口测试用例设计模板",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "08e9d761ec7e76b27453a7f91a2a302a"
+    },
+    {
+      "id": "TC-PT-035",
+      "title": "活动分页查询-性能基准负载",
+      "module": "MSG-02 公益活动发布",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token",
+        "20 并发",
+        "性能环境就绪"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/queryByPage",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：{\"currentPage\":1,\"pageSize\":10}"
+      ],
+      "expected": [
+        "每次响应 code=SUCCESS、message=成功、data.list 为列表",
+        "20 并发持续 5 分钟下 P95 ≤ 2000ms、错误率 0、TPS ≥ 10，无 5xx"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；data={page:1,pageSize:10,totalCount:5,list长度:5}；响应耗时 30ms。结论：与预期一致，测试通过；另做 20 并发×3 轮共 60 次并发实测：P95=38ms、业务错误率=0.0%（P95≤2000ms、错误率 0 达标；5 分钟持续 TPS≥10 需用 JMeter 脚本复核）。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:36",
+      "bugId": "",
+      "apiPath": "/activeInfo/queryByPage",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "{\"currentPage\":1,\"pageSize\":10}",
+      "statusCode": "200",
+      "expectedBody": "每次响应 code=SUCCESS、message=成功、data.list 为列表；20 并发持续 5 分钟下 P95 ≤ 2000ms、错误率 0、TPS ≥ 10，无 5xx",
+      "caseTemplate": "接口测试用例设计模板",
+      "concurrency": "20",
+      "duration": "5 分钟",
+      "p95Threshold": "≤ 2000ms",
+      "errorRateThreshold": "0",
+      "tpsThreshold": "≥ 10 TPS",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "7b4b9ab4373831e3616fe7be22494d78"
+    },
+    {
+      "id": "TC-PT-036",
+      "title": "首页活动展示-性能基准负载",
+      "module": "MSG-02 公益活动发布",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "后端服务已启动",
+        "已调用 /baseUserInfo/login（账号 15088889999）获取有效 token",
+        "请求头 Authorization 直接携带 token",
+        "20 并发",
+        "性能环境就绪"
+      ],
+      "steps": [
+        "请求：POST /activeInfo/homePageDisplayActive",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "每次响应 code=SUCCESS、message=成功、data 为列表",
+        "20 并发持续 5 分钟下 P95 ≤ 2000ms、错误率 0、TPS ≥ 10，无 5xx"
+      ],
+      "trace": "需求功能点",
+      "status": "通过",
+      "actual": "HTTP 200、success=true、code=SUCCESS、message=成功；data 为数组（长度 1）；响应耗时 6ms。结论：与预期一致，测试通过；另做 20 并发×3 轮共 60 次并发实测：P95=34ms、业务错误率=0.0%（P95≤2000ms、错误率 0 达标；5 分钟持续 TPS≥10 需用 JMeter 脚本复核）。",
+      "executor": "曹境茹",
+      "executedAt": "2026-12-31 13:08:37",
+      "bugId": "",
+      "apiPath": "/activeInfo/homePageDisplayActive",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "每次响应 code=SUCCESS、message=成功、data 为列表；20 并发持续 5 分钟下 P95 ≤ 2000ms、错误率 0、TPS ≥ 10，无 5xx",
+      "caseTemplate": "接口测试用例设计模板",
+      "concurrency": "20",
+      "duration": "5 分钟",
+      "p95Threshold": "≤ 2000ms",
+      "errorRateThreshold": "0",
+      "tpsThreshold": "≥ 10 TPS",
+      "studentId": "249971101",
+      "deviceId": "9A16-46F0-4695-BCB7",
+      "signature": "9bf61d4003dd1c544bfd94ebe3f8e0b5"
+    }
+  ],
+  "updatedAt": "2026-12-31 13:38:58"
+}

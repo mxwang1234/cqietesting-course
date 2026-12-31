@@ -1,0 +1,2365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="造口访问系统-性能测试（249971101 曹境茹）" enabled="true">
+      <stringProp name="TestPlan.comments">依据性能测试用例 testcases.json 生成；仅覆盖 FOL-08 随访记录、MSG-01 宣教知识管理、MSG-02 公益活动发布 3 个模块；协议 http，服务器 127.0.0.1，端口 8080（直连后端）；HTTP 200 不等于业务成功，业务成败以 code/message 判定。</stringProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="用户定义变量" enabled="true">
+        <collectionProp name="Arguments.arguments">
+          <elementProp name="server" elementType="Argument">
+            <stringProp name="Argument.name">server</stringProp>
+            <stringProp name="Argument.value">127.0.0.1</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="port" elementType="Argument">
+            <stringProp name="Argument.name">port</stringProp>
+            <stringProp name="Argument.value">8080</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="loginType" elementType="Argument">
+            <stringProp name="Argument.name">loginType</stringProp>
+            <stringProp name="Argument.value">010002</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="phone" elementType="Argument">
+            <stringProp name="Argument.name">phone</stringProp>
+            <stringProp name="Argument.value">15088889999</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="password" elementType="Argument">
+            <stringProp name="Argument.name">password</stringProp>
+            <stringProp name="Argument.value">123456</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="token" elementType="Argument">
+            <stringProp name="Argument.name">token</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+        </collectionProp>
+      </elementProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="线程组（20 并发 / 循环 1 次）" enabled="true">
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="循环控制器" enabled="true">
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+          <stringProp name="LoopController.loops">1</stringProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.num_threads">20</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">20</stringProp>
+        <boolProp name="ThreadGroup.scheduler">false</boolProp>
+        <stringProp name="ThreadGroup.duration"></stringProp>
+        <stringProp name="ThreadGroup.delay"></stringProp>
+      </ThreadGroup>
+      <hashTree>
+        <SyncTimer guiclass="TestBeanGUI" testclass="SyncTimer" testname="同步定时器（集合点：20 并发齐发）" enabled="true">
+          <stringProp name="SyncTimer.groupSize">20</stringProp>
+          <stringProp name="SyncTimer.timeoutInMs">60000</stringProp>
+        </SyncTimer>
+        <hashTree/>
+        <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="固定定时器（间隔 500ms）" enabled="true">
+          <stringProp name="ConstantTimer.delay">500</stringProp>
+        </ConstantTimer>
+        <hashTree/>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="前置准备-登录获取token（关联提取，不计入用例）" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"loginType":"${loginType}","phoneNumber":"${phone}","password":"${password}"}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/baseUserInfo/login</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+    <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="提取登录token（关联）" enabled="true">
+      <stringProp name="JSONPostProcessor.referenceNames">token</stringProp>
+      <stringProp name="JSONPostProcessor.jsonPathExprs">$.data.token</stringProp>
+      <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+      <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp>
+    </JSONPostProcessor>
+    <hashTree/>
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+        <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="模块：FOL-08 随访记录" enabled="true">
+          <stringProp name="GenericController.on_error">continue</stringProp>
+        </GenericController>
+        <hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-001 随访记录分页-正常调用" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"currentPage": 1, "pageSize": 10}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/recordFollowUp/queryBasicRecordByPage</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-002 随访记录分页-响应结构关键字段校验" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"currentPage": 1, "pageSize": 10, "patientName": "", "nurseName": "", "status": "002001"}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/recordFollowUp/queryBasicRecordByPage</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-003 随访记录详情-不存在记录ID业务规则" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/recordFollowUp/queryRecord/999999</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=BUSINESS_ERROR" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">BUSINESS_ERROR</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-004 随访问卷详情-记录不存在业务规则" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/recordFollowUp/queryRecordById/999999</stringProp>
+      <stringProp name="HTTPSampler.method">GET</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=BUSINESS_ERROR" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">BUSINESS_ERROR</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-005 按患者ID查询随访记录-正常调用" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"currentPage": 1, "pageSize": 10, "patientId": 1}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/recordFollowUp/queryFollowUpByPatientId</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-006 按状态查询患者随访记录-角色业务权限规则" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"currentPage": 1, "pageSize": 10, "status": "all"}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/recordFollowUp/queryPatientByRecordStatus</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-007 发布随访记录-未携带token鉴权拦截" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"templateId": 1, "patientIds": [1]}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/recordFollowUp/releaseRecord</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=LOGIN_ERROR" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">LOGIN_ERROR</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-008 发布随访记录-必填参数为空参数校验" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/recordFollowUp/releaseRecord</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=INVALID_PARAM" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">INVALID_PARAM</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-009 填写随访答卷-必填参数为空参数校验" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/recordWriteContent/addUpdateContent</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=INVALID_PARAM" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">INVALID_PARAM</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-010 填写随访答卷-无效token鉴权拦截" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"bindRecord": 1, "batchList": []}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/recordWriteContent/addUpdateContent</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">invalid_token_xxx</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=LOGIN_ERROR" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">LOGIN_ERROR</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-011 随访记录分页-分页边界参数" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"currentPage": 0, "pageSize": 0}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/recordFollowUp/queryBasicRecordByPage</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-012 随访记录分页-性能基准负载" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"currentPage": 1, "pageSize": 10}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/recordFollowUp/queryBasicRecordByPage</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+        </hashTree>
+
+        <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="模块：MSG-01 宣教知识管理" enabled="true">
+          <stringProp name="GenericController.on_error">continue</stringProp>
+        </GenericController>
+        <hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-013 知识推送分页-正常调用" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"currentPage": 1, "pageSize": 10}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/knowledgePush/queryByPage</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-014 知识推送分页-审核状态筛选调用" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"currentPage": 1, "pageSize": 10, "status": "000001"}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/knowledgePush/queryByPage</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-015 知识推送分页-响应结构关键字段校验" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"currentPage": 1, "pageSize": 10}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/knowledgePush/queryByPage</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-016 知识详情查询-正常调用" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/knowledgePush/selectKnowledgeById/2</stringProp>
+      <stringProp name="HTTPSampler.method">GET</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-017 知识详情查询-文章不存在业务规则" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/knowledgePush/selectKnowledgeById/999999</stringProp>
+      <stringProp name="HTTPSampler.method">GET</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=BUSINESS_ERROR" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">BUSINESS_ERROR</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-018 知识详情查询-未携带token鉴权拦截" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/knowledgePush/selectKnowledgeById/2</stringProp>
+      <stringProp name="HTTPSampler.method">GET</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=LOGIN_ERROR" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">LOGIN_ERROR</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-019 新增知识推送-未携带token鉴权拦截" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"title": "测试标题", "content": "测试内容"}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/knowledgePush/addKnowledge</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=LOGIN_ERROR" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">LOGIN_ERROR</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-020 新增知识推送-必填参数为空参数校验" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/knowledgePush/addKnowledge</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=INVALID_PARAM" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">INVALID_PARAM</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-021 修改知识推送-无效token鉴权拦截" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"id": 2, "title": "测试标题", "content": "测试内容"}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/knowledgePush/updateKnowledge</stringProp>
+      <stringProp name="HTTPSampler.method">PUT</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">invalid_token_xxx</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=LOGIN_ERROR" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">LOGIN_ERROR</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-022 知识推送分页-分页边界参数" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"currentPage": 0, "pageSize": 0}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/knowledgePush/queryByPage</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-023 知识推送分页-性能基准负载" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"currentPage": 1, "pageSize": 10}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/knowledgePush/queryByPage</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-024 知识详情查询-性能基准负载" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/knowledgePush/selectKnowledgeById/2</stringProp>
+      <stringProp name="HTTPSampler.method">GET</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+        </hashTree>
+
+        <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="模块：MSG-02 公益活动发布" enabled="true">
+          <stringProp name="GenericController.on_error">continue</stringProp>
+        </GenericController>
+        <hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-025 活动分页查询-正常调用" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"currentPage": 1, "pageSize": 10}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/activeInfo/queryByPage</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-026 活动分页查询-状态筛选调用" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"currentPage": 1, "pageSize": 10, "status": "000002"}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/activeInfo/queryByPage</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-027 活动详情查询-正常调用" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/activeInfo/selectKnowledgeById/7</stringProp>
+      <stringProp name="HTTPSampler.method">GET</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-028 活动详情查询-不存在活动ID业务规则" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/activeInfo/selectKnowledgeById/999999</stringProp>
+      <stringProp name="HTTPSampler.method">GET</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=BUSINESS_ERROR" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">BUSINESS_ERROR</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-029 首页最新活动展示-正常调用与条数规则" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/activeInfo/homePageDisplayActive</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-030 活动详情查询-未携带token鉴权拦截" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/activeInfo/selectKnowledgeById/7</stringProp>
+      <stringProp name="HTTPSampler.method">GET</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=LOGIN_ERROR" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">LOGIN_ERROR</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-031 新增公益活动-未携带token鉴权拦截" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"title": "测试活动", "content": "测试内容", "beginTime": "2027-01-01 00:00:00", "endTime": "2027-01-02 00:00:00", "personNumber": 50}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/activeInfo/addActive</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=LOGIN_ERROR" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">LOGIN_ERROR</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-032 新增公益活动-必填参数为空参数校验" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/activeInfo/addActive</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=INVALID_PARAM" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">INVALID_PARAM</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-033 修改公益活动-无效token鉴权拦截" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"id": 7, "title": "测试活动", "content": "测试内容"}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/activeInfo/updateActive</stringProp>
+      <stringProp name="HTTPSampler.method">PUT</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">invalid_token_xxx</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=LOGIN_ERROR" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">LOGIN_ERROR</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-034 活动分页查询-分页边界参数" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"currentPage": 0, "pageSize": 0}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/activeInfo/queryByPage</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-035 活动分页查询-性能基准负载" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments">
+      <elementProp name="Body" elementType="HTTPArgument">
+        <boolProp name="HTTPArgument.always_encode">false</boolProp>
+        <stringProp name="Argument.name"></stringProp>
+        <stringProp name="Argument.value">{"currentPage": 1, "pageSize": 10}</stringProp>
+        <stringProp name="Argument.metadata">=</stringProp>
+        <boolProp name="HTTPArgument.use_equals">true</boolProp>
+      </elementProp>
+    </collectionProp>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/activeInfo/queryByPage</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC-PT-036 首页活动展示-性能基准负载" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户参数" enabled="true">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <stringProp name="HTTPSampler.domain">${server}</stringProp>
+      <stringProp name="HTTPSampler.port">${port}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/activeInfo/homePageDisplayActive</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      
+    </HTTPSamplerProxy>
+    <hashTree>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Content-Type" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Content-Type</stringProp>
+          <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP信息头管理器 Token" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">${token}</stringProp>
+        </elementProp>
+      </collectionProp>
+    </HeaderManager>
+    <hashTree/>
+
+    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-HTTP状态码200" enabled="true">
+      <collectionProp name="Asserion.test_strings">
+        <stringProp name="49586">200</stringProp>
+      </collectionProp>
+      <stringProp name="Assertion.custom_message">HTTP 状态码不是 200</stringProp>
+      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+      <boolProp name="Assertion.assume_success">false</boolProp>
+      <intProp name="Assertion.test_type">2</intProp>
+    </ResponseAssertion>
+    <hashTree/>
+
+    <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="断言-code=SUCCESS" enabled="true">
+      <stringProp name="JSON_PATH">$.code</stringProp>
+      <stringProp name="EXPECTED_VALUE">SUCCESS</stringProp>
+      <boolProp name="JSON_PATH_ASSERTION">false</boolProp>
+      <boolProp name="CHECK_NULL">true</boolProp>
+      <boolProp name="EXPECTED_NULL">false</boolProp>
+      <boolProp name="INVERT">false</boolProp>
+    </JSONPathAssertion>
+    <hashTree/>
+    </hashTree>
+        </hashTree>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="查看结果树" enabled="true">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time><latency>true</latency><timestamp>true</timestamp><success>true</success><label>true</label><code>true</code><message>true</message><threadName>true</threadName><dataType>true</dataType><encoding>false</encoding><assertions>true</assertions><subresults>true</subresults><responseData>false</responseData><samplerData>false</samplerData><xml>false</xml><fieldNames>true</fieldNames><responseHeaders>false</responseHeaders><requestHeaders>false</requestHeaders><responseDataOnError>false</responseDataOnError><saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage><assertionsResultsToSave>0</assertionsResultsToSave><bytes>true</bytes><sentBytes>true</sentBytes><threadCounts>true</threadCounts><idleTime>true</idleTime><connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="聚合报告" enabled="true">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time><latency>true</latency><timestamp>true</timestamp><success>true</success><label>true</label><code>true</code><message>true</message><threadName>true</threadName><dataType>true</dataType><encoding>false</encoding><assertions>true</assertions><subresults>true</subresults><responseData>false</responseData><samplerData>false</samplerData><xml>false</xml><fieldNames>true</fieldNames><responseHeaders>false</responseHeaders><requestHeaders>false</requestHeaders><responseDataOnError>false</responseDataOnError><saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage><assertionsResultsToSave>0</assertionsResultsToSave><bytes>true</bytes><sentBytes>true</sentBytes><threadCounts>true</threadCounts><idleTime>true</idleTime><connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="响应时间图" enabled="true">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
