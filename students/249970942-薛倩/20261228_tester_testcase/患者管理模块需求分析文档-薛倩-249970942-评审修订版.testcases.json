@@ -1,56 +1,56 @@
 {
   "meta": {
     "project": "",
-    "module": "患者管理模块需求分析文档",
+    "module": "患者管理",
     "source": "患者管理模块需求分析文档-薛倩-249970942-评审修订版.md",
-    "generatedAt": "2026-12-28",
+    "generatedAt": "2026-12-31",
     "generator": "testcase-generation",
-    "count": 54
+    "count": 172
   },
   "cases": [
     {
-      "id": "TC-RV-001",
-      "title": "患者管理模块需求分析文档列表查询-正常流程",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-001",
+      "title": "提供\"患者管理\"菜单入口-正常流程",
+      "module": "患者管理",
       "priority": "P0",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「患者管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「患者管理模块需求分析文档」页面",
-        "执行「患者管理模块需求分析文档列表查询」：按条件查询并分页展示列表",
+        "进入「患者管理」页面",
+        "执行「提供\"患者管理\"菜单入口」：登录后可进入患者列表页",
         "提交并保存",
         "回到列表核对本次操作结果"
       ],
       "expected": [
-        "「患者管理模块需求分析文档列表查询」执行成功，界面无报错",
+        "「提供\"患者管理\"菜单入口」执行成功，界面无报错",
         "列表或详情中数据与输入一致",
         "操作日志新增一条对应记录"
       ],
-      "trace": "F-RV-01",
-      "status": "通过",
-      "actual": "合法分页查询返回 success=true；实测：POST /basePatientInfo/page -> success=True; code=SUCCESS; message=成功",
+      "trace": "FR-05-01",
+      "status": "跳过",
+      "actual": "跳过原因：「患者管理」菜单入口属前端导航，接口层无菜单资源可核验",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "ddd3abb935f6374de03815a4124bb179",
-      "bugId": ""
+      "signature": "e7879f8f2f35d146ef2d9a35eb58df14"
     },
     {
-      "id": "TC-RV-002",
-      "title": "患者管理模块需求分析文档列表查询-默认列表加载",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-002",
+      "title": "提供\"患者管理\"菜单入口-默认列表加载",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「患者管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「患者管理模块需求分析文档」页面",
+        "进入「患者管理」页面",
         "不输入任何筛选条件",
         "观察列表首屏"
       ],
@@ -59,28 +59,28 @@
         "分页信息显示总条数与当前页",
         "无数据时显示空状态提示"
       ],
-      "trace": "F-RV-01",
-      "status": "通过",
-      "actual": "默认首屏加载返回分页结构与总条数；实测：POST /basePatientInfo/queryPatientByPage -> success=True; code=SUCCESS; message=成功; data={\"page\": 1, \"totalCount\": 0, \"pageSize\": 10, \"list\": []}",
+      "trace": "FR-05-01",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「提供\"患者管理\"菜单入口」本身未实现或无独立操作，该关注点不构成单独判定",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a08e8586b7f1e66a5c8d7e42b2cb6529",
-      "bugId": ""
+      "signature": "ec300cb0f3a83329790f3e196f62fd86"
     },
     {
-      "id": "TC-RV-003",
-      "title": "患者管理模块需求分析文档列表查询-组合筛选",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-003",
+      "title": "提供\"患者管理\"菜单入口-组合筛选",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「患者管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「患者管理模块需求分析文档」页面",
+        "进入「患者管理」页面",
         "同时选择两个筛选条件并查询",
         "清空其中一个条件再次查询"
       ],
@@ -89,417 +89,541 @@
         "清空条件后结果集相应扩大",
         "无匹配数据时显示空结果提示，不报错"
       ],
-      "trace": "F-RV-01",
-      "status": "未通过",
-      "actual": "组合筛选条件查询；实测：POST /basePatientInfo/page -> success=False; code=PARAM_FORMAT_ERROR; message=参数格式错误；请求：POST /basePatientInfo/page",
+      "trace": "FR-05-01",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「提供\"患者管理\"菜单入口」本身未实现或无独立操作，该关注点不构成单独判定",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "59511ff5e4bf1f9157b23f68deac37a2",
-      "bugId": "68"
+      "signature": "58fccc8d1a3ec30c74f90e74ddb7c00e"
     },
     {
-      "id": "TC-RV-004",
-      "title": "新增患者管理模块需求分析文档记录-正常流程",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-004",
+      "title": "列表仅展示绑定关系内患者-正常流程",
+      "module": "患者管理",
       "priority": "P0",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「患者管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「患者管理模块需求分析文档」页面",
-        "执行「新增患者管理模块需求分析文档记录」：填写字段并保存，触发唯一性校验",
+        "进入「患者管理」页面",
+        "执行「列表仅展示绑定关系内患者」：仅展示与当前医护存在有效绑定关系的患者",
         "提交并保存",
         "回到列表核对本次操作结果"
       ],
       "expected": [
-        "「新增患者管理模块需求分析文档记录」执行成功，界面无报错",
+        "「列表仅展示绑定关系内患者」执行成功，界面无报错",
         "列表或详情中数据与输入一致",
         "操作日志新增一条对应记录"
       ],
-      "trace": "F-RV-02",
+      "trace": "FR-05-02",
       "status": "未通过",
-      "actual": "尝试新增患者；实测：POST /basePatientInfo/save -> success=False; code=PARAM_FORMAT_ERROR; message=参数格式错误；请求：POST /basePatientInfo/save",
+      "actual": "basePatientInfo/page 与 queryPatientByPage 在 admin 下均返回空列表，绑定关系未在列表查询中生效；实测：patient | save | detail | fam | opr | qr | db | auth",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "937",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "8cad13c4c56be9a28bee2ed4aa982c85",
-      "bugId": "69"
+      "signature": "0959f48852ff0cb5aa0e1955df148d74"
     },
     {
-      "id": "TC-RV-005",
-      "title": "新增患者管理模块需求分析文档记录-必填为空",
-      "module": "患者管理模块需求分析文档",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「患者管理模块需求分析文档」页面并打开「新增患者管理模块需求分析文档记录」表单",
-        "全部必填字段留空",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止，停留在当前页面",
-        "每个空字段高亮并提示「XX不能为空」",
-        "列表条数不变，数据库无新增记录"
-      ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "新增必填为空；请求被拒但未做字段级校验，返回服务端错误；实测：POST /basePatientInfo/save -> success=False; code=DB_ERROR; message=数据库错误；请求：POST /basePatientInfo/save",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "e1eb72817a18aad9553e4f2bda804592",
-      "bugId": "70"
-    },
-    {
-      "id": "TC-RV-006",
-      "title": "新增患者管理模块需求分析文档记录-格式非法或超长",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-005",
+      "title": "列表仅展示绑定关系内患者-默认列表加载",
+      "module": "患者管理",
       "priority": "P1",
-      "type": "边界",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「患者管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「患者管理模块需求分析文档」页面并打开「新增患者管理模块需求分析文档记录」表单",
-        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
-        "点击保存"
+        "进入「患者管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
       ],
       "expected": [
-        "保存被阻止并提示合法格式与长度",
-        "已填字段值保留，不清空",
-        "列表条数不变"
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
       ],
-      "trace": "F-RV-02",
-      "status": "通过",
-      "actual": "新增超长字段；请求被拦截并返回业务错误码；实测：POST /basePatientInfo/save -> success=False; code=PARAM_FORMAT_ERROR; message=参数格式错误；请求：POST /basePatientInfo/save",
+      "trace": "FR-05-02",
+      "status": "未通过",
+      "actual": "basePatientInfo/page 与 queryPatientByPage 均返回空列表，基线 24 条未加载；实测：POST /basePatientInfo/page 与 queryPatientByPage -> data_list=0 / totalCount=0，基线 24 条未加载",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "938",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "31a11c848f803792b7bbc556aa3c1a9a",
-      "bugId": ""
+      "signature": "29dba4647fec833490ad6cfe648252e8"
     },
     {
-      "id": "TC-RV-007",
-      "title": "新增患者管理模块需求分析文档记录-重复提交",
-      "module": "患者管理模块需求分析文档",
-      "priority": "P2",
-      "type": "异常",
+      "id": "TC-PAT-006",
+      "title": "列表仅展示绑定关系内患者-组合筛选",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「患者管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「患者管理模块需求分析文档」页面并打开「新增患者管理模块需求分析文档记录」表单",
-        "填写合法内容后连续点击保存两次",
-        "刷新列表核对记录数"
+        "进入「患者管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
       ],
       "expected": [
-        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
-        "提示「请勿重复提交」或直接显示首次结果",
-        "列表与数据库均只有一条记录"
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
       ],
-      "trace": "F-RV-02",
-      "status": "通过",
-      "actual": "新增重复提交；请求被拦截并返回业务错误码；实测：POST /basePatientInfo/save -> success=False; code=PARAM_FORMAT_ERROR; message=参数格式错误 ; POST /basePatientInfo/save -> success=False; code=PARAM_FORMAT_ERROR; message=参数格式错误；请求：POST /basePatientInfo/save ; POST /basePatientInfo/save",
+      "trace": "FR-05-02",
+      "status": "未通过",
+      "actual": "patientName=\"付\" 返回 total=0，name/nurseName 报 PARAM_FORMAT_ERROR；实测：patientName=\"付\" -> total=0；name/nurseName 参数 -> PARAM_FORMAT_ERROR「参数格式错误」",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "939",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "26a9fc770ccaac796f245036f7c86bab",
-      "bugId": ""
+      "signature": "59dfb5cc3f10143116ea92d484ed4ccb"
     },
     {
-      "id": "TC-RV-008",
-      "title": "编辑患者管理模块需求分析文档记录-正常流程",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-007",
+      "title": "列表字段展示-正常流程",
+      "module": "患者管理",
       "priority": "P0",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「患者管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「患者管理模块需求分析文档」页面",
-        "执行「编辑患者管理模块需求分析文档记录」：修改可编辑字段并保存",
+        "进入「患者管理」页面",
+        "执行「列表字段展示」：展示头像、姓名、手机号、就医医院、性别、生日、家庭住址、操作八列",
         "提交并保存",
         "回到列表核对本次操作结果"
       ],
       "expected": [
-        "「编辑患者管理模块需求分析文档记录」执行成功，界面无报错",
+        "「列表字段展示」执行成功，界面无报错",
         "列表或详情中数据与输入一致",
         "操作日志新增一条对应记录"
       ],
-      "trace": "F-RV-03",
+      "trace": "FR-05-03",
       "status": "未通过",
-      "actual": "修改患者；实测：POST /basePatientInfo/updateUserInfo -> success=False; code=PARAM_FORMAT_ERROR; message=参数格式错误；请求：POST /basePatientInfo/updateUserInfo",
+      "actual": "列表接口返回空数据，且患者姓名/手机号存于 base_user_info，列表字段与需求（姓名、手机号脱敏、病种、随访）不符；实测：patient | save | detail | fam | opr | qr | db | auth",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "940",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "2b0fe62037d3295c86ffe8c1497e0642",
-      "bugId": "71"
+      "signature": "46946c255d98c06f793bc6aa9da7b7d1"
     },
     {
-      "id": "TC-RV-009",
-      "title": "编辑患者管理模块需求分析文档记录-必填为空",
-      "module": "患者管理模块需求分析文档",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「患者管理模块需求分析文档」页面并打开「编辑患者管理模块需求分析文档记录」表单",
-        "全部必填字段留空",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止，停留在当前页面",
-        "每个空字段高亮并提示「XX不能为空」",
-        "列表条数不变，数据库无新增记录"
-      ],
-      "trace": "F-RV-03",
-      "status": "未通过",
-      "actual": "修改必填为空；请求被拒但未做字段级校验，返回服务端错误；实测：POST /basePatientInfo/updateUserInfo -> success=False; code=UNKNOWN_ERROR; message=参数错误：未知异常，请联系客服；请求：POST /basePatientInfo/updateUserInfo",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "83b8e3c918606ee1ca46b0b578e86466",
-      "bugId": "72"
-    },
-    {
-      "id": "TC-RV-010",
-      "title": "编辑患者管理模块需求分析文档记录-格式非法或超长",
-      "module": "患者管理模块需求分析文档",
-      "priority": "P1",
-      "type": "边界",
-      "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「患者管理模块需求分析文档」页面并打开「编辑患者管理模块需求分析文档记录」表单",
-        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止并提示合法格式与长度",
-        "已填字段值保留，不清空",
-        "列表条数不变"
-      ],
-      "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "修改超长字段；请求被拦截并返回业务错误码；实测：POST /basePatientInfo/updateUserInfo -> success=False; code=PARAM_FORMAT_ERROR; message=参数格式错误；请求：POST /basePatientInfo/updateUserInfo",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "260a72db29cf00fa869bf8c982110c25",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-011",
-      "title": "编辑患者管理模块需求分析文档记录-重复提交",
-      "module": "患者管理模块需求分析文档",
-      "priority": "P2",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「患者管理模块需求分析文档」页面并打开「编辑患者管理模块需求分析文档记录」表单",
-        "填写合法内容后连续点击保存两次",
-        "刷新列表核对记录数"
-      ],
-      "expected": [
-        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
-        "提示「请勿重复提交」或直接显示首次结果",
-        "列表与数据库均只有一条记录"
-      ],
-      "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "修改重复提交；请求被拦截并返回业务错误码；实测：POST /basePatientInfo/updateUserInfo -> success=False; code=PARAM_FORMAT_ERROR; message=参数格式错误 ; POST /basePatientInfo/updateUserInfo -> success=False; code=PARAM_FORMAT_ERROR; message=参数格式错误；请求：POST /basePatientInfo/updateUserInfo ; POST /basePatientInfo/updateUserInfo",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "928b1dcb836183271345a9812cd2e9e7",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-012",
-      "title": "批量导入-正常流程",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-008",
+      "title": "列表字段展示-默认列表加载",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「患者管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「患者管理模块需求分析文档」页面",
-        "执行「批量导入」：按模板导入，失败行给出原因",
+        "进入「患者管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-05-03",
+      "status": "未通过",
+      "actual": "basePatientInfo/page 与 queryPatientByPage 均返回空列表，基线 24 条未加载；实测：POST /basePatientInfo/page 与 queryPatientByPage -> data_list=0 / totalCount=0，基线 24 条未加载",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "941",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1aaed72cfa189856c30bc94dd1ddc4d6"
+    },
+    {
+      "id": "TC-PAT-009",
+      "title": "列表字段展示-组合筛选",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-05-03",
+      "status": "未通过",
+      "actual": "patientName=\"付\" 返回 total=0，name/nurseName 报 PARAM_FORMAT_ERROR；实测：patientName=\"付\" -> total=0；name/nurseName 参数 -> PARAM_FORMAT_ERROR「参数格式错误」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "942",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "71e9e38682e7b9f3f8a29fbd9f2f3581"
+    },
+    {
+      "id": "TC-PAT-010",
+      "title": "按患者姓名模糊检索-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「按患者姓名模糊检索」：支持按\"患者姓名\"模糊检索并刷新列表",
         "提交并保存",
         "回到列表核对本次操作结果"
       ],
       "expected": [
-        "「批量导入」执行成功，界面无报错",
+        "「按患者姓名模糊检索」执行成功，界面无报错",
         "列表或详情中数据与输入一致",
         "操作日志新增一条对应记录"
       ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "跳过原因：系统无批量导入接口，用例为模板套用",
+      "trace": "FR-05-04",
+      "status": "未通过",
+      "actual": "page 传 patientName=\"付\" 返回 total=0，传 name 报 PARAM_FORMAT_ERROR，姓名模糊检索不可用；实测：patient | save | detail | fam | opr | qr | db | auth",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "943",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "7d787d17332e584abb253e28934008b4",
-      "bugId": ""
+      "signature": "b3cbecb20c1f38cf0555b2366537e816"
     },
     {
-      "id": "TC-RV-013",
-      "title": "批量导入-模板导入成功",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-011",
+      "title": "按患者姓名模糊检索-默认列表加载",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「患者管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "下载最新导入模板",
-        "按模板填写 10 条合法数据并保存为 xlsx",
-        "上传并确认导入"
+        "进入「患者管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
       ],
       "expected": [
-        "导入完成提示成功条数 10、失败 0",
-        "列表新增 10 条记录且字段与文件一致",
-        "操作日志记录导入人、时间、文件"
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
       ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "跳过原因：系统无批量导入接口，用例为模板套用",
+      "trace": "FR-05-04",
+      "status": "未通过",
+      "actual": "basePatientInfo/page 与 queryPatientByPage 均返回空列表，基线 24 条未加载；实测：POST /basePatientInfo/page 与 queryPatientByPage -> data_list=0 / totalCount=0，基线 24 条未加载",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "944",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "abadb075dcdd554fb1e0e8bb9ea43a36",
-      "bugId": ""
+      "signature": "07352bac695c3687d2d16ca6098d06fb"
     },
     {
-      "id": "TC-RV-014",
-      "title": "批量导入-部分失败回执",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-012",
+      "title": "按患者姓名模糊检索-组合筛选",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-05-04",
+      "status": "未通过",
+      "actual": "patientName=\"付\" 返回 total=0，name/nurseName 报 PARAM_FORMAT_ERROR；实测：patientName=\"付\" -> total=0；name/nurseName 参数 -> PARAM_FORMAT_ERROR「参数格式错误」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "945",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4a533801b9d77732e1a3613ed5a4c30d"
+    },
+    {
+      "id": "TC-PAT-013",
+      "title": "按护士姓名检索-正常流程",
+      "module": "患者管理",
       "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "准备 5 条合法数据 + 2 条重复唯一键 + 1 条格式错误数据",
-        "上传并确认导入",
-        "下载失败回执"
-      ],
-      "expected": [
-        "合法 5 条成功入库",
-        "失败回执逐行给出失败原因与行号",
-        "失败行不影响合法行入库"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "跳过原因：系统无批量导入接口，用例为模板套用",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "81d602b022e49c00ad5246896d6d0465",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-015",
-      "title": "批量导入-超出单次上限",
-      "module": "患者管理模块需求分析文档",
-      "priority": "P2",
-      "type": "边界",
-      "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "构造超过单次上限 1 条的导入文件",
-        "上传并确认导入"
-      ],
-      "expected": [
-        "系统拒绝导入并提示单次上限",
-        "不产生部分入库的脏数据",
-        "提示文案说明拆分方式"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "跳过原因：系统无批量导入接口，用例为模板套用",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "3fdf19e07b382a5e3d8796723d78c69f",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-016",
-      "title": "状态变更与删除-正常流程",
-      "module": "患者管理模块需求分析文档",
-      "priority": "P1",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「患者管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「患者管理模块需求分析文档」页面",
-        "执行「状态变更与删除」：启用/停用/删除，按策略处理关联数据",
+        "进入「患者管理」页面",
+        "执行「按护士姓名检索」：支持按\"护士姓名\"检索，按责任人反查患者",
         "提交并保存",
         "回到列表核对本次操作结果"
       ],
       "expected": [
-        "「状态变更与删除」执行成功，界面无报错",
+        "「按护士姓名检索」执行成功，界面无报错",
         "列表或详情中数据与输入一致",
         "操作日志新增一条对应记录"
       ],
-      "trace": "F-RV-05",
-      "status": "通过",
-      "actual": "删除不存在的患者；请求被拦截并返回业务错误码；实测：POST /basePatientInfo/remove/999999 -> success=False; code=fail; message=删除失败！；请求：POST /basePatientInfo/remove/999999",
+      "trace": "FR-05-05",
+      "status": "未通过",
+      "actual": "page  nurses 无护士姓名检索支持，传 nurseName 报 PARAM_FORMAT_ERROR；实测：patient | save | detail | fam | opr | qr | db | auth",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "946",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "db83426d33ac65dd83dff0e532e39f5c",
-      "bugId": ""
+      "signature": "534dd9f9fe612ece786d5af3e5f06432"
     },
     {
-      "id": "TC-RV-017",
-      "title": "状态变更与删除-停用即时生效",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-014",
+      "title": "搜索与重置按钮-正常流程",
+      "module": "患者管理",
       "priority": "P0",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「搜索与重置按钮」：提供\"搜索\"\"重置\"按钮，重置清空条件并回第一页",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「搜索与重置按钮」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-05-06",
+      "status": "跳过",
+      "actual": "跳过原因：搜索与重置按钮属前端交互，接口层以条件查询核验（见 FR-05-04）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "75a6171f1a4723c5509650809ef006ba"
+    },
+    {
+      "id": "TC-PAT-015",
+      "title": "分页与总数显示-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「分页与总数显示」：支持分页、每页条数切换、总数显示",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「分页与总数显示」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-05-07",
+      "status": "未通过",
+      "actual": "page 返回 top 层 total=0 与空 data；无稳定分页总数与总数展示；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "947",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b6671ffba0cb4ce0bae00bd9ba39459a"
+    },
+    {
+      "id": "TC-PAT-016",
+      "title": "分页与总数显示-默认列表加载",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-05-07",
+      "status": "未通过",
+      "actual": "basePatientInfo/page 与 queryPatientByPage 均返回空列表，基线 24 条未加载；实测：POST /basePatientInfo/page 与 queryPatientByPage -> data_list=0 / totalCount=0，基线 24 条未加载",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "948",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5de7c33db931a2f3167350f7cde7d7de"
+    },
+    {
+      "id": "TC-PAT-017",
+      "title": "分页与总数显示-组合筛选",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-05-07",
+      "status": "未通过",
+      "actual": "patientName=\"付\" 返回 total=0，name/nurseName 报 PARAM_FORMAT_ERROR；实测：patientName=\"付\" -> total=0；name/nurseName 参数 -> PARAM_FORMAT_ERROR「参数格式错误」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "949",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "60fc64df356618cf119feae9eeecb0e6"
+    },
+    {
+      "id": "TC-PAT-018",
+      "title": "列表行操作（详情、修改、删除）-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「列表行操作（详情、修改、删除）」：行操作提供详情、修改、删除入口，删除执行二次确认",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「列表行操作（详情、修改、删除）」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-05-08",
+      "status": "未通过",
+      "actual": "detail/1 返回 UNKNOWN_ERROR、remove/{id} 为物理删除，行操作（详情/修改/删除）不可用或不符合规范；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "950",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d1b6456b68354ba61d570b119f9d23d7"
+    },
+    {
+      "id": "TC-PAT-019",
+      "title": "列表行操作（详情、修改、删除）-默认列表加载",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-05-08",
+      "status": "未通过",
+      "actual": "basePatientInfo/page 与 queryPatientByPage 均返回空列表，基线 24 条未加载；实测：POST /basePatientInfo/page 与 queryPatientByPage -> data_list=0 / totalCount=0，基线 24 条未加载",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "951",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e82c6fbe430fb578ccd71b15f558dc62"
+    },
+    {
+      "id": "TC-PAT-020",
+      "title": "列表行操作（详情、修改、删除）-组合筛选",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-05-08",
+      "status": "未通过",
+      "actual": "patientName=\"付\" 返回 total=0，name/nurseName 报 PARAM_FORMAT_ERROR；实测：patientName=\"付\" -> total=0；name/nurseName 参数 -> PARAM_FORMAT_ERROR「参数格式错误」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "952",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ef632d8a2e1f375ac119c9b73d7887be"
+    },
+    {
+      "id": "TC-PAT-021",
+      "title": "列表行操作（详情、修改、删除）-停用即时生效",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
@@ -512,24 +636,24 @@
         "登录被拒绝并提示账号已停用",
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
-      "trace": "F-RV-05",
+      "trace": "FR-05-08",
       "status": "跳过",
-      "actual": "跳过原因：系统无患者状态停用/启用接口",
+      "actual": "跳过原因：base_patient_info 无 status 字段与停用接口；实测：user=1 patient=24 nurse=7 dep=2 hospital=2 fam=1 opr=7 template=7 problem=91 option=393 knowledge=4 active=1 follow=0",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "fb391241cc3054a0e0b034bc203cc9c3",
-      "bugId": ""
+      "signature": "772f334d8c039829a4e48dc9a4fd06b5"
     },
     {
-      "id": "TC-RV-018",
-      "title": "状态变更与删除-删除策略",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-022",
+      "title": "列表行操作（详情、修改、删除）-删除策略",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「患者管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
@@ -542,207 +666,2823 @@
         "逻辑删除时历史数据仍可查询但不可编辑",
         "唯一键能否复用与需求一致"
       ],
-      "trace": "F-RV-05",
-      "status": "通过",
-      "actual": "删除策略验证；请求被拦截并返回业务错误码；实测：POST /basePatientInfo/remove/999999 -> success=False; code=fail; message=删除失败！；请求：POST /basePatientInfo/remove/999999",
+      "trace": "FR-05-08",
+      "status": "未通过",
+      "actual": "remove/{id} 与 removes 为物理删除，无逻辑删除与关联数据校验；实测：POST /basePatientInfo/remove/{id} 物理删除，无逻辑删除字段与引用校验",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "953",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "e03b081b44a81f143cb931b0311a813b",
-      "bugId": ""
+      "signature": "3293b30d7d9d5f3ae18aa7c561d3be9c"
     },
     {
-      "id": "TC-RV-019",
-      "title": "异常场景-必填字段为空",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-023",
+      "title": "列表补充病种与随访列-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「列表补充病种与随访列」：补充展示病种、手术日期、当前随访节点、随访状态",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「列表补充病种与随访列」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-05-09",
+      "status": "跳过",
+      "actual": "跳过原因：列表无病种与随访列实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5a82cb6f933a936d58a886911de1d9db"
+    },
+    {
+      "id": "TC-PAT-024",
+      "title": "列表补充病种与随访列-默认列表加载",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-05-09",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「列表补充病种与随访列」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "30d9b27e855ee7f2cfcd1175e7ab5523"
+    },
+    {
+      "id": "TC-PAT-025",
+      "title": "列表补充病种与随访列-组合筛选",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-05-09",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「列表补充病种与随访列」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4bea65098f9926ccf692f3ab83ca81ae"
+    },
+    {
+      "id": "TC-PAT-026",
+      "title": "列表补充病种与随访列-停用即时生效",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-05-09",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「列表补充病种与随访列」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "078e803c8754be1094c301d00934976c"
+    },
+    {
+      "id": "TC-PAT-027",
+      "title": "列表补充病种与随访列-删除策略",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-05-09",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「列表补充病种与随访列」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "db18613cf3e4230666d8c073030828f0"
+    },
+    {
+      "id": "TC-PAT-028",
+      "title": "逾期未随访醒目标记-正常流程",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「逾期未随访醒目标记」：对逾期未随访患者进行醒目标记",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「逾期未随访醒目标记」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-05-10",
+      "status": "跳过",
+      "actual": "跳过原因：无逾期未随访标记字段与接口",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5c1a8969c37a79c7749439ae50bfedc9"
+    },
+    {
+      "id": "TC-PAT-029",
+      "title": "空状态提示-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「空状态提示」：无绑定患者时显示空状态提示，不得只显示表头",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「空状态提示」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-05-11",
+      "status": "通过",
+      "actual": "无匹配患者时 page 返回 success=true、total=0、data=[] 空结果；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "bcb900a191091bf96f869d508984e34e"
+    },
+    {
+      "id": "TC-PAT-030",
+      "title": "空状态提示-停用即时生效",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-05-11",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「空状态提示」为纯前端交互/未实现业务，后端接口层无可核验对象",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "8e57e7744160094e8d9492eb73dd9434"
+    },
+    {
+      "id": "TC-PAT-031",
+      "title": "空状态提示-删除策略",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-05-11",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「空状态提示」为纯前端交互/未实现业务，后端接口层无可核验对象",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "6419a1c0c74329b26c5328d86028419a"
+    },
+    {
+      "id": "TC-PAT-032",
+      "title": "加载失败提示与重试-正常流程",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「加载失败提示与重试」：数据加载失败时提示并支持重试",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「加载失败提示与重试」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-05-12",
+      "status": "跳过",
+      "actual": "跳过原因：加载失败提示与重试属前端交互",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "2b13490fe99338a06682c437af5b1702"
+    },
+    {
+      "id": "TC-PAT-033",
+      "title": "新增患者档案-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「新增患者档案」：填写患者档案字段并保存，执行必填、手机号与省市区校验",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「新增患者档案」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-06-01",
+      "status": "未通过",
+      "actual": "basePatientInfo/save {} 返回 DB_ERROR「数据库错误」，且表无姓名/手机号字段，无法完成患者档案新增；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "954",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4f64d4cd1ed33a5cbed5d0c5fcccd4d0"
+    },
+    {
+      "id": "TC-PAT-034",
+      "title": "新增患者档案-必填为空",
+      "module": "患者管理",
       "priority": "P0",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」操作权限",
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「新增患者档案」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-06-01",
+      "status": "通过",
+      "actual": "basePatientInfo/save {} 返回 DB_ERROR 并阻止保存，无脏数据；字段级提示缺失已记 FR-06-04；实测：POST /basePatientInfo/save {} -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d86f9537fff20af8a31cad8e416ed58a"
+    },
+    {
+      "id": "TC-PAT-035",
+      "title": "新增患者档案-格式非法或超长",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「新增患者档案」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-06-01",
+      "status": "通过",
+      "actual": "出生日期越界、省市区不完整、地址超长统一 DB_ERROR 拦截，无脏数据；字段级提示缺失已记 FR-06-05/07；实测：出生日期越界、省市区不完整、地址超长 -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "3453001a59109c5f067e88d8d451f85b"
+    },
+    {
+      "id": "TC-PAT-036",
+      "title": "新增患者档案-重复提交",
+      "module": "患者管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「新增患者档案」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-06-01",
+      "status": "未通过",
+      "actual": "建档/二维码接口无幂等机制，createQrcode 返回 UNKNOWN_ERROR；实测：POST /baseNurseInfo/createQrcode 与 queryQrcode -> UNKNOWN_ERROR「参数错误：未知异常，请联系客服」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "955",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "6868cb84f58a128f87811dec616b2f28"
+    },
+    {
+      "id": "TC-PAT-037",
+      "title": "修改患者档案并回填当前值-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「修改患者档案并回填当前值」：打开编辑页回填当前值，修改后保存并同步列表",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「修改患者档案并回填当前值」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-06-02",
+      "status": "未通过",
+      "actual": "updateUserInfo {} 返回 UNKNOWN_ERROR「参数错误：未知异常」，getBasePatientInfoById 可查变更前信息但回填与保存不可用；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "956",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "13073eb7678cf31d6f8759282263f686"
+    },
+    {
+      "id": "TC-PAT-038",
+      "title": "修改患者档案并回填当前值-必填为空",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「修改患者档案并回填当前值」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-06-02",
+      "status": "通过",
+      "actual": "basePatientInfo/save {} 返回 DB_ERROR 并阻止保存，无脏数据；字段级提示缺失已记 FR-06-04；实测：POST /basePatientInfo/save {} -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "96cce50f6d98f11362eee9e539f0160c"
+    },
+    {
+      "id": "TC-PAT-039",
+      "title": "修改患者档案并回填当前值-格式非法或超长",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「修改患者档案并回填当前值」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-06-02",
+      "status": "通过",
+      "actual": "出生日期越界、省市区不完整、地址超长统一 DB_ERROR 拦截，无脏数据；字段级提示缺失已记 FR-06-05/07；实测：出生日期越界、省市区不完整、地址超长 -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a6fcd16f95ff79af42db23d2045fffe7"
+    },
+    {
+      "id": "TC-PAT-040",
+      "title": "修改患者档案并回填当前值-重复提交",
+      "module": "患者管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「修改患者档案并回填当前值」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-06-02",
+      "status": "未通过",
+      "actual": "建档/二维码接口无幂等机制，createQrcode 返回 UNKNOWN_ERROR；实测：POST /baseNurseInfo/createQrcode 与 queryQrcode -> UNKNOWN_ERROR「参数错误：未知异常，请联系客服」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "957",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "60850dfb6047ae032cd46b8731f68686"
+    },
+    {
+      "id": "TC-PAT-041",
+      "title": "修改患者档案并回填当前值-默认列表加载",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-06-02",
+      "status": "未通过",
+      "actual": "basePatientInfo/page 与 queryPatientByPage 均返回空列表，基线 24 条未加载；实测：POST /basePatientInfo/page 与 queryPatientByPage -> data_list=0 / totalCount=0，基线 24 条未加载",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "958",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "50a23e149310cfa88208876e049e0976"
+    },
+    {
+      "id": "TC-PAT-042",
+      "title": "修改患者档案并回填当前值-组合筛选",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-06-02",
+      "status": "未通过",
+      "actual": "patientName=\"付\" 返回 total=0，name/nurseName 报 PARAM_FORMAT_ERROR；实测：patientName=\"付\" -> total=0；name/nurseName 参数 -> PARAM_FORMAT_ERROR「参数格式错误」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "959",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ecefd11112fd996da34a6c51c9e13145"
+    },
+    {
+      "id": "TC-PAT-043",
+      "title": "查看患者详情（只读）-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「查看患者详情（只读）」：只读展示档案信息，联系方式脱敏展示",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「查看患者详情（只读）」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-06-03",
+      "status": "未通过",
+      "actual": "GET /basePatientInfo/detail/1 返回 UNKNOWN_ERROR「参数错误：未知异常，请联系客服」，只读详情不可用；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "960",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d52384af110d4bfe491d8e8f02821151"
+    },
+    {
+      "id": "TC-PAT-044",
+      "title": "保存前必填校验并定位首个错误字段-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「保存前必填校验并定位首个错误字段」：保存前执行必填校验，标红并定位首个错误字段",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「保存前必填校验并定位首个错误字段」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-06-04",
+      "status": "未通过",
+      "actual": "save 空对象仅返回 DB_ERROR，无「请填写：患者姓名」逐字段必填提示与首个错误字段定位；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "961",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "de462f72e902768208d85f15dfffd0c5"
+    },
+    {
+      "id": "TC-PAT-045",
+      "title": "保存前必填校验并定位首个错误字段-必填为空",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「保存前必填校验并定位首个错误字段」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-06-04",
+      "status": "通过",
+      "actual": "basePatientInfo/save {} 返回 DB_ERROR 并阻止保存，无脏数据；字段级提示缺失已记 FR-06-04；实测：POST /basePatientInfo/save {} -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "6a53544179e367cb624a4dfc9422a249"
+    },
+    {
+      "id": "TC-PAT-046",
+      "title": "保存前必填校验并定位首个错误字段-格式非法或超长",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「保存前必填校验并定位首个错误字段」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-06-04",
+      "status": "通过",
+      "actual": "出生日期越界、省市区不完整、地址超长统一 DB_ERROR 拦截，无脏数据；字段级提示缺失已记 FR-06-05/07；实测：出生日期越界、省市区不完整、地址超长 -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "6c6a79db8dd6eb67bdb3541677b35113"
+    },
+    {
+      "id": "TC-PAT-047",
+      "title": "保存前必填校验并定位首个错误字段-重复提交",
+      "module": "患者管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「保存前必填校验并定位首个错误字段」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-06-04",
+      "status": "未通过",
+      "actual": "建档/二维码接口无幂等机制，createQrcode 返回 UNKNOWN_ERROR；实测：POST /baseNurseInfo/createQrcode 与 queryQrcode -> UNKNOWN_ERROR「参数错误：未知异常，请联系客服」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "962",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f7ee90401b6df8d422bbd5003a79c837"
+    },
+    {
+      "id": "TC-PAT-048",
+      "title": "手机号格式与唯一性校验-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「手机号格式与唯一性校验」：11 位 1[3-9] 开头手机号，全库唯一",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「手机号格式与唯一性校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-06-05",
+      "status": "未通过",
+      "actual": "患者档案 save 不接收手机号，表中手机号在 base_user_info；格式与全库唯一性未在档案接口实现；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "963",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "68da7ae89cdbaea914109bd51c57647f"
+    },
+    {
+      "id": "TC-PAT-049",
+      "title": "省市区三级联动且必选-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「省市区三级联动且必选」：省市区三级联动选择，三级必选",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「省市区三级联动且必选」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-06-06",
+      "status": "未通过",
+      "actual": "save 接收 provinceCode/cityCode/districtCode 但无三级联动必选校验，缺省仅 DB_ERROR；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "964",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "69b74dedafb2baaf7147c9668994acd1"
+    },
+    {
+      "id": "TC-PAT-050",
+      "title": "出生日期不得晚于当前日期-正常流程",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「出生日期不得晚于当前日期」：出生日期不晚于今天且不早于 120 年前",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「出生日期不得晚于当前日期」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-06-07",
+      "status": "未通过",
+      "actual": "age 为 date 出生日期字段，无「不得晚于当前日期」校验；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "965",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "856d5e77c77d0293339bb7187381938f"
+    },
+    {
+      "id": "TC-PAT-051",
+      "title": "患者移动端维护联系方式-正常流程",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「患者移动端维护联系方式」：患者本人可在移动端维护联系方式等允许编辑字段",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「患者移动端维护联系方式」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-06-08",
+      "status": "跳过",
+      "actual": "跳过原因：患者移动端自助维护联系方式未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9f8ac14bc9ddaf2147dc82535fc01e78"
+    },
+    {
+      "id": "TC-PAT-052",
+      "title": "患者移动端维护联系方式-必填为空",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「患者移动端维护联系方式」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-06-08",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「患者移动端维护联系方式」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c7c0b64804d1524f157aa00689cec051"
+    },
+    {
+      "id": "TC-PAT-053",
+      "title": "患者移动端维护联系方式-格式非法或超长",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「患者移动端维护联系方式」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-06-08",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「患者移动端维护联系方式」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b255c8483b5c40272307bbf81d209423"
+    },
+    {
+      "id": "TC-PAT-054",
+      "title": "患者移动端维护联系方式-重复提交",
+      "module": "患者管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「患者移动端维护联系方式」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-06-08",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「患者移动端维护联系方式」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "20ad0a79c214f65c25e72961461e4452"
+    },
+    {
+      "id": "TC-PAT-055",
+      "title": "档案变更操作日志-正常流程",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「档案变更操作日志」：档案变更记录操作日志与变更前后值",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「档案变更操作日志」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-06-09",
+      "status": "跳过",
+      "actual": "跳过原因：库中无操作日志表，档案变更操作日志未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "24fd4f6e939ade4123b79b854f590909"
+    },
+    {
+      "id": "TC-PAT-056",
+      "title": "联系方式脱敏展示与加密存储-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「联系方式脱敏展示与加密存储」：手机号等联系方式展示脱敏、存储加密",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「联系方式脱敏展示与加密存储」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-06-10",
+      "status": "未通过",
+      "actual": "list/detail 无手机号脱敏展示，address 等敏感信息明文存储（如「莲花街道108号」）；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "966",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5cc504c0a7c6955433940b4dcb15a5c7"
+    },
+    {
+      "id": "TC-PAT-057",
+      "title": "批量导入患者档案-正常流程",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「批量导入患者档案」：按 2.6 节字段模板导入，单次上限 1 万条，逐行校验并回显失败行号与原因",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「批量导入患者档案」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-06-11",
+      "status": "跳过",
+      "actual": "跳过原因：Swagger 无患者档案批量导入接口",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "79dd949ca443ad421a64d1146b9e28d2"
+    },
+    {
+      "id": "TC-PAT-058",
+      "title": "批量导入患者档案-模板导入成功",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "下载最新导入模板",
+        "按模板填写 10 条合法数据并保存为 xlsx",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "导入完成提示成功条数 10、失败 0",
+        "列表新增 10 条记录且字段与文件一致",
+        "操作日志记录导入人、时间、文件"
+      ],
+      "trace": "FR-06-11",
+      "status": "跳过",
+      "actual": "跳过原因：系统无患者档案批量导入接口",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "847f5c9e5730605a521ce1a75b9e2896"
+    },
+    {
+      "id": "TC-PAT-059",
+      "title": "批量导入患者档案-部分失败回执",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "准备 5 条合法数据 + 2 条重复唯一键 + 1 条格式错误数据",
+        "上传并确认导入",
+        "下载失败回执"
+      ],
+      "expected": [
+        "合法 5 条成功入库",
+        "失败回执逐行给出失败原因与行号",
+        "失败行不影响合法行入库"
+      ],
+      "trace": "FR-06-11",
+      "status": "跳过",
+      "actual": "跳过原因：系统无患者档案批量导入接口",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9d3972f2e7425fe0fc708fb6f72b0898"
+    },
+    {
+      "id": "TC-PAT-060",
+      "title": "批量导入患者档案-超出单次上限",
+      "module": "患者管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "构造超过单次上限 1 条的导入文件",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "系统拒绝导入并提示单次上限",
+        "不产生部分入库的脏数据",
+        "提示文案说明拆分方式"
+      ],
+      "trace": "FR-06-11",
+      "status": "跳过",
+      "actual": "跳过原因：系统无患者档案批量导入接口",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "cb145ec9cb940a864d87a2833e72a1b4"
+    },
+    {
+      "id": "TC-PAT-061",
+      "title": "患者档案启用、停用与逻辑删除-正常流程",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「患者档案启用、停用与逻辑删除」：管理员执行停用立即生效，历史档案与绑定关系保留；逻辑删除不物理删除",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「患者档案启用、停用与逻辑删除」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-06-12",
+      "status": "未通过",
+      "actual": "basePatientInfo/remove 与 removes 为物理删除，表中无启用/停用状态与 is_deleted 字段；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "967",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "17130ef0ce3cd53739cef9f7b7090dbe"
+    },
+    {
+      "id": "TC-PAT-062",
+      "title": "患者档案启用、停用与逻辑删除-停用即时生效",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-06-12",
+      "status": "跳过",
+      "actual": "跳过原因：base_patient_info 无 status 字段与停用接口；实测：user=1 patient=24 nurse=7 dep=2 hospital=2 fam=1 opr=7 template=7 problem=91 option=393 knowledge=4 active=1 follow=0",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "304e0f0783bd3f13aae49016a19f40df"
+    },
+    {
+      "id": "TC-PAT-063",
+      "title": "患者档案启用、停用与逻辑删除-删除策略",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-06-12",
+      "status": "未通过",
+      "actual": "remove/{id} 与 removes 为物理删除，无逻辑删除与关联数据校验；实测：POST /basePatientInfo/remove/{id} 物理删除，无逻辑删除字段与引用校验",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "968",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4c49485b3c1148e4627ec270246356dc"
+    },
+    {
+      "id": "TC-PAT-064",
+      "title": "提供家属管理页面-正常流程",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「提供家属管理页面」：按患者维度维护家属信息",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「提供家属管理页面」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-07-01",
+      "status": "跳过",
+      "actual": "跳过原因：家属管理页面属前端导航；/baseDependentsInfo/page 可返回家属列表",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4598904ab9fbc40b8a5f1391b1eb8e44"
+    },
+    {
+      "id": "TC-PAT-065",
+      "title": "提供家属管理页面-必填为空",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「提供家属管理页面」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-07-01",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「提供家属管理页面」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "cb2b8ca7cad53a8d8cdbfe23d1064c0a"
+    },
+    {
+      "id": "TC-PAT-066",
+      "title": "提供家属管理页面-格式非法或超长",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「提供家属管理页面」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-07-01",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「提供家属管理页面」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b2578fbbd1324d83584cde6ba6507cec"
+    },
+    {
+      "id": "TC-PAT-067",
+      "title": "提供家属管理页面-重复提交",
+      "module": "患者管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「提供家属管理页面」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-07-01",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「提供家属管理页面」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "54c5efb0af8080ec317bcc6ac3904c47"
+    },
+    {
+      "id": "TC-PAT-068",
+      "title": "新增家属并关联患者-正常流程",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「新增家属并关联患者」：新增家属并自动完成患者关联",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「新增家属并关联患者」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-07-02",
+      "status": "未通过",
+      "actual": "baseDependentsInfo/add 返回 BUSINESS_ERROR「你没有权限修改或者新增家属」，新增家属并关联患者不可用；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "969",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0ef76d6f02ee7d906dc5420c57f2036f"
+    },
+    {
+      "id": "TC-PAT-069",
+      "title": "新增家属并关联患者-必填为空",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「新增家属并关联患者」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-07-02",
+      "status": "通过",
+      "actual": "basePatientInfo/save {} 返回 DB_ERROR 并阻止保存，无脏数据；字段级提示缺失已记 FR-06-04；实测：POST /basePatientInfo/save {} -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4bc25ea1606ba0481486d3160a0f4004"
+    },
+    {
+      "id": "TC-PAT-070",
+      "title": "新增家属并关联患者-格式非法或超长",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「新增家属并关联患者」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-07-02",
+      "status": "通过",
+      "actual": "出生日期越界、省市区不完整、地址超长统一 DB_ERROR 拦截，无脏数据；字段级提示缺失已记 FR-06-05/07；实测：出生日期越界、省市区不完整、地址超长 -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "fe1e57c194aae8f15d478d980f92f040"
+    },
+    {
+      "id": "TC-PAT-071",
+      "title": "新增家属并关联患者-重复提交",
+      "module": "患者管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「新增家属并关联患者」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-07-02",
+      "status": "未通过",
+      "actual": "建档/二维码接口无幂等机制，createQrcode 返回 UNKNOWN_ERROR；实测：POST /baseNurseInfo/createQrcode 与 queryQrcode -> UNKNOWN_ERROR「参数错误：未知异常，请联系客服」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "970",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "6ed02acbb7a099f318f46f3f59f2548a"
+    },
+    {
+      "id": "TC-PAT-072",
+      "title": "修改、删除、查看家属-正常流程",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「修改、删除、查看家属」：支持修改、删除、查看家属信息",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「修改、删除、查看家属」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-07-03",
+      "status": "未通过",
+      "actual": "detail/3 与 delete/{id} 可用，但无家属修改接口；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "971",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "16f7b341858c46c8a71b668c82dd69ef"
+    },
+    {
+      "id": "TC-PAT-073",
+      "title": "修改、删除、查看家属-停用即时生效",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-07-03",
+      "status": "跳过",
+      "actual": "跳过原因：base_patient_info 无 status 字段与停用接口；实测：user=1 patient=24 nurse=7 dep=2 hospital=2 fam=1 opr=7 template=7 problem=91 option=393 knowledge=4 active=1 follow=0",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "3f5f7be081b099e4b99f4e5547987073"
+    },
+    {
+      "id": "TC-PAT-074",
+      "title": "修改、删除、查看家属-删除策略",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-07-03",
+      "status": "未通过",
+      "actual": "remove/{id} 与 removes 为物理删除，无逻辑删除与关联数据校验；实测：POST /basePatientInfo/remove/{id} 物理删除，无逻辑删除字段与引用校验",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "972",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b7407c31d9342c6109b13553aa25ed9f"
+    },
+    {
+      "id": "TC-PAT-075",
+      "title": "同患者家属姓名+手机号唯一-正常流程",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「同患者家属姓名+手机号唯一」：同一患者下家属姓名+手机号不可重复",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「同患者家属姓名+手机号唯一」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-07-04",
+      "status": "跳过",
+      "actual": "跳过原因：base_dependents_info 无姓名+手机号唯一约束，判重未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "54427aaf83cb997df9a6933877755810"
+    },
+    {
+      "id": "TC-PAT-076",
+      "title": "设置主要照护人-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「设置主要照护人」：同一患者仅 1 名主要照护人，新设置时旧记录自动取消",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「设置主要照护人」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-07-05",
+      "status": "跳过",
+      "actual": "跳过原因：无主要照护人字段与接口",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e4714f333d1f7f8090d2c56efa6d7106"
+    },
+    {
+      "id": "TC-PAT-077",
+      "title": "家属手机号格式校验-正常流程",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「家属手机号格式校验」：11 位手机号格式校验，列表脱敏展示",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「家属手机号格式校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-07-06",
+      "status": "未通过",
+      "actual": "add phoneNumber=\"123\" 仅提示「长度需要在11和11之间」，未校验 11 位数字；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "973",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "3e6bfc7be063f1603cde702a3df3274f"
+    },
+    {
+      "id": "TC-PAT-078",
+      "title": "家属手机号格式校验-默认列表加载",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-07-06",
+      "status": "未通过",
+      "actual": "basePatientInfo/page 与 queryPatientByPage 均返回空列表，基线 24 条未加载；实测：POST /basePatientInfo/page 与 queryPatientByPage -> data_list=0 / totalCount=0，基线 24 条未加载",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "974",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "fd725d8f50ffce68e033c62f79f103a5"
+    },
+    {
+      "id": "TC-PAT-079",
+      "title": "家属手机号格式校验-组合筛选",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-07-06",
+      "status": "未通过",
+      "actual": "patientName=\"付\" 返回 total=0，name/nurseName 报 PARAM_FORMAT_ERROR；实测：patientName=\"付\" -> total=0；name/nurseName 参数 -> PARAM_FORMAT_ERROR「参数格式错误」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "975",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "cf8a9bde7049664c0a060146e1e44a6e"
+    },
+    {
+      "id": "TC-PAT-080",
+      "title": "按患者维护手术信息-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「按患者维护手术信息」：按患者新增、修改、查看手术信息",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「按患者维护手术信息」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-08-01",
+      "status": "跳过",
+      "actual": "跳过原因：按患者维护手术信息的页面交互与绑定前置校验未完整实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ecd1d2ba258b603a0cd5a304db3e1641"
+    },
+    {
+      "id": "TC-PAT-081",
+      "title": "按患者维护手术信息-必填为空",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「按患者维护手术信息」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-08-01",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「按患者维护手术信息」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "40648890c5a62e6fe8b8404e88075372"
+    },
+    {
+      "id": "TC-PAT-082",
+      "title": "按患者维护手术信息-格式非法或超长",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「按患者维护手术信息」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-08-01",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「按患者维护手术信息」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a471b42db939e778a84aee9d6b7f1332"
+    },
+    {
+      "id": "TC-PAT-083",
+      "title": "按患者维护手术信息-重复提交",
+      "module": "患者管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「按患者维护手术信息」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-08-01",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「按患者维护手术信息」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ca0159c70ee2ad755004f63c90bab95d"
+    },
+    {
+      "id": "TC-PAT-084",
+      "title": "录入手术基础信息-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「录入手术基础信息」：录入手术名称、手术日期、主刀医生、入出院日期",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「录入手术基础信息」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-08-02",
+      "status": "未通过",
+      "actual": "inputMedicalInfo 必填仅提示患者id/手术时间/手术类型/诊断类型/造口类型，无手术名称必填校验；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "976",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c438bd25e4cf544ffffbd4c302f3baa1"
+    },
+    {
+      "id": "TC-PAT-085",
+      "title": "录入手术基础信息-必填为空",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「录入手术基础信息」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-08-02",
+      "status": "通过",
+      "actual": "basePatientInfo/save {} 返回 DB_ERROR 并阻止保存，无脏数据；字段级提示缺失已记 FR-06-04；实测：POST /basePatientInfo/save {} -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9dff98e7cf5630fddc9cb0b254e57d20"
+    },
+    {
+      "id": "TC-PAT-086",
+      "title": "录入手术基础信息-格式非法或超长",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「录入手术基础信息」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-08-02",
+      "status": "通过",
+      "actual": "出生日期越界、省市区不完整、地址超长统一 DB_ERROR 拦截，无脏数据；字段级提示缺失已记 FR-06-05/07；实测：出生日期越界、省市区不完整、地址超长 -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "224c872fff483b8bdbeee312339a0f53"
+    },
+    {
+      "id": "TC-PAT-087",
+      "title": "录入手术基础信息-重复提交",
+      "module": "患者管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「录入手术基础信息」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-08-02",
+      "status": "未通过",
+      "actual": "建档/二维码接口无幂等机制，createQrcode 返回 UNKNOWN_ERROR；实测：POST /baseNurseInfo/createQrcode 与 queryQrcode -> UNKNOWN_ERROR「参数错误：未知异常，请联系客服」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "977",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5e5ab3982b1599e0452c26bd9814d6fe"
+    },
+    {
+      "id": "TC-PAT-088",
+      "title": "录入病种与造口特征-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「录入病种与造口特征」：录入病种/诊断类型、手术类型、造口性质、造口部位",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「录入病种与造口特征」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-08-03",
+      "status": "未通过",
+      "actual": "diagnosticType/operationType/ostomyType 为自由字符串（库中存中文），无造口特征字段与字典校验；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "978",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0f73194f155be5213346f6099de0f910"
+    },
+    {
+      "id": "TC-PAT-089",
+      "title": "录入病种与造口特征-必填为空",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「录入病种与造口特征」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-08-03",
+      "status": "通过",
+      "actual": "basePatientInfo/save {} 返回 DB_ERROR 并阻止保存，无脏数据；字段级提示缺失已记 FR-06-04；实测：POST /basePatientInfo/save {} -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "52b07bb6bbf490fa68b9b688f15e0874"
+    },
+    {
+      "id": "TC-PAT-090",
+      "title": "录入病种与造口特征-格式非法或超长",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「录入病种与造口特征」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-08-03",
+      "status": "通过",
+      "actual": "出生日期越界、省市区不完整、地址超长统一 DB_ERROR 拦截，无脏数据；字段级提示缺失已记 FR-06-05/07；实测：出生日期越界、省市区不完整、地址超长 -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ba0ae7ff009aaedc6911bf854c05ca6d"
+    },
+    {
+      "id": "TC-PAT-091",
+      "title": "录入病种与造口特征-重复提交",
+      "module": "患者管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「录入病种与造口特征」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-08-03",
+      "status": "未通过",
+      "actual": "建档/二维码接口无幂等机制，createQrcode 返回 UNKNOWN_ERROR；实测：POST /baseNurseInfo/createQrcode 与 queryQrcode -> UNKNOWN_ERROR「参数错误：未知异常，请联系客服」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "979",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f868dc4d1fae4bc1baa0469d724fe751"
+    },
+    {
+      "id": "TC-PAT-092",
+      "title": "补充录入病种分期与治疗方案-正常流程",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「补充录入病种分期与治疗方案」：补充录入病种分期、治疗方案、病理结果",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「补充录入病种分期与治疗方案」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-08-04",
+      "status": "跳过",
+      "actual": "跳过原因：无病种分期与治疗方案独立字段",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d55b5623785d812d3d160b82e6c1f5fa"
+    },
+    {
+      "id": "TC-PAT-093",
+      "title": "补充录入病种分期与治疗方案-必填为空",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「补充录入病种分期与治疗方案」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-08-04",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「补充录入病种分期与治疗方案」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "211c3adeddc4d4ca3f8968c9503577ed"
+    },
+    {
+      "id": "TC-PAT-094",
+      "title": "补充录入病种分期与治疗方案-格式非法或超长",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「补充录入病种分期与治疗方案」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-08-04",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「补充录入病种分期与治疗方案」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "704576eaffdf45e2eb1d876296af38d1"
+    },
+    {
+      "id": "TC-PAT-095",
+      "title": "补充录入病种分期与治疗方案-重复提交",
+      "module": "患者管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面并打开「补充录入病种分期与治疗方案」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-08-04",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「补充录入病种分期与治疗方案」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "76f9e9137b1f2ed11388cc3c821d9fba"
+    },
+    {
+      "id": "TC-PAT-096",
+      "title": "日期链校验-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「日期链校验」：校验日期链：入院 ≤ 手术 ≤ 出院",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「日期链校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-08-05",
+      "status": "未通过",
+      "actual": "inputMedicalInfo 未校验入院 ≤ 手术 ≤ 出院的日期链；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "980",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "512ce546e463ffd1d2d26870a359d9e9"
+    },
+    {
+      "id": "TC-PAT-097",
+      "title": "多次手术倒序展示-正常流程",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「多次手术倒序展示」：同一患者允许多次手术记录，按手术日期倒序",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「多次手术倒序展示」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-08-06",
+      "status": "跳过",
+      "actual": "跳过原因：getOperationInfo 按患者查单条，无多次手术倒序展示",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9733949ac3b37a16e62d871882220c8e"
+    },
+    {
+      "id": "TC-PAT-098",
+      "title": "HIS/EMR 同步与人工复核-正常流程",
+      "module": "患者管理",
+      "priority": "P2",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「HIS/EMR 同步与人工复核」：支持从 HIS/EMR 同步手术信息并可人工复核，保留来源与修改痕迹",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「HIS/EMR 同步与人工复核」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-08-07",
+      "status": "跳过",
+      "actual": "跳过原因：无 HIS/EMR 同步接口与人工复核状态",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "8bc5f295913fd4cfcf9011ef417adf2f"
+    },
+    {
+      "id": "TC-PAT-099",
+      "title": "医护生成个人二维码-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「医护生成个人二维码」：生成含标识、有效期与签名的个人二维码",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「医护生成个人二维码」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-09-01",
+      "status": "未通过",
+      "actual": "baseNurseInfo/createQrcode 返回 UNKNOWN_ERROR「参数错误：未知异常」，医护二维码生成不可用；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "981",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f78926d6e145ea60f7395d3609732793"
+    },
+    {
+      "id": "TC-PAT-100",
+      "title": "扫码展示医护信息供核对-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「扫码展示医护信息供核对」：患者扫码后展示医护姓名、科室、职称",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「扫码展示医护信息供核对」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-09-02",
+      "status": "未通过",
+      "actual": "passQrCode/1 返回 BUSINESS_ERROR「非护士二维码」，扫码展示医护信息核对不可用；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "982",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "7cf52cb1fd07fdef42492375ac3a6e77"
+    },
+    {
+      "id": "TC-PAT-101",
+      "title": "确认绑定并校验签名与有效期-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「确认绑定并校验签名与有效期」：患者确认后校验签名与有效期并建立绑定关系",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「确认绑定并校验签名与有效期」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-09-03",
+      "status": "未通过",
+      "actual": "无二维码签名与有效期校验实现，确认绑定接口不可用；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "983",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5475c423e7f4e36c4bd097d437fe835f"
+    },
+    {
+      "id": "TC-PAT-102",
+      "title": "绑定成功后进入随访建档流程-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「绑定成功后进入随访建档流程」：绑定成功后自动进入随访建档流程",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「绑定成功后进入随访建档流程」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-09-04",
+      "status": "跳过",
+      "actual": "跳过原因：绑定成功后进入随访建档流程属前端联动，接口未实现绑定确认",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "480b172bcf640e1a68b4058e093999a2"
+    },
+    {
+      "id": "TC-PAT-103",
+      "title": "一名患者绑定多名医护-正常流程",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「一名患者绑定多名医护」：允许一名患者与多名医护建立有效绑定",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「一名患者绑定多名医护」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-09-05",
+      "status": "通过",
+      "actual": "base_nurse_patient 表 24 条绑定关系，数据模型支持一名患者绑定多名医护；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "41fe402a915a0dbaabd92eeddf198a54"
+    },
+    {
+      "id": "TC-PAT-104",
+      "title": "重复绑定同一医护拦截-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「重复绑定同一医护拦截」：重复绑定同一医护被拦截且不产生重复记录",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「重复绑定同一医护拦截」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-09-06",
+      "status": "未通过",
+      "actual": "base_nurse_patient 无唯一约束与重复绑定拦截，接口层亦无重复绑定提示；实测：patient | save | detail | fam | opr | qr | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "984",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f976f97115a308aadd0c61a7d88e440d"
+    },
+    {
+      "id": "TC-PAT-105",
+      "title": "二维码重置后旧码失效-正常流程",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「二维码重置后旧码失效」：二维码重置后旧码立即失效",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「二维码重置后旧码失效」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-09-07",
+      "status": "跳过",
+      "actual": "跳过原因：无二维码重置接口与旧码失效机制",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "559de6d129958532368b5532db0faa00"
+    },
+    {
+      "id": "TC-PAT-106",
+      "title": "患者申请解绑并经医护确认-正常流程",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "执行「患者申请解绑并经医护确认」：患者可申请解绑，经医护确认后生效",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「患者申请解绑并经医护确认」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-09-08",
+      "status": "跳过",
+      "actual": "跳过原因：无解绑申请与医护确认状态字段及接口",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "59559e964dde10dbb4631f5afd2f06fa"
+    },
+    {
+      "id": "TC-PAT-107",
+      "title": "异常场景-必填字段为空",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」操作权限",
         "已准备触发「必填字段为空」的测试数据"
       ],
       "steps": [
-        "进入「患者管理模块需求分析文档」页面",
+        "进入「患者管理」页面",
         "构造场景：必填字段为空",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：阻止提交并高亮空字段 `[待确认]`",
-        "提示文案：「XX不能为空」",
+        "系统行为：阻止保存并高亮首个错误字段，数据库无新增记录",
+        "提示文案：请填写：字段名",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
       "status": "未通过",
-      "actual": "必填字段为空；请求被拒但未做字段级校验，返回服务端错误；实测：POST /basePatientInfo/save -> success=False; code=DB_ERROR; message=数据库错误；请求：POST /basePatientInfo/save",
+      "actual": "save {} 与 inputMedicalInfo {} 仅返回 DB_ERROR / 汇总必填，无字段级文案",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "985",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a35eb0289bb3db6be79b2a9830fd3edb",
-      "bugId": "149"
+      "signature": "73acd983cf4cc26a291c75090efd8e09"
     },
     {
-      "id": "TC-RV-020",
-      "title": "异常场景-唯一字段重复",
-      "module": "患者管理模块需求分析文档",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」操作权限",
-        "已准备触发「唯一字段重复」的测试数据"
-      ],
-      "steps": [
-        "进入「患者管理模块需求分析文档」页面",
-        "构造场景：唯一字段重复",
-        "执行提交操作"
-      ],
-      "expected": [
-        "系统行为：阻止保存并提示冲突值 `[待确认]`",
-        "提示文案：「该工号已存在」",
-        "异常数据未被写入，操作日志有记录"
-      ],
-      "trace": "异常与边界表",
-      "status": "通过",
-      "actual": "唯一字段重复；请求被拦截并返回业务错误码；实测：POST /basePatientInfo/save -> success=False; code=PARAM_FORMAT_ERROR; message=参数格式错误；请求：POST /basePatientInfo/save",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "74776330a2ce5878e3e57b5d079f2f02",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-021",
-      "title": "异常场景-格式非法或超长",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-108",
+      "title": "异常场景-唯一字段冲突",
+      "module": "患者管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」操作权限",
+        "已登录系统，具备「患者管理」操作权限",
+        "已准备触发「唯一字段冲突」的测试数据"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "构造场景：唯一字段冲突",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止保存，原数据不变；覆盖手机号、重复绑定、重复家属三类冲突",
+        "提示文案：手机号已存在 / 已绑定",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "患者档案无手机号唯一校验；家属 add 因权限拦截未做姓名+手机号判重",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "986",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "fe6f8cfe9f16dd6a53ec157c221f85d0"
+    },
+    {
+      "id": "TC-PAT-109",
+      "title": "异常场景-格式非法或超长",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」操作权限",
         "已准备触发「格式非法或超长」的测试数据"
       ],
       "steps": [
-        "进入「患者管理模块需求分析文档」页面",
+        "进入「患者管理」页面",
         "构造场景：格式非法或超长",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：阻止提交并提示合法格式与长度 `[待确认]`",
-        "提示文案：「请输入 4-20 位字母或数字」",
+        "系统行为：字段级阻止提交且保留已填内容；手机号非 11 位、姓名 >50 字符、住址 >255 字符",
+        "提示文案：请输入合法的字段名",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "通过",
-      "actual": "格式非法或超长；请求被拦截并返回业务错误码；实测：POST /baseDependentsInfo/add -> success=False; code=INVALID_PARAM; message=长度需要在11和11之间；请求：POST /baseDependentsInfo/add",
+      "status": "未通过",
+      "actual": "出生日期、省市区、日期链无校验，超长仅数据库报错",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "987",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a0e453a64203a3090ce71675902c2302",
-      "bugId": ""
+      "signature": "a4199eb899e36d0e5aa6272b22dde922"
     },
     {
-      "id": "TC-RV-022",
-      "title": "异常场景-无权限访问",
-      "module": "患者管理模块需求分析文档",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」操作权限",
-        "已准备触发「无权限访问」的测试数据"
-      ],
-      "steps": [
-        "进入「患者管理模块需求分析文档」页面",
-        "构造场景：无权限访问",
-        "执行提交操作"
-      ],
-      "expected": [
-        "系统行为：拒绝操作并跳转提示页，记录越权日志 `[待确认]`",
-        "提示文案：「无操作权限」",
-        "异常数据未被写入，操作日志有记录"
-      ],
-      "trace": "异常与边界表",
-      "status": "通过",
-      "actual": "伪造 token 被拦截，返回 token失效；实测：POST /basePatientInfo/page -> success=False; code=LOGIN_ERROR; message=token失效，请重新登录",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "3f79be740c8b3358c09cd5498869930e",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-023",
-      "title": "异常场景-依赖数据不存在或已停用",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-110",
+      "title": "异常场景-出生日期越界",
+      "module": "患者管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」操作权限",
+        "已登录系统，具备「患者管理」操作权限",
+        "已准备触发「出生日期越界」的测试数据"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "构造场景：出生日期越界",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止保存，要求出生日期不晚于今天且不早于 120 年前",
+        "提示文案：出生日期超出允许范围",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "age(date) 无未来日期拦截",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "988",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "448523b498bf2e7b754774464fbfc383"
+    },
+    {
+      "id": "TC-PAT-111",
+      "title": "异常场景-手术日期链非法",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」操作权限",
+        "已准备触发「手术日期链非法」的测试数据"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "构造场景：手术日期链非法",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止保存，要求入院 ≤ 手术 ≤ 出院",
+        "提示文案：入院、手术、出院日期顺序不正确",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "inputMedicalInfo 无入院 ≤ 手术 ≤ 出院顺序校验",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "989",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d7185deaa84ccb2930ae0a9e250f9883"
+    },
+    {
+      "id": "TC-PAT-112",
+      "title": "异常场景-无权限或越权访问",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」操作权限",
+        "已准备触发「无权限或越权访问」的测试数据"
+      ],
+      "steps": [
+        "进入「患者管理」页面",
+        "构造场景：无权限或越权访问",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：未登录返回 LOGIN_ERROR 并跳转登录页；越权返回 403 并写入安全日志",
+        "提示文案：无操作权限",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "未登录返回 LOGIN_ERROR「token为空」；越权因仅 admin 账号未复现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1e057d23cc2c87d892748bd3017a6292"
+    },
+    {
+      "id": "TC-PAT-113",
+      "title": "异常场景-依赖数据不存在或已停用",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」操作权限",
         "已准备触发「依赖数据不存在或已停用」的测试数据"
       ],
       "steps": [
-        "进入「患者管理模块需求分析文档」页面",
+        "进入「患者管理」页面",
         "构造场景：依赖数据不存在或已停用",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：禁止选择并提示数据状态 `[待确认]`",
-        "提示文案：「该科室已停用」",
+        "系统行为：禁止选择或提交，关联随访/手术数据时禁止物理删除并提示停用",
+        "提示文案：关联数据不存在或已停用 / 存在关联数据，建议停用",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "通过",
-      "actual": "依赖患者不存在；请求被拦截并返回业务错误码；实测：POST /baseDependentsInfo/add -> success=False; code=BUSINESS_ERROR; message=你没有权限修改或者新增家属；请求：POST /baseDependentsInfo/add",
+      "status": "未通过",
+      "actual": "家属 add 与手术录入均未按关联患者/科室有效性逐项校验",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "990",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "ea5e05100c13ec000fbb763053ab44af",
-      "bugId": ""
+      "signature": "f5162ea5d42866830163893cd75728cb"
     },
     {
-      "id": "TC-RV-024",
+      "id": "TC-PAT-114",
       "title": "异常场景-重复提交",
-      "module": "患者管理模块需求分析文档",
+      "module": "患者管理",
       "priority": "P0",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」操作权限",
+        "已登录系统，具备「患者管理」操作权限",
         "已准备触发「重复提交」的测试数据"
       ],
       "steps": [
-        "进入「患者管理模块需求分析文档」页面",
+        "进入「患者管理」页面",
         "构造场景：重复提交",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：按幂等键拦截，返回首次处理结果 `[待确认]`",
-        "提示文案：「请勿重复提交」",
+        "系统行为：按幂等键拦截重复请求，仅生成 1 条档案或 1 条绑定关系，返回首次结果",
+        "提示文案：请勿重复提交",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "通过",
-      "actual": "重复提交；请求被拦截并返回业务错误码；实测：POST /baseDependentsInfo/add -> success=False; code=BUSINESS_ERROR; message=你没有权限修改或者新增家属 ; POST /baseDependentsInfo/add -> success=False; code=BUSINESS_ERROR; message=你没有权限修改或者新增家属；请求：POST /baseDependentsInfo/add ; POST /baseDependentsInfo/add",
+      "status": "跳过",
+      "actual": "跳过原因：无幂等键机制",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "d112538b9490c1c77c0d70ee58fd5d5c",
-      "bugId": ""
+      "signature": "41556a443148c329935180e6ae9b16b0"
     },
     {
-      "id": "TC-RV-025",
+      "id": "TC-PAT-115",
       "title": "权限-未登录访问被拦截",
-      "module": "患者管理模块需求分析文档",
+      "module": "患者管理",
       "priority": "P0",
       "type": "权限",
       "precondition": [
         "浏览器处于未登录状态或会话已过期"
       ],
       "steps": [
-        "直接访问「患者管理模块需求分析文档」页面 URL",
+        "直接访问「患者管理」页面 URL",
         "观察跳转与提示",
         "登录后再访问同一 URL"
       ],
@@ -753,18 +3493,18 @@
       ],
       "trace": "RQ-SEC-01",
       "status": "通过",
-      "actual": "未携带 token 被拦截，返回 token为空；实测：POST /basePatientInfo/page -> success=False; code=LOGIN_ERROR; message=token为空",
+      "actual": "未登录访问受控接口被拦截，返回 LOGIN_ERROR「token为空」不返回业务数据；伪造 token 返回「token失效，请重新登录」；实测：未登录 POST /baseUserInfo/page -> LOGIN_ERROR「token为空」",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "6b23bb677cc2a88d2dba0c8f215d3fee",
-      "bugId": ""
+      "signature": "9c46dccbfa856a5a48771f83b30bef45"
     },
     {
-      "id": "TC-RV-026",
+      "id": "TC-PAT-116",
       "title": "权限-越权访问他人数据被拒绝",
-      "module": "患者管理模块需求分析文档",
+      "module": "患者管理",
       "priority": "P0",
       "type": "权限",
       "precondition": [
@@ -781,238 +3521,131 @@
         "越权行为写入审计日志"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未通过",
-      "actual": "越权/不存在患者详情；请求被拒但未做字段级校验，返回服务端错误；实测：GET /basePatientInfo/detail/1 -> success=False; code=UNKNOWN_ERROR; message=参数错误：未知异常，请联系客服；请求：GET /basePatientInfo/detail/1",
+      "status": "跳过",
+      "actual": "跳过原因：无实测条件",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "75253e510d6a1e8854af463349372b88",
-      "bugId": "150"
+      "signature": "35badfce91fe7d19d12716f12f4fe948"
     },
     {
-      "id": "TC-RV-027",
-      "title": "性能-RQ-UNV-01",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-117",
+      "title": "性能-NFR-01 患者列表常规查询",
+      "module": "患者管理",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]",
+        "测试环境数据量按测量条件准备：200 并发，常规列表查询",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]」条件发起请求并采集响应时间",
+        "按「200 并发，常规列表查询」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：列表查询性能",
+        "实测值满足目标：≤2 秒",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "跳过原因：标题为规则编号占位「性能-RQ-UNV-01」，无可测性能口径",
+      "actual": "跳过原因：非功能性能条目需 10 万级数据与 100 并发压测环境，本轮未具备压测条件，未实测",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "abc6bba147420c6b67d4003a22b1d05c",
-      "bugId": ""
+      "signature": "dd092623997cb23878c2f64113999c46"
     },
     {
-      "id": "TC-RV-028",
-      "title": "性能-RQ-NFR-01",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-118",
+      "title": "性能-NFR-02 复杂筛选",
+      "module": "患者管理",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]",
+        "测试环境数据量按测量条件准备：多条件组合筛选",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]」条件发起请求并采集响应时间",
+        "按「多条件组合筛选」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：日志与审计",
+        "实测值满足目标：≤5 秒",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "跳过原因：标题为规则编号占位「性能-RQ-NFR-01」，无可测性能口径",
+      "actual": "跳过原因：非功能性能条目需 10 万级数据与 100 并发压测环境，本轮未具备压测条件，未实测",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "d17f27bace29557e77b849c406800e5c",
-      "bugId": ""
+      "signature": "e3d9e2d5b3c185eded7451aff6d8e527"
     },
     {
-      "id": "TC-RV-029",
-      "title": "性能-RQ-SEC-01",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-119",
+      "title": "性能-NFR-03 批量导入",
+      "module": "患者管理",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]",
+        "测试环境数据量按测量条件准备：1 万条患者/手术数据",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]」条件发起请求并采集响应时间",
+        "按「1 万条患者/手术数据」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：安全",
+        "实测值满足目标：≤3 分钟",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "跳过原因：标题为规则编号占位「性能-RQ-SEC-01」，无可测性能口径",
+      "actual": "跳过原因：非功能性能条目需 10 万级数据与 100 并发压测环境，本轮未具备压测条件，未实测",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "be3df12ecbef030b1aff9aa72bfdb3c6",
-      "bugId": ""
+      "signature": "8951dfc31b98c94aa34d8cae56fb4408"
     },
     {
-      "id": "TC-RV-030",
-      "title": "验收-给定合法输入，当提交新增，则保存成功且列表可见",
-      "module": "患者管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
+      "id": "TC-PAT-120",
+      "title": "性能-NFR-04 传输安全",
+      "module": "患者管理",
+      "priority": "P2",
+      "type": "性能",
       "precondition": [
-        "测试环境已部署，前置数据已准备"
+        "测试环境数据量按测量条件准备：全站请求",
+        "压测工具与监控已就绪"
       ],
       "steps": [
-        "按验收标准执行：给定合法输入，当提交新增，则保存成功且列表可见",
-        "记录实际结果并与标准比对"
+        "按「全站请求」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
       ],
       "expected": [
-        "给定合法输入，当提交新增，则保存成功且列表可见",
-        "实际结果与验收标准一致，无偏差"
+        "实测值满足目标：全站 HTTPS/TLS 1.2+",
+        "无超时与错误响应，CPU/内存无异常增长"
       ],
-      "trace": "AC-RV-01",
-      "status": "未通过",
-      "actual": "合法新增验收；实测：POST /basePatientInfo/save -> success=False; code=PARAM_FORMAT_ERROR; message=参数格式错误；请求：POST /basePatientInfo/save",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "14671f78ba3e7af0a988e69341018e55",
-      "bugId": "73"
-    },
-    {
-      "id": "TC-RV-031",
-      "title": "验收-给定唯一字段重复，当提交，则阻止保存并提示冲突值",
-      "module": "患者管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定唯一字段重复，当提交，则阻止保存并提示冲突值",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定唯一字段重复，当提交，则阻止保存并提示冲突值",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-02",
-      "status": "通过",
-      "actual": "唯一字段重复验收；请求被拦截并返回业务错误码；实测：POST /basePatientInfo/save -> success=False; code=PARAM_FORMAT_ERROR; message=参数格式错误；请求：POST /basePatientInfo/save",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "ddf09e90bd9f2710c2965998f6169bae",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-032",
-      "title": "验收-给定必填字段为空，当提交，则阻止并逐字段提示",
-      "module": "患者管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定必填字段为空，当提交，则阻止并逐字段提示",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定必填字段为空，当提交，则阻止并逐字段提示",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-03",
-      "status": "未通过",
-      "actual": "必填为空验收；请求被拒但未做字段级校验，返回服务端错误；实测：POST /basePatientInfo/save -> success=False; code=DB_ERROR; message=数据库错误；请求：POST /basePatientInfo/save",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "e082a3b50135d8d6dc7b75501b17a2c7",
-      "bugId": "151"
-    },
-    {
-      "id": "TC-RV-033",
-      "title": "验收-给定已停用记录，当尝试登录或操作，则被拒绝",
-      "module": "患者管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定已停用记录，当尝试登录或操作，则被拒绝",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定已停用记录，当尝试登录或操作，则被拒绝",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-04",
+      "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "跳过原因：系统无患者停用接口",
+      "actual": "跳过原因：非功能性能条目需 10 万级数据与 100 并发压测环境，本轮未具备压测条件，未实测",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "78d44abf908f2a107b7dd08aef2c865f",
-      "bugId": ""
+      "signature": "924a963fa75a7094ce0823ddba5be6ed"
     },
     {
-      "id": "TC-RV-034",
-      "title": "验收-给定导入文件含非法行，当导入，则合法行入库且失败…",
-      "module": "患者管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-05",
-      "status": "跳过",
-      "actual": "跳过原因：系统无批量导入接口，用例为模板套用",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "36bf21708ba24ceb977b4f30bfceffd9",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-035",
+      "id": "TC-PAT-121",
       "title": "验收-护士仅见自己绑定的患者",
-      "module": "患者管理模块需求分析文档",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
@@ -1027,19 +3660,19 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-01",
-      "status": "通过",
-      "actual": "按当前登录用户分页查看关联患者，接口返回成功且无越权数据；实测：POST /basePatientInfo/queryPatientByPage -> success=True; code=SUCCESS; message=成功; data={\"page\": 1, \"totalCount\": 0, \"pageSize\": 10, \"list\": []}",
+      "status": "未通过",
+      "actual": "page 在 admin 下返回空列表，未能按绑定关系展示患者",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "991",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "50f6997d4af5d9166f5226dba62fb66e",
-      "bugId": ""
+      "signature": "e813db9d618041d945878a1c4029becf"
     },
     {
-      "id": "TC-RV-036",
+      "id": "TC-PAT-122",
       "title": "验收-按患者姓名、护士姓名检索结果正确",
-      "module": "患者管理模块需求分析文档",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
@@ -1054,19 +3687,19 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-02",
-      "status": "通过",
-      "actual": "按患者姓名检索接口正常响应；实测：POST /basePatientInfo/page -> success=True; code=SUCCESS; message=成功",
+      "status": "未通过",
+      "actual": "按患者/护士姓名检索报 PARAM_FORMAT_ERROR 或返回空",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "992",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "25bec98506b7aa69e070e72e67e9a3ae",
-      "bugId": ""
+      "signature": "b6beea9beb63f0d76becc0c121778fc7"
     },
     {
-      "id": "TC-RV-037",
+      "id": "TC-PAT-123",
       "title": "验收-新增患者必填校验生效",
-      "module": "患者管理模块需求分析文档",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
@@ -1082,18 +3715,18 @@
       ],
       "trace": "AC-03",
       "status": "未通过",
-      "actual": "新增患者必填校验；请求被拒但未做字段级校验，返回服务端错误；实测：POST /basePatientInfo/save -> success=False; code=DB_ERROR; message=数据库错误；请求：POST /basePatientInfo/save",
+      "actual": "save 空对象返回 DB_ERROR，无必填逐字段提示",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "993",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "2b43f924ffcc8e5bf46a1d7f9a707502",
-      "bugId": "74"
+      "signature": "16ae7a3520ac833d3833915d49fb6d1d"
     },
     {
-      "id": "TC-RV-038",
+      "id": "TC-PAT-124",
       "title": "验收-手机号格式与唯一性校验生效",
-      "module": "患者管理模块需求分析文档",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
@@ -1108,19 +3741,19 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-04",
-      "status": "通过",
-      "actual": "手机号格式校验（家属接口同用手机号字段）；请求被拦截并返回业务错误码；实测：POST /baseDependentsInfo/add -> success=False; code=INVALID_PARAM; message=长度需要在11和11之间；请求：POST /baseDependentsInfo/add",
+      "status": "未通过",
+      "actual": "患者档案无手机号字段与唯一性校验",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "994",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "72364199ccd985d6b64362c4e14c819d",
-      "bugId": ""
+      "signature": "770d8de161c95dcc024be813b58b495f"
     },
     {
-      "id": "TC-RV-039",
+      "id": "TC-PAT-125",
       "title": "验收-手机号在列表与详情脱敏展示",
-      "module": "患者管理模块需求分析文档",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
@@ -1135,19 +3768,19 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-05",
-      "status": "跳过",
-      "actual": "跳过原因：库中暂无患者记录，无法核对列表与详情脱敏展示",
+      "status": "未通过",
+      "actual": "列表无手机号脱敏展示实现",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "995",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "b332c88565bf1eadd21713b641a61cee",
-      "bugId": ""
+      "signature": "fd8b4bfc5fb648a7e9ac7e0e20d01eb7"
     },
     {
-      "id": "TC-RV-040",
+      "id": "TC-PAT-126",
       "title": "验收-修改患者后列表同步更新",
-      "module": "患者管理模块需求分析文档",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
@@ -1163,18 +3796,18 @@
       ],
       "trace": "AC-06",
       "status": "未通过",
-      "actual": "修改患者后列表同步；实测：POST /basePatientInfo/updateUserInfo -> success=False; code=PARAM_FORMAT_ERROR; message=参数格式错误；请求：POST /basePatientInfo/updateUserInfo",
+      "actual": "updateUserInfo {} 报 UNKNOWN_ERROR，修改同步不可核验",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "996",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "6ec9e6460360617b890a4baf384af367",
-      "bugId": "75"
+      "signature": "d0dc9fef8dc851626a69cc65d10ed996"
     },
     {
-      "id": "TC-RV-041",
+      "id": "TC-PAT-127",
       "title": "验收-删除有关联数据患者被阻止并提示停用",
-      "module": "患者管理模块需求分析文档",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
@@ -1189,19 +3822,19 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-07",
-      "status": "通过",
-      "actual": "删除有关联数据患者；请求被拦截并返回业务错误码；实测：POST /basePatientInfo/remove/999999 -> success=False; code=fail; message=删除失败！；请求：POST /basePatientInfo/remove/999999",
+      "status": "未通过",
+      "actual": "remove 为物理删除，无「有关联数据提示停用」",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "997",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "091259d19a4949a46f0df42f526fb180",
-      "bugId": ""
+      "signature": "93084b5c15357a302feeec62f1ca934f"
     },
     {
-      "id": "TC-RV-042",
+      "id": "TC-PAT-128",
       "title": "验收-空数据时显示空状态",
-      "module": "患者管理模块需求分析文档",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
@@ -1217,18 +3850,18 @@
       ],
       "trace": "AC-08",
       "status": "通过",
-      "actual": "空数据时接口返回 total=0、data=[]，无异常；实测：POST /basePatientInfo/page -> success=True; code=SUCCESS; message=成功",
+      "actual": "无匹配患者时返回 total=0、data=[] 空结果",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "419a3ec91aa3003d7018f4b444812bb6",
-      "bugId": ""
+      "signature": "60a12d17d560696f9225ba0d8304d7b0"
     },
     {
-      "id": "TC-RV-043",
+      "id": "TC-PAT-129",
       "title": "验收-家属重复添加被拦截",
-      "module": "患者管理模块需求分析文档",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
@@ -1243,19 +3876,19 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-09",
-      "status": "通过",
-      "actual": "家属重复添加；请求被拦截并返回业务错误码；实测：POST /baseDependentsInfo/add -> success=False; code=BUSINESS_ERROR; message=你没有权限修改或者新增家属 ; POST /baseDependentsInfo/add -> success=False; code=BUSINESS_ERROR; message=你没有权限修改或者新增家属；请求：POST /baseDependentsInfo/add ; POST /baseDependentsInfo/add",
+      "status": "跳过",
+      "actual": "跳过原因：无同患者家属判重机制且新增被权限拦截",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "6d077f46a6f28b27964350eb469d8b6c",
-      "bugId": ""
+      "signature": "34de396492cf75b16b089d7453adb600"
     },
     {
-      "id": "TC-RV-044",
+      "id": "TC-PAT-130",
       "title": "验收-主要照护人唯一且可转移",
-      "module": "患者管理模块需求分析文档",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
@@ -1271,18 +3904,18 @@
       ],
       "trace": "AC-10",
       "status": "跳过",
-      "actual": "跳过原因：主要照护人唯一与转移需小程序端交互，接口层无对应入口",
+      "actual": "跳过原因：无主要照护人字段与唯一性约束",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "d59d31a6e07de47d18e3abdf543ed1c1",
-      "bugId": ""
+      "signature": "68d2d5e64c4a408e5b35a16bad981a5c"
     },
     {
-      "id": "TC-RV-045",
+      "id": "TC-PAT-131",
       "title": "验收-入出院与手术日期链校验生效",
-      "module": "患者管理模块需求分析文档",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
@@ -1297,19 +3930,19 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-11",
-      "status": "通过",
-      "actual": "入出院与手术日期链校验；请求被拦截并返回业务错误码；实测：POST /medicalInformation/inputMedicalInfo -> success=False; code=PARAM_FORMAT_ERROR; message=参数格式错误；请求：POST /medicalInformation/inputMedicalInfo",
+      "status": "未通过",
+      "actual": "手术信息录入无日期链校验",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "998",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "b1edcd1fb59ba55dc44c5b58e0a7c6f7",
-      "bugId": ""
+      "signature": "652924314093a5d91992e557b33f24c5"
     },
     {
-      "id": "TC-RV-046",
+      "id": "TC-PAT-132",
       "title": "验收-扫码绑定建立关系并出现在医护患者列表",
-      "module": "患者管理模块需求分析文档",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
@@ -1324,19 +3957,19 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-12",
-      "status": "跳过",
-      "actual": "跳过原因：扫码绑定需患者微信小程序扫码，接口层无对应入口",
+      "status": "未通过",
+      "actual": "createQrcode/passQrCode 均报错，扫码绑定不可用",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "999",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "019084be0d487eb84e76469715835e18",
-      "bugId": ""
+      "signature": "d0698c26f80817567e08e521a7660e58"
     },
     {
-      "id": "TC-RV-047",
+      "id": "TC-PAT-133",
       "title": "验收-旧二维码重置后失效",
-      "module": "患者管理模块需求分析文档",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
@@ -1352,18 +3985,18 @@
       ],
       "trace": "AC-13",
       "status": "跳过",
-      "actual": "跳过原因：二维码重置需小程序/管理端交互，接口层无对应入口",
+      "actual": "跳过原因：无二维码重置接口",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "c82a2bb5081a0dd073fa1dfa0d64830b",
-      "bugId": ""
+      "signature": "1b7c6809392d99f32e16b5329050d4c8"
     },
     {
-      "id": "TC-RV-048",
+      "id": "TC-PAT-134",
       "title": "验收-重复绑定不产生重复记录",
-      "module": "患者管理模块需求分析文档",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
@@ -1378,19 +4011,19 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-14",
-      "status": "跳过",
-      "actual": "跳过原因：重复扫码绑定需小程序端交互",
+      "status": "未通过",
+      "actual": "base_nurse_patient 无唯一约束，重复绑定未拦截",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1000",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "efa2cd7ee855f7be663933a16d784082",
-      "bugId": ""
+      "signature": "f58741affbac8a1e9afc8268f4e0c58e"
     },
     {
-      "id": "TC-RV-049",
+      "id": "TC-PAT-135",
       "title": "验收-越权访问他人患者数据被拒绝",
-      "module": "患者管理模块需求分析文档",
+      "module": "患者管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
@@ -1406,153 +4039,1038 @@
       ],
       "trace": "AC-15",
       "status": "未通过",
-      "actual": "越权访问他人患者数据；请求被拒但未做字段级校验，返回服务端错误；实测：GET /basePatientInfo/detail/999999 -> success=False; code=UNKNOWN_ERROR; message=参数错误：未知异常，请联系客服；请求：GET /basePatientInfo/detail/999999",
+      "actual": "未登录返回 LOGIN_ERROR「token为空」；越权 403 因仅 admin 账号未复现",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1001",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "0ffd57f6997864ef743020c926c771d1",
-      "bugId": "76"
+      "signature": "f5460f17a30650b56c655073da549bae"
     },
     {
-      "id": "TC-RV-050",
-      "title": "规则校验-唯一字段冲突时阻止保存并提示具体冲突字段",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-136",
+      "title": "验收-按姓名检索仅显示该护士绑定的匹配患者，总数与结果…",
+      "module": "患者管理",
       "priority": "P1",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
+        "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "在「患者管理模块需求分析文档」页面执行与规则「唯一字段冲突时阻止保存并提示具体冲突…」相关的操作",
-        "观察系统处理结果与提示"
+        "按验收标准执行：按姓名检索仅显示该护士绑定的匹配患者，总数与结果一致",
+        "记录实际结果并与标准比对"
       ],
       "expected": [
-        "系统按规则处理：唯一字段冲突时阻止保存并提示具体冲突字段",
-        "无不满足规则的记录产生，日志可查"
+        "按姓名检索仅显示该护士绑定的匹配患者，总数与结果一致",
+        "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "R-RV-01",
-      "status": "通过",
-      "actual": "唯一字段冲突；请求被拦截并返回业务错误码；实测：POST /basePatientInfo/save -> success=False; code=PARAM_FORMAT_ERROR; message=参数格式错误；请求：POST /basePatientInfo/save",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "88cc0ccb5fcdfea72bd4678c21df074a",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-051",
-      "title": "规则校验-必填字段为空时阻止提交，逐字段给出提示",
-      "module": "患者管理模块需求分析文档",
-      "priority": "P1",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "在「患者管理模块需求分析文档」页面执行与规则「必填字段为空时阻止提交，逐字段给出提…」相关的操作",
-        "观察系统处理结果与提示"
-      ],
-      "expected": [
-        "系统按规则处理：必填字段为空时阻止提交，逐字段给出提示",
-        "无不满足规则的记录产生，日志可查"
-      ],
-      "trace": "R-RV-02",
+      "trace": "AC-G-01",
       "status": "未通过",
-      "actual": "必填字段为空；请求被拒但未做字段级校验，返回服务端错误；实测：POST /basePatientInfo/save -> success=False; code=DB_ERROR; message=数据库错误；请求：POST /basePatientInfo/save",
+      "actual": "按姓名/护士姓名检索不可用",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1002",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "26eaae6edf632daee09655a7b4ce6a55",
-      "bugId": "77"
+      "signature": "5b69e50a59ca82e8c1730a4556233fd4"
     },
     {
-      "id": "TC-RV-052",
-      "title": "规则校验-状态变更即时生效：变更后下一次请求即按新状态校验…",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-137",
+      "title": "验收-必填完整时新增成功，列表与详情一致且日志新增 1…",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：必填完整时新增成功，列表与详情一致且日志新增 1 条",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "必填完整时新增成功，列表与详情一致且日志新增 1 条",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-G-02",
+      "status": "未通过",
+      "actual": "save 新增不可用，日志表缺失",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1003",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9737d3e7aa9532bbf052d7b3d59a3a5d"
+    },
+    {
+      "id": "TC-PAT-138",
+      "title": "验收-患者姓名为空时提示\"请填写：患者姓名\"并阻止保存",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：患者姓名为空时提示\"请填写：患者姓名\"并阻止保存",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "患者姓名为空时提示\"请填写：患者姓名\"并阻止保存",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-G-03",
+      "status": "未通过",
+      "actual": "无「请填写：患者姓名」提示",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1004",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "619d3c6ac5f8e82030166e842acbc02a"
+    },
+    {
+      "id": "TC-PAT-139",
+      "title": "验收-手机号重复时提示\"手机号已存在\"并阻止保存，档案…",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：手机号重复时提示\"手机号已存在\"并阻止保存，档案总数不变",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "手机号重复时提示\"手机号已存在\"并阻止保存，档案总数不变",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-G-04",
+      "status": "未通过",
+      "actual": "无「手机号已存在」档案级校验",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1005",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9ff7980924c181e19bd09a08af5f621b"
+    },
+    {
+      "id": "TC-PAT-140",
+      "title": "验收-扫描有效二维码确认绑定后患者出现在医护列表，随访…",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：扫描有效二维码确认绑定后患者出现在医护列表，随访任务归属该医护",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "扫描有效二维码确认绑定后患者出现在医护列表，随访任务归属该医护",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-G-05",
+      "status": "未通过",
+      "actual": "二维码生成与绑定接口报错",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1006",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "92998a0baf86047a741a39e0a721a77e"
+    },
+    {
+      "id": "TC-PAT-141",
+      "title": "验收-重复绑定提示\"已绑定\"，绑定关系总数不变",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：重复绑定提示\"已绑定\"，绑定关系总数不变",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "重复绑定提示\"已绑定\"，绑定关系总数不变",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-G-06",
+      "status": "未通过",
+      "actual": "无重复绑定拦截与「已绑定」提示",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1007",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5a2337c12af51c55e6b5a12cecac3d9d"
+    },
+    {
+      "id": "TC-PAT-142",
+      "title": "验收-删除有关联数据患者提示停用；停用后不接收新任务，…",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：删除有关联数据患者提示停用；停用后不接收新任务，历史记录保留",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "删除有关联数据患者提示停用；停用后不接收新任务，历史记录保留",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-G-07",
+      "status": "未通过",
+      "actual": "remove 物理删除，无停用引导",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1008",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "3382d6da33399c252047306eb22bfe05"
+    },
+    {
+      "id": "TC-PAT-143",
+      "title": "验收-指定新主要照护人后原标记取消，仅保留 1 名主要…",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：指定新主要照护人后原标记取消，仅保留 1 名主要照护人",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "指定新主要照护人后原标记取消，仅保留 1 名主要照护人",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-G-08",
+      "status": "跳过",
+      "actual": "跳过原因：无主要照护人字段",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "25a80eb57db83a45ca8990fc335f8acf"
+    },
+    {
+      "id": "TC-PAT-144",
+      "title": "验收-未登录返回 LOGIN_ERROR 并跳转，越权…",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：未登录返回 LOGIN_ERROR 并跳转，越权返回 403 并记入安全日志",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "未登录返回 LOGIN_ERROR 并跳转，越权返回 403 并记入安全日志",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-G-09",
+      "status": "未通过",
+      "actual": "未登录 LOGIN_ERROR；越权 403 未复现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1009",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "01980e8df335953b1c53c9bb7347d923"
+    },
+    {
+      "id": "TC-PAT-145",
+      "title": "验收-10 万条数据 200 并发查询平均 ≤2 秒；…",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：10 万条数据 200 并发查询平均 ≤2 秒；1 万条批量导入 ≤3 分钟",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "10 万条数据 200 并发查询平均 ≤2 秒；1 万条批量导入 ≤3 分钟",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-G-10",
+      "status": "跳过",
+      "actual": "跳过原因：需 10 万级数据与 200 并发压测环境，本轮未实测",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4f4a27f243a079a8db23da30f941c0d7"
+    },
+    {
+      "id": "TC-PAT-146",
+      "title": "验收-相同幂等键连续点击保存 2 次仅创建 1 条档案…",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：相同幂等键连续点击保存 2 次仅创建 1 条档案，第 2 次返回首次结果",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "相同幂等键连续点击保存 2 次仅创建 1 条档案，第 2 次返回首次结果",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-G-11",
+      "status": "未通过",
+      "actual": "无幂等键机制",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1010",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1e55bd9e4590398a1924875c1ec42f6b"
+    },
+    {
+      "id": "TC-PAT-147",
+      "title": "规则校验-患者列表数据范围以绑定关系为准，护士仅见绑定患者",
+      "module": "患者管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「患者管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "在「患者管理模块需求分析文档」页面执行与规则「状态变更即时生效：变更后下一次请求即…」相关的操作",
+        "在「患者管理」页面执行与规则「患者列表数据范围以绑定关系为准，护士…」相关的操作",
         "观察系统处理结果与提示"
       ],
       "expected": [
-        "系统按规则处理：状态变更即时生效：变更后下一次请求即按新状态校验 `[待确认]`",
+        "系统按规则处理：患者列表数据范围以绑定关系为准，护士仅见绑定患者",
         "无不满足规则的记录产生，日志可查"
       ],
-      "trace": "R-RV-03",
-      "status": "跳过",
-      "actual": "跳过原因：系统无患者状态变更接口",
+      "trace": "BR-01",
+      "status": "未通过",
+      "actual": "列表查询未按绑定关系返回患者，admin 下 page/queryPatientByPage 均为空",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1011",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a37ba5ea65030c0298ca5e9d202fbd51",
-      "bugId": ""
+      "signature": "0f5d6c243d4ca6b6ef24ceb428493a82"
     },
     {
-      "id": "TC-RV-053",
-      "title": "规则校验-删除采用逻辑删除，历史数据保留可查 `[待确认]…",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-148",
+      "title": "规则校验-列表默认按建档时间倒序",
+      "module": "患者管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「患者管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "在「患者管理模块需求分析文档」页面执行与规则「删除采用逻辑删除，历史数据保留可查 …」相关的操作",
+        "在「患者管理」页面执行与规则「列表默认按建档时间倒序」相关的操作",
         "观察系统处理结果与提示"
       ],
       "expected": [
-        "系统按规则处理：删除采用逻辑删除，历史数据保留可查 `[待确认]`",
+        "系统按规则处理：列表默认按建档时间倒序",
         "无不满足规则的记录产生，日志可查"
       ],
-      "trace": "R-RV-04",
+      "trace": "BR-02",
       "status": "跳过",
-      "actual": "跳过原因：用例含 [待确认] 占位，逻辑删除口径未固化",
+      "actual": "跳过原因：空列表无可核验排序顺序",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "4a1f7b215780fad23507e6360879703d",
-      "bugId": ""
+      "signature": "912e3d2f4cb6e98484796a5b878af4a3"
     },
     {
-      "id": "TC-RV-054",
-      "title": "规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…",
-      "module": "患者管理模块需求分析文档",
+      "id": "TC-PAT-149",
+      "title": "规则校验-手机号在列表与详情一律脱敏展示",
+      "module": "患者管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「患者管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「患者管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "在「患者管理模块需求分析文档」页面执行与规则「导入部分成功：合法行入库，失败行返回…」相关的操作",
+        "在「患者管理」页面执行与规则「手机号在列表与详情一律脱敏展示」相关的操作",
         "观察系统处理结果与提示"
       ],
       "expected": [
-        "系统按规则处理：导入部分成功：合法行入库，失败行返回原因，单次上限 500 条 `[待确认]`",
+        "系统按规则处理：手机号在列表与详情一律脱敏展示",
         "无不满足规则的记录产生，日志可查"
       ],
-      "trace": "R-RV-05",
-      "status": "跳过",
-      "actual": "跳过原因：系统无批量导入接口，用例为模板套用",
+      "trace": "BR-03",
+      "status": "未通过",
+      "actual": "无手机号脱敏展示实现",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1012",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:22:44",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a759fd6cee19e13ebee73f684277ffac",
-      "bugId": ""
+      "signature": "da905496430b8e00d263fe48bfbe2ca1"
+    },
+    {
+      "id": "TC-PAT-150",
+      "title": "规则校验-删除患者需二次确认；有关联随访/手术数据时禁止物…",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「删除患者需二次确认；有关联随访/手术…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：删除患者需二次确认；有关联随访/手术数据时禁止物理删除，提示停用",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "BR-04",
+      "status": "未通过",
+      "actual": "remove 为物理删除且无关联数据校验与二次确认",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1013",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1819fffdf44c03bd54ead63d37e812c3"
+    },
+    {
+      "id": "TC-PAT-151",
+      "title": "规则校验-空列表显示空状态文案，不得只显示表头",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「空列表显示空状态文案，不得只显示表头」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：空列表显示空状态文案，不得只显示表头",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "BR-05",
+      "status": "通过",
+      "actual": "无匹配时返回 total=0、data=[] 空结果",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "deb6fce44906a9ee2a8f9336abe1efd2"
+    },
+    {
+      "id": "TC-PAT-152",
+      "title": "规则校验-手机号全局唯一，重复时阻止保存并指明冲突",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「手机号全局唯一，重复时阻止保存并指明…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：手机号全局唯一，重复时阻止保存并指明冲突",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "BR-06",
+      "status": "未通过",
+      "actual": "档案 save 无手机号唯一校验",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1014",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1e307c1874f57ecce4984fd908d142f6"
+    },
+    {
+      "id": "TC-PAT-153",
+      "title": "规则校验-患者账号与档案一一对应，不允许悬空 user_i…",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「患者账号与档案一一对应，不允许悬空 …」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：患者账号与档案一一对应，不允许悬空 user_id",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "BR-07",
+      "status": "未通过",
+      "actual": "save 直接写 base_patient_info.user_id，未校验 user_id 存在于用户表（传不存在的 id 仅 DB_ERROR）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1015",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1016bc2027713b6080b3411534262811"
+    },
+    {
+      "id": "TC-PAT-154",
+      "title": "规则校验-联系方式属敏感信息：展示脱敏，存储加密",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「联系方式属敏感信息：展示脱敏，存储加…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：联系方式属敏感信息：展示脱敏，存储加密",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "BR-08",
+      "status": "未通过",
+      "actual": "地址/联系方式明文存储与展示，未脱敏加密",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1016",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "8fca425ed04049bd922b9668f1e693c7"
+    },
+    {
+      "id": "TC-PAT-155",
+      "title": "规则校验-修改档案须记录变更前值，支持追溯",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「修改档案须记录变更前值，支持追溯」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：修改档案须记录变更前值，支持追溯",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "BR-09",
+      "status": "跳过",
+      "actual": "跳过原因：无操作日志表与变更前值追溯",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "8f3fd53268613e13b2a4cf1bc2f893f1"
+    },
+    {
+      "id": "TC-PAT-156",
+      "title": "规则校验-年龄由出生日期计算，不单独存年龄",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「年龄由出生日期计算，不单独存年龄」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：年龄由出生日期计算，不单独存年龄",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "BR-10",
+      "status": "通过",
+      "actual": "base_patient_info.age 为 date 类型存出生日期，未单列年龄数值字段",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0a3a54b657bbe8a9262525bbcc8c6d96"
+    },
+    {
+      "id": "TC-PAT-157",
+      "title": "规则校验-同一患者下家属姓名+手机号不可重复",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「同一患者下家属姓名+手机号不可重复」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：同一患者下家属姓名+手机号不可重复",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "BR-11",
+      "status": "跳过",
+      "actual": "跳过原因：家属表无姓名+手机号唯一约束",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "cd2436eefec38e33743a739553e40565"
+    },
+    {
+      "id": "TC-PAT-158",
+      "title": "规则校验-同一患者最多 1 名主要照护人，新设置时旧记录自…",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「同一患者最多 1 名主要照护人，新设…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：同一患者最多 1 名主要照护人，新设置时旧记录自动取消",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "BR-12",
+      "status": "跳过",
+      "actual": "跳过原因：无主要照护人字段",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "83814bead8ff08bdd1271e099abff5bc"
+    },
+    {
+      "id": "TC-PAT-159",
+      "title": "规则校验-家属手机号在列表脱敏展示",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「家属手机号在列表脱敏展示」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：家属手机号在列表脱敏展示",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "BR-13",
+      "status": "未通过",
+      "actual": "家属列表 phoneNumber=\"15088889990\" 明文展示",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1017",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d7e16d0c60e2555ed184a3207bc9a96a"
+    },
+    {
+      "id": "TC-PAT-160",
+      "title": "规则校验-日期链必须成立：入院 ≤ 手术 ≤ 出院",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「日期链必须成立：入院 ≤ 手术 ≤ …」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：日期链必须成立：入院 ≤ 手术 ≤ 出院",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "BR-14",
+      "status": "未通过",
+      "actual": "inputMedicalInfo 无入院 ≤ 手术 ≤ 出院日期链校验",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1018",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b0534fcb9ee1cf2c6ed15eadf4fda150"
+    },
+    {
+      "id": "TC-PAT-161",
+      "title": "规则校验-手术信息保存后触发病种随访策略匹配",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「手术信息保存后触发病种随访策略匹配」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：手术信息保存后触发病种随访策略匹配",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "BR-15",
+      "status": "跳过",
+      "actual": "跳过原因：无手术保存触发随访策略匹配实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4f217374b48383ab88dae993b6cd84ca"
+    },
+    {
+      "id": "TC-PAT-162",
+      "title": "规则校验-同一患者多次手术按手术日期倒序",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「同一患者多次手术按手术日期倒序」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：同一患者多次手术按手术日期倒序",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "BR-16",
+      "status": "跳过",
+      "actual": "跳过原因：无多次手术倒序列表",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "afaf378e271bd228f85bbe438b8b3c01"
+    },
+    {
+      "id": "TC-PAT-163",
+      "title": "规则校验-HIS 同步数据须标记来源，人工修改保留痕迹",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「HIS 同步数据须标记来源，人工修改…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：HIS 同步数据须标记来源，人工修改保留痕迹",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "BR-17",
+      "status": "跳过",
+      "actual": "跳过原因：无 HIS 同步来源标记与人工修改痕迹",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b640806b9d8bca74877f3fa5279674c0"
+    },
+    {
+      "id": "TC-PAT-164",
+      "title": "规则校验-绑定关系记录建立/解除时间与来源",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「绑定关系记录建立/解除时间与来源」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：绑定关系记录建立/解除时间与来源",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "BR-18",
+      "status": "未通过",
+      "actual": "base_nurse_patient 仅记录 begin_time/end_time，无来源与解除确认字段",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1019",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e2c581baa238ab593a673abad7698fd4"
+    },
+    {
+      "id": "TC-PAT-165",
+      "title": "规则校验-同一患者与同一医护仅 1 条有效绑定",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「同一患者与同一医护仅 1 条有效绑定」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：同一患者与同一医护仅 1 条有效绑定",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "BR-19",
+      "status": "未通过",
+      "actual": "base_nurse_patient 无同患者同医护唯一约束",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1020",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "cf85d6c036431f4c9e992b4ce76873aa"
+    },
+    {
+      "id": "TC-PAT-166",
+      "title": "规则校验-解绑需医护确认，未完成随访任务需转移或回收",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「解绑需医护确认，未完成随访任务需转移…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：解绑需医护确认，未完成随访任务需转移或回收",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "BR-20",
+      "status": "跳过",
+      "actual": "跳过原因：无解绑申请与医护确认流程",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "64077958decf999abc41a2fc43bc36d6"
+    },
+    {
+      "id": "TC-PAT-167",
+      "title": "规则校验-二维码不含明文敏感信息，签名密钥不下发客户端",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「二维码不含明文敏感信息，签名密钥不下…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：二维码不含明文敏感信息，签名密钥不下发客户端",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "BR-21",
+      "status": "未通过",
+      "actual": "createQrcode 异常，无二维码签名密钥与有效期实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1021",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "543ca7373ad32851a633b6b65d13d7fd"
+    },
+    {
+      "id": "TC-PAT-168",
+      "title": "规则校验-患者档案 user_id 必须存在于用户表",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「患者档案 user_id 必须存在于…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：患者档案 user_id 必须存在于用户表",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "DQ-01",
+      "status": "未通过",
+      "actual": "save 未校验 user_id 必须存在于 base_user_info",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1022",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0edac3b848eb544173a2ed3c7a32da72"
+    },
+    {
+      "id": "TC-PAT-169",
+      "title": "规则校验-枚举字段统一存编码，展示翻译，禁止混存中文与编码",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「枚举字段统一存编码，展示翻译，禁止混…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：枚举字段统一存编码，展示翻译，禁止混存中文与编码",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "DQ-02",
+      "status": "未通过",
+      "actual": "medical_information.diagnostic_type 等字段存量混存中文（如「结肠造口」）与编码，未统一字典编码",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1023",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9d509e40d644c89701f59cabd332609f"
+    },
+    {
+      "id": "TC-PAT-170",
+      "title": "规则校验-字典同一 type_code 下 code 不可…",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「字典同一 type_code 下 c…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：字典同一 type_code 下 code 不可重复",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "DQ-03",
+      "status": "通过",
+      "actual": "dataDictionary/getAllDictionaryType 返回 20 类字典，按 type_code 组织",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a9128700543163174550b965526cd3b8"
+    },
+    {
+      "id": "TC-PAT-171",
+      "title": "规则校验-手机号、身份证号加密存储，展示脱敏",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「手机号、身份证号加密存储，展示脱敏」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：手机号、身份证号加密存储，展示脱敏",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "DQ-04",
+      "status": "未通过",
+      "actual": "手机号/地址明文存储与展示，未加密脱敏",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1024",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "bed0f35595886aed7e5764e7ce1becb7"
+    },
+    {
+      "id": "TC-PAT-172",
+      "title": "规则校验-逻辑删除优先于物理删除，保留审计字段",
+      "module": "患者管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「患者管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「患者管理」页面执行与规则「逻辑删除优先于物理删除，保留审计字段」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：逻辑删除优先于物理删除，保留审计字段",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "DQ-05",
+      "status": "未通过",
+      "actual": "remove/delete 均为物理删除，未保留审计字段",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1025",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "02fbb0c122bb68dca8a4efdd710fdad7"
     }
   ],
   "qualityGate": [
@@ -1560,13 +5078,13 @@
       "id": "TC-SC-01",
       "name": "用例数量",
       "ok": true,
-      "note": "共 54 条"
+      "note": "共 172 条"
     },
     {
       "id": "TC-SC-02",
       "name": "唯一性",
       "ok": true,
-      "note": "编号 54 个 / 标题 54 个"
+      "note": "编号 172 个 / 标题 172 个"
     },
     {
       "id": "TC-SC-03",

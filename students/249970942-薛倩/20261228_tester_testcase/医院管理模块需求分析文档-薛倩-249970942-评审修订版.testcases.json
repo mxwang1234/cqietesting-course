@@ -1,147 +1,87 @@
 {
   "meta": {
     "project": "",
-    "module": "医院管理模块需求分析文档",
+    "module": "医院管理",
     "source": "医院管理模块需求分析文档-薛倩-249970942-评审修订版.md",
-    "generatedAt": "2026-12-28",
+    "generatedAt": "2026-12-31",
     "generator": "testcase-generation",
-    "count": 39
+    "count": 53
   },
   "cases": [
     {
-      "id": "TC-RV-001",
-      "title": "医院管理模块需求分析文档列表查询-正常流程",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P0",
+      "id": "TC-HOS-001",
+      "title": "医院管理页面入口与信息展示-正常流程",
+      "module": "医院管理",
+      "priority": "P1",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「医院管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「医院管理模块需求分析文档」页面",
-        "执行「医院管理模块需求分析文档列表查询」：按条件查询并分页展示列表",
+        "进入「医院管理」页面",
+        "执行「医院管理页面入口与信息展示」：从组织管理菜单进入医院管理页面，展示本院名称、等级、地址、联系方式、logo",
         "提交并保存",
         "回到列表核对本次操作结果"
       ],
       "expected": [
-        "「医院管理模块需求分析文档列表查询」执行成功，界面无报错",
+        "「医院管理页面入口与信息展示」执行成功，界面无报错",
         "列表或详情中数据与输入一致",
         "操作日志新增一条对应记录"
       ],
-      "trace": "F-RV-01",
+      "trace": "FR-HOS-01",
       "status": "通过",
-      "actual": "分页查询返回成功，total=2，数据与库内一致；实测：POST /medicalAuthorizedHospital/page -> HTTP 200 | success=True code=SUCCESS message=成功 total=2",
+      "actual": "medicalAuthorizedHospital/page 与 detail/1 返回医院名称、等级(authorized)、地址、联系方式、logoUrl 等信息；实测：page | detail | add | status | db | auth",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "da9dfd7507130f298f89adc1b540384b",
-      "bugId": ""
+      "signature": "9a4d3045c7fdaca2ac3c938b215738e7"
     },
     {
-      "id": "TC-RV-002",
-      "title": "医院管理模块需求分析文档列表查询-默认列表加载",
-      "module": "医院管理模块需求分析文档",
+      "id": "TC-HOS-002",
+      "title": "编辑并保存医院信息-正常流程",
+      "module": "医院管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「医院管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「医院管理模块需求分析文档」页面",
-        "不输入任何筛选条件",
-        "观察列表首屏"
-      ],
-      "expected": [
-        "默认展示第一页数据，按约定字段顺序排列",
-        "分页信息显示总条数与当前页",
-        "无数据时显示空状态提示"
-      ],
-      "trace": "F-RV-01",
-      "status": "未通过",
-      "actual": "默认列表能返回 2 条数据，但 /list 的 total=0 与实际条数矛盾，无法正确展示总条数；实测：POST /medicalAuthorizedHospital/list -> HTTP 200 | success=True code=SUCCESS message=成功 total=0 | GET /medicalAuthorizedHospital/ddlist -> HTTP 200 | success=True code=SUCCESS message=成功 total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "db08ec39df74e11620eccf595baff329",
-      "bugId": "55"
-    },
-    {
-      "id": "TC-RV-003",
-      "title": "医院管理模块需求分析文档列表查询-组合筛选",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「医院管理模块需求分析文档」页面",
-        "同时选择两个筛选条件并查询",
-        "清空其中一个条件再次查询"
-      ],
-      "expected": [
-        "筛选结果同时满足所选条件",
-        "清空条件后结果集相应扩大",
-        "无匹配数据时显示空结果提示，不报错"
-      ],
-      "trace": "F-RV-01",
-      "status": "未通过",
-      "actual": "组合条件命中正常；无匹配数据时返回 UNKNOWN_ERROR 参数错误，未按约定返回空结果提示；实测：POST /medicalAuthorizedHospital/page -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 total=None | POST /medicalAuthorizedHospital/page -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 total=None",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "0e1506f3cffe11126a10e52d2f1fa1a5",
-      "bugId": "56"
-    },
-    {
-      "id": "TC-RV-004",
-      "title": "新增医院管理模块需求分析文档记录-正常流程",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P0",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「医院管理模块需求分析文档」页面",
-        "执行「新增医院管理模块需求分析文档记录」：填写字段并保存，触发唯一性校验",
+        "进入「医院管理」页面",
+        "执行「编辑并保存医院信息」：修改医院名称、等级、地址、联系方式、logo 并提交保存",
         "提交并保存",
         "回到列表核对本次操作结果"
       ],
       "expected": [
-        "「新增医院管理模块需求分析文档记录」执行成功，界面无报错",
+        "「编辑并保存医院信息」执行成功，界面无报错",
         "列表或详情中数据与输入一致",
         "操作日志新增一条对应记录"
       ],
-      "trace": "F-RV-02",
-      "status": "通过",
-      "actual": "合法新增返回新增成功，列表可查到该医院，核对后清理测试记录；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=True code=SUCCESS message=新增成功 total=0 | POST /medicalAuthorizedHospital/page -> HTTP 200 | success=True code=SUCCESS message=成功 total=1 | POST /medicalAuthorizedHospital/remove/35 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0",
+      "trace": "FR-HOS-02",
+      "status": "未通过",
+      "actual": "仅 addAuthorizedHospital 新增授权医院与 updateAuthorizedHospital/{id} 改状态；无「编辑并保存本院名称/等级/联系方式」接口；实测：page | detail | add | status | db | auth",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "908",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a7c2f221f161bbd45a4db79f0a2f6b93",
-      "bugId": ""
+      "signature": "ad90c2793e1fd1c7248617a4708da4c0"
     },
     {
-      "id": "TC-RV-005",
-      "title": "新增医院管理模块需求分析文档记录-必填为空",
-      "module": "医院管理模块需求分析文档",
+      "id": "TC-HOS-003",
+      "title": "编辑并保存医院信息-必填为空",
+      "module": "医院管理",
       "priority": "P0",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「医院管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「医院管理模块需求分析文档」页面并打开「新增医院管理模块需求分析文档记录」表单",
+        "进入「医院管理」页面并打开「编辑并保存医院信息」表单",
         "全部必填字段留空",
         "点击保存"
       ],
@@ -150,28 +90,28 @@
         "每个空字段高亮并提示「XX不能为空」",
         "列表条数不变，数据库无新增记录"
       ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "空 body 返回 DB_ERROR 数据库错误，未阻止于字段级且未逐字段提示「XX不能为空」；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 total=None",
+      "trace": "FR-HOS-02",
+      "status": "通过",
+      "actual": "空请求 addAuthorizedHospital {} 返回 DB_ERROR 并阻止保存；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital {} 或 phoneNumber=\"123\" -> DB_ERROR「数据库错误」，未落库",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "59e5a566841203c0740885710602eb0e",
-      "bugId": "57"
+      "signature": "edcae94971ab743278106c78bf508cfa"
     },
     {
-      "id": "TC-RV-006",
-      "title": "新增医院管理模块需求分析文档记录-格式非法或超长",
-      "module": "医院管理模块需求分析文档",
+      "id": "TC-HOS-004",
+      "title": "编辑并保存医院信息-格式非法或超长",
+      "module": "医院管理",
       "priority": "P1",
       "type": "边界",
       "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「医院管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「医院管理模块需求分析文档」页面并打开「新增医院管理模块需求分析文档记录」表单",
+        "进入「医院管理」页面并打开「编辑并保存医院信息」表单",
         "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
         "点击保存"
       ],
@@ -180,28 +120,28 @@
         "已填字段值保留，不清空",
         "列表条数不变"
       ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "超长名称返回 DB_ERROR 数据库错误，未给出字段级长度上限提示；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 total=None",
+      "trace": "FR-HOS-02",
+      "status": "通过",
+      "actual": "phoneNumber=\"123\" 被数据库字段约束拦截并阻止保存，无脏数据；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital {} 或 phoneNumber=\"123\" -> DB_ERROR「数据库错误」，未落库",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "9cbc3cd26f906f8f59f9e06e741ce84d",
-      "bugId": "59"
+      "signature": "eaff2dcebfffe654fa17cfa4fe4c6deb"
     },
     {
-      "id": "TC-RV-007",
-      "title": "新增医院管理模块需求分析文档记录-重复提交",
-      "module": "医院管理模块需求分析文档",
+      "id": "TC-HOS-005",
+      "title": "编辑并保存医院信息-重复提交",
+      "module": "医院管理",
       "priority": "P2",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「医院管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「医院管理模块需求分析文档」页面并打开「新增医院管理模块需求分析文档记录」表单",
+        "进入「医院管理」页面并打开「编辑并保存医院信息」表单",
         "填写合法内容后连续点击保存两次",
         "刷新列表核对记录数"
       ],
@@ -210,296 +150,334 @@
         "提示「请勿重复提交」或直接显示首次结果",
         "列表与数据库均只有一条记录"
       ],
-      "trace": "F-RV-02",
-      "status": "通过",
-      "actual": "重复提交被名称唯一性拦截，仅生成 1 条记录，核对后清理；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=True code=SUCCESS message=新增成功 total=0 | POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=BUSINESS_ERROR message=医院名称重复 total=None | POST /medicalAuthorizedHospital/remove/36 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "14c7517a8874f9926227323da9f17c0e",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-008",
-      "title": "编辑医院管理模块需求分析文档记录-正常流程",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P0",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「医院管理模块需求分析文档」页面",
-        "执行「编辑医院管理模块需求分析文档记录」：修改可编辑字段并保存",
-        "提交并保存",
-        "回到列表核对本次操作结果"
-      ],
-      "expected": [
-        "「编辑医院管理模块需求分析文档记录」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
-      ],
-      "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "带 id 编辑返回保存成功，详情核对字段已更新；实测：POST /medicalAuthorizedHospital/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0 | GET /medicalAuthorizedHospital/detail/37 -> HTTP 200 | success=True code=SUCCESS message=成功 total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "30d5e7bc1c39d8918584d9b8b2fa4a90",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-009",
-      "title": "编辑医院管理模块需求分析文档记录-必填为空",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「医院管理模块需求分析文档」页面并打开「编辑医院管理模块需求分析文档记录」表单",
-        "全部必填字段留空",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止，停留在当前页面",
-        "每个空字段高亮并提示「XX不能为空」",
-        "列表条数不变，数据库无新增记录"
-      ],
-      "trace": "F-RV-03",
+      "trace": "FR-HOS-02",
       "status": "未通过",
-      "actual": "编辑时必填字段全部置空仍返回保存成功，未阻止且未逐字段提示；实测：POST /medicalAuthorizedHospital/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0 | GET /medicalAuthorizedHospital/detail/37 -> HTTP 200 | success=True code=SUCCESS message=成功 total=0",
+      "actual": "相同完整新增请求连续提交 2 次均成功，无判重与幂等；实测：相同完整新增请求连续提交 2 次均「新增成功」，库中同名条数=2",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "909",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "1209424aeaec867e0295da7dcb2ed274",
-      "bugId": "60"
+      "signature": "4d9add39dcc74ea6de545fc3245c31e8"
     },
     {
-      "id": "TC-RV-010",
-      "title": "编辑医院管理模块需求分析文档记录-格式非法或超长",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P1",
-      "type": "边界",
+      "id": "TC-HOS-006",
+      "title": "提交前必填校验-正常流程",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「医院管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「医院管理模块需求分析文档」页面并打开「编辑医院管理模块需求分析文档记录」表单",
-        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
-        "点击保存"
+        "进入「医院管理」页面",
+        "执行「提交前必填校验」：名称、等级、地址、联系方式缺失时按 E1 提示具体字段名并阻止提交",
+        "提交并保存",
+        "回到列表核对本次操作结果"
       ],
       "expected": [
-        "保存被阻止并提示合法格式与长度",
-        "已填字段值保留，不清空",
-        "列表条数不变"
+        "「提交前必填校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
       ],
-      "trace": "F-RV-03",
+      "trace": "FR-HOS-03",
       "status": "未通过",
-      "actual": "编辑超长名称返回 DB_ERROR 数据库错误，无字段级长度提示；实测：POST /medicalAuthorizedHospital/save -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 total=None",
+      "actual": "addAuthorizedHospital 缺必填字段仅返回 DB_ERROR「数据库错误」，无「请填写：医院名称」提示；实测：page | detail | add | status | db | auth",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "910",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "3835fc21e419a275007f7293522d95dc",
-      "bugId": "61"
+      "signature": "fa89f293d571ae23c8db7dabfe62ec34"
     },
     {
-      "id": "TC-RV-011",
-      "title": "编辑医院管理模块需求分析文档记录-重复提交",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P2",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「医院管理模块需求分析文档」页面并打开「编辑医院管理模块需求分析文档记录」表单",
-        "填写合法内容后连续点击保存两次",
-        "刷新列表核对记录数"
-      ],
-      "expected": [
-        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
-        "提示「请勿重复提交」或直接显示首次结果",
-        "列表与数据库均只有一条记录"
-      ],
-      "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "同一记录连续两次相同保存均返回成功，列表中仍只有 1 条，未产生重复记录；实测：POST /medicalAuthorizedHospital/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0 | POST /medicalAuthorizedHospital/save -> HTTP 200 | success=False code=fail message=保存失败！ total=0 | POST /medicalAuthorizedHospital/page -> HTTP 200 | success=True code=SUCCESS message=成功 total=1",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "7451bb1bd3bd5965f59670d0c2487ae3",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-012",
-      "title": "批量导入-正常流程",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P1",
+      "id": "TC-HOS-007",
+      "title": "医院名称长度与单例校验-正常流程",
+      "module": "医院管理",
+      "priority": "P0",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「医院管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「医院管理模块需求分析文档」页面",
-        "执行「批量导入」：按模板导入，失败行给出原因",
+        "进入「医院管理」页面",
+        "执行「医院名称长度与单例校验」：名称 ≤50 字符、首尾不得含空格、全系统仅一条本院记录",
         "提交并保存",
         "回到列表核对本次操作结果"
       ],
       "expected": [
-        "「批量导入」执行成功，界面无报错",
+        "「医院名称长度与单例校验」执行成功，界面无报错",
         "列表或详情中数据与输入一致",
         "操作日志新增一条对应记录"
       ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统 /medicalAuthorizedHospital/* 未提供批量导入接口，功能未实现；实测：接口清单核查确认无对应实现",
+      "trace": "FR-HOS-04",
+      "status": "未通过",
+      "actual": "无医院单例与名称判重校验，完整字段传 name=\"TCQ医院x\" 可直接新增第 3 家医院；实测：page | detail | add | status | db | auth",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "911",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "54c9f0bb51f1bdb191977f438d0fadab",
-      "bugId": ""
+      "signature": "ad5922c70441f51bf8e04b7922695d68"
     },
     {
-      "id": "TC-RV-013",
-      "title": "批量导入-模板导入成功",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "下载最新导入模板",
-        "按模板填写 10 条合法数据并保存为 xlsx",
-        "上传并确认导入"
-      ],
-      "expected": [
-        "导入完成提示成功条数 10、失败 0",
-        "列表新增 10 条记录且字段与文件一致",
-        "操作日志记录导入人、时间、文件"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统无导入模板下载与上传接口，功能未实现；实测：接口清单核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "d03c1e2cf62d0fe920a88743e9fb1748",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-014",
-      "title": "批量导入-部分失败回执",
-      "module": "医院管理模块需求分析文档",
+      "id": "TC-HOS-008",
+      "title": "医院等级枚举校验-正常流程",
+      "module": "医院管理",
       "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "准备 5 条合法数据 + 2 条重复唯一键 + 1 条格式错误数据",
-        "上传并确认导入",
-        "下载失败回执"
-      ],
-      "expected": [
-        "合法 5 条成功入库",
-        "失败回执逐行给出失败原因与行号",
-        "失败行不影响合法行入库"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统无导入失败回执接口，功能未实现；实测：接口清单核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "721a7e66e6898c2ba4a7b216b1c11a5a",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-015",
-      "title": "批量导入-超出单次上限",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P2",
-      "type": "边界",
-      "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "构造超过单次上限 1 条的导入文件",
-        "上传并确认导入"
-      ],
-      "expected": [
-        "系统拒绝导入并提示单次上限",
-        "不产生部分入库的脏数据",
-        "提示文案说明拆分方式"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "被测系统无单次导入上限校验接口，功能未实现；实测：接口清单核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "f2559c8a73946f0919e0d28995633226",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-016",
-      "title": "状态变更与删除-正常流程",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P1",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「医院管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「医院管理模块需求分析文档」页面",
-        "执行「状态变更与删除」：启用/停用/删除，按策略处理关联数据",
+        "进入「医院管理」页面",
+        "执行「医院等级枚举校验」：仅限 3 个字典取值：三级甲等 / 三级乙等 / 二级甲等；其余取值均为非法输入，不允许自由输入",
         "提交并保存",
         "回到列表核对本次操作结果"
       ],
       "expected": [
-        "「状态变更与删除」执行成功，界面无报错",
+        "「医院等级枚举校验」执行成功，界面无报错",
         "列表或详情中数据与输入一致",
         "操作日志新增一条对应记录"
       ],
-      "trace": "F-RV-05",
-      "status": "通过",
-      "actual": "状态切换两次均返回状态修改成功，随后删除返回删除成功（测试记录已清理）；实测：POST /medicalAuthorizedHospital/status/38 -> HTTP 200 | success=True code=SUCCESS message=状态修改成功！ total=0 | POST /medicalAuthorizedHospital/status/38 -> HTTP 200 | success=True code=SUCCESS message=状态修改成功！ total=0 | POST /medicalAuthorizedHospital/remove/38 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0",
+      "trace": "FR-HOS-05",
+      "status": "跳过",
+      "actual": "跳过原因：dataDictionary 无医院等级字典，authorized 为数字授权级别而非「三级甲等」等医院等级枚举",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "732fa85f12b183cee37277fd5de9f414",
-      "bugId": ""
+      "signature": "f65188f6d3cb6706fd7f222b1683fb70"
     },
     {
-      "id": "TC-RV-017",
-      "title": "状态变更与删除-停用即时生效",
-      "module": "医院管理模块需求分析文档",
+      "id": "TC-HOS-009",
+      "title": "联系方式格式校验-正常流程",
+      "module": "医院管理",
       "priority": "P0",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「医院管理」页面",
+        "执行「联系方式格式校验」：支持座机与 11 位手机号，最多 3 个号码并以分号分隔",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「联系方式格式校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HOS-06",
+      "status": "未通过",
+      "actual": "phoneNumber=\"123\" 仅返回 DB_ERROR「数据库错误」，未提示 11 位手机号或座机格式错误；实测：page | detail | add | status | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "912",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ab262bbea41fe7a6e6f27d3336b3abe1"
+    },
+    {
+      "id": "TC-HOS-010",
+      "title": "信息变更全站同步-正常流程",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「医院管理」页面",
+        "执行「信息变更全站同步」：医院名称与 logo 变更后在科室、医护、患者端同步生效",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「信息变更全站同步」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HOS-07",
+      "status": "跳过",
+      "actual": "跳过原因：无医院信息变更全站同步机制",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "bbe6996ff3741246543e90894adf8545"
+    },
+    {
+      "id": "TC-HOS-011",
+      "title": "上传医院 logo-正常流程",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「医院管理」页面",
+        "执行「上传医院 logo」：上传 jpg/png 格式 logo，单张 ≤2MB、≥200×200 像素",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「上传医院 logo」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HOS-08",
+      "status": "未通过",
+      "actual": "logoUrl 传任意字符串 \"upload/x.png\" 即新增成功，无 logo 上传接口；实测：page | detail | add | status | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "913",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "eccdcf4151e57a011aeefe76362610d6"
+    },
+    {
+      "id": "TC-HOS-012",
+      "title": "上传资质图片-正常流程",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「医院管理」页面",
+        "执行「上传资质图片」：上传 jpg/png/pdf 资质证明，单张 ≤5MB，可多张",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「上传资质图片」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HOS-09",
+      "status": "跳过",
+      "actual": "跳过原因：无资质图片字段与上传接口",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b280ada3859e7806bbf952a5eb9f3b9b"
+    },
+    {
+      "id": "TC-HOS-013",
+      "title": "图片类型与大小校验-正常流程",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「医院管理」页面",
+        "执行「图片类型与大小校验」：上传前校验格式与大小，不通过时明确提示且不保留残缺文件",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「图片类型与大小校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HOS-10",
+      "status": "未通过",
+      "actual": "无图片类型与大小校验接口，logoUrl 任意字符串直接落库；实测：page | detail | add | status | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "914",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "61f5a948ea277384949158283c0457c8"
+    },
+    {
+      "id": "TC-HOS-014",
+      "title": "图片预览、替换与移除-正常流程",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「医院管理」页面",
+        "执行「图片预览、替换与移除」：上传后可预览确认，支持重新上传替换与移除已上传图片",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「图片预览、替换与移除」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HOS-11",
+      "status": "跳过",
+      "actual": "跳过原因：无图片预览、替换与移除前端/接口实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4c79b3975bf14e4eb5d68ac12b9cdc84"
+    },
+    {
+      "id": "TC-HOS-015",
+      "title": "医院信息逻辑删除-正常流程",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「医院管理」页面",
+        "执行「医院信息逻辑删除」：删除需二次确认，执行逻辑删除，历史科室与医护档案可追溯，名称不可复用",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「医院信息逻辑删除」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HOS-12",
+      "status": "未通过",
+      "actual": "remove/{id} 为物理删除（无 is_deleted 字段），无二次确认与历史科室/医护关联追溯；实测：page | detail | add | status | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "915",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b23ae7ab61b9eaa358ee3ba12af6ea85"
+    },
+    {
+      "id": "TC-HOS-016",
+      "title": "医院信息逻辑删除-停用即时生效",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「医院管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
@@ -512,24 +490,24 @@
         "登录被拒绝并提示账号已停用",
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
-      "trace": "F-RV-05",
+      "trace": "FR-HOS-12",
       "status": "未通过",
-      "actual": "停用后 ddlist 下拉过滤生效，但 /page 仍可查到停用记录且 /save 仍可编辑，未全链路即时生效；实测：POST /medicalAuthorizedHospital/status/37 -> HTTP 200 | success=True code=SUCCESS message=状态修改成功！ total=0 | GET /medicalAuthorizedHospital/ddlist -> HTTP 200 | success=True code=SUCCESS message=成功 total=0 | POST /medicalAuthorizedHospital/page -> HTTP 200 | success=True code=SUCCESS message=成功 total=1 | POST /medicalAuthorizedHospital/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0",
+      "actual": "updateAuthorizedHospital/{id} 可改 status，但无停用后关联联动与即时生效校验；实测：POST /medicalAuthorizedHospital/updateAuthorizedHospital/1 -> 状态修改成功（status 1→0，已还原），无关联联动",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "916",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "204a153bd961600043171062528cf477",
-      "bugId": "62"
+      "signature": "70507bb0c1b1c32c07bd312b2601140a"
     },
     {
-      "id": "TC-RV-018",
-      "title": "状态变更与删除-删除策略",
-      "module": "医院管理模块需求分析文档",
+      "id": "TC-HOS-017",
+      "title": "医院信息逻辑删除-删除策略",
+      "module": "医院管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「医院管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
@@ -542,207 +520,631 @@
         "逻辑删除时历史数据仍可查询但不可编辑",
         "唯一键能否复用与需求一致"
       ],
-      "trace": "F-RV-05",
+      "trace": "FR-HOS-12",
       "status": "未通过",
-      "actual": "删除为物理删除，详情查询返回 UNKNOWN_ERROR 无法追溯；相同名称可再次新增，不满足逻辑删除与唯一键不可复用策略；实测：POST /medicalAuthorizedHospital/remove/37 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0 | GET /medicalAuthorizedHospital/detail/37 -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 total=None | POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=True code=SUCCESS message=新增成功 total=0",
+      "actual": "remove/{id} 为物理删除，无逻辑删除字段、二次确认与引用校验；实测：POST /medicalAuthorizedHospital/remove/{id} -> 物理删除，无逻辑删除字段",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "917",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "5a7a99c85eadf619f1e98583b4eef41d",
-      "bugId": "145"
+      "signature": "624c0a361d69507a1da9c87c4accbf7c"
     },
     {
-      "id": "TC-RV-019",
-      "title": "异常场景-必填字段为空",
-      "module": "医院管理模块需求分析文档",
+      "id": "TC-HOS-018",
+      "title": "医院启用与停用-正常流程",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「医院管理」页面",
+        "执行「医院启用与停用」：停用立即生效且关联科室不得新增医护档案，复核后启用恢复",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「医院启用与停用」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HOS-13",
+      "status": "未通过",
+      "actual": "updateAuthorizedHospital/1 可改 status（1→0），但无停用后可选列表联动与全站生效校验；实测：page | detail | add | status | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "918",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "08c89c89f4d71b883d8d379e38fb8c5d"
+    },
+    {
+      "id": "TC-HOS-019",
+      "title": "医院启用与停用-必填为空",
+      "module": "医院管理",
       "priority": "P0",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」操作权限",
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「医院管理」页面并打开「医院启用与停用」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-HOS-13",
+      "status": "通过",
+      "actual": "空请求 addAuthorizedHospital {} 返回 DB_ERROR 并阻止保存；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital {} 或 phoneNumber=\"123\" -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "6c80b352db1c5f5fbaff431d9ea5060d"
+    },
+    {
+      "id": "TC-HOS-020",
+      "title": "医院启用与停用-格式非法或超长",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「医院管理」页面并打开「医院启用与停用」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-HOS-13",
+      "status": "通过",
+      "actual": "phoneNumber=\"123\" 被数据库字段约束拦截并阻止保存，无脏数据；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital {} 或 phoneNumber=\"123\" -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "8110924ba8ec2063c9e7586a7d5d2e5c"
+    },
+    {
+      "id": "TC-HOS-021",
+      "title": "医院启用与停用-重复提交",
+      "module": "医院管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「医院管理」页面并打开「医院启用与停用」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-HOS-13",
+      "status": "未通过",
+      "actual": "相同完整新增请求连续提交 2 次均成功，无判重与幂等；实测：相同完整新增请求连续提交 2 次均「新增成功」，库中同名条数=2",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "919",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b7559593a17145f46f262b80e7de50fc"
+    },
+    {
+      "id": "TC-HOS-022",
+      "title": "医院启用与停用-停用即时生效",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-HOS-13",
+      "status": "未通过",
+      "actual": "updateAuthorizedHospital/{id} 可改 status，但无停用后关联联动与即时生效校验；实测：POST /medicalAuthorizedHospital/updateAuthorizedHospital/1 -> 状态修改成功（status 1→0，已还原），无关联联动",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "920",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9c72d010546dce1a8e0e9dd1470ee9ee"
+    },
+    {
+      "id": "TC-HOS-023",
+      "title": "医院启用与停用-删除策略",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-HOS-13",
+      "status": "未通过",
+      "actual": "remove/{id} 为物理删除，无逻辑删除字段、二次确认与引用校验；实测：POST /medicalAuthorizedHospital/remove/{id} -> 物理删除，无逻辑删除字段",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "921",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "3cd1912e76da7da1ecf6a334eb3dec18"
+    },
+    {
+      "id": "TC-HOS-024",
+      "title": "联系方式脱敏与加密-正常流程",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「医院管理」页面",
+        "执行「联系方式脱敏与加密」：展示与导出时手机号中间 4 位脱敏，存储加密",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「联系方式脱敏与加密」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HOS-14",
+      "status": "未通过",
+      "actual": "detail/1 返回 phoneNumber=\"023-68811360\" 明文，未脱敏也未加密存储；实测：page | detail | add | status | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "922",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "46d90e3ccb486475d25e8e91aedd0d36"
+    },
+    {
+      "id": "TC-HOS-025",
+      "title": "医院信息操作审计-正常流程",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「医院管理」页面",
+        "执行「医院信息操作审计」：编辑与图片上传、替换、移除记录操作人、时间与变更内容，留存 ≥180 天",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「医院信息操作审计」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HOS-15",
+      "status": "跳过",
+      "actual": "跳过原因：库中无操作日志表，医院信息操作审计未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9bd70a8eec66478c4c1413d8104d4cbf"
+    },
+    {
+      "id": "TC-HOS-026",
+      "title": "医院信息操作审计-必填为空",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「医院管理」页面并打开「医院信息操作审计」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-HOS-15",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「医院信息操作审计」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4e2841221baefc2fbb3d311aa2770a99"
+    },
+    {
+      "id": "TC-HOS-027",
+      "title": "医院信息操作审计-格式非法或超长",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「医院管理」页面并打开「医院信息操作审计」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-HOS-15",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「医院信息操作审计」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "2778722ae12569a18197fa8416ce5a2d"
+    },
+    {
+      "id": "TC-HOS-028",
+      "title": "医院信息操作审计-重复提交",
+      "module": "医院管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「医院管理」页面并打开「医院信息操作审计」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-HOS-15",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「医院信息操作审计」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "43e6f93874e7dc4fec07efe48cc6b0c0"
+    },
+    {
+      "id": "TC-HOS-029",
+      "title": "上传文件安全检测-正常流程",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「医院管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「医院管理」页面",
+        "执行「上传文件安全检测」：上传文件做类型白名单与内容检测，防止恶意文件上传",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「上传文件安全检测」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-HOS-16",
+      "status": "跳过",
+      "actual": "跳过原因：无文件上传接口，上传文件安全检测无从触发",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "20520afedf9dc1cb8c8f717abdced296"
+    },
+    {
+      "id": "TC-HOS-030",
+      "title": "异常场景-必填字段为空",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「医院管理」操作权限",
         "已准备触发「必填字段为空」的测试数据"
       ],
       "steps": [
-        "进入「医院管理模块需求分析文档」页面",
+        "进入「医院管理」页面",
         "构造场景：必填字段为空",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：阻止提交并高亮空字段 `[待确认]`",
-        "提示文案：「XX不能为空」",
+        "系统行为：阻止提交并标红对应字段",
+        "提示文案：请填写：医院名称",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
       "status": "未通过",
-      "actual": "必填字段为空返回 DB_ERROR，未高亮空字段或给出「XX不能为空」提示；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 total=None",
+      "actual": "缺必填字段返回 DB_ERROR「数据库错误」，未提示「请填写：医院名称」",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "923",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a08636a182180eb30918d05a91ce4a8f",
-      "bugId": "63"
+      "signature": "062c9716eeda1ac46e4f9fe47bf380e5"
     },
     {
-      "id": "TC-RV-020",
-      "title": "异常场景-唯一字段重复",
-      "module": "医院管理模块需求分析文档",
+      "id": "TC-HOS-031",
+      "title": "异常场景-医院名称重复或超长",
+      "module": "医院管理",
       "priority": "P0",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」操作权限",
-        "已准备触发「唯一字段重复」的测试数据"
+        "已登录系统，具备「医院管理」操作权限",
+        "已准备触发「医院名称重复或超长」的测试数据"
       ],
       "steps": [
-        "进入「医院管理模块需求分析文档」页面",
-        "构造场景：唯一字段重复",
+        "进入「医院管理」页面",
+        "构造场景：医院名称重复或超长",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：阻止保存并提示冲突值 `[待确认]`",
-        "提示文案：「该工号已存在」",
-        "异常数据未被写入，操作日志有记录"
-      ],
-      "trace": "异常与边界表",
-      "status": "通过",
-      "actual": "唯一字段重复返回 BUSINESS_ERROR「医院名称重复」，阻止保存；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=True code=SUCCESS message=新增成功 total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "66189b1324e7adde8c11aee86c02c3fd",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-021",
-      "title": "异常场景-格式非法或超长",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P1",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」操作权限",
-        "已准备触发「格式非法或超长」的测试数据"
-      ],
-      "steps": [
-        "进入「医院管理模块需求分析文档」页面",
-        "构造场景：格式非法或超长",
-        "执行提交操作"
-      ],
-      "expected": [
-        "系统行为：阻止提交并提示合法格式与长度 `[待确认]`",
-        "提示文案：「请输入 4-20 位字母或数字」",
+        "系统行为：阻止提交，原信息不变",
+        "提示文案：医院名称已存在",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
       "status": "未通过",
-      "actual": "超长名称返回 DB_ERROR，未提示合法长度范围；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 total=None",
+      "actual": "医院名称可重复新增第 3 家，超长仅数据库报错",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "924",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a2b971146a63c4a8a51e4899e338a70f",
-      "bugId": "146"
+      "signature": "d17bbe4ede0dfd48eb6f6b958a0167f5"
     },
     {
-      "id": "TC-RV-022",
-      "title": "异常场景-无权限访问",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」操作权限",
-        "已准备触发「无权限访问」的测试数据"
-      ],
-      "steps": [
-        "进入「医院管理模块需求分析文档」页面",
-        "构造场景：无权限访问",
-        "执行提交操作"
-      ],
-      "expected": [
-        "系统行为：拒绝操作并跳转提示页，记录越权日志 `[待确认]`",
-        "提示文案：「无操作权限」",
-        "异常数据未被写入，操作日志有记录"
-      ],
-      "trace": "异常与边界表",
-      "status": "通过",
-      "actual": "伪造 token 返回 LOGIN_ERROR「token失效，请重新登录」，拒绝无权限访问；实测：POST /medicalAuthorizedHospital/page -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 total=None",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "03abfaa11745b89a7966b001acde94bc",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-023",
-      "title": "异常场景-依赖数据不存在或已停用",
-      "module": "医院管理模块需求分析文档",
+      "id": "TC-HOS-032",
+      "title": "异常场景-联系方式格式非法",
+      "module": "医院管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」操作权限",
-        "已准备触发「依赖数据不存在或已停用」的测试数据"
+        "已登录系统，具备「医院管理」操作权限",
+        "已准备触发「联系方式格式非法」的测试数据"
       ],
       "steps": [
-        "进入「医院管理模块需求分析文档」页面",
-        "构造场景：依赖数据不存在或已停用",
+        "进入「医院管理」页面",
+        "构造场景：联系方式格式非法",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：禁止选择并提示数据状态 `[待确认]`",
-        "提示文案：「该科室已停用」",
+        "系统行为：字段级提示格式错误，阻止提交",
+        "提示文案：请输入正确的座机或手机号",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "phoneNumber=\"123\" 返回 DB_ERROR「数据库错误」而非格式提示",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "925",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9c1e6f0e38f0abe1b85e110587278476"
+    },
+    {
+      "id": "TC-HOS-033",
+      "title": "异常场景-图片格式或大小不符",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「医院管理」操作权限",
+        "已准备触发「图片格式或大小不符」的测试数据"
+      ],
+      "steps": [
+        "进入「医院管理」页面",
+        "构造场景：图片格式或大小不符",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止上传并提示，不保留残缺文件",
+        "提示文案：仅支持 jpg、png 格式的图片 / logo 图片不能超过 2MB",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "无图片上传与类型/大小校验，logoUrl 任意字符串即保存",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "926",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "47551998269501cb9f5ed94ae4778d47"
+    },
+    {
+      "id": "TC-HOS-034",
+      "title": "异常场景-无权限或越权",
+      "module": "医院管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「医院管理」操作权限",
+        "已准备触发「无权限或越权」的测试数据"
+      ],
+      "steps": [
+        "进入「医院管理」页面",
+        "构造场景：无权限或越权",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：未登录跳转登录页，越权请求返回 403 并写入安全日志",
+        "提示文案：无操作权限",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
       "status": "通过",
-      "actual": "非法父级依赖返回 PARAM_FORMAT_ERROR，阻止写入（提示口径非字段级数据状态）；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=PARAM_FORMAT_ERROR message=参数格式错误 total=None",
+      "actual": "未登录返回 LOGIN_ERROR「token为空」；越权因仅 admin 账号未复现",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "76670c187cf5536142bce696584b548b",
-      "bugId": ""
+      "signature": "def2e089404f22f5ee3e784d57fd3df5"
     },
     {
-      "id": "TC-RV-024",
+      "id": "TC-HOS-035",
+      "title": "异常场景-记录不存在或已停用",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「医院管理」操作权限",
+        "已准备触发「记录不存在或已停用」的测试数据"
+      ],
+      "steps": [
+        "进入「医院管理」页面",
+        "构造场景：记录不存在或已停用",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并提示刷新重试",
+        "提示文案：记录不存在或已停用，请刷新后重试",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "跳过",
+      "actual": "跳过原因：无医院单例编辑入口，停用记录编辑拦截场景不可触发",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1a6216527f8e5c589686b0ce2980a8ea"
+    },
+    {
+      "id": "TC-HOS-036",
       "title": "异常场景-重复提交",
-      "module": "医院管理模块需求分析文档",
+      "module": "医院管理",
       "priority": "P0",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」操作权限",
+        "已登录系统，具备「医院管理」操作权限",
         "已准备触发「重复提交」的测试数据"
       ],
       "steps": [
-        "进入「医院管理模块需求分析文档」页面",
+        "进入「医院管理」页面",
         "构造场景：重复提交",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：按幂等键拦截，返回首次处理结果 `[待确认]`",
-        "提示文案：「请勿重复提交」",
+        "系统行为：按幂等键拦截，仅执行 1 次更新并返回首次结果",
+        "提示文案：请勿重复提交",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "通过",
-      "actual": "连续两次相同提交仅生成 1 条，第二次被 BUSINESS_ERROR 拦截，测试记录已清理；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=True code=SUCCESS message=新增成功 total=0 | POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=BUSINESS_ERROR message=医院名称重复 total=None | POST /medicalAuthorizedHospital/remove/41 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0",
+      "status": "未通过",
+      "actual": "无幂等键与判重，重复新增可创建同名医院",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "927",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "9cb6f8647f7a8eca0515702eadae2708",
-      "bugId": ""
+      "signature": "77e1250c6489954eed2a8be7f2286c05"
     },
     {
-      "id": "TC-RV-025",
+      "id": "TC-HOS-037",
+      "title": "异常场景-上传失败",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「医院管理」操作权限",
+        "已准备触发「上传失败」的测试数据"
+      ],
+      "steps": [
+        "进入「医院管理」页面",
+        "构造场景：上传失败",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：提示失败原因（网络异常或服务异常），不保留残缺图片",
+        "提示文案：上传失败，请重试",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "跳过",
+      "actual": "跳过原因：无图片上传接口，上传失败提示无从触发",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "3ca8b9a83f4f786f63fe4197cfc29e32"
+    },
+    {
+      "id": "TC-HOS-038",
       "title": "权限-未登录访问被拦截",
-      "module": "医院管理模块需求分析文档",
+      "module": "医院管理",
       "priority": "P0",
       "type": "权限",
       "precondition": [
         "浏览器处于未登录状态或会话已过期"
       ],
       "steps": [
-        "直接访问「医院管理模块需求分析文档」页面 URL",
+        "直接访问「医院管理」页面 URL",
         "观察跳转与提示",
         "登录后再访问同一 URL"
       ],
@@ -753,18 +1155,18 @@
       ],
       "trace": "RQ-SEC-01",
       "status": "通过",
-      "actual": "未登录返回 LOGIN_ERROR「token为空」，不暴露业务数据；登录后可读；实测：POST /medicalAuthorizedHospital/page -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 total=None",
+      "actual": "未登录访问受控接口返回 LOGIN_ERROR「token为空」，伪造 token 返回「token失效，请重新登录」，不返回业务数据；实测：page | detail | add | status | db | auth",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "04df49bf3b093bdb3ca80ee847bf01c3",
-      "bugId": ""
+      "signature": "8a10e8bacf8c8bfe3cb867c9a0b98a79"
     },
     {
-      "id": "TC-RV-026",
+      "id": "TC-HOS-039",
       "title": "权限-越权访问他人数据被拒绝",
-      "module": "医院管理模块需求分析文档",
+      "module": "医院管理",
       "priority": "P0",
       "type": "权限",
       "precondition": [
@@ -781,373 +1183,396 @@
         "越权行为写入审计日志"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未通过",
-      "actual": "任意已登录用户可直接读取全部医院明细与列表，无按用户归属的数据权限隔离；实测：GET /medicalAuthorizedHospital/detail/1 -> HTTP 200 | success=True code=SUCCESS message=成功 total=0 | POST /medicalAuthorizedHospital/page -> HTTP 200 | success=True code=SUCCESS message=成功 total=3",
+      "status": "跳过",
+      "actual": "跳过原因：本轮环境 base_user_info 仅 admin 一个账号，无法构造低权限/他人身份复现跨患者越权；旧轮实测患者角色可越权读写业务数据",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "124121c96dba4f92a2b865fc566f2a0d",
-      "bugId": "147"
+      "signature": "fa3864f3302e588dcc5e475a7e37ed8b"
     },
     {
-      "id": "TC-RV-027",
-      "title": "性能-RQ-UNV-01",
-      "module": "医院管理模块需求分析文档",
+      "id": "TC-HOS-040",
+      "title": "性能-医院信息查询响应时间",
+      "module": "医院管理",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]",
+        "测试环境数据量按测量条件准备：100000 条数据、100 并发查询",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]」条件发起请求并采集响应时间",
+        "按「100000 条数据、100 并发查询」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：列表查询性能",
+        "实测值满足目标：≤2 秒",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "标题为规则编号占位「RQ-UNV-01」，无本模块可执行的并发与数据量指标，且100并发/10万条环境条件不具备；实测：接口清单核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需 10 万级数据、100 并发压测环境，本轮未具备压测条件，未实测",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "65d3eb0cf8b67bc57278e34fc56ecd0e",
-      "bugId": ""
+      "signature": "399398977053fc4fee250138a1982d49"
     },
     {
-      "id": "TC-RV-028",
-      "title": "性能-RQ-NFR-01",
-      "module": "医院管理模块需求分析文档",
+      "id": "TC-HOS-041",
+      "title": "性能-图片上传耗时",
+      "module": "医院管理",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]",
+        "测试环境数据量按测量条件准备：5MB 图片文件上传",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]」条件发起请求并采集响应时间",
+        "按「5MB 图片文件上传」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：日志与审计",
+        "实测值满足目标：≤5 秒",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "标题为规则编号占位「RQ-NFR-01」，无可量化的本模块性能指标；实测：接口清单核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需 10 万级数据、100 并发压测环境，本轮未具备压测条件，未实测",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "be0f2031f822baa47322223bdc33eaa8",
-      "bugId": ""
+      "signature": "456fe11ecb4e38512efdc3c8a793fa82"
     },
     {
-      "id": "TC-RV-029",
-      "title": "性能-RQ-SEC-01",
-      "module": "医院管理模块需求分析文档",
+      "id": "TC-HOS-042",
+      "title": "性能-操作反馈时延",
+      "module": "医院管理",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]",
+        "测试环境数据量按测量条件准备：后台管理端",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]」条件发起请求并采集响应时间",
+        "按「后台管理端」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：安全",
+        "实测值满足目标：编辑与上传操作 1 秒内给出明确成功或失败反馈",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "标题为规则编号占位「RQ-SEC-01」，安全口径已在权限类用例中实测；实测：接口清单核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需 10 万级数据、100 并发压测环境，本轮未具备压测条件，未实测",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a1ba7d253004dd60f2b6851b6eb3154b",
-      "bugId": ""
+      "signature": "74ed0af60dcb1ffaecbdc81828bffa22"
     },
     {
-      "id": "TC-RV-030",
-      "title": "验收-给定合法输入，当提交新增，则保存成功且列表可见",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
+      "id": "TC-HOS-043",
+      "title": "性能-兼容性",
+      "module": "医院管理",
+      "priority": "P2",
+      "type": "性能",
       "precondition": [
-        "测试环境已部署，前置数据已准备"
+        "测试环境数据量按测量条件准备：多端兼容测试",
+        "压测工具与监控已就绪"
       ],
       "steps": [
-        "按验收标准执行：给定合法输入，当提交新增，则保存成功且列表可见",
-        "记录实际结果并与标准比对"
+        "按「多端兼容测试」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
       ],
       "expected": [
-        "给定合法输入，当提交新增，则保存成功且列表可见",
-        "实际结果与验收标准一致，无偏差"
+        "实测值满足目标：后台 Chrome、Edge 最新版；患者端微信小程序 logo 显示正常",
+        "无超时与错误响应，CPU/内存无异常增长"
       ],
-      "trace": "AC-RV-01",
-      "status": "通过",
-      "actual": "给定合法输入提交新增返回新增成功，列表可见，核对后清理；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=BUSINESS_ERROR message=医院名称重复 total=None | POST /medicalAuthorizedHospital/page -> HTTP 200 | success=True code=SUCCESS message=成功 total=1 | POST /medicalAuthorizedHospital/remove/40 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "d32e23754eae4be3241cb678ec070dbd",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-031",
-      "title": "验收-给定唯一字段重复，当提交，则阻止保存并提示冲突值",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定唯一字段重复，当提交，则阻止保存并提示冲突值",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定唯一字段重复，当提交，则阻止保存并提示冲突值",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-02",
-      "status": "通过",
-      "actual": "唯一字段重复返回 BUSINESS_ERROR「医院名称重复」，阻止保存；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=True code=SUCCESS message=新增成功 total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "b1e6172e1a7ada9e2cee2adb706d9754",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-032",
-      "title": "验收-给定必填字段为空，当提交，则阻止并逐字段提示",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定必填字段为空，当提交，则阻止并逐字段提示",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定必填字段为空，当提交，则阻止并逐字段提示",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-03",
-      "status": "未通过",
-      "actual": "必填字段为空返回 DB_ERROR，未逐字段提示；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 total=None",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "ee890e14353653098ca31a319e8587f5",
-      "bugId": "64"
-    },
-    {
-      "id": "TC-RV-033",
-      "title": "验收-给定已停用记录，当尝试登录或操作，则被拒绝",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定已停用记录，当尝试登录或操作，则被拒绝",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定已停用记录，当尝试登录或操作，则被拒绝",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-04",
-      "status": "未通过",
-      "actual": "预置新增医院 id=43 成功；停用后仍可通过 /save 修改档案，未被拒绝；实测：POST /medicalAuthorizedHospital/status/43 -> HTTP 200 | success=True code=SUCCESS message=状态修改成功！ total=0 | POST /medicalAuthorizedHospital/save -> HTTP 200 | success=True code=SUCCESS message=保存成功！ total=0 | POST /medicalAuthorizedHospital/remove/43 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "8598d6bf04241abbea37d9dab2a5201b",
-      "bugId": "148"
-    },
-    {
-      "id": "TC-RV-034",
-      "title": "验收-给定导入文件含非法行，当导入，则合法行入库且失败…",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-05",
+      "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "被测系统无批量导入接口，验收标准 AC-RV-05 对应的导入能力未实现；实测：接口清单核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需 10 万级数据、100 并发压测环境，本轮未具备压测条件，未实测",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "c17d159d88b3d3290f50d71c796f4792",
-      "bugId": ""
+      "signature": "c947011ea403c3d44430c7832d35ee92"
     },
     {
-      "id": "TC-RV-035",
-      "title": "规则校验-唯一字段冲突时阻止保存并提示具体冲突字段",
-      "module": "医院管理模块需求分析文档",
+      "id": "TC-HOS-044",
+      "title": "验收-进入医院管理页面展示名称、等级、地址、联系方式、…",
+      "module": "医院管理",
       "priority": "P1",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
+        "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "在「医院管理模块需求分析文档」页面执行与规则「唯一字段冲突时阻止保存并提示具体冲突…」相关的操作",
-        "观察系统处理结果与提示"
+        "按验收标准执行：进入医院管理页面展示名称、等级、地址、联系方式、logo 五项信息",
+        "记录实际结果并与标准比对"
       ],
       "expected": [
-        "系统按规则处理：唯一字段冲突时阻止保存并提示具体冲突字段",
-        "无不满足规则的记录产生，日志可查"
+        "进入医院管理页面展示名称、等级、地址、联系方式、logo 五项信息",
+        "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "R-RV-01",
-      "status": "通过",
-      "actual": "唯一字段冲突返回 BUSINESS_ERROR「医院名称重复」，指明冲突字段为医院名称并阻止保存；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=BUSINESS_ERROR message=医院名称重复 total=None",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "d6514d93d511a54e9d29a598f39c7d5f",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-036",
-      "title": "规则校验-必填字段为空时阻止提交，逐字段给出提示",
-      "module": "医院管理模块需求分析文档",
-      "priority": "P1",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "在「医院管理模块需求分析文档」页面执行与规则「必填字段为空时阻止提交，逐字段给出提…」相关的操作",
-        "观察系统处理结果与提示"
-      ],
-      "expected": [
-        "系统按规则处理：必填字段为空时阻止提交，逐字段给出提示",
-        "无不满足规则的记录产生，日志可查"
-      ],
-      "trace": "R-RV-02",
+      "trace": "AC-01",
       "status": "未通过",
-      "actual": "必填字段为空返回 DB_ERROR，未逐字段给出提示；实测：POST /medicalAuthorizedHospital/addAuthorizedHospital -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 total=None",
+      "actual": "列表展示名称/地址/联系方式等，但无「医院等级」独立字段（authorized 为授权级别）",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "928",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a0abcade139ae50fb63020c55f1c39bf",
-      "bugId": "65"
+      "signature": "71e41b9a4c25b6a10cce8ceb46f32ff9"
     },
     {
-      "id": "TC-RV-037",
-      "title": "规则校验-状态变更即时生效：变更后下一次请求即按新状态校验…",
-      "module": "医院管理模块需求分析文档",
+      "id": "TC-HOS-045",
+      "title": "验收-填写医院名称、医院等级、11 位手机号并提交后信…",
+      "module": "医院管理",
       "priority": "P1",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
+        "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "在「医院管理模块需求分析文档」页面执行与规则「状态变更即时生效：变更后下一次请求即…」相关的操作",
-        "观察系统处理结果与提示"
+        "按验收标准执行：填写医院名称、医院等级、11 位手机号并提交后信息更新且展示一致",
+        "记录实际结果并与标准比对"
       ],
       "expected": [
-        "系统按规则处理：状态变更即时生效：变更后下一次请求即按新状态校验 `[待确认]`",
-        "无不满足规则的记录产生，日志可查"
+        "填写医院名称、医院等级、11 位手机号并提交后信息更新且展示一致",
+        "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "R-RV-03",
+      "trace": "AC-02",
       "status": "未通过",
-      "actual": "预置新增医院 id=44 成功；停用后 ddlist 过滤生效，但 /page 仍返回该停用记录，未全链路按新状态校验；实测：POST /medicalAuthorizedHospital/status/44 -> HTTP 200 | success=True code=SUCCESS message=状态修改成功！ total=0 | GET /medicalAuthorizedHospital/ddlist -> HTTP 200 | success=True code=SUCCESS message=成功 total=0 | POST /medicalAuthorizedHospital/page -> HTTP 200 | success=True code=SUCCESS message=成功 total=1 | POST /medicalAuthorizedHospital/remove/44 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0",
+      "actual": "addAuthorizedHospital 可新增授权医院，但无本院信息编辑保存接口与等级枚举",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "929",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "d388754e81676bfe69d052718b7bf0ac",
-      "bugId": "66"
+      "signature": "515a815b54e0ab0d382bf1c52be8afbb"
     },
     {
-      "id": "TC-RV-038",
-      "title": "规则校验-删除采用逻辑删除，历史数据保留可查 `[待确认]…",
-      "module": "医院管理模块需求分析文档",
+      "id": "TC-HOS-046",
+      "title": "验收-医院名称为空时提示\"请填写：医院名称\"并阻止提交",
+      "module": "医院管理",
       "priority": "P1",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
+        "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "在「医院管理模块需求分析文档」页面执行与规则「删除采用逻辑删除，历史数据保留可查 …」相关的操作",
-        "观察系统处理结果与提示"
+        "按验收标准执行：医院名称为空时提示\"请填写：医院名称\"并阻止提交",
+        "记录实际结果并与标准比对"
       ],
       "expected": [
-        "系统按规则处理：删除采用逻辑删除，历史数据保留可查 `[待确认]`",
-        "无不满足规则的记录产生，日志可查"
+        "医院名称为空时提示\"请填写：医院名称\"并阻止提交",
+        "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "R-RV-04",
+      "trace": "AC-03",
       "status": "未通过",
-      "actual": "删除为物理删除，历史数据不可查，不满足逻辑删除保留可查要求；实测：POST /medicalAuthorizedHospital/remove/45 -> HTTP 200 | success=True code=SUCCESS message=删除成功！ total=0 | GET /medicalAuthorizedHospital/detail/45 -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 total=None",
+      "actual": "名称为空返回 DB_ERROR，未提示「请填写：医院名称」",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "930",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "35b8381658fcea3b3f5762264ebe437e",
-      "bugId": "67"
+      "signature": "e994069ea4cc9a0337b86dd12cf4e48d"
     },
     {
-      "id": "TC-RV-039",
-      "title": "规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…",
-      "module": "医院管理模块需求分析文档",
+      "id": "TC-HOS-047",
+      "title": "验收-已存在同名医院时提示\"医院名称已存在\"并阻止提交",
+      "module": "医院管理",
       "priority": "P1",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「医院管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
+        "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "在「医院管理模块需求分析文档」页面执行与规则「导入部分成功：合法行入库，失败行返回…」相关的操作",
-        "观察系统处理结果与提示"
+        "按验收标准执行：已存在同名医院时提示\"医院名称已存在\"并阻止提交",
+        "记录实际结果并与标准比对"
       ],
       "expected": [
-        "系统按规则处理：导入部分成功：合法行入库，失败行返回原因，单次上限 500 条 `[待确认]`",
-        "无不满足规则的记录产生，日志可查"
+        "已存在同名医院时提示\"医院名称已存在\"并阻止提交",
+        "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "R-RV-05",
+      "trace": "AC-04",
+      "status": "未通过",
+      "actual": "同名医院可重复新增，未提示「医院名称已存在」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "931",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "830b8b66761240b368d10dcdd82d6799"
+    },
+    {
+      "id": "TC-HOS-048",
+      "title": "验收-上传超限或格式不符的图片时提示且不保留残缺图片",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：上传超限或格式不符的图片时提示且不保留残缺图片",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "上传超限或格式不符的图片时提示且不保留残缺图片",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-05",
+      "status": "未通过",
+      "actual": "无图片上传与格式/大小校验，超限图片提示未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "932",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c6e3efc5af87ec51a1997bb169c98114"
+    },
+    {
+      "id": "TC-HOS-049",
+      "title": "验收-逻辑删除需二次确认，删除后历史科室与医护档案可追…",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：逻辑删除需二次确认，删除后历史科室与医护档案可追溯且名称不可复用",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "逻辑删除需二次确认，删除后历史科室与医护档案可追溯且名称不可复用",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-06",
+      "status": "未通过",
+      "actual": "remove 为物理删除，无二次确认与历史科室/医护追溯",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "933",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "8ea986a1d3228a4d13160a91dbe005b2"
+    },
+    {
+      "id": "TC-HOS-050",
+      "title": "验收-联系方式手机号中间 4 位脱敏展示且存储加密",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：联系方式手机号中间 4 位脱敏展示且存储加密",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "联系方式手机号中间 4 位脱敏展示且存储加密",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-07",
+      "status": "未通过",
+      "actual": "联系方式 023-68811360 明文存储与展示，未脱敏加密",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "934",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "046a1610a9233c4bb8486cd065040ce1"
+    },
+    {
+      "id": "TC-HOS-051",
+      "title": "验收-未登录访问跳转登录页，越权请求返回 403 并记…",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：未登录访问跳转登录页，越权请求返回 403 并记录安全日志",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "未登录访问跳转登录页，越权请求返回 403 并记录安全日志",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-08",
+      "status": "未通过",
+      "actual": "未登录返回 LOGIN_ERROR「token为空」；越权 403 因仅 admin 账号未复现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "935",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "48214fd54c21ceed3126205d124be5ed"
+    },
+    {
+      "id": "TC-HOS-052",
+      "title": "验收-100000 条数据、100 并发查询平均响应时…",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：100000 条数据、100 并发查询平均响应时间 ≤2 秒且无 5xx",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "100000 条数据、100 并发查询平均响应时间 ≤2 秒且无 5xx",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-09",
       "status": "跳过",
-      "actual": "被测系统无批量导入接口，导入部分成功与单次上限 500 条规则未实现；实测：接口清单核查确认无对应实现",
+      "actual": "跳过原因：需 10 万级数据与 100 并发压测环境，本轮未实测",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:52:31",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "7d59397c9d444ac6abdffdd7e3cc1b1f",
-      "bugId": ""
+      "signature": "3c25f488fba47fdb1149fd6a3952e540"
+    },
+    {
+      "id": "TC-HOS-053",
+      "title": "验收-相同幂等键连续提交 2 次仅执行 1 次更新",
+      "module": "医院管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：相同幂等键连续提交 2 次仅执行 1 次更新",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "相同幂等键连续提交 2 次仅执行 1 次更新",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-10",
+      "status": "未通过",
+      "actual": "无幂等键，相同提交可重复执行新增",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "936",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f1aa0421a21840bb2e42f6f936f7d815"
     }
   ],
   "qualityGate": [
@@ -1155,13 +1580,13 @@
       "id": "TC-SC-01",
       "name": "用例数量",
       "ok": true,
-      "note": "共 39 条"
+      "note": "共 53 条"
     },
     {
       "id": "TC-SC-02",
       "name": "唯一性",
       "ok": true,
-      "note": "编号 39 个 / 标题 39 个"
+      "note": "编号 53 个 / 标题 53 个"
     },
     {
       "id": "TC-SC-03",

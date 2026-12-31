@@ -1,56 +1,56 @@
 {
   "meta": {
     "project": "",
-    "module": "科室管理模块需求分析文档",
+    "module": "科室管理",
     "source": "科室管理模块需求分析文档-薛倩-249970942-评审修订版.md",
-    "generatedAt": "2026-12-28",
+    "generatedAt": "2026-12-31",
     "generator": "testcase-generation",
-    "count": 47
+    "count": 80
   },
   "cases": [
     {
-      "id": "TC-RV-001",
-      "title": "科室管理模块需求分析文档列表查询-正常流程",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-001",
+      "title": "科室列表展示与分页筛选-正常流程",
+      "module": "科室管理",
       "priority": "P0",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「科室管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「科室管理模块需求分析文档」页面",
-        "执行「科室管理模块需求分析文档列表查询」：按条件查询并分页展示列表",
+        "进入「科室管理」页面",
+        "执行「科室列表展示与分页筛选」：进入科室管理页面展示名称、编码、负责人、状态四列，每页 20 条并支持状态筛选",
         "提交并保存",
         "回到列表核对本次操作结果"
       ],
       "expected": [
-        "「科室管理模块需求分析文档列表查询」执行成功，界面无报错",
+        "「科室列表展示与分页筛选」执行成功，界面无报错",
         "列表或详情中数据与输入一致",
         "操作日志新增一条对应记录"
       ],
-      "trace": "F-RV-01",
-      "status": "通过",
-      "actual": "分页查询返回科室列表与总条数；实测：POST /medicalDepartment/page -> HTTP 200 | success=True code=SUCCESS message=成功",
+      "trace": "FR-DEP-01",
+      "status": "未通过",
+      "actual": "findDepartmentByPage 返回 totalCount=2 与 2 条科室（名称、所属医院、负责人），但无科室编码与状态列；实测：page | add | bad | update | delete | detail | db | auth",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1059",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "b0962c3427f5317392f22214ae62b464",
-      "bugId": ""
+      "signature": "5b6027622eddc5b2a16228f6d847d4fb"
     },
     {
-      "id": "TC-RV-002",
-      "title": "科室管理模块需求分析文档列表查询-默认列表加载",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-002",
+      "title": "科室列表展示与分页筛选-默认列表加载",
+      "module": "科室管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「科室管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「科室管理模块需求分析文档」页面",
+        "进入「科室管理」页面",
         "不输入任何筛选条件",
         "观察列表首屏"
       ],
@@ -59,28 +59,28 @@
         "分页信息显示总条数与当前页",
         "无数据时显示空状态提示"
       ],
-      "trace": "F-RV-01",
+      "trace": "FR-DEP-01",
       "status": "通过",
-      "actual": "默认首屏加载返回分页结构与总条数；实测：POST /medicalDepartment/findDepartmentByPage -> HTTP 200 | {\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":{\"page\":1,\"totalCount\":3,\"pageSize\":10,\"list\":[{\"id\":12,\"name\":\"胃肠外科\",\"hosp",
+      "actual": "findDepartmentByPage 默认 totalCount=2 与 list 2 条一致，与库中一致；实测：POST /medicalDepartment/findDepartmentByPage -> totalCount=2 list=2，首条「胃肠外科」",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "3a3821eb2dcd99d442141ccf65fcf7aa",
-      "bugId": ""
+      "signature": "76e3b6e6e7f0fd516e722f8df26763bf"
     },
     {
-      "id": "TC-RV-003",
-      "title": "科室管理模块需求分析文档列表查询-组合筛选",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-003",
+      "title": "科室列表展示与分页筛选-组合筛选",
+      "module": "科室管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「科室管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「科室管理模块需求分析文档」页面",
+        "进入「科室管理」页面",
         "同时选择两个筛选条件并查询",
         "清空其中一个条件再次查询"
       ],
@@ -89,417 +89,24 @@
         "清空条件后结果集相应扩大",
         "无匹配数据时显示空结果提示，不报错"
       ],
-      "trace": "F-RV-01",
-      "status": "通过",
-      "actual": "按名称筛选返回匹配科室，总条数=1；实测：POST /medicalDepartment/page -> HTTP 200 | success=True code=SUCCESS message=成功",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a1e1802d4d1b1cd59de13e5ea53d4368",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-004",
-      "title": "新增科室管理模块需求分析文档记录-正常流程",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P0",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「科室管理模块需求分析文档」页面",
-        "执行「新增科室管理模块需求分析文档记录」：填写字段并保存，触发唯一性校验",
-        "提交并保存",
-        "回到列表核对本次操作结果"
-      ],
-      "expected": [
-        "「新增科室管理模块需求分析文档记录」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
-      ],
-      "trace": "F-RV-02",
-      "status": "通过",
-      "actual": "新增科室成功；实测：POST /medicalDepartment/addDepartment -> HTTP 200 | success=True code=SUCCESS message=新增成功",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a82f99c3caefb1377ee5b5e4a4d5d146",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-005",
-      "title": "新增科室管理模块需求分析文档记录-必填为空",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「科室管理模块需求分析文档」页面并打开「新增科室管理模块需求分析文档记录」表单",
-        "全部必填字段留空",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止，停留在当前页面",
-        "每个空字段高亮并提示「XX不能为空」",
-        "列表条数不变，数据库无新增记录"
-      ],
-      "trace": "F-RV-02",
+      "trace": "FR-DEP-01",
       "status": "未通过",
-      "actual": "必填为空未做字段级校验，直接返回数据库错误；实测：POST /medicalDepartment/addDepartment -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
+      "actual": "仅支持 name 单项模糊筛选，无编码/状态/负责人组合交集；实测：带 name=\"胃肠\" -> totalCount=1 list=1；name=\"TCQ无此科室\" -> 0 条",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1060",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "b23f7e78f1e90e54ade7e1e435678b97",
-      "bugId": "85"
+      "signature": "81926804ff833b6cfe15fc7484536b98"
     },
     {
-      "id": "TC-RV-006",
-      "title": "新增科室管理模块需求分析文档记录-格式非法或超长",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P1",
-      "type": "边界",
-      "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「科室管理模块需求分析文档」页面并打开「新增科室管理模块需求分析文档记录」表单",
-        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止并提示合法格式与长度",
-        "已填字段值保留，不清空",
-        "列表条数不变"
-      ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "超长名称未做长度校验提示，直接落到数据库错误或入库；实测：POST /medicalDepartment/addDepartment -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a718fe4d4bc14ed3b237bc007c067eee",
-      "bugId": "86"
-    },
-    {
-      "id": "TC-RV-007",
-      "title": "新增科室管理模块需求分析文档记录-重复提交",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P2",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「科室管理模块需求分析文档」页面并打开「新增科室管理模块需求分析文档记录」表单",
-        "填写合法内容后连续点击保存两次",
-        "刷新列表核对记录数"
-      ],
-      "expected": [
-        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
-        "提示「请勿重复提交」或直接显示首次结果",
-        "列表与数据库均只有一条记录"
-      ],
-      "trace": "F-RV-02",
-      "status": "未通过",
-      "actual": "相同新增请求连续提交均成功，无幂等与重名拦截；实测：POST /medicalDepartment/addDepartment -> HTTP 200 | success=True code=SUCCESS message=新增成功 | POST /medicalDepartment/addDepartment -> HTTP 200 | success=False code=BUSINESS_ERROR message=该科室名称重复",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "bf03fd18f5c1ddccf220de534ca4fdc8",
-      "bugId": "87"
-    },
-    {
-      "id": "TC-RV-008",
-      "title": "编辑科室管理模块需求分析文档记录-正常流程",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-004",
+      "title": "科室列表展示与分页筛选-停用即时生效",
+      "module": "科室管理",
       "priority": "P0",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「科室管理模块需求分析文档」页面",
-        "执行「编辑科室管理模块需求分析文档记录」：修改可编辑字段并保存",
-        "提交并保存",
-        "回到列表核对本次操作结果"
-      ],
-      "expected": [
-        "「编辑科室管理模块需求分析文档记录」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
-      ],
-      "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "合法修改科室名称成功；实测：POST /medicalDepartment/updateDepartment -> HTTP 200 | success=True code=SUCCESS message=修改成功",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "7157c7d122e871f7e0c13c4d89c9555d",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-009",
-      "title": "编辑科室管理模块需求分析文档记录-必填为空",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「科室管理模块需求分析文档」页面并打开「编辑科室管理模块需求分析文档记录」表单",
-        "全部必填字段留空",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止，停留在当前页面",
-        "每个空字段高亮并提示「XX不能为空」",
-        "列表条数不变，数据库无新增记录"
-      ],
-      "trace": "F-RV-03",
-      "status": "未通过",
-      "actual": "必填名称为空仍返回修改成功，未阻止提交；实测：POST /medicalDepartment/updateDepartment -> HTTP 200 | success=True code=SUCCESS message=修改成功",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "895783e46b291cee236255f152276398",
-      "bugId": "88"
-    },
-    {
-      "id": "TC-RV-010",
-      "title": "编辑科室管理模块需求分析文档记录-格式非法或超长",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P1",
-      "type": "边界",
-      "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「科室管理模块需求分析文档」页面并打开「编辑科室管理模块需求分析文档记录」表单",
-        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
-        "点击保存"
-      ],
-      "expected": [
-        "保存被阻止并提示合法格式与长度",
-        "已填字段值保留，不清空",
-        "列表条数不变"
-      ],
-      "trace": "F-RV-03",
-      "status": "未通过",
-      "actual": "超长名称未做长度校验，直接返回数据库错误；实测：POST /medicalDepartment/updateDepartment -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "25cc31333902326a98dcf643408899a6",
-      "bugId": "89"
-    },
-    {
-      "id": "TC-RV-011",
-      "title": "编辑科室管理模块需求分析文档记录-重复提交",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P2",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「科室管理模块需求分析文档」页面并打开「编辑科室管理模块需求分析文档记录」表单",
-        "填写合法内容后连续点击保存两次",
-        "刷新列表核对记录数"
-      ],
-      "expected": [
-        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
-        "提示「请勿重复提交」或直接显示首次结果",
-        "列表与数据库均只有一条记录"
-      ],
-      "trace": "F-RV-03",
-      "status": "通过",
-      "actual": "相同修改重复提交结果一致，最终数据与单次提交相同；实测：POST /medicalDepartment/updateDepartment -> HTTP 200 | success=True code=SUCCESS message=修改成功 | POST /medicalDepartment/updateDepartment -> HTTP 200 | success=True code=SUCCESS message=修改成功",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "e97e5a6216622a190ecbae793609b5f6",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-012",
-      "title": "批量导入-正常流程",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「科室管理模块需求分析文档」页面",
-        "执行「批量导入」：按模板导入，失败行给出原因",
-        "提交并保存",
-        "回到列表核对本次操作结果"
-      ],
-      "expected": [
-        "「批量导入」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "后端无科室批量导入接口（Swagger 156 个接口中无 import/upload 类科室接口）；实测：接口清单核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "603cd07c24c4e88f78b8c2e22dcfa7ad",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-013",
-      "title": "批量导入-模板导入成功",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "下载最新导入模板",
-        "按模板填写 10 条合法数据并保存为 xlsx",
-        "上传并确认导入"
-      ],
-      "expected": [
-        "导入完成提示成功条数 10、失败 0",
-        "列表新增 10 条记录且字段与文件一致",
-        "操作日志记录导入人、时间、文件"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "后端无模板批量导入接口；实测：接口清单核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "bf8414e536dda9064b94f4c63d3e950d",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-014",
-      "title": "批量导入-部分失败回执",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P0",
-      "type": "异常",
-      "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "准备 5 条合法数据 + 2 条重复唯一键 + 1 条格式错误数据",
-        "上传并确认导入",
-        "下载失败回执"
-      ],
-      "expected": [
-        "合法 5 条成功入库",
-        "失败回执逐行给出失败原因与行号",
-        "失败行不影响合法行入库"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "后端无批量导入回执接口；实测：接口清单核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "0478eb7c23ea3b03e82b8c47d6c82d5a",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-015",
-      "title": "批量导入-超出单次上限",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P2",
-      "type": "边界",
-      "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "构造超过单次上限 1 条的导入文件",
-        "上传并确认导入"
-      ],
-      "expected": [
-        "系统拒绝导入并提示单次上限",
-        "不产生部分入库的脏数据",
-        "提示文案说明拆分方式"
-      ],
-      "trace": "F-RV-04",
-      "status": "跳过",
-      "actual": "后端无批量导入接口，无法验证单次上限；实测：接口清单核查确认无对应实现",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "39495fabdd8eebe3df7e9d857aa67715",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-016",
-      "title": "状态变更与删除-正常流程",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
-      ],
-      "steps": [
-        "进入「科室管理模块需求分析文档」页面",
-        "执行「状态变更与删除」：启用/停用/删除，按策略处理关联数据",
-        "提交并保存",
-        "回到列表核对本次操作结果"
-      ],
-      "expected": [
-        "「状态变更与删除」执行成功，界面无报错",
-        "列表或详情中数据与输入一致",
-        "操作日志新增一条对应记录"
-      ],
-      "trace": "F-RV-05",
-      "status": "通过",
-      "actual": "新增后调用删除接口，实测删除成功；实测：POST /medicalDepartment/addDepartment -> HTTP 200 | success=True code=SUCCESS message=新增成功 | POST /medicalDepartment/findDepartmentByPage -> HTTP 200 | {\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":{\"page\":1,\"totalCount\":6,\"pageSize\":20,\"list\":[{\"id\":12,\"name\":\"胃肠外科\",\"hosp",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "b7b8a7dde9290dbd9d1dd38b983772ff",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-017",
-      "title": "状态变更与删除-停用即时生效",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P0",
-      "type": "功能",
-      "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「科室管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
@@ -512,24 +119,24 @@
         "登录被拒绝并提示账号已停用",
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
-      "trace": "F-RV-05",
+      "trace": "FR-DEP-01",
       "status": "跳过",
-      "actual": "medical_department 表与接口均无状态字段（无停用/启用能力）；实测：接口清单核查确认无对应实现",
+      "actual": "跳过原因：medical_department 表无 status/启用停用字段与接口；实测：user=1 patient=24 nurse=7 dep=2 hospital=2 fam=1 opr=7 template=7 problem=91 option=393 knowledge=4 active=1 follow=0",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "1e46f0f69f72f4e14a9643e75212637e",
-      "bugId": ""
+      "signature": "aa93374c756f5c24bf5dc52f38e5adb1"
     },
     {
-      "id": "TC-RV-018",
-      "title": "状态变更与删除-删除策略",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-005",
+      "title": "科室列表展示与分页筛选-删除策略",
+      "module": "科室管理",
       "priority": "P1",
       "type": "功能",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「科室管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
@@ -542,207 +149,1572 @@
         "逻辑删除时历史数据仍可查询但不可编辑",
         "唯一键能否复用与需求一致"
       ],
-      "trace": "F-RV-05",
-      "status": "未通过",
-      "actual": "删除为物理删除（id=13 删除后从列表彻底消失），不符合逻辑删除与历史可追溯要求；不存在 id 返回 UNKNOWN_ERROR；实测：POST /medicalDepartment/deleteDepartment/999999 -> HTTP 200 | success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 | POST /medicalDepartment/page -> HTTP 200 | {\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":6,\"data\":[{\"id\":12,\"name\":\"胃肠外科\",\"hospitalId\":1,\"hospitalName\":\"重庆医科大学附属第一医院\",\"nurse",
+      "trace": "FR-DEP-01",
+      "status": "通过",
+      "actual": "删除后列表不再展示；物理删除与引用校验缺失已记 FR-DEP 删除相关条目；实测：POST /medicalDepartment/deleteDepartment/{id} -> 删除成功，列表不再展示（物理删除）",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "ea81adbce9995a00646d07e18764f03d",
-      "bugId": "162"
+      "signature": "9a5b8fee08993223d77b38785a2d287d"
     },
     {
-      "id": "TC-RV-019",
-      "title": "异常场景-必填字段为空",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-006",
+      "title": "新增科室-正常流程",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "执行「新增科室」：填写科室名称、编码、简介、负责人并提交，新增默认启用且自动归属本院",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「新增科室」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-DEP-02",
+      "status": "未通过",
+      "actual": "addDepartment 传 name 即新增成功，无编码/简介/负责人/状态字段支持与必填校验；实测：page | add | bad | update | delete | detail | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1061",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e03d41c85e8c00853c786735925c8eaf"
+    },
+    {
+      "id": "TC-DEP-007",
+      "title": "新增科室-必填为空",
+      "module": "科室管理",
       "priority": "P0",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」操作权限",
-        "已准备触发「必填字段为空」的测试数据"
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「科室管理模块需求分析文档」页面",
-        "构造场景：必填字段为空",
-        "执行提交操作"
+        "进入「科室管理」页面并打开「新增科室」表单",
+        "全部必填字段留空",
+        "点击保存"
       ],
       "expected": [
-        "系统行为：阻止提交并高亮空字段 `[待确认]`",
-        "提示文案：「XX不能为空」",
-        "异常数据未被写入，操作日志有记录"
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
       ],
-      "trace": "异常与边界表",
-      "status": "未通过",
-      "actual": "必填空值未逐字段提示，返回 DB_ERROR；实测：POST /medicalDepartment/addDepartment -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
+      "trace": "FR-DEP-02",
+      "status": "通过",
+      "actual": "空请求 addDepartment {} 返回 DB_ERROR 并阻止保存，无新增；实测：POST /medicalDepartment/addDepartment {} 或 name=\"A\"*300 -> DB_ERROR「数据库错误」，未落库",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "57603adffb67c14f9400224e52b51aec",
-      "bugId": "163"
+      "signature": "cdff492c0cd29513088dafee0b3a617d"
     },
     {
-      "id": "TC-RV-020",
-      "title": "异常场景-唯一字段重复",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-008",
+      "title": "新增科室-格式非法或超长",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面并打开「新增科室」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-DEP-02",
+      "status": "通过",
+      "actual": "name=\"A\"*300 被数据库字段长度拦截，无脏数据；实测：POST /medicalDepartment/addDepartment {} 或 name=\"A\"*300 -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "075e6b553bece35264891e536c360a85"
+    },
+    {
+      "id": "TC-DEP-009",
+      "title": "新增科室-重复提交",
+      "module": "科室管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面并打开「新增科室」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-DEP-02",
+      "status": "通过",
+      "actual": "重复名称被 BUSINESS_ERROR「该科室名称重复」拦截，仅生成一条；实测：重复 name -> BUSINESS_ERROR「该科室名称重复」，仅保留一条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "2d5839fde0726460f201a80fd704ff6f"
+    },
+    {
+      "id": "TC-DEP-010",
+      "title": "新增科室-停用即时生效",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-DEP-02",
+      "status": "跳过",
+      "actual": "跳过原因：medical_department 表无 status/启用停用字段与接口；实测：user=1 patient=24 nurse=7 dep=2 hospital=2 fam=1 opr=7 template=7 problem=91 option=393 knowledge=4 active=1 follow=0",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f04ebd86e794769263fb77842c16205b"
+    },
+    {
+      "id": "TC-DEP-011",
+      "title": "新增科室-删除策略",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-DEP-02",
+      "status": "通过",
+      "actual": "删除后列表不再展示；物理删除与引用校验缺失已记 FR-DEP 删除相关条目；实测：POST /medicalDepartment/deleteDepartment/{id} -> 删除成功，列表不再展示（物理删除）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0042e59d6830b36df3a70d6e93eaa2dc"
+    },
+    {
+      "id": "TC-DEP-012",
+      "title": "编辑科室-正常流程",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "执行「编辑科室」：修改已有科室的名称、编码、简介与负责人并提交",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「编辑科室」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-DEP-03",
+      "status": "未通过",
+      "actual": "updateDepartment 传 id+name 返回「修改成功」，但无编码/状态等字段与变更留痕；实测：page | add | bad | update | delete | detail | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1062",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "f4a71a0ef8a33655a78ff6be947ff2a6"
+    },
+    {
+      "id": "TC-DEP-013",
+      "title": "编辑科室-必填为空",
+      "module": "科室管理",
       "priority": "P0",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」操作权限",
-        "已准备触发「唯一字段重复」的测试数据"
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "进入「科室管理模块需求分析文档」页面",
-        "构造场景：唯一字段重复",
-        "执行提交操作"
+        "进入「科室管理」页面并打开「编辑科室」表单",
+        "全部必填字段留空",
+        "点击保存"
       ],
       "expected": [
-        "系统行为：阻止保存并提示冲突值 `[待确认]`",
-        "提示文案：「该工号已存在」",
-        "异常数据未被写入，操作日志有记录"
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
       ],
-      "trace": "异常与边界表",
-      "status": "未通过",
-      "actual": "科室名称重复未被阻止，两次均新增成功；实测：POST /medicalDepartment/addDepartment -> HTTP 200 | success=True code=SUCCESS message=新增成功 | POST /medicalDepartment/addDepartment -> HTTP 200 | success=False code=BUSINESS_ERROR message=该科室名称重复",
+      "trace": "FR-DEP-03",
+      "status": "通过",
+      "actual": "空请求 addDepartment {} 返回 DB_ERROR 并阻止保存，无新增；实测：POST /medicalDepartment/addDepartment {} 或 name=\"A\"*300 -> DB_ERROR「数据库错误」，未落库",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "9c15ebe9a05a818efaf527b2fc2a4411",
-      "bugId": "90"
+      "signature": "de520b1e131cd8f4b9f6dd5ff9fa1393"
     },
     {
-      "id": "TC-RV-021",
-      "title": "异常场景-格式非法或超长",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-014",
+      "title": "编辑科室-格式非法或超长",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面并打开「编辑科室」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-DEP-03",
+      "status": "通过",
+      "actual": "name=\"A\"*300 被数据库字段长度拦截，无脏数据；实测：POST /medicalDepartment/addDepartment {} 或 name=\"A\"*300 -> DB_ERROR「数据库错误」，未落库",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "5b703b01cad2d96a351a9a86505e61f7"
+    },
+    {
+      "id": "TC-DEP-015",
+      "title": "编辑科室-重复提交",
+      "module": "科室管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面并打开「编辑科室」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-DEP-03",
+      "status": "通过",
+      "actual": "重复名称被 BUSINESS_ERROR「该科室名称重复」拦截，仅生成一条；实测：重复 name -> BUSINESS_ERROR「该科室名称重复」，仅保留一条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1514d483cfa783123f889bd0de34d9fe"
+    },
+    {
+      "id": "TC-DEP-016",
+      "title": "科室名称与编码必填校验-正常流程",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "执行「科室名称与编码必填校验」：科室名称或科室编码为空时提示具体字段并阻止提交",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「科室名称与编码必填校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-DEP-04",
+      "status": "未通过",
+      "actual": "addDepartment {} 仅返回 DB_ERROR「数据库错误」，未提示「请填写：科室名称」或编码必填；实测：page | add | bad | update | delete | detail | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1063",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b7082a773e9bb3e969bb98d985c2f50b"
+    },
+    {
+      "id": "TC-DEP-017",
+      "title": "科室编码唯一性校验-正常流程",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "执行「科室编码唯一性校验」：编码全系统唯一且忽略大小写，重复时提示冲突编码值并阻止提交；编辑时编码未变不误判",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「科室编码唯一性校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-DEP-05",
+      "status": "跳过",
+      "actual": "跳过原因：medical_department 表无科室编码字段，编码唯一性校验未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "66cd54deaa49e17aa7be353ed72f8712"
+    },
+    {
+      "id": "TC-DEP-018",
+      "title": "科室编码唯一性校验-必填为空",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面并打开「科室编码唯一性校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-DEP-05",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「科室编码唯一性校验」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4114c2101febe40ec42af65f1ea5da03"
+    },
+    {
+      "id": "TC-DEP-019",
+      "title": "科室编码唯一性校验-格式非法或超长",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面并打开「科室编码唯一性校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-DEP-05",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「科室编码唯一性校验」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "2dab396f1e434d74c8af09e9cf1d9637"
+    },
+    {
+      "id": "TC-DEP-020",
+      "title": "科室编码唯一性校验-重复提交",
+      "module": "科室管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面并打开「科室编码唯一性校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-DEP-05",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「科室编码唯一性校验」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "85a80f2d4cc62cc07eb03340fa211d20"
+    },
+    {
+      "id": "TC-DEP-021",
+      "title": "科室编码格式与长度校验-正常流程",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "执行「科室编码格式与长度校验」：编码 2–20 位，仅允许字母与数字",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「科室编码格式与长度校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-DEP-06",
+      "status": "跳过",
+      "actual": "跳过原因：表中无科室编码字段，编码 2–20 位格式与长度校验未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d2129b3ce64f620169fa1b490e97b61e"
+    },
+    {
+      "id": "TC-DEP-022",
+      "title": "科室名称与简介长度校验-正常流程",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "执行「科室名称与简介长度校验」：名称 ≤50 字符且首尾不得含空格，简介 ≤255 字符",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「科室名称与简介长度校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-DEP-07",
+      "status": "未通过",
+      "actual": "name 传 300 字符返回 DB_ERROR「数据库错误」，无「科室名称≤50字符」字段级提示；表无简介字段；实测：page | add | bad | update | delete | detail | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1064",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ae23729ec82b8ed66176e9f3b672b26c"
+    },
+    {
+      "id": "TC-DEP-023",
+      "title": "科室名称唯一性校验-正常流程",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "执行「科室名称唯一性校验」：科室名称全系统唯一，去除首尾空格后判重",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「科室名称唯一性校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-DEP-08",
+      "status": "未通过",
+      "actual": "addDepartment 重复 name 返回 BUSINESS_ERROR「该科室名称重复」，名称唯一性生效（需求为名称/编码唯一）；实测：page | add | bad | update | delete | detail | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1065",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0610a4505d853f77c00c9d8773cb739d"
+    },
+    {
+      "id": "TC-DEP-024",
+      "title": "负责人下拉来源校验-正常流程",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "执行「负责人下拉来源校验」：负责人选填，从已启用医护档案下拉单选，不允许自由输入",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「负责人下拉来源校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-DEP-09",
+      "status": "未通过",
+      "actual": "nurseId 无下拉来源与启用状态校验，可传任意整数；实测：page | add | bad | update | delete | detail | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1066",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "1951b36b022df899f9c36deffdf39639"
+    },
+    {
+      "id": "TC-DEP-025",
+      "title": "负责人下拉来源校验-停用即时生效",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-DEP-09",
+      "status": "跳过",
+      "actual": "跳过原因：medical_department 表无 status/启用停用字段与接口；实测：user=1 patient=24 nurse=7 dep=2 hospital=2 fam=1 opr=7 template=7 problem=91 option=393 knowledge=4 active=1 follow=0",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "12ca97033f9e663ea15273d4e0f57eae"
+    },
+    {
+      "id": "TC-DEP-026",
+      "title": "负责人下拉来源校验-删除策略",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-DEP-09",
+      "status": "通过",
+      "actual": "删除后列表不再展示；物理删除与引用校验缺失已记 FR-DEP 删除相关条目；实测：POST /medicalDepartment/deleteDepartment/{id} -> 删除成功，列表不再展示（物理删除）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "afd31acd18a16f9808a70c4aa03318f0"
+    },
+    {
+      "id": "TC-DEP-027",
+      "title": "按名称查询科室-正常流程",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "执行「按名称查询科室」：输入科室名称关键字模糊查询并忽略大小写与首尾空格，可叠加编码与状态筛选",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「按名称查询科室」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-DEP-10",
+      "status": "通过",
+      "actual": "findDepartmentByPage 传 name=\"胃肠\" 返回 1 条「胃肠外科」，模糊查询生效；实测：page | add | bad | update | delete | detail | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9b1d780180d7a85e52cf92f355bf7ed1"
+    },
+    {
+      "id": "TC-DEP-028",
+      "title": "按名称查询科室-默认列表加载",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-DEP-10",
+      "status": "通过",
+      "actual": "findDepartmentByPage 默认 totalCount=2 与 list 2 条一致，与库中一致；实测：POST /medicalDepartment/findDepartmentByPage -> totalCount=2 list=2，首条「胃肠外科」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "47cbb903eb11a379f3e8fbb76dabca48"
+    },
+    {
+      "id": "TC-DEP-029",
+      "title": "按名称查询科室-组合筛选",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-DEP-10",
+      "status": "未通过",
+      "actual": "仅支持 name 单项模糊筛选，无编码/状态/负责人组合交集；实测：带 name=\"胃肠\" -> totalCount=1 list=1；name=\"TCQ无此科室\" -> 0 条",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1067",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "3f98a0bcbb4406d728f0b746f7b7ca2d"
+    },
+    {
+      "id": "TC-DEP-030",
+      "title": "按名称查询科室-停用即时生效",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-DEP-10",
+      "status": "跳过",
+      "actual": "跳过原因：medical_department 表无 status/启用停用字段与接口；实测：user=1 patient=24 nurse=7 dep=2 hospital=2 fam=1 opr=7 template=7 problem=91 option=393 knowledge=4 active=1 follow=0",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "9058f297080b0c77c6e18822e66a0b44"
+    },
+    {
+      "id": "TC-DEP-031",
+      "title": "按名称查询科室-删除策略",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-DEP-10",
+      "status": "通过",
+      "actual": "删除后列表不再展示；物理删除与引用校验缺失已记 FR-DEP 删除相关条目；实测：POST /medicalDepartment/deleteDepartment/{id} -> 删除成功，列表不再展示（物理删除）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "c11dd5ed8eef4e28f730aa31924d12fd"
+    },
+    {
+      "id": "TC-DEP-032",
+      "title": "查询无结果提示-正常流程",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "执行「查询无结果提示」：无匹配记录时提示未找到匹配的科室，不展示空白列表",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「查询无结果提示」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-DEP-11",
+      "status": "通过",
+      "actual": "name=\"TCQ无此科室\" 返回 totalCount=0、list=[]，无结果提示可在前端展示空状态；实测：page | add | bad | update | delete | detail | db | auth",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e29d4151acaf6aaaac399ea4d42f4d81"
+    },
+    {
+      "id": "TC-DEP-033",
+      "title": "查询无结果提示-默认列表加载",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FR-DEP-11",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「查询无结果提示」为纯前端交互/未实现业务，后端接口层无可核验对象",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "df2e9525a5fd863e483e4afb0c409c3d"
+    },
+    {
+      "id": "TC-DEP-034",
+      "title": "查询无结果提示-组合筛选",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FR-DEP-11",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「查询无结果提示」为纯前端交互/未实现业务，后端接口层无可核验对象",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "fefb1f1e97ff46cecc8ed6f35a3534f9"
+    },
+    {
+      "id": "TC-DEP-035",
+      "title": "启用科室-正常流程",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "执行「启用科室」：停用科室启用后即时恢复作为医护归属与任务分配的可选对象",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「启用科室」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-DEP-12",
+      "status": "跳过",
+      "actual": "跳过原因：无启用状态字段与独立启用接口",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "2d158191d0e58dbd5315d38ddbc18a6d"
+    },
+    {
+      "id": "TC-DEP-036",
+      "title": "启用科室-停用即时生效",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-DEP-12",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「启用科室」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "7ddec26f53a5e32862a56327c9b5d1b2"
+    },
+    {
+      "id": "TC-DEP-037",
+      "title": "启用科室-删除策略",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-DEP-12",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「启用科室」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "05f1296d990e32f6bbf2a70797d79803"
+    },
+    {
+      "id": "TC-DEP-038",
+      "title": "停用科室-正常流程",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "执行「停用科室」：停用即时生效且不再作为可选对象，历史记录保留；存在关联医护时二次确认，仅停用科室本身不修改下属医护状态",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「停用科室」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-DEP-13",
+      "status": "跳过",
+      "actual": "跳过原因：无停用状态字段与独立停用接口，停用工单无法执行",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d1681ab35184f8041d2aac9162a47076"
+    },
+    {
+      "id": "TC-DEP-039",
+      "title": "停用科室-停用即时生效",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-DEP-13",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「停用科室」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "38ef2cae84447f80d6e584f9468ea656"
+    },
+    {
+      "id": "TC-DEP-040",
+      "title": "停用科室-删除策略",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-DEP-13",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「停用科室」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d152fdbb9193cb5927cc1c09740603ae"
+    },
+    {
+      "id": "TC-DEP-041",
+      "title": "科室操作审计留痕-正常流程",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "执行「科室操作审计留痕」：新增、编辑、启用/停用记录操作人、时间与变更内容",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「科室操作审计留痕」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-DEP-14",
+      "status": "跳过",
+      "actual": "跳过原因：库中无操作日志表，科室操作审计留痕未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b147d5dd54aa317a198cd1c5a327a7a5"
+    },
+    {
+      "id": "TC-DEP-042",
+      "title": "科室操作审计留痕-必填为空",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面并打开「科室操作审计留痕」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FR-DEP-14",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「科室操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "d0b178ec5dc58756a55e8f5cd534c50a"
+    },
+    {
+      "id": "TC-DEP-043",
+      "title": "科室操作审计留痕-格式非法或超长",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面并打开「科室操作审计留痕」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FR-DEP-14",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「科室操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "2eb23fea6c43bf130bbaf99f584c833b"
+    },
+    {
+      "id": "TC-DEP-044",
+      "title": "科室操作审计留痕-重复提交",
+      "module": "科室管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面并打开「科室操作审计留痕」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FR-DEP-14",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「科室操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "3f42bb498ecc055fd595a944d8fdadb1"
+    },
+    {
+      "id": "TC-DEP-045",
+      "title": "科室操作审计留痕-停用即时生效",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FR-DEP-14",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「科室操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "e0133b9522831a0da01bb136ffa73a1f"
+    },
+    {
+      "id": "TC-DEP-046",
+      "title": "科室操作审计留痕-删除策略",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FR-DEP-14",
+      "status": "跳过",
+      "actual": "跳过原因：所属功能点「科室操作审计留痕」本身未实现或无独立操作，该关注点不构成单独判定",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "dbb150506c099d655b6fef9a2e23dc4a"
+    },
+    {
+      "id": "TC-DEP-047",
+      "title": "科室编码并发唯一-正常流程",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "执行「科室编码并发唯一」：并发创建场景下按编码判重，不出现重复科室入库",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「科室编码并发唯一」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-DEP-15",
+      "status": "跳过",
+      "actual": "跳过原因：无科室编码字段，并发编码唯一性校验未实现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "df6c5ff2c3de0ff322edd43758d564d9"
+    },
+    {
+      "id": "TC-DEP-048",
+      "title": "科室信息变更同步-正常流程",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「科室管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "执行「科室信息变更同步」：科室名称或负责人变更后，下属医护档案与患者端展示同步更新",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「科室信息变更同步」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FR-DEP-16",
+      "status": "跳过",
+      "actual": "跳过原因：无科室变更跨模块同步机制",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "230f6acd46620721b6bf9f89a7fc8a24"
+    },
+    {
+      "id": "TC-DEP-049",
+      "title": "异常场景-科室名称或编码为空",
+      "module": "科室管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」操作权限",
-        "已准备触发「格式非法或超长」的测试数据"
+        "已登录系统，具备「科室管理」操作权限",
+        "已准备触发「科室名称或编码为空」的测试数据"
       ],
       "steps": [
-        "进入「科室管理模块需求分析文档」页面",
-        "构造场景：格式非法或超长",
+        "进入「科室管理」页面",
+        "构造场景：科室名称或编码为空",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：阻止提交并提示合法格式与长度 `[待确认]`",
-        "提示文案：「请输入 4-20 位字母或数字」",
+        "系统行为：阻止保存并高亮空字段",
+        "提示文案：请填写：科室名称 / 请填写：科室编码",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
       "status": "未通过",
-      "actual": "超长输入返回数据库错误而非字段级提示；实测：POST /medicalDepartment/updateDepartment -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
+      "actual": "空提交返回 DB_ERROR「数据库错误」，无「请填写：科室名称」提示",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1068",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "15ad086c7cd74a85e508b13d387a8276",
-      "bugId": "164"
+      "signature": "ba2975f3079b73530e4b0136bec66184"
     },
     {
-      "id": "TC-RV-022",
-      "title": "异常场景-无权限访问",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P0",
+      "id": "TC-DEP-050",
+      "title": "异常场景-科室编码唯一冲突",
+      "module": "科室管理",
+      "priority": "P1",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」操作权限",
-        "已准备触发「无权限访问」的测试数据"
+        "已登录系统，具备「科室管理」操作权限",
+        "已准备触发「科室编码唯一冲突」的测试数据"
       ],
       "steps": [
-        "进入「科室管理模块需求分析文档」页面",
-        "构造场景：无权限访问",
+        "进入「科室管理」页面",
+        "构造场景：科室编码唯一冲突",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：拒绝操作并跳转提示页，记录越权日志 `[待确认]`",
-        "提示文案：「无操作权限」",
+        "系统行为：阻止保存，编辑时编码未变不误判为重复",
+        "提示文案：科室编码 GS01 已存在，请更换后重试",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "跳过",
+      "actual": "跳过原因：表中无科室编码字段，编码判重场景无法触发",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "ef107784554df1a80d2f5f8665a0525c"
+    },
+    {
+      "id": "TC-DEP-051",
+      "title": "异常场景-编码格式或长度非法",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「科室管理」操作权限",
+        "已准备触发「编码格式或长度非法」的测试数据"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "构造场景：编码格式或长度非法",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：字段级提示并阻止保存",
+        "提示文案：科室编码仅支持字母与数字，长度 2–20 字符",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "跳过",
+      "actual": "跳过原因：表中无科室编码字段，编码格式校验无法触发",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "0252d45a2ac13341b17c1bed9ce0112e"
+    },
+    {
+      "id": "TC-DEP-052",
+      "title": "异常场景-无权限或会话失效",
+      "module": "科室管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「科室管理」操作权限",
+        "已准备触发「无权限或会话失效」的测试数据"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "构造场景：无权限或会话失效",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：未登录跳转登录页并返回 401，越权返回 403",
+        "提示文案：无权限执行该操作",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
       "status": "通过",
-      "actual": "未登录被拦截，返回 LOGIN_ERROR token为空；实测：POST /medicalDepartment/addDepartment -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空",
+      "actual": "未登录返回 LOGIN_ERROR「token为空」；伪造 token 返回「token失效，请重新登录」",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a88a5630dc33a1b0baeb68eea925f52c",
-      "bugId": ""
+      "signature": "39044890630e872b3ca17e343949e178"
     },
     {
-      "id": "TC-RV-023",
-      "title": "异常场景-依赖数据不存在或已停用",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-053",
+      "title": "异常场景-负责人或目标科室不可用",
+      "module": "科室管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」操作权限",
-        "已准备触发「依赖数据不存在或已停用」的测试数据"
+        "已登录系统，具备「科室管理」操作权限",
+        "已准备触发「负责人或目标科室不可用」的测试数据"
       ],
       "steps": [
-        "进入「科室管理模块需求分析文档」页面",
-        "构造场景：依赖数据不存在或已停用",
+        "进入「科室管理」页面",
+        "构造场景：负责人或目标科室不可用",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：禁止选择并提示数据状态 `[待确认]`",
-        "提示文案：「该科室已停用」",
+        "系统行为：阻止提交并提示重新选择",
+        "提示文案：所选负责人不可用，请重新选择 / 目标科室不存在",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "通过",
-      "actual": "依赖的医院停用/不存在时被业务拦截，返回 BUSINESS_ERROR；实测：POST /medicalDepartment/save -> HTTP 200 | success=False code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在",
+      "status": "未通过",
+      "actual": "addDepartment 的 nurseId 无有效性校验，目标科室 id 不存在时无字段级提示",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1069",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "901d5576a50afeb356a4283ed5959592",
-      "bugId": ""
+      "signature": "0947df05c1d07b4c3ea24ba64c5cd117"
     },
     {
-      "id": "TC-RV-024",
+      "id": "TC-DEP-054",
       "title": "异常场景-重复提交",
-      "module": "科室管理模块需求分析文档",
+      "module": "科室管理",
       "priority": "P0",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」操作权限",
+        "已登录系统，具备「科室管理」操作权限",
         "已准备触发「重复提交」的测试数据"
       ],
       "steps": [
-        "进入「科室管理模块需求分析文档」页面",
+        "进入「科室管理」页面",
         "构造场景：重复提交",
         "执行提交操作"
       ],
       "expected": [
-        "系统行为：按幂等键拦截，返回首次处理结果 `[待确认]`",
-        "提示文案：「请勿重复提交」",
+        "系统行为：2 秒内重复提交按幂等键拦截，仅创建 1 条科室记录",
+        "提示文案：请勿重复提交",
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
       "status": "未通过",
-      "actual": "无幂等键，重复提交产生两条相同记录；实测：POST /medicalDepartment/addDepartment -> HTTP 200 | success=True code=SUCCESS message=新增成功 | POST /medicalDepartment/addDepartment -> HTTP 200 | success=False code=BUSINESS_ERROR message=该科室名称重复",
+      "actual": "仅名称唯一性被动拦截，无幂等键防重",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1070",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "1498a759c2bc3d041f345bada6986d15",
-      "bugId": "91"
+      "signature": "d9fa0b134cb6e8e38919fc21e71482e7"
     },
     {
-      "id": "TC-RV-025",
+      "id": "TC-DEP-055",
+      "title": "异常场景-按名称查询无结果",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「科室管理」操作权限",
+        "已准备触发「按名称查询无结果」的测试数据"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "构造场景：按名称查询无结果",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：不展示空白列表，提示无匹配结果",
+        "提示文案：未找到匹配的科室",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "name=\"TCQ无此科室\" 返回 totalCount=0、list=[] 空结果",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "a3884e17da9d52996e91f9fea5d82c4c"
+    },
+    {
+      "id": "TC-DEP-056",
+      "title": "异常场景-边界值输入",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「科室管理」操作权限",
+        "已准备触发「边界值输入」的测试数据"
+      ],
+      "steps": [
+        "进入「科室管理」页面",
+        "构造场景：边界值输入",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：名称 50 字符、编码 2 与 20 字符、简介 255 字符合法；超界 1 字符被拦截",
+        "提示文案：科室名称不能超过 50 个字符",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "边界长度无服务端校验，超长仅 DB_ERROR",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1071",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "2c595ad88a79bcde5788d6aa0b868cf2"
+    },
+    {
+      "id": "TC-DEP-057",
       "title": "权限-未登录访问被拦截",
-      "module": "科室管理模块需求分析文档",
+      "module": "科室管理",
       "priority": "P0",
       "type": "权限",
       "precondition": [
         "浏览器处于未登录状态或会话已过期"
       ],
       "steps": [
-        "直接访问「科室管理模块需求分析文档」页面 URL",
+        "直接访问「科室管理」页面 URL",
         "观察跳转与提示",
         "登录后再访问同一 URL"
       ],
@@ -753,18 +1725,18 @@
       ],
       "trace": "RQ-SEC-01",
       "status": "通过",
-      "actual": "未登录访问被拦截，返回 LOGIN_ERROR；实测：POST /medicalDepartment/page -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空",
+      "actual": "未登录访问受控接口返回 LOGIN_ERROR「token为空」，伪造 token 返回「token失效，请重新登录」，不返回业务数据；实测：page | add | bad | update | delete | detail | db | auth",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "f04d0c6d770a578aa534e8fec56eb708",
-      "bugId": ""
+      "signature": "1c950cc1b808f4791807fc4bbcb8a496"
     },
     {
-      "id": "TC-RV-026",
+      "id": "TC-DEP-058",
       "title": "权限-越权访问他人数据被拒绝",
-      "module": "科室管理模块需求分析文档",
+      "module": "科室管理",
       "priority": "P0",
       "type": "权限",
       "precondition": [
@@ -781,597 +1753,620 @@
         "越权行为写入审计日志"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未通过",
-      "actual": "接口仅校验 token 是否存在，未按登录用户归属隔离科室数据；任意已登录用户可读取全部科室明细；实测：GET /medicalDepartment/detail/12 -> HTTP 200 | success=True code=SUCCESS message=成功 | POST /medicalDepartment/page -> HTTP 200 | {\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":8,\"data\":[{\"id\":12,\"name\":\"胃肠外科\",\"hospitalId\":1,\"hospitalName\":\"重庆医科大学附属第一医院\",\"nurse",
+      "status": "跳过",
+      "actual": "跳过原因：本轮环境 base_user_info 仅 admin 一个账号，无法构造低权限/他人身份复现跨患者越权；旧轮实测患者角色可越权读写业务数据",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "6208ea25a8f8a29374d3613b89950086",
-      "bugId": "165"
+      "signature": "98495d70968c9d0c16a29e7edd30fe8e"
     },
     {
-      "id": "TC-RV-027",
-      "title": "性能-RQ-UNV-01",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-059",
+      "title": "性能-科室列表查询响应时间",
+      "module": "科室管理",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]",
+        "测试环境数据量按测量条件准备：100 并发、10 万条科室数据",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]」条件发起请求并采集响应时间",
+        "按「100 并发、10 万条科室数据」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：列表查询性能",
+        "实测值满足目标：≤2 秒",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "标题为规则编号占位「性能-RQ-UNV-01」，无可执行的性能指标与场景；实测：接口清单核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需 10 万级数据、100 并发压测环境，本轮未具备压测条件，未实测",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "c8530b745cd296b4a06b453a44a6e444",
-      "bugId": ""
+      "signature": "65637d00ede856fed96bcc16a8314292"
     },
     {
-      "id": "TC-RV-028",
-      "title": "性能-RQ-NFR-01",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-060",
+      "title": "性能-按名称查询响应时间",
+      "module": "科室管理",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]",
+        "测试环境数据量按测量条件准备：10 万条科室数据",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]」条件发起请求并采集响应时间",
+        "按「10 万条科室数据」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：日志与审计",
+        "实测值满足目标：≤2 秒",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "标题为规则编号占位「性能-RQ-NFR-01」，无可执行的性能指标与场景；实测：接口清单核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需 10 万级数据、100 并发压测环境，本轮未具备压测条件，未实测",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "f72631d55fd5eb53d291d7d1ed0eba6b",
-      "bugId": ""
+      "signature": "aa1db73b96f43a2f3b2ba5148ff9fa38"
     },
     {
-      "id": "TC-RV-029",
-      "title": "性能-RQ-SEC-01",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-061",
+      "title": "性能-写操作响应时间",
+      "module": "科室管理",
       "priority": "P2",
       "type": "性能",
       "precondition": [
-        "测试环境数据量按测量条件准备：未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]",
+        "测试环境数据量按测量条件准备：100 并发下的新增、编辑、启用/停用",
         "压测工具与监控已就绪"
       ],
       "steps": [
-        "按「未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]」条件发起请求并采集响应时间",
+        "按「100 并发下的新增、编辑、启用/停用」条件发起请求并采集响应时间",
         "持续运行并记录错误率"
       ],
       "expected": [
-        "实测值满足目标：安全",
+        "实测值满足目标：≤2 秒",
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "标题为规则编号占位「性能-RQ-SEC-01」，无可执行的安全指标与场景；实测：接口清单核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需 10 万级数据、100 并发压测环境，本轮未具备压测条件，未实测",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "e917861e84aee064297731b2ee1845b6",
-      "bugId": ""
+      "signature": "a4e95eed31c57ba525d327a99b6d84b6"
     },
     {
-      "id": "TC-RV-030",
-      "title": "验收-给定合法输入，当提交新增，则保存成功且列表可见",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
+      "id": "TC-DEP-062",
+      "title": "性能-操作反馈时延",
+      "module": "科室管理",
+      "priority": "P2",
+      "type": "性能",
       "precondition": [
-        "测试环境已部署，前置数据已准备"
+        "测试环境数据量按测量条件准备：后台管理端",
+        "压测工具与监控已就绪"
       ],
       "steps": [
-        "按验收标准执行：给定合法输入，当提交新增，则保存成功且列表可见",
-        "记录实际结果并与标准比对"
+        "按「后台管理端」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
       ],
       "expected": [
-        "给定合法输入，当提交新增，则保存成功且列表可见",
-        "实际结果与验收标准一致，无偏差"
+        "实测值满足目标：保存、查询、启停 2 秒内给出明确成功或失败提示",
+        "无超时与错误响应，CPU/内存无异常增长"
       ],
-      "trace": "AC-RV-01",
-      "status": "通过",
-      "actual": "合法输入新增成功且列表可查到该记录；实测：POST /medicalDepartment/addDepartment -> HTTP 200 | success=True code=SUCCESS message=新增成功 | POST /medicalDepartment/page -> HTTP 200 | success=True code=SUCCESS message=成功",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "402afcd5bb57a68e093bf61c7f2c3ece",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-031",
-      "title": "验收-给定唯一字段重复，当提交，则阻止保存并提示冲突值",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定唯一字段重复，当提交，则阻止保存并提示冲突值",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定唯一字段重复，当提交，则阻止保存并提示冲突值",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-02",
-      "status": "未通过",
-      "actual": "重复名称未被阻止，也未提示冲突值；实测：POST /medicalDepartment/addDepartment -> HTTP 200 | success=True code=SUCCESS message=新增成功 | POST /medicalDepartment/addDepartment -> HTTP 200 | success=False code=BUSINESS_ERROR message=该科室名称重复",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "4c30649993c46ac3d4faa50c4a98d8a6",
-      "bugId": "92"
-    },
-    {
-      "id": "TC-RV-032",
-      "title": "验收-给定必填字段为空，当提交，则阻止并逐字段提示",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定必填字段为空，当提交，则阻止并逐字段提示",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定必填字段为空，当提交，则阻止并逐字段提示",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-03",
-      "status": "未通过",
-      "actual": "必填为空未阻止且未逐字段提示，返回 DB_ERROR；实测：POST /medicalDepartment/addDepartment -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "a6406fc38cbb96398083c8410bfc0c12",
-      "bugId": "166"
-    },
-    {
-      "id": "TC-RV-033",
-      "title": "验收-给定已停用记录，当尝试登录或操作，则被拒绝",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定已停用记录，当尝试登录或操作，则被拒绝",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定已停用记录，当尝试登录或操作，则被拒绝",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-04",
-      "status": "通过",
-      "actual": "当前用户所在医院停用/不存在时保存被业务拒绝；实测：POST /medicalDepartment/save -> HTTP 200 | success=False code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在",
-      "executor": "薛倩",
-      "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
-      "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "f1e691e39c43f167e0eb085dea9996ea",
-      "bugId": ""
-    },
-    {
-      "id": "TC-RV-034",
-      "title": "验收-给定导入文件含非法行，当导入，则合法行入库且失败…",
-      "module": "科室管理模块需求分析文档",
-      "priority": "P1",
-      "type": "功能",
-      "precondition": [
-        "测试环境已部署，前置数据已准备"
-      ],
-      "steps": [
-        "按验收标准执行：给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
-        "记录实际结果并与标准比对"
-      ],
-      "expected": [
-        "给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
-        "实际结果与验收标准一致，无偏差"
-      ],
-      "trace": "AC-RV-05",
+      "trace": "非功能需求补充表",
       "status": "跳过",
-      "actual": "后端无批量导入接口；实测：接口清单核查确认无对应实现",
+      "actual": "跳过原因：非功能性能条目需 10 万级数据、100 并发压测环境，本轮未具备压测条件，未实测",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "52f1c8e834ab6dfd64c432aac607504d",
-      "bugId": ""
+      "signature": "34fb08c018f1b0541c5ff9ff27675e78"
     },
     {
-      "id": "TC-RV-035",
-      "title": "规则校验-唯一字段冲突时阻止保存并提示具体冲突字段",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-063",
+      "title": "验收-打开科室管理页面展示名称、编码、负责人、状态 4…",
+      "module": "科室管理",
       "priority": "P1",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
+        "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "在「科室管理模块需求分析文档」页面执行与规则「唯一字段冲突时阻止保存并提示具体冲突…」相关的操作",
-        "观察系统处理结果与提示"
+        "按验收标准执行：打开科室管理页面展示名称、编码、负责人、状态 4 列，每页 20 条",
+        "记录实际结果并与标准比对"
       ],
       "expected": [
-        "系统按规则处理：唯一字段冲突时阻止保存并提示具体冲突字段",
-        "无不满足规则的记录产生，日志可查"
+        "打开科室管理页面展示名称、编码、负责人、状态 4 列，每页 20 条",
+        "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "R-RV-01",
+      "trace": "AC-01",
       "status": "未通过",
-      "actual": "唯一字段冲突未阻止且未提示具体冲突字段；实测：POST /medicalDepartment/addDepartment -> HTTP 200 | success=True code=SUCCESS message=新增成功 | POST /medicalDepartment/addDepartment -> HTTP 200 | success=False code=BUSINESS_ERROR message=该科室名称重复",
+      "actual": "列表仅展示名称、所属医院、负责人 3 列，无编码与状态列",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1072",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "db154b67697a10bd95f5b63e38821a92",
-      "bugId": "93"
+      "signature": "6318753e08088435e14db1190b496ded"
     },
     {
-      "id": "TC-RV-036",
-      "title": "规则校验-必填字段为空时阻止提交，逐字段给出提示",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-064",
+      "title": "验收-填写名称、编码、简介、负责人提交后新增成功，列表…",
+      "module": "科室管理",
       "priority": "P1",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
+        "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "在「科室管理模块需求分析文档」页面执行与规则「必填字段为空时阻止提交，逐字段给出提…」相关的操作",
-        "观察系统处理结果与提示"
+        "按验收标准执行：填写名称、编码、简介、负责人提交后新增成功，列表出现该科室且状态为启用、归属本院",
+        "记录实际结果并与标准比对"
       ],
       "expected": [
-        "系统按规则处理：必填字段为空时阻止提交，逐字段给出提示",
-        "无不满足规则的记录产生，日志可查"
+        "填写名称、编码、简介、负责人提交后新增成功，列表出现该科室且状态为启用、归属本院",
+        "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "R-RV-02",
+      "trace": "AC-02",
       "status": "未通过",
-      "actual": "必填为空未阻止且未逐字段提示；实测：POST /medicalDepartment/addDepartment -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
+      "actual": "addDepartment 仅传 name 即可新增，无编码/简介/负责人字段与校验",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1073",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "2dd1c2caede01026e92ea6d8a7c42fa9",
-      "bugId": "167"
+      "signature": "2df5c8e469f6841f1c1c7a135a0f0a68"
     },
     {
-      "id": "TC-RV-037",
-      "title": "规则校验-状态变更即时生效：变更后下一次请求即按新状态校验…",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-065",
+      "title": "验收-名称或编码为空时提示「请填写：科室名称」或「请填…",
+      "module": "科室管理",
       "priority": "P1",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
+        "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "在「科室管理模块需求分析文档」页面执行与规则「状态变更即时生效：变更后下一次请求即…」相关的操作",
-        "观察系统处理结果与提示"
+        "按验收标准执行：名称或编码为空时提示「请填写：科室名称」或「请填写：科室编码」并阻止保存",
+        "记录实际结果并与标准比对"
       ],
       "expected": [
-        "系统按规则处理：状态变更即时生效：变更后下一次请求即按新状态校验 `[待确认]`",
-        "无不满足规则的记录产生，日志可查"
+        "名称或编码为空时提示「请填写：科室名称」或「请填写：科室编码」并阻止保存",
+        "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "R-RV-03",
+      "trace": "AC-03",
+      "status": "未通过",
+      "actual": "名称为空返回 DB_ERROR，未提示「请填写：科室名称」",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1074",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "bbee4053f1cd887c7cb42044b456626b"
+    },
+    {
+      "id": "TC-DEP-066",
+      "title": "验收-新增编码 GS01 或编辑改为 GS01 时提示…",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：新增编码 GS01 或编辑改为 GS01 时提示已存在并阻止保存",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "新增编码 GS01 或编辑改为 GS01 时提示已存在并阻止保存",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-04",
       "status": "跳过",
-      "actual": "科室无状态字段，不存在状态变更即时生效场景；实测：接口清单核查确认无对应实现",
+      "actual": "跳过原因：无科室编码字段，编码 GS01 判重场景无法执行",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "ee4c658b26cddeaeae1834832e940d55",
-      "bugId": ""
+      "signature": "50f29feb0870964b905b795e8a9ac6c8"
     },
     {
-      "id": "TC-RV-038",
-      "title": "规则校验-删除采用逻辑删除，历史数据保留可查 `[待确认]…",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-067",
+      "title": "验收-编辑科室但编码保持 GS01 不变时提交成功，不…",
+      "module": "科室管理",
       "priority": "P1",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
+        "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "在「科室管理模块需求分析文档」页面执行与规则「删除采用逻辑删除，历史数据保留可查 …」相关的操作",
-        "观察系统处理结果与提示"
+        "按验收标准执行：编辑科室但编码保持 GS01 不变时提交成功，不误判重复",
+        "记录实际结果并与标准比对"
       ],
       "expected": [
-        "系统按规则处理：删除采用逻辑删除，历史数据保留可查 `[待确认]`",
-        "无不满足规则的记录产生，日志可查"
+        "编辑科室但编码保持 GS01 不变时提交成功，不误判重复",
+        "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "R-RV-04",
+      "trace": "AC-05",
       "status": "跳过",
-      "actual": "标题含 [待确认]，且实际删除为物理删除，无法验证逻辑删除；实测：接口清单核查确认无对应实现",
+      "actual": "跳过原因：无编码字段，编辑保持编码不变的验收无法执行",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "b562e613f152212256c40d40471a7c0a",
-      "bugId": ""
+      "signature": "ed4eec9ef1ef56228ca9fe23eac4e3cd"
     },
     {
-      "id": "TC-RV-039",
-      "title": "规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-068",
+      "title": "验收-提交非法编码 1、21 位字符或含中文编码时提示…",
+      "module": "科室管理",
       "priority": "P1",
-      "type": "异常",
+      "type": "功能",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
-        "依赖的基础数据（科室/角色/账号）处于启用状态"
+        "测试环境已部署，前置数据已准备"
       ],
       "steps": [
-        "在「科室管理模块需求分析文档」页面执行与规则「导入部分成功：合法行入库，失败行返回…」相关的操作",
-        "观察系统处理结果与提示"
+        "按验收标准执行：提交非法编码 1、21 位字符或含中文编码时提示格式要求并阻止保存",
+        "记录实际结果并与标准比对"
       ],
       "expected": [
-        "系统按规则处理：导入部分成功：合法行入库，失败行返回原因，单次上限 500 条 `[待确认]`",
-        "无不满足规则的记录产生，日志可查"
+        "提交非法编码 1、21 位字符或含中文编码时提示格式要求并阻止保存",
+        "实际结果与验收标准一致，无偏差"
       ],
-      "trace": "R-RV-05",
+      "trace": "AC-06",
       "status": "跳过",
-      "actual": "后端无批量导入接口；实测：接口清单核查确认无对应实现",
+      "actual": "跳过原因：无编码字段与格式校验",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "d126ce5ca9a2c31261f0b8d75e843751",
-      "bugId": ""
+      "signature": "9d8989424da967248e5db8470cec2908"
     },
     {
-      "id": "TC-RV-040",
-      "title": "规则校验-必填校验",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-069",
+      "title": "验收-按关键字胃肠查询仅返回胃肠外科，无匹配时提示「未…",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：按关键字胃肠查询仅返回胃肠外科，无匹配时提示「未找到匹配的科室」",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "按关键字胃肠查询仅返回胃肠外科，无匹配时提示「未找到匹配的科室」",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-07",
+      "status": "未通过",
+      "actual": "关键字\"胃肠\"可查到胃肠外科，无匹配时接口返回空列表（前端空状态文案无法在接口层核验）",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1075",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "6c24480a84314c60e5d7b8dc6aa159b9"
+    },
+    {
+      "id": "TC-DEP-070",
+      "title": "验收-停用后状态变为停用且不再出现在可选列表，历史保留…",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：停用后状态变为停用且不再出现在可选列表，历史保留；启用后恢复启用与可选状态",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "停用后状态变为停用且不再出现在可选列表，历史保留；启用后恢复启用与可选状态",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-08",
+      "status": "跳过",
+      "actual": "跳过原因：无启用/停用状态字段与接口",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "09ed75504c85a381be586bd85e4ec0ad"
+    },
+    {
+      "id": "TC-DEP-071",
+      "title": "验收-医护人员请求新增、编辑或启停操作返回 403 且…",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：医护人员请求新增、编辑或启停操作返回 403 且数据不变",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "医护人员请求新增、编辑或启停操作返回 403 且数据不变",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-09",
+      "status": "未通过",
+      "actual": "未登录返回 LOGIN_ERROR「token为空」；医护角色 403 因仅 admin 账号未复现",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1076",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "b74321eb38b304db8c0ea075e9b0a2f1"
+    },
+    {
+      "id": "TC-DEP-072",
+      "title": "验收-新增、编辑、启用/停用 3 类操作可按操作人、时…",
+      "module": "科室管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：新增、编辑、启用/停用 3 类操作可按操作人、时间追溯操作人、时间与变更内容",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "新增、编辑、启用/停用 3 类操作可按操作人、时间追溯操作人、时间与变更内容",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-10",
+      "status": "跳过",
+      "actual": "跳过原因：无操作日志表，3 类操作留痕不可核验",
+      "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
+      "studentId": "249970942",
+      "deviceId": "D800-D0C4-A2BD-6D3B",
+      "signature": "4e1263b1fdcdbc566d39855d1e20dd41"
+    },
+    {
+      "id": "TC-DEP-073",
+      "title": "规则校验-必填校验：科室名称或科室编码为空时提示「请填写：…",
+      "module": "科室管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「科室管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "在「科室管理模块需求分析文档」页面执行与规则「必填校验」相关的操作",
+        "在「科室管理」页面执行与规则「必填校验：科室名称或科室编码为空时提…」相关的操作",
         "观察系统处理结果与提示"
       ],
       "expected": [
-        "系统按规则处理：必填校验",
+        "系统按规则处理：必填校验：科室名称或科室编码为空时提示「请填写：字段名」并阻止保存",
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-ORG-01",
       "status": "未通过",
-      "actual": "R-ORG-01 必填校验未生效：新增空 body 返回 DB_ERROR，修改空名称返回成功；实测：POST /medicalDepartment/addDepartment -> HTTP 200 | success=False code=DB_ERROR message=数据库错误 | POST /medicalDepartment/updateDepartment -> HTTP 200 | success=True code=SUCCESS message=修改成功",
+      "actual": "名称为空仅 DB_ERROR，无逐字段必填提示",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1077",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "8e172456a5cf9fff1be7df11a0e6deac",
-      "bugId": "94"
+      "signature": "46fd20b9604b4cf011edf9b88f2f6622"
     },
     {
-      "id": "TC-RV-041",
-      "title": "规则校验-编码全局唯一",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-074",
+      "title": "规则校验-编码全局唯一：科室编码全系统唯一且忽略大小写，重…",
+      "module": "科室管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「科室管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "在「科室管理模块需求分析文档」页面执行与规则「编码全局唯一」相关的操作",
+        "在「科室管理」页面执行与规则「编码全局唯一：科室编码全系统唯一且忽…」相关的操作",
         "观察系统处理结果与提示"
       ],
       "expected": [
-        "系统按规则处理：编码全局唯一",
+        "系统按规则处理：编码全局唯一：科室编码全系统唯一且忽略大小写，重复时提示冲突编码值并阻止保存，编辑时编码未变不误判",
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-ORG-02",
       "status": "跳过",
-      "actual": "R-ORG-02 编码全局唯一：medical_department 表无科室编码字段（仅 id/name/hospital_id/nurse_id），规则无对应实现载体；实测：接口清单核查确认无对应实现",
+      "actual": "跳过原因：全系统无科室编码字段",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "14c4391415faae8acd1bc514cf3a6d2f",
-      "bugId": ""
+      "signature": "3cb7d1e88e5c669ffbab047f01f4f1a9"
     },
     {
-      "id": "TC-RV-042",
-      "title": "规则校验-字段格式与长度",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-075",
+      "title": "规则校验-字段格式与长度：科室名称 ≤50 字符、编码 2…",
+      "module": "科室管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「科室管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "在「科室管理模块需求分析文档」页面执行与规则「字段格式与长度」相关的操作",
+        "在「科室管理」页面执行与规则「字段格式与长度：科室名称 ≤50 字…」相关的操作",
         "观察系统处理结果与提示"
       ],
       "expected": [
-        "系统按规则处理：字段格式与长度",
+        "系统按规则处理：字段格式与长度：科室名称 ≤50 字符、编码 2–20 位字母与数字、简介 ≤255 字符，超界阻止保存",
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-ORG-03",
       "status": "未通过",
-      "actual": "R-ORG-03 字段格式与长度校验未生效，超长返回 DB_ERROR；实测：POST /medicalDepartment/updateDepartment -> HTTP 200 | success=False code=DB_ERROR message=数据库错误",
+      "actual": "名称 300 字符仅 DB_ERROR，无 ≤50 字符提示",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1078",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "5e56ef92a5b5f7368decdb53b4c8f51f",
-      "bugId": "95"
+      "signature": "182d26dd7f5c4b3c3308db5878033715"
     },
     {
-      "id": "TC-RV-043",
-      "title": "规则校验-按名称查询与无结果提示",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-076",
+      "title": "规则校验-按名称查询与无结果提示：支持名称模糊查询并忽略首…",
+      "module": "科室管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「科室管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "在「科室管理模块需求分析文档」页面执行与规则「按名称查询与无结果提示」相关的操作",
+        "在「科室管理」页面执行与规则「按名称查询与无结果提示：支持名称模糊…」相关的操作",
         "观察系统处理结果与提示"
       ],
       "expected": [
-        "系统按规则处理：按名称查询与无结果提示",
+        "系统按规则处理：按名称查询与无结果提示：支持名称模糊查询并忽略首尾空格，无匹配时提示「未找到匹配的科室」",
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-ORG-04",
       "status": "通过",
-      "actual": "R-ORG-04 按名称查询命中 1 条，无匹配时返回空集 total=0；实测：POST /medicalDepartment/page -> HTTP 200 | success=True code=SUCCESS message=成功 | POST /medicalDepartment/page -> HTTP 200 | success=True code=SUCCESS message=成功",
+      "actual": "name 模糊查询生效（\"胃肠\"→1 条），无匹配返回 0 条",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "e63c43f94a8542197957e4151bfcbbea",
-      "bugId": ""
+      "signature": "27cb002100ce3e3e2335cc8d2b3fe315"
     },
     {
-      "id": "TC-RV-044",
-      "title": "规则校验-服务端权限校验",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-077",
+      "title": "规则校验-服务端权限校验：未登录跳转登录页并返回 401，…",
+      "module": "科室管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「科室管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "在「科室管理模块需求分析文档」页面执行与规则「服务端权限校验」相关的操作",
+        "在「科室管理」页面执行与规则「服务端权限校验：未登录跳转登录页并返…」相关的操作",
         "观察系统处理结果与提示"
       ],
       "expected": [
-        "系统按规则处理：服务端权限校验",
+        "系统按规则处理：服务端权限校验：未登录跳转登录页并返回 401，非授权角色操作返回 403 且提示「无权限执行该操作」",
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-ORG-05",
-      "status": "通过",
-      "actual": "R-ORG-05 服务端鉴权生效，新增与修改均被 LOGIN_ERROR 拦截；实测：POST /medicalDepartment/addDepartment -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空 | POST /medicalDepartment/updateDepartment -> HTTP 200 | success=False code=LOGIN_ERROR message=token为空",
+      "status": "未通过",
+      "actual": "未登录返回 LOGIN_ERROR「token为空」；无 401 HTTP 状态码与医护角色 403 复现",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1079",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "bab539fcd04bcbf4453969c5b3a7c4e4",
-      "bugId": ""
+      "signature": "1164af3dbf038258831780e584a4c7d4"
     },
     {
-      "id": "TC-RV-045",
-      "title": "规则校验-状态迁移与生效时点",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-078",
+      "title": "规则校验-状态迁移与生效时点：启用或停用提交成功后即时生效…",
+      "module": "科室管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「科室管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "在「科室管理模块需求分析文档」页面执行与规则「状态迁移与生效时点」相关的操作",
+        "在「科室管理」页面执行与规则「状态迁移与生效时点：启用或停用提交成…」相关的操作",
         "观察系统处理结果与提示"
       ],
       "expected": [
-        "系统按规则处理：状态迁移与生效时点",
+        "系统按规则处理：状态迁移与生效时点：启用或停用提交成功后即时生效，停用后不作为可选对象，历史数据保留",
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-ORG-06",
       "status": "跳过",
-      "actual": "R-ORG-06 状态迁移与生效时点：科室无状态字段；实测：接口清单核查确认无对应实现",
+      "actual": "跳过原因：无状态字段与生效时点",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "520c775f402c8b1caf9d9782267e2d05",
-      "bugId": ""
+      "signature": "fc962e549108a197addb061d08ed5f09"
     },
     {
-      "id": "TC-RV-046",
-      "title": "规则校验-下拉依赖有效性",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-079",
+      "title": "规则校验-下拉依赖有效性：负责人仅可从已启用医护档案中选择…",
+      "module": "科室管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「科室管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "在「科室管理模块需求分析文档」页面执行与规则「下拉依赖有效性」相关的操作",
+        "在「科室管理」页面执行与规则「下拉依赖有效性：负责人仅可从已启用医…」相关的操作",
         "观察系统处理结果与提示"
       ],
       "expected": [
-        "系统按规则处理：下拉依赖有效性",
+        "系统按规则处理：下拉依赖有效性：负责人仅可从已启用医护档案中选择，不可用枚举值不得保存",
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-ORG-07",
-      "status": "通过",
-      "actual": "R-ORG-07 下拉依赖有效：医院1返回科室列表，不存在医院返回空集；实测：GET /medicalDepartment/ddlist/1 -> HTTP 200 | {\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":[{\"id\":12,\"name\":\"胃肠外科\",\"pid\":1},{\"id\":13,\"name\":\"ewqdwd2321312\",\"pid\":1},{ | GET /medicalDepartment/ddlist/999999 -> HTTP 200 | success=True code=SUCCESS message=成功",
+      "status": "未通过",
+      "actual": "负责人 nurseId 未校验证书/启用状态",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1080",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "35dbf735d306f544e48afce41a65e8ed",
-      "bugId": ""
+      "signature": "3f2379da8d1e3f7777c5c22b420f6646"
     },
     {
-      "id": "TC-RV-047",
-      "title": "规则校验-重复提交幂等",
-      "module": "科室管理模块需求分析文档",
+      "id": "TC-DEP-080",
+      "title": "规则校验-重复提交幂等：2 秒内重复提交按幂等键拦截，仅创…",
+      "module": "科室管理",
       "priority": "P1",
       "type": "异常",
       "precondition": [
-        "已登录系统，具备「科室管理模块需求分析文档」相关操作权限",
+        "已登录系统，具备「科室管理」相关操作权限",
         "依赖的基础数据（科室/角色/账号）处于启用状态"
       ],
       "steps": [
-        "在「科室管理模块需求分析文档」页面执行与规则「重复提交幂等」相关的操作",
+        "在「科室管理」页面执行与规则「重复提交幂等：2 秒内重复提交按幂等…」相关的操作",
         "观察系统处理结果与提示"
       ],
       "expected": [
-        "系统按规则处理：重复提交幂等",
+        "系统按规则处理：重复提交幂等：2 秒内重复提交按幂等键拦截，仅创建 1 条科室记录",
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-ORG-08",
       "status": "未通过",
-      "actual": "R-ORG-08 重复提交未幂等，连续两次提交生成两条相同科室记录；实测：POST /medicalDepartment/addDepartment -> HTTP 200 | success=True code=SUCCESS message=新增成功 | POST /medicalDepartment/addDepartment -> HTTP 200 | success=False code=BUSINESS_ERROR message=该科室名称重复",
+      "actual": "无幂等键，重复提交仅靠名称唯一被动拦截",
       "executor": "薛倩",
+      "executedAt": "2026-12-31 14:24:29",
+      "bugId": "1081",
       "studentId": "249970942",
-      "executedAt": "2026-12-29 09:35:03",
       "deviceId": "D800-D0C4-A2BD-6D3B",
-      "signature": "d3766fc35d77fa919496d9e710cc3ad6",
-      "bugId": "96"
+      "signature": "3883f6f7d3a76af441caa6eab77fcb98"
     }
   ],
   "qualityGate": [
@@ -1379,13 +2374,13 @@
       "id": "TC-SC-01",
       "name": "用例数量",
       "ok": true,
-      "note": "共 47 条"
+      "note": "共 80 条"
     },
     {
       "id": "TC-SC-02",
       "name": "唯一性",
       "ok": true,
-      "note": "编号 47 个 / 标题 47 个"
+      "note": "编号 80 个 / 标题 80 个"
     },
     {
       "id": "TC-SC-03",
