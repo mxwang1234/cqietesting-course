@@ -1,0 +1,366 @@
+{
+  "meta": {
+    "project": "造口访问系统",
+    "module": "不需要登录接口文档",
+    "source": "造口访问系统-性能测试用例示例.md",
+    "generatedAt": "2026-12-31",
+    "generator": "performance-test (generate-and-evaluate)",
+    "apiDocs": "",
+    "modules": [
+      "不需要登录接口文档"
+    ],
+    "count": 10
+  },
+  "cases": [
+    {
+      "id": "TC-PT-001",
+      "title": "医院下拉列表-正常调用",
+      "module": "不需要登录接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端 http://localhost:8080 已启动",
+        "接口文档可访问",
+        "无需登录 token"
+      ],
+      "steps": [
+        "请求：GET /noauth/ddlist",
+        "请求头部：Content-Type: application/json",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data 为医院数组，至少含 id、name 字段（如 id=1, name=重庆医科大学附属第一医院）"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/noauth/ddlist",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data 为医院数组，至少含 id、name 字段（如 id=1, name=重庆医科大学附属第一医院）",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-002",
+      "title": "手机号登录-正常调用",
+      "module": "不需要登录接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "造口后端已启动",
+        "存在可登录用户 15088889999 / 123456",
+        "手机号登录类型码 010002"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"123456\"}"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data.token 非空、data.userId=1"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"123456\"}",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data.token 非空、data.userId=1",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-003",
+      "title": "用户信息查询-正常调用",
+      "module": "不需要登录接口文档",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已执行 TC-PT-002 取得有效 token",
+        "将 token 放入 Authorization（不加 Bearer）"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/getMyInfo",
+        "请求头部：Content-Type: application/json<br>Authorization: <有效token>",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=true、code=SUCCESS、message=成功",
+        "data.name=admin、data.userId=1、data.headUrl 非空"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/getMyInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: <有效token>",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=true、code=SUCCESS、message=成功；data.name=admin、data.userId=1、data.headUrl 非空",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-004",
+      "title": "用户信息查询-未携带 token",
+      "module": "不需要登录接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "造口后端已启动",
+        "请求中**不传** Authorization 请求头"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/getMyInfo",
+        "请求头部：Content-Type: application/json（无 Authorization）",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token为空",
+        "data 不返回用户信息"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/getMyInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json（无 Authorization）",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token为空；data 不返回用户信息",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-005",
+      "title": "用户信息查询-无效 token",
+      "module": "不需要登录接口文档",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "造口后端已启动",
+        "Authorization 传入非法或已过期 token，如 invalid.token.here"
+      ],
+      "steps": [
+        "请求：GET /baseUserInfo/getMyInfo",
+        "请求头部：Content-Type: application/json<br>Authorization: invalid.token.here",
+        "请求参数：无"
+      ],
+      "expected": [
+        "success=false、code=LOGIN_ERROR、message=token失效，请重新登录",
+        "data 不返回用户信息"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/getMyInfo",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json<br>Authorization: invalid.token.here",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=LOGIN_ERROR、message=token失效，请重新登录；data 不返回用户信息",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-006",
+      "title": "手机号登录-缺少密码",
+      "module": "不需要登录接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "造口后端已启动",
+        "请求体故意省略 password 字段"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\"}"
+      ],
+      "expected": [
+        "success=false、code=BUSINESS_ERROR、message=密码不能为空",
+        "不返回 token"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=BUSINESS_ERROR、message=密码不能为空；不返回 token",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-007",
+      "title": "手机号登录-密码错误",
+      "module": "不需要登录接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "造口后端已启动",
+        "手机号正确但密码错误"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"000000\"}"
+      ],
+      "expected": [
+        "success=false、code=BUSINESS_ERROR、message=密码错误",
+        "不返回 token"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"000000\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=BUSINESS_ERROR、message=密码错误；不返回 token",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-008",
+      "title": "手机号登录-非法手机号",
+      "module": "不需要登录接口文档",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "造口后端已启动",
+        "phoneNumber 传入非数字字符串 abc"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"010002\",\"phoneNumber\":\"abc\",\"password\":\"123456\"}"
+      ],
+      "expected": [
+        "success=false、code=BUSINESS_ERROR、message=用户未注册",
+        "不返回 token、无 5xx"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"010002\",\"phoneNumber\":\"abc\",\"password\":\"123456\"}",
+      "statusCode": "200",
+      "expectedBody": "success=false、code=BUSINESS_ERROR、message=用户未注册；不返回 token、无 5xx",
+      "caseTemplate": "接口测试用例设计模板"
+    },
+    {
+      "id": "TC-PT-009",
+      "title": "手机号登录-性能基准",
+      "module": "不需要登录接口文档",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "造口后端已启动",
+        "性能环境就绪",
+        "20 个并发用户",
+        "持续 5 分钟",
+        "登录请求体使用已注册测试账号"
+      ],
+      "steps": [
+        "请求：POST /baseUserInfo/login",
+        "请求头部：Content-Type: application/json",
+        "请求参数：{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"123456\"}"
+      ],
+      "expected": [
+        "每次响应 code=SUCCESS、data.token 非空",
+        "**P95 ≤ 1000ms、错误率 0、TPS ≥ 20**",
+        "无 5xx、无连接超时"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/baseUserInfo/login",
+      "httpMethod": "POST",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "{\"loginType\":\"010002\",\"phoneNumber\":\"15088889999\",\"password\":\"123456\"}",
+      "statusCode": "200",
+      "expectedBody": "每次响应 code=SUCCESS、data.token 非空；**P95 ≤ 1000ms、错误率 0、TPS ≥ 20**；无 5xx、无连接超时",
+      "caseTemplate": "接口测试用例设计模板",
+      "concurrency": "20",
+      "duration": "5 分钟",
+      "p95Threshold": "≤ 1000ms",
+      "errorRateThreshold": "0",
+      "tpsThreshold": "≥ 20 TPS"
+    },
+    {
+      "id": "TC-PT-010",
+      "title": "医院下拉列表-性能基准",
+      "module": "不需要登录接口文档",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "造口后端已启动",
+        "性能环境就绪",
+        "20 个并发用户",
+        "持续 5 分钟",
+        "无需 token"
+      ],
+      "steps": [
+        "请求：GET /noauth/ddlist",
+        "请求头部：Content-Type: application/json",
+        "请求参数：无"
+      ],
+      "expected": [
+        "code=SUCCESS 且 data 为医院数组",
+        "**P95 ≤ 500ms、错误率 0、TPS ≥ 50**",
+        "无 5xx、无连接超时"
+      ],
+      "trace": "需求功能点",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "executedAt": "",
+      "bugId": "",
+      "apiPath": "/noauth/ddlist",
+      "httpMethod": "GET",
+      "requestHeaders": "Content-Type: application/json",
+      "requestParams": "无",
+      "statusCode": "200",
+      "expectedBody": "code=SUCCESS 且 data 为医院数组；**P95 ≤ 500ms、错误率 0、TPS ≥ 50**；无 5xx、无连接超时",
+      "caseTemplate": "接口测试用例设计模板",
+      "concurrency": "20",
+      "duration": "5 分钟",
+      "p95Threshold": "≤ 500ms",
+      "errorRateThreshold": "0",
+      "tpsThreshold": "≥ 50 TPS"
+    }
+  ]
+}
