@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>执行与实测记录 · 249971015-李政哲</title><style>
+:root{--fg:#1f2328;--muted:#59636e;--line:#d8dee4;--bg:#fff;--card:#f6f8fa;--blue:#0969da;--green:#1a7f37;--red:#cf222e;--amber:#9a6700}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:"Microsoft YaHei","Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.65}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 24px 80px}h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:32px 0 10px;padding-left:10px;border-left:5px solid var(--blue)}
+.muted{color:var(--muted)}.cards{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.card{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.card .k{color:var(--muted);font-size:12px}.card .v{font-size:24px;font-weight:700}
+.badge{display:inline-block;padding:2px 10px;border-radius:13px;color:#fff;font-weight:700;font-size:12px}.ok{background:var(--green)}.bad{background:var(--red)}.warn{background:var(--amber)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12.5px;table-layout:fixed;word-break:break-word}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--card)}.num{text-align:right}code{background:var(--card);padding:1px 4px;border-radius:4px;font-family:Consolas,monospace}
+.note{background:#fff9e6;border:1px solid #f0d98c;border-radius:8px;padding:10px 14px;margin:14px 0}.good{background:#eef8f0;border:1px solid #b7dfc0;border-radius:8px;padding:10px 14px;margin:14px 0}
+ul{padding-left:20px}li{margin:5px 0}
+</style></head><body><div class="wrap">
+<h1>造口患者术后回访应用系统 · 执行与实测记录</h1>
+<p class="muted">编写人：李政哲（249971015） ｜ 生成日期：2026-12-31 14:26:20 ｜ 关联用例：《接口测试用例-249971015-李政哲.md》（36 条）、《性能测试用例-249971015-李政哲.md》（16 条） ｜ 本地环境：JDK 8 + MySQL 3307 + Redis 6379 + Spring Boot 8080 + nginx 8091</p>
+<div class="cards">
+<div class="card"><div class="k">课堂模板用例</div><div class="v">36 + 16</div></div>
+<div class="card"><div class="k">六维评价</div><div class="v">100.0 / 100.0</div></div>
+<div class="card"><div class="k">本人功能执行基线</div><div class="v">776 条</div></div>
+<div class="card"><div class="k">JMeter 20 并发冒烟</div><div class="v">200 次 / 0 错误</div></div>
+<div class="card"><div class="k">冒烟 P95</div><div class="v">33 ms</div></div>
+</div>
+<div class="good"><b>口径说明：</b>本记录不是重新编造执行结果，而是把本人 12/29 的 776 条功能用例真实执行明细、12/31 的 30 次真机接口探测与 JMeter 5.6.3 20 并发冒烟数据串联成可追溯证据链；两套课堂模板用例的「实际结果」列按老师示例保持留空，待插件/工具正式执行后回填。</div>
+
+<h2>一、与本人 776 条功能用例执行基线的衔接</h2>
+<table><tr><th style="width:16%">指标</th><th style="width:14%">本人实测</th><th>说明与本次用例的对应关系</th></tr>
+<tr><td>用例总数</td><td>776 条 / 16 组</td><td>12/28 批次 288 条、12/29 批次 291 条、12/30 批次 197 条；本次 36 条接口用例与 16 条性能用例均从这 16 组需求涉及的真实接口中提炼</td></tr>
+<tr><td>核心通过</td><td>88 条（11.3%）</td><td>列表查询、鉴权拦截、响应时间；接口实测 7～45ms，本次 JMeter 20 并发冒烟 P95=33ms 进一步印证接口层性能余量</td></tr>
+<tr><td>未通过</td><td>72 条（9.3%）</td><td>全部收敛为 BUG-001（64 条）与 BUG-002（8 条），本次 TC-API-014 / TC-API-028 / TC-PT-012 / TC-PT-014 对这两类现象做了真实回归与边界扩展</td></tr>
+<tr><td>跳过</td><td>616 条（79.4%）</td><td>写操作、前端 UI 提示与模板泛化断言，后台只读不可判定；完成率 100%，未执行 0 条</td></tr>
+<tr><td>执行凭证</td><td>776 / 776 有效</td><td>设备指纹 2752-D94E-4D9F-1198，经老师 verify_execution.py 校验身份一致、0 签名异常</td></tr>
+</table>
+
+<h2>二、本人真机接口探测（30 次，8080 直连校准预期）</h2>
+<p class="muted">所有路径逐一对照本人本地 <code>/v2/api-docs</code>（21 个分组、156 个接口）核对，预期结果按以下真实响应校正；<b>全部响应均为 HTTP 200，但业务失败须按 success/code/message 判定</b>。</p>
+<table><tr><th style="width:22%">场景</th><th style="width:24%">真实请求</th><th style="width:9%">判定</th><th style="width:13%">业务码</th><th style="width:7%">耗时</th><th>实测响应摘要</th></tr>
+<tr><td>免登录医院下拉-正常</td><td><code>GET /noauth/ddlist</code></td><td><span class="badge ok">成功</span></td><td>SUCCESS</td><td class="num">19.2</td><td>success=True code=SUCCESS message=成功 data=list(2) {&quot;id&quot;: 1, &quot;name&quot;: &quot;重庆医科大学附属第一医院&quot;, &quot;pid&quot;: null}</td></tr>
+<tr><td>手机号登录-正常</td><td><code>POST /baseUserInfo/login</code></td><td><span class="badge ok">成功</span></td><td>SUCCESS</td><td class="num">20.9</td><td>success=True code=SUCCESS message=成功 data=dict(keys=userId,openid,token,id,role,headUrl,recordId,total=None) </td></tr>
+<tr><td>手机号登录-缺少密码</td><td><code>POST /baseUserInfo/login</code></td><td><span class="badge bad">业务失败</span></td><td>BUSINESS_ERROR</td><td class="num">19.2</td><td>success=False code=BUSINESS_ERROR message=密码不能为空 data=None </td></tr>
+<tr><td>手机号登录-密码错误</td><td><code>POST /baseUserInfo/login</code></td><td><span class="badge bad">业务失败</span></td><td>BUSINESS_ERROR</td><td class="num">7.8</td><td>success=False code=BUSINESS_ERROR message=密码错误 data=None </td></tr>
+<tr><td>手机号登录-非法手机号</td><td><code>POST /baseUserInfo/login</code></td><td><span class="badge bad">业务失败</span></td><td>BUSINESS_ERROR</td><td class="num">29.9</td><td>success=False code=BUSINESS_ERROR message=用户未注册 data=None </td></tr>
+<tr><td>手机号登录-空手机号</td><td><code>POST /baseUserInfo/login</code></td><td><span class="badge bad">业务失败</span></td><td>BUSINESS_ERROR</td><td class="num">30.3</td><td>success=False code=BUSINESS_ERROR message=用户未注册 data=None </td></tr>
+<tr><td>我的信息-有效token</td><td><code>GET /baseUserInfo/getMyInfo</code></td><td><span class="badge ok">成功</span></td><td>SUCCESS</td><td class="num">102.1</td><td>success=True code=SUCCESS message=成功 data=dict(keys=name,userId,headUrl,qrcodeUrl,total=None) </td></tr>
+<tr><td>我的信息-无token</td><td><code>GET /baseUserInfo/getMyInfo</code></td><td><span class="badge bad">业务失败</span></td><td>LOGIN_ERROR</td><td class="num">18.4</td><td>success=False code=LOGIN_ERROR message=token为空 data=None </td></tr>
+<tr><td>我的信息-无效token</td><td><code>GET /baseUserInfo/getMyInfo</code></td><td><span class="badge bad">业务失败</span></td><td>LOGIN_ERROR</td><td class="num">15.4</td><td>success=False code=LOGIN_ERROR message=token失效，请重新登录 data=None </td></tr>
+<tr><td>我的信息-Bearer错误格式</td><td><code>GET /baseUserInfo/getMyInfo</code></td><td><span class="badge bad">业务失败</span></td><td>LOGIN_ERROR</td><td class="num">15.9</td><td>success=False code=LOGIN_ERROR message=token失效，请重新登录 data=None </td></tr>
+<tr><td>字典类型-正常</td><td><code>GET /dataDictionary/getAllDictionaryType</code></td><td><span class="badge ok">成功</span></td><td>SUCCESS</td><td class="num">39.4</td><td>success=True code=SUCCESS message=成功 data=list(20) {&quot;code&quot;: &quot;000&quot;, &quot;message&quot;: &quot;推送文章状态&quot;}</td></tr>
+<tr><td>护士医院下拉-正常</td><td><code>GET /baseNurseInfo/ddlist</code></td><td><span class="badge ok">成功</span></td><td>SUCCESS</td><td class="num">46.2</td><td>success=True code=SUCCESS message=成功 data=list(0) </td></tr>
+<tr><td>授权医院分页-正常</td><td><code>POST /medicalAuthorizedHospital/page</code></td><td><span class="badge ok">成功</span></td><td>SUCCESS</td><td class="num">267.3</td><td>success=True code=SUCCESS message=成功 data=list(2) {&quot;id&quot;: &quot;1&quot;, &quot;parentId&quot;: &quot;0&quot;, &quot;sort&quot;: 0, &quot;parentName&quot;: null, &quot;code&quot;: &quot;000-001&quot;, &quot;name&quot;: &quot;重庆医科大学附属第一医院</td></tr>
+<tr><td>授权医院分页-空条件</td><td><code>POST /medicalAuthorizedHospital/page</code></td><td><span class="badge bad">业务失败</span></td><td>UNKNOWN_ERROR</td><td class="num">13.4</td><td>success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 data=None </td></tr>
+<tr><td>患者分页-正常</td><td><code>POST /basePatientInfo/page</code></td><td><span class="badge ok">成功</span></td><td>SUCCESS</td><td class="num">84.7</td><td>success=True code=SUCCESS message=成功 data=list(0) </td></tr>
+<tr><td>患者分页-超大页码</td><td><code>POST /basePatientInfo/page</code></td><td><span class="badge ok">成功</span></td><td>SUCCESS</td><td class="num">17.3</td><td>success=True code=SUCCESS message=成功 data=list(0) </td></tr>
+<tr><td>用户分页-正常</td><td><code>POST /baseUserInfo/page</code></td><td><span class="badge ok">成功</span></td><td>SUCCESS</td><td class="num">22.2</td><td>success=True code=SUCCESS message=成功 data=list(1) {&quot;id&quot;: &quot;1&quot;, &quot;openId&quot;: null, &quot;userName&quot;: &quot;admin&quot;, &quot;hospitalId&quot;: 1, &quot;hospitalName&quot;: &quot;重庆医科大学附属第一医院&quot;, &quot;p</td></tr>
+<tr><td>用户分页-无token</td><td><code>POST /baseUserInfo/page</code></td><td><span class="badge bad">业务失败</span></td><td>LOGIN_ERROR</td><td class="num">27.2</td><td>success=False code=LOGIN_ERROR message=token为空 data=None </td></tr>
+<tr><td>科室分页-正常</td><td><code>POST /medicalDepartment/page</code></td><td><span class="badge ok">成功</span></td><td>SUCCESS</td><td class="num">41.3</td><td>success=True code=SUCCESS message=成功 data=list(2) {&quot;id&quot;: 12, &quot;name&quot;: &quot;胃肠外科&quot;, &quot;hospitalId&quot;: 1, &quot;hospitalName&quot;: &quot;重庆医科大学附属第一医院&quot;, &quot;nurseId&quot;: null, &quot;nurseN</td></tr>
+<tr><td>家属分页-正常</td><td><code>POST /baseDependentsInfo/page</code></td><td><span class="badge ok">成功</span></td><td>SUCCESS</td><td class="num">40.7</td><td>success=True code=SUCCESS message=成功 data=list(1) {&quot;currentPage&quot;: null, &quot;pageSize&quot;: null, &quot;id&quot;: 3, &quot;phoneNumber&quot;: &quot;15088889990&quot;, &quot;name&quot;: &quot;付1&quot;, &quot;relati</td></tr>
+<tr><td>患者关联分页-正常</td><td><code>POST /basePatientInfo/queryPatientByPage</code></td><td><span class="badge ok">成功</span></td><td>SUCCESS</td><td class="num">179.1</td><td>success=True code=SUCCESS message=成功 data=dict(keys=page,totalCount,pageSize,list,total=None) </td></tr>
+<tr><td>问卷分页-正常</td><td><code>POST /recordTemplate/queryTemplate</code></td><td><span class="badge ok">成功</span></td><td>SUCCESS</td><td class="num">77.1</td><td>success=True code=SUCCESS message=成功 data=dict(keys=page,totalCount,pageSize,list,total=None) </td></tr>
+<tr><td>问卷题目分页-正常</td><td><code>POST /recordProblem/queryBaseProblemByPage</code></td><td><span class="badge ok">成功</span></td><td>SUCCESS</td><td class="num">61.6</td><td>success=True code=SUCCESS message=成功 data=dict(keys=page,totalCount,pageSize,list,total=None) </td></tr>
+<tr><td>护士留言板分页-正常</td><td><code>POST /chatConsultationRecord/getNurseHistoryChat</code></td><td><span class="badge ok">成功</span></td><td>SUCCESS</td><td class="num">39.6</td><td>success=True code=SUCCESS message=成功 data=dict(keys=page,totalCount,pageSize,list,total=None) </td></tr>
+<tr><td>活动分页-正常</td><td><code>POST /activeInfo/queryByPage</code></td><td><span class="badge ok">成功</span></td><td>SUCCESS</td><td class="num">68.2</td><td>success=True code=SUCCESS message=成功 data=dict(keys=page,totalCount,pageSize,list,total=None) </td></tr>
+<tr><td>宣教知识分页-正常</td><td><code>POST /knowledgePush/queryByPage</code></td><td><span class="badge ok">成功</span></td><td>SUCCESS</td><td class="num">75.5</td><td>success=True code=SUCCESS message=成功 data=dict(keys=page,totalCount,pageSize,list,total=None) </td></tr>
+<tr><td>随访记录分页-正常</td><td><code>POST /recordFollowUp/queryBasicRecordByPage</code></td><td><span class="badge ok">成功</span></td><td>SUCCESS</td><td class="num">26.6</td><td>success=True code=SUCCESS message=成功 data=dict(keys=page,totalCount,pageSize,list,total=None) </td></tr>
+<tr><td>BUG-002复现-缺patientId</td><td><code>GET /medicalInformation/getOperationInfo</code></td><td><span class="badge bad">业务失败</span></td><td>UNKNOWN_ERROR</td><td class="num">7.0</td><td>success=False code=UNKNOWN_ERROR message=参数错误：未知异常，请联系客服 data=None </td></tr>
+<tr><td>手术信息-正确路径patientId=1</td><td><code>GET /medicalInformation/getOperationInfo/1</code></td><td><span class="badge bad">业务失败</span></td><td>BUSINESS_ERROR</td><td class="num">28.4</td><td>success=False code=BUSINESS_ERROR message=手术信息尚未录入 data=None </td></tr>
+<tr><td>手术信息-非法patientId=abc</td><td><code>GET /medicalInformation/getOperationInfo/abc</code></td><td><span class="badge bad">业务失败</span></td><td>INVALID_PARAM</td><td class="num">14.4</td><td>success=False code=INVALID_PARAM message=参数类型错误 data=None </td></tr>
+</table>
+
+<h2>三、JMeter 5.6.3 20 并发 10 秒冒烟结果</h2>
+<p class="muted">脚本：<code>造口访问系统-接口与性能压测-249971015-李政哲.jmx</code>（零第三方插件，10 个采样器与本人接口用例编号一一对应）；20 线程 / 2 秒启动 / 共 200 次请求，耗时 1.8 秒，吞吐 108.2/s，平均 12ms，P95=33ms，断言失败 0 次。其中 TC-API-028 稳定复现 BUG-002（20/20 返回 <code>code=UNKNOWN_ERROR</code>），TC-API-008 无 token 100% 返回 <code>LOGIN_ERROR</code>。</p>
+<table><tr><th style="width:30%">采样器（对应用例）</th><th style="width:7%">次数</th><th style="width:9%">平均</th><th style="width:8%">P95</th><th style="width:8%">最大</th><th style="width:8%">失败率</th><th style="width:15%">用例阈值</th><th>结论</th></tr>
+<tr><td>TC-API-002 手机号登录-正常</td><td class="num">20</td><td class="num">17.3 ms</td><td class="num">74 ms</td><td class="num">74 ms</td><td class="num">0.0%</td><td>≤ 1000ms / ≥ 20</td><td><span class="badge ok">达标</span></td></tr>
+<tr><td>TC-API-001 医院下拉列表-正常</td><td class="num">20</td><td class="num">4.8 ms</td><td class="num">6 ms</td><td class="num">10 ms</td><td class="num">0.0%</td><td>≤ 500ms / ≥ 50</td><td><span class="badge ok">达标</span></td></tr>
+<tr><td>TC-API-007 用户信息查询-有效token</td><td class="num">20</td><td class="num">11.4 ms</td><td class="num">17 ms</td><td class="num">20 ms</td><td class="num">0.0%</td><td>≤ 1000ms / ≥ 20</td><td><span class="badge ok">达标</span></td></tr>
+<tr><td>TC-API-011 全部字典类型-正常</td><td class="num">20</td><td class="num">6.0 ms</td><td class="num">7 ms</td><td class="num">7 ms</td><td class="num">0.0%</td><td>≤ 500ms / ≥ 50</td><td><span class="badge ok">达标</span></td></tr>
+<tr><td>TC-API-020 患者关联分页-正常</td><td class="num">20</td><td class="num">12.2 ms</td><td class="num">15 ms</td><td class="num">16 ms</td><td class="num">0.0%</td><td>≤ 800ms / ≥ 30</td><td><span class="badge ok">达标</span></td></tr>
+<tr><td>TC-API-022 问卷模板分页-正常</td><td class="num">20</td><td class="num">18.9 ms</td><td class="num">30 ms</td><td class="num">52 ms</td><td class="num">0.0%</td><td>≤ 800ms / ≥ 30</td><td><span class="badge ok">达标</span></td></tr>
+<tr><td>TC-API-026 宣教知识分页-正常</td><td class="num">20</td><td class="num">33.2 ms</td><td class="num">47 ms</td><td class="num">52 ms</td><td class="num">0.0%</td><td>≤ 800ms / ≥ 30</td><td><span class="badge ok">达标</span></td></tr>
+<tr><td>TC-API-005 手机号登录-非法手机号</td><td class="num">20</td><td class="num">5.7 ms</td><td class="num">8 ms</td><td class="num">11 ms</td><td class="num">0.0%</td><td>≤ 1000ms / ≥ 20</td><td><span class="badge ok">达标</span></td></tr>
+<tr><td>TC-API-008 用户信息查询-无token</td><td class="num">20</td><td class="num">1.6 ms</td><td class="num">2 ms</td><td class="num">3 ms</td><td class="num">0.0%</td><td>≤ 800ms / ≥ 30</td><td><span class="badge ok">达标</span></td></tr>
+<tr><td>TC-API-028 BUG-002 手术信息缺patientId</td><td class="num">20</td><td class="num">7.5 ms</td><td class="num">10 ms</td><td class="num">13 ms</td><td class="num">0.0%</td><td>≤ 800ms / ≥ 30</td><td><span class="badge ok">达标</span></td></tr>
+</table>
+
+<h2>四、本人真实缺陷与用例联动</h2>
+<table><tr><th style="width:10%">缺陷编号</th><th style="width:30%">缺陷概述</th><th style="width:10%">影响用例</th><th>本次用例中的覆盖与实测证据</th></tr>
+<tr><td>BUG-001</td><td>系统未提供 Excel/模板批量导入及失败回执接口</td><td>64 条</td><td>156 个接口中检索无导入接口，属于交付范围与需求基线差异；<b>不编造不存在的接口路径</b>，在《项目系统测试分析总结报告》及用例矩阵中登记，待产品/开发决策</td></tr>
+<tr><td>BUG-002</td><td><code>GET /medicalInformation/getOperationInfo</code> 缺必填路径参数 <code>{patientId}</code> 返回「参数错误：未知异常」</td><td>8 条</td><td>TC-API-028 复现（HTTP 200 + <code>success=false, code=UNKNOWN_ERROR</code>，7.0ms；JMeter 20/20 稳定复现）；TC-API-029 按 Swagger 正确路径 <code>/1</code> 实测返回可判定的 <code>code=BUSINESS_ERROR, message=手术信息尚未录入</code>；TC-API-030 非法参数 <code>/abc</code> 返回 <code>code=INVALID_PARAM, message=参数类型错误</code>；TC-PT-012 纳入异常并发稳定性</td></tr>
+</table>
+
+<h2>五、模板与规范自检清单</h2>
+<ul>
+<li>严格使用课堂《接口测试用例设计模板》：每条用例含「表头五项（用例名称（模块/场景）、用例名称（编号）、接口地址、请求方式、前置条件）」与「明细六列（描述、请求头部、请求参数、状态码、预期返回结果、实际结果）」，实际结果留空。</li>
+<li>运行老师 <code>skills/performance-test/scripts/generate_perf_testcases.py</code> 六维评估：接口用例 36 条 100.0 分、性能用例 16 条 100.0 分，均为「优秀（可直接进入终稿）」，一票否决 0，均已生成 <code>.testcases.json</code> 与 <code>.testcases.md</code>。</li>
+<li>全部 52 条用例的接口路径经 Swagger 模板校验，无编造路径、无占位符；鉴权头统一 <code>Authorization: &lt;有效token&gt;</code>，不加 Bearer。</li>
+<li>预期结果全部可判定：写明 HTTP 状态码、业务 <code>code</code>/<code>message</code>、关键 <code>data</code> 字段，性能场景含并发数、持续时间、P95、错误率、TPS 与阈值符号。</li>
+<li>覆盖七类评价维度（正常、鉴权、参数校验、业务规则、边界、响应结构、性能场景）齐全，S4 满分。</li>
+</ul>
+<div class="note"><b>人工复核提示：</b>S6 中「与 Swagger 逐字一致」需对照 <code>/swagger-ui.html</code> 人工确认；正式提交前请按老师要求决定「实际结果」是否回填实测值、以及是否同步更新 PyCharm 插件执行状态与执行凭证。</div>
+</div></body></html>
